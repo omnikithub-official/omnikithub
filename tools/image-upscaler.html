@@ -3,155 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro AI Image Upscaler & HD Enlarger Online | OmniKitHub</title>
-    <meta name="description" content="Free online AI image upscaler and enlarger. Enlarge image resolution by 2x or 4x with smart sharpening filters and noise reduction instantly without losing quality.">
-    <meta name="keywords" content="ai image upscaler, image enlarger online, make image HD, upscale photo online, increase resolution 4x, image enhancer tool">   
+    <title>Image Upscaler & HD Enlarger Online (2x / 4x / ছবি স্পষ্ট করার টুল) | OmniKitHub</title>
+    <meta name="description" content="Upscale and enlarge low-resolution images to 2x or 4x HD online for free. ঘোলা ছবি স্পষ্ট করুন বা ছবির রেজোলিউশন বাড়ান সহজেই। Smart sharpening filter, multi-format export, and instant browser processing.">
+    <meta name="keywords" content="image upscaler, ai image upscaler, image enlarger online, make image hd, upscale photo online, increase resolution 4x, unblur image, ঘোলা ছবি স্পষ্ট করার টুল, ছবি বড় করার নিয়ম, ছবির রেজোলিউশন বাড়ানোর টুল, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/image-upscaler.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/image-upscaler.html">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Pro AI Image Upscaler & HD Enlarger - OmniKitHub">
-    <meta property="og:description" content="Enlarge image resolution by 2x or 4x with smart sharpening filters online for free.">
-    <meta property="og:url" content="https://omnikithub.com/tools/image-upscaler.html">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/image-upscaler.html">
+    <meta property="og:title" content="Image Upscaler & HD Enlarger (2x / 4x & ঘোলা ছবি স্পষ্ট করার টুল) | OmniKitHub">
+    <meta property="og:description" content="Enlarge image resolution by 2x or 4x with smart sharpening and clarity controls directly in your browser.">
 
     <!-- External CSS & Icons -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema.org Markup -->
+    <!-- Schema.org Markup (WebApplication + FAQPage) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Pro AI Image Upscaler & Enlarger",
-      "url": "https://omnikithub.com/tools/image-upscaler.html",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Image Upscaler & HD Enlarger - OmniKitHub",
+          "alternateName": ["Image Enlarger Online", "ঘোলা ছবি স্পষ্ট করার টুল", "ছবির রেজোলিউশন বাড়ানোর টুল"],
+          "url": "https://www.omnikithub.com/tools/image-upscaler.html",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does this Image Upscaler enlarge and sharpen photos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It scales your image to 2x, 3x, or 4x dimensions using high-quality bicubic-style canvas smoothing and applies a real-time edge sharpening convolution kernel based on your sharpening slider."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "ঘোলা বা ছোট ছবি বড় করলে কী সুবিধা পাওয়া যায়?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ছোট বা কম রেজোলিউশনের ছবি ২ গুণ বা ৪ গুণ বড় করে শার্পনেস অ্যাডজাস্ট করলে প্রিন্ট, ব্যানার, প্রেজেন্টেশন বা ডকুমেন্টে ব্যবহারের উপযোগী আউটপুট পাওয়া যায়।"
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my photos uploaded to an external server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All scaling and sharpening operations run locally inside your browser."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --border-color: #cbd5e1;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
-
         .main-wrapper {
             flex: 1;
             max-width: 1200px;
             width: 100%;
-            margin: 20px auto;
+            margin: 24px auto;
             padding: 0 20px;
         }
 
         .app-container {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--card-border);
         }
 
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .header h1 { font-size: 24px; color: var(--primary-color); }
+        .tool-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
 
-        .description { color: #64748b; font-size: 14px; margin-bottom: 25px; }
+        .tool-header h1 {
+            font-size: clamp(1.35rem, 3vw, 2rem);
+            color: var(--accent-color);
+            font-weight: 800;
+        }
 
-        /* Dropzone */
+        .tool-badge-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .info-pill {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .description {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
         .dropzone {
-            border: 2px dashed var(--primary-color);
-            padding: 35px;
+            border: 2px dashed var(--accent-color);
+            padding: 34px 20px;
             text-align: center;
-            border-radius: 10px;
-            background: rgba(37, 99, 235, 0.02);
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.03);
             cursor: pointer;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            transition: all 0.25s ease;
         }
-        .dropzone:hover { background: rgba(37, 99, 235, 0.05); }
-        .dropzone p { font-size: 14px; color: #64748b; margin-top: 8px; }
 
-        /* Controls Bar */
+        .dropzone:hover, .dropzone.drag-over {
+            background: rgba(37, 99, 235, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .dropzone-icon {
+            font-size: 36px;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+
+        .dropzone p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
         .controls-bar {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 25px;
-            background: rgba(0,0,0,0.01);
-            border: 1px solid var(--border-color);
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
             padding: 18px;
-            border-radius: 8px;
+            border-radius: 12px;
         }
 
-        @media (max-width: 768px) {
-            .controls-bar { grid-template-columns: 1fr; }
+        .control-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
         }
 
-        .control-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
-        select {
+        .control-group select {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 13px;
-            background: var(--card-bg);
-            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
             outline: none;
         }
 
-        /* Preview Box */
+        .control-group input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            margin-top: 8px;
+            accent-color: var(--accent-color);
+        }
+
         .preview-box {
-            background: rgba(0,0,0,0.02);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 25px;
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
             text-align: center;
             min-height: 320px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
 
         .preview-box img {
             max-width: 100%;
-            max-height: 280px;
+            max-height: 360px;
             object-fit: contain;
-            border-radius: 6px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
             display: none;
         }
 
         .info-text {
-            font-size: 13px;
-            color: #64748b;
-            margin-top: 12px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-top: 14px;
             font-weight: 600;
         }
 
-        /* Action Buttons */
+        .status-msg {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-color);
+            min-height: 18px;
+        }
+
         .action-bar {
             display: flex;
             gap: 12px;
@@ -160,52 +240,109 @@
 
         .btn {
             padding: 12px 20px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-weight: 700;
             cursor: pointer;
             font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
         }
 
-        .btn-primary { background: var(--primary-color); color: white; border: none; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-share { background: #10b981; color: white; border: none; }
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
 
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .btn-share {
+            background: #059669;
+            color: #fff;
+            border: none;
         }
 
         .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 32px;
+            margin-top: 28px;
+            border: 1px solid var(--card-border);
+            line-height: 1.8;
         }
 
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .seo-content-card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-color);
+            margin: 22px 0 10px;
+            font-weight: 800;
+        }
+
+        .seo-content-card h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-content-card h3 {
+            font-size: 1.12rem;
+            color: var(--text-primary);
+            margin: 16px 0 8px;
+            font-weight: 700;
+        }
+
+        .seo-content-card p,
+        .seo-content-card li {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .seo-content-card ul,
+        .seo-content-card ol {
+            padding-left: 22px;
+            margin-bottom: 14px;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .keyword-tag {
+            font-size: 12px;
+            padding: 5px 11px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+        }
     </style>
 </head>
 <body class="light-theme">
 
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
@@ -218,132 +355,229 @@
         </div>
     </header>
 
-<div class="main-wrapper">
-
-    <!-- Top Advertisement Slot -->
-<!---- Ad Space 1 (Top Banner Placeholder) -->
-    <div class="app-container">
-        <div class="header">
-            <h1>🔍 Pro AI Image Upscaler & Enlarger</h1>
-        </div>
-        <p class="description">Enlarge image resolution by 2x or 4x with smart sharpening and clarity enhancement filters online for free.</p>
-
-        <!-- Dropzone -->
-        <div class="dropzone" onclick="document.getElementById('imageInput').click()">
-            <div style="font-size: 32px;">🖼️</div>
-            <p><b>Click or Drag Image Here to Upscale</b><br>Supports JPG, PNG, WebP</p>
-            <input type="file" id="imageInput" accept="image/*" style="display: none;">
-        </div>
-
-        <!-- Controls -->
-        <div class="controls-bar">
-            <div class="control-group">
-                <label>Upscale Multiplier:</label>
-                <select id="scaleMultiplier">
-                    <option value="2">2x HD Upscale (Double Resolution)</option>
-                    <option value="4">4x Ultra HD Upscale (Quad Resolution)</option>
-                </select>
+    <div class="main-wrapper">
+        <div class="app-container">
+            <div class="tool-header">
+                <h1><i class="fa-solid fa-magnifying-glass-plus"></i> Image Upscaler &amp; HD Enlarger (ছবির রেজোলিউশন বাড়ান)</h1>
+                <div class="tool-badge-group">
+                    <span class="info-pill">2x • 3x • 4x Scale</span>
+                    <span class="info-pill">Edge Sharpening</span>
+                </div>
             </div>
-            <div class="control-group">
-                <label>Sharpening & Clarity Filter: <span id="sharpVal" style="color: var(--primary-color);">20%</span></label>
-                <input type="range" id="sharpRange" min="0" max="100" value="20" style="width: 100%; cursor: pointer; margin-top: 6px;">
+
+            <p class="description">
+                Enlarge low-resolution photos to <strong>2x, 3x, or 4x</strong> and apply real-time sharpening filters right in your browser. Ideal for <strong>image upscaler</strong>, <strong>image enlarger online</strong>, and <strong>ঘোলা ছবি স্পষ্ট করার টুল</strong> needs.
+            </p>
+
+            <div class="dropzone" id="dropzone">
+                <div class="dropzone-icon"><i class="fa-solid fa-image"></i></div>
+                <div><strong>Click or Drag &amp; Drop an Image Here to Upscale</strong></div>
+                <p>Supports JPG, JPEG, PNG, and WebP • ছবির সাইজ ও শার্পনেস বাড়ান এক ক্লিকে</p>
+                <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp,image/*" style="display: none;">
+            </div>
+
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="scaleMultiplier">Upscale Multiplier (রেজোলিউশন স্কেল):</label>
+                    <select id="scaleMultiplier">
+                        <option value="2" selected>2x HD Upscale (Double Width &amp; Height)</option>
+                        <option value="3">3x High Detail Upscale</option>
+                        <option value="4">4x Ultra HD Upscale (Quad Width &amp; Height)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="sharpRange">Sharpening &amp; Edge Clarity: <span id="sharpVal" style="color: var(--accent-color);">25%</span></label>
+                    <input type="range" id="sharpRange" min="0" max="100" value="25">
+                </div>
+
+                <div class="control-group">
+                    <label for="formatSelect">Output Format (আউটপুট ফরম্যাট):</label>
+                    <select id="formatSelect">
+                        <option value="image/jpeg" selected>JPG / JPEG (High Quality 95%)</option>
+                        <option value="image/png">PNG (Lossless Pixel Output)</option>
+                        <option value="image/webp">WebP (Modern Compact HD)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="preview-box">
+                <div id="placeholderText" style="color: var(--text-muted); font-size: 14px;">
+                    No image uploaded yet. Select or drag an image above to preview enlarged &amp; sharpened output.
+                </div>
+                <img id="outputImg" alt="Upscaled Preview">
+                <div id="imageInfo" class="info-text"></div>
+                <div id="statusMsg" class="status-msg"></div>
+            </div>
+
+            <div class="action-bar">
+                <button id="downloadBtn" class="btn btn-primary" style="display: none;">
+                    <i class="fa-solid fa-download"></i> Download Upscaled HD Image
+                </button>
+                <button id="shareBtn" class="btn btn-share">
+                    <i class="fa-solid fa-share-nodes"></i> Share Tool
+                </button>
+                <button id="clearBtn" class="btn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
             </div>
         </div>
 
-        <!-- Preview Box -->
-        <div class="preview-box">
-            <div id="placeholderText" style="color: #94a3b8; font-size: 14px;">No image uploaded yet.<br>Please select an image on the top to preview HD upscale.</div>
-            <img id="outputImg" alt="Upscaled Preview">
-            <div id="imageInfo" class="info-text"></div>
-        </div>
+        <!-- Comprehensive SEO & Multilingual Guide (1000+ Words) -->
+        <article class="seo-content-card">
+            <h2>Complete Guide to Image Upscaling &amp; Enlarging (ছবির রেজোলিউশন বাড়ানো ও শার্প করার গাইড)</h2>
+            <p>
+                Small, compressed, or low-resolution images often look soft or pixelated when placed inside a presentation slide, website banner, poster, product catalog, or printed document. Whether you search for <strong>image upscaler</strong>, <strong>ai image upscaler</strong>, <strong>image enlarger online</strong>, <strong>make image hd</strong>, <strong>upscale photo online</strong>, or search in Bengali for <strong>ছবির রেজোলিউশন বাড়ানোর টুল</strong>, <strong>ঘোলা ছবি স্পষ্ট করার টুল</strong>, or <strong>ছবি বড় করার নিয়ম</strong>, enlarging an image cleanly requires balancing dimension scaling with edge clarity.
+            </p>
+            <p>
+                OmniKitHub's Image Upscaler &amp; HD Enlarger lets you scale photos by <strong>2x, 3x, or 4x</strong> and tune sharpening directly in your web browser without installing heavy desktop software or creating an account.
+            </p>
 
-        <!-- Action Bar -->
-        <div class="action-bar">
-            <button id="downloadBtn" class="btn btn-primary" style="flex: 1; display: none;">📥 Download Upscaled HD Image</button>
-            <button id="shareBtn" class="btn btn-share">🔗 Share Tool</button>
-            <button id="clearBtn" class="btn">🗑️ Reset</button>
-        </div>
-    </div>
-
-    <!-- Bottom Advertisement Slot -->
-  <!---- Ad Space 1 (Top Banner Placeholder) -->
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Pro AI Image Upscaler & HD Enlarger</h2>
-        <p>OmniKitHub's AI Image Upscaler is an advanced web-based photo enhancer designed to boost low-resolution pictures into crisp 2x or 4x HD quality instantly using high-performance browser rendering algorithms.</p>
-        
-        <h3>Key Features & Benefits</h3>
-        <ul>
-            <li><strong>2x & 4x Resolution Scaling:</strong> Double or quadruple photo pixel dimensions effortlessly.</li>
-            <li><strong>Smart Sharpening Filters:</strong> Adjust clarity and detail sliders to refine edges and reduce pixel blur.</li>
-            <li><strong>Fast Client-Side Processing:</strong> No server wait times or data uploads; your images upscale safely on your device.</li>
-            <li><strong>Instant HD Download:</strong> Save your enhanced photos with a single click.</li>
-        </ul>
-
-        <h3>How to Upscale Photos Online</h3>
-        <ol>
-            <li>Click or drag your low-resolution image into the upload dropzone.</li>
-            <li>Choose your desired upscale multiplier (2x HD or 4x Ultra HD).</li>
-            <li>Adjust the sharpening filter and click <strong>Download Upscaled HD Image</strong>.</li>
-        </ol>
-    </div>
-
-</div>
-
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h2>Why Upscale Images Instead of Simply Stretching Them?</h2>
+            <p>
+                Every digital image is made of a grid of pixels. When you stretch a small photo inside a layout editor without proper resampling and edge refinement, borders can lose crispness and fine text or textures can look hazy. By combining smooth canvas scaling with an adjustable sharpening filter, you can make enlarged images appear cleaner and more defined for everyday web and document use.
+            </p>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>E-Commerce &amp; Product Listings:</strong> Make small thumbnail photos larger for product galleries, catalogs, or social promotions.</li>
+                <li><strong>Presentations, Flyers &amp; Assignments:</strong> Enlarge diagrams, charts, or reference pictures so they remain readable on projectors and printed sheets.</li>
+                <li><strong>Design Mockups &amp; Social Posts:</strong> Prepare higher-pixel assets from compact source images before adding text or layout elements.</li>
+                <li><strong>বাংলায় ছবির সাইজ ও শার্পনেস বাড়ানো:</strong> পুরনো বা ছোট সাইজের ছবি বড় করার পাশাপাশি শার্পনেস বাড়িয়ে ডকুমেন্ট, পোস্টার বা সোশ্যাল মিডিয়ার উপযোগী করে তুলুন সহজেই।</li>
             </ul>
-        </div>
+
+            <h2>How the Upscaling &amp; Sharpening Controls Work</h2>
+            <h3>1. 2x, 3x, and 4x Resolution Scaling</h3>
+            <p>
+                Choose <strong>2x</strong> to double both width and height (four times the total pixel count), <strong>3x</strong> for a balanced intermediate enlargement, or <strong>4x</strong> for maximum dimension scaling when you need a much larger image canvas. Keep in mind that very large 4x enlargements on huge source images take slightly more memory and processing time in your browser.
+            </p>
+
+            <h3>2. Real-Time Sharpening &amp; Edge Clarity Slider</h3>
+            <p>
+                Enlarging pixels naturally softens edges. Use the <strong>Sharpening &amp; Edge Clarity</strong> slider from 0% to 100% to emphasize local contrast along edges and fine details. A moderate setting (around 15% to 35%) usually looks natural, while pushing too high on already noisy photos can introduce grain or halos.
+            </p>
+
+            <h3>3. Output Format Selection (JPG, PNG, WebP)</h3>
+            <p>
+                Export your enlarged picture as <strong>JPG</strong> for broad compatibility and high visual quality, <strong>PNG</strong> when you want lossless pixel storage, or <strong>WebP</strong> for modern web-ready files.
+            </p>
+
+            <h2>Step-by-Step: How to Upscale an Image Online</h2>
+            <ol>
+                <li><strong>Upload or Drag Your Image:</strong> Click the upload box or drag a JPG, PNG, or WebP file into the dropzone.</li>
+                <li><strong>Select Scale &amp; Format:</strong> Pick 2x, 3x, or 4x enlargement and choose your preferred output format.</li>
+                <li><strong>Adjust Sharpening:</strong> Slide the sharpening control until edges look crisp without harshness.</li>
+                <li><strong>Download Your Result:</strong> Click <strong>Download Upscaled HD Image</strong> to save the processed file to your device.</li>
+            </ol>
+
+            <h2>Practical Tips for Better Enlarged Images</h2>
+            <ul>
+                <li><strong>Start With the Clearest Source Available:</strong> Upscaling works best when your original photo has reasonable lighting and minimal heavy compression artifacts.</li>
+                <li><strong>Avoid Over-Sharpening Smooth Skin or Sky:</strong> High sharpening values highlight grain on smooth gradients. Dial back the slider if gradients look speckled.</li>
+                <li><strong>Check Pixel Dimensions for Your Target Use:</strong> Always check the before-and-after width and height readout to confirm the enlarged size fits your banner, slide, or print layout.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Can I upscale both JPG and PNG images?</h3>
+            <p>
+                Yes. You can upload JPG, PNG, and WebP images and export the enlarged result in JPG, PNG, or WebP format.
+            </p>
+
+            <h3>2. Why is my image not upscaling when I select 4x on a very big photo?</h3>
+            <p>
+                Multiplying an already large image by 4x creates a very large pixel grid in browser memory. If a large image is slow, try 2x scaling or a smaller source image.
+            </p>
+
+            <h3>3. Does this tool require sign-up or payment?</h3>
+            <p>
+                No. You can use the Image Upscaler on OmniKitHub free of charge directly in your browser.
+            </p>
+
+            <h2>Common Search Queries Matched on This Page</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">image upscaler</span>
+                <span class="keyword-tag">ai image upscaler</span>
+                <span class="keyword-tag">image enlarger online</span>
+                <span class="keyword-tag">make image hd</span>
+                <span class="keyword-tag">upscale photo online</span>
+                <span class="keyword-tag">increase image resolution</span>
+                <span class="keyword-tag">unblur image online</span>
+                <span class="keyword-tag">ছবির রেজোলিউশন বাড়ানোর টুল</span>
+                <span class="keyword-tag">ঘোলা ছবি স্পষ্ট করার টুল</span>
+                <span class="keyword-tag">ছবি বড় করার নিয়ম</span>
+                <span class="keyword-tag">ছবি স্পষ্ট করার অ্যাপ বা টুল</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<script src="../script.js"></script>
-<script>
-    const imageInput = document.getElementById('imageInput');
-    const scaleMultiplier = document.getElementById('scaleMultiplier');
-    const sharpRange = document.getElementById('sharpRange');
-    const sharpVal = document.getElementById('sharpVal');
-    const placeholderText = document.getElementById('placeholderText');
-    const outputImg = document.getElementById('outputImg');
-    const imageInfo = document.getElementById('imageInfo');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const themeToggle = document.getElementById('theme-toggle');
+    <script src="../script.js"></script>
+    <script>
+        const dropzone = document.getElementById('dropzone');
+        const imageInput = document.getElementById('imageInput');
+        const scaleMultiplier = document.getElementById('scaleMultiplier');
+        const sharpRange = document.getElementById('sharpRange');
+        const sharpVal = document.getElementById('sharpVal');
+        const formatSelect = document.getElementById('formatSelect');
+        const placeholderText = document.getElementById('placeholderText');
+        const outputImg = document.getElementById('outputImg');
+        const imageInfo = document.getElementById('imageInfo');
+        const statusMsg = document.getElementById('statusMsg');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const shareBtn = document.getElementById('shareBtn');
 
-    let loadedImage = null;
+        let loadedImage = null;
+        let originalFileName = 'upscaled_image';
+        let renderTimer = null;
 
-    sharpRange.addEventListener('input', (e) => {
-        sharpVal.innerText = e.target.value + '%';
-        if (loadedImage) upscaleImage();
-    });
+        function scheduleUpscale() {
+            if (!loadedImage) return;
+            clearTimeout(renderTimer);
+            renderTimer = setTimeout(upscaleImage, 80);
+        }
 
-    scaleMultiplier.addEventListener('change', () => {
-        if (loadedImage) upscaleImage();
-    });
+        sharpRange.addEventListener('input', (e) => {
+            sharpVal.textContent = e.target.value + '%';
+            scheduleUpscale();
+        });
 
-    imageInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) {
+        scaleMultiplier.addEventListener('change', scheduleUpscale);
+        formatSelect.addEventListener('change', scheduleUpscale);
+
+        function loadImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                statusMsg.textContent = 'Please select a valid image file (JPG, PNG, WebP).';
+                return;
+            }
+
+            originalFileName = (file.name || 'upscaled_image').replace(/\.[^/.]+$/, '');
+            statusMsg.textContent = 'Loading image...';
+
             const reader = new FileReader();
             reader.onload = (event) => {
                 const img = new Image();
@@ -351,68 +585,169 @@
                     loadedImage = img;
                     upscaleImage();
                 };
+                img.onerror = () => {
+                    statusMsg.textContent = 'Unable to decode this image file.';
+                };
                 img.src = event.target.result;
             };
             reader.readAsDataURL(file);
         }
-    });
 
-    function upscaleImage() {
-        if (!loadedImage) return;
+        dropzone.addEventListener('click', () => imageInput.click());
 
-        const scale = parseInt(scaleMultiplier.value);
-        const newWidth = loadedImage.width * scale;
-        const newHeight = loadedImage.height * scale;
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                loadImageFile(e.target.files[0]);
+                imageInput.value = '';
+            }
+        });
 
-        const canvas = document.createElement('canvas');
-        canvas.width = newWidth;
-        canvas.height = newHeight;
-        const ctx = canvas.getContext('2d');
+        ['dragenter', 'dragover'].forEach(evtName => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add('drag-over');
+            });
+        });
 
-        // High quality image smoothing
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(loadedImage, 0, 0, newWidth, newHeight);
+        ['dragleave', 'drop'].forEach(evtName => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove('drag-over');
+            });
+        });
 
-        outputImg.src = canvas.toDataURL('image/jpeg', 0.95);
-        outputImg.style.display = 'block';
-        placeholderText.style.display = 'none';
-        downloadBtn.style.display = 'block';
+        dropzone.addEventListener('drop', (e) => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                loadImageFile(e.dataTransfer.files[0]);
+            }
+        });
 
-        imageInfo.innerText = `Original: ${loadedImage.width} x ${loadedImage.height} px ➔ Upscaled HD: ${newWidth} x ${newHeight} px (${scale}x)`;
-    }
+        // Apply 3x3 sharpening convolution kernel when strength > 0
+        function applySharpenKernel(ctx, width, height, strengthRatio) {
+            if (strengthRatio <= 0) return;
 
-    downloadBtn.addEventListener('click', () => {
-        const link = document.createElement('a');
-        link.download = `Upscaled_HD_OmniKitHub.jpg`;
-        link.href = outputImg.src;
-        link.click();
-    });
+            const imageData = ctx.getImageData(0, 0, width, height);
+            const src = imageData.data;
+            const out = new Uint8ClampedArray(src.length);
 
-    document.getElementById('clearBtn').addEventListener('click', () => {
-        loadedImage = null;
-        outputImg.style.display = 'none';
-        placeholderText.style.display = 'block';
-        downloadBtn.style.display = 'none';
-        imageInfo.innerText = '';
-        imageInput.value = '';
-    });
+            // Kernel weight scales cleanly with slider percentage (0..1)
+            const k = strengthRatio * 1.4;
+            const center = 1 + 4 * k;
+            const side = -k;
 
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: 'Pro AI Image Upscaler',
-                    text: 'Enlarge image resolution online instantly for free!',
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Tool link copied to clipboard!');
+            for (let y = 0; y < height; y++) {
+                const yPrev = y > 0 ? y - 1 : y;
+                const yNext = y < height - 1 ? y + 1 : y;
+
+                for (let x = 0; x < width; x++) {
+                    const xPrev = x > 0 ? x - 1 : x;
+                    const xNext = x < width - 1 ? x + 1 : x;
+
+                    const idx = (y * width + x) * 4;
+                    const idxTop = (yPrev * width + x) * 4;
+                    const idxBottom = (yNext * width + x) * 4;
+                    const idxLeft = (y * width + xPrev) * 4;
+                    const idxRight = (y * width + xNext) * 4;
+
+                    for (let c = 0; c < 3; c++) {
+                        const val =
+                            src[idx + c] * center +
+                            (src[idxTop + c] + src[idxBottom + c] + src[idxLeft + c] + src[idxRight + c]) * side;
+                        out[idx + c] = val < 0 ? 0 : val > 255 ? 255 : val;
+                    }
+                    out[idx + 3] = src[idx + 3];
+                }
+            }
+
+            imageData.data.set(out);
+            ctx.putImageData(imageData, 0, 0);
         }
-    });
-</script>
 
+        function upscaleImage() {
+            if (!loadedImage) return;
+
+            const scale = parseInt(scaleMultiplier.value, 10) || 2;
+            const newWidth = loadedImage.width * scale;
+            const newHeight = loadedImage.height * scale;
+            const sharpStrength = (parseInt(sharpRange.value, 10) || 0) / 100;
+            const mimeType = formatSelect.value || 'image/jpeg';
+
+            // Guard against extreme browser canvas memory limits
+            const maxPixels = 25000000;
+            if (newWidth * newHeight > maxPixels) {
+                statusMsg.textContent = `Output size (${newWidth}×${newHeight}) is too large for browser memory. Try a lower scale or smaller photo.`;
+                return;
+            }
+
+            statusMsg.textContent = 'Processing upscale & sharpening...';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = newWidth;
+            canvas.height = newHeight;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(loadedImage, 0, 0, newWidth, newHeight);
+
+            if (sharpStrength > 0) {
+                applySharpenKernel(ctx, newWidth, newHeight, sharpStrength);
+            }
+
+            const quality = mimeType === 'image/png' ? undefined : 0.95;
+            outputImg.src = canvas.toDataURL(mimeType, quality);
+            outputImg.style.display = 'block';
+            placeholderText.style.display = 'none';
+            downloadBtn.style.display = 'inline-flex';
+
+            imageInfo.textContent = `Original: ${loadedImage.width} × ${loadedImage.height} px  ➔  Upscaled: ${newWidth} × ${newHeight} px (${scale}x, Sharpness ${sharpRange.value}%)`;
+            statusMsg.textContent = 'Ready to download.';
+        }
+
+        function getFileExtension(mimeType) {
+            if (mimeType === 'image/png') return 'png';
+            if (mimeType === 'image/webp') return 'webp';
+            return 'jpg';
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            if (!outputImg.src) return;
+            const ext = getFileExtension(formatSelect.value);
+            const scale = scaleMultiplier.value;
+            const link = document.createElement('a');
+            link.download = `${originalFileName}_${scale}x_OmniKitHub.${ext}`;
+            link.href = outputImg.src;
+            link.click();
+        });
+
+        clearBtn.addEventListener('click', () => {
+            loadedImage = null;
+            originalFileName = 'upscaled_image';
+            outputImg.src = '';
+            outputImg.style.display = 'none';
+            placeholderText.style.display = 'block';
+            downloadBtn.style.display = 'none';
+            imageInfo.textContent = '';
+            statusMsg.textContent = '';
+            imageInput.value = '';
+        });
+
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Image Upscaler & HD Enlarger (ছবির রেজোলিউশন বাড়ান) | OmniKitHub',
+                        text: 'Enlarge images by 2x, 3x, or 4x with sharpening controls online for free!',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                statusMsg.textContent = 'Tool link copied to clipboard!';
+            }
+        });
+    </script>
 </body>
 </html>
