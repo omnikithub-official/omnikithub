@@ -2,7 +2,6 @@
    OmniKitHub.com - Main Global JavaScript
    Features: Dark/Light Mode, Instant Live Search, Dynamic Category Filter & Universal Export Engine
    ========================================================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initAutoExportButtons();
