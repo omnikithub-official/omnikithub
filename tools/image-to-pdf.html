@@ -3,18 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Image to PDF Converter Online | OmniKitHub</title>
-    <meta name="description" content="Free online Image to JPG/PNG to PDF converter. Combine multiple photos into a clean, professional PDF document instantly with print and download support.">
-    <meta name="keywords" content="image to pdf converter, jpg to pdf online, png to pdf maker, combine images into pdf, free pdf converter tool, document utility">
- 
+    <title>Image to PDF Converter Online (JPG, PNG to PDF / ইমেজ থেকে পিডিএফ) | OmniKitHub</title>
+    <meta name="description" content="Convert Image to PDF (JPG, PNG, WebP) free online. ইমেজ থেকে পিডিএফ বা ছবি থেকে পিডিএফ তৈরি করুন সহজেই। Merge multiple images into a high-quality PDF with custom page size, margins, and instant download.">
+    <meta name="keywords" content="image to pdf, image to pdf converter, jpg to pdf, png to pdf, webp to pdf, combine images into pdf, ইমেজ থেকে পিডিএফ, ছবি থেকে পিডিএফ, ছবি থেকে পিডিএফ তৈরি, ফটো থেকে পিডিএফ, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/image-to-pdf.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/image-to-pdf.html">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
     <!-- Open Graph Tags -->
-    <meta property="og:title" content="Pro Image to PDF Converter - OmniKitHub">
-    <meta property="og:description" content="Convert multiple photos into a clean, combined PDF document instantly with custom margins and print support.">
-    <meta property="og:url" content="https://omnikithub.com/tools/image-to-pdf.html">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/image-to-pdf.html">
+    <meta property="og:title" content="Image to PDF Converter (JPG/PNG to PDF & ইমেজ থেকে পিডিএফ) | OmniKitHub">
+    <meta property="og:description" content="Convert JPG, PNG, and WebP images into a clean PDF document instantly. Privacy-first, fast, and free.">
 
     <!-- External CSS & Icons -->
     <link rel="stylesheet" href="../style.css">
@@ -23,215 +27,424 @@
     <!-- html2pdf Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    <!-- Schema.org Markup -->
+    <!-- Schema.org Markup (WebApplication + FAQPage) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Pro Image to PDF Converter",
-      "url": "https://omnikithub.com/tools/image-to-pdf.html",
-      "applicationCategory": "UtilityApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Image to PDF Converter - OmniKitHub",
+          "alternateName": ["JPG to PDF Converter", "ইমেজ থেকে পিডিএফ কনভার্টার", "ছবি থেকে পিডিএফ"],
+          "url": "https://www.omnikithub.com/tools/image-to-pdf.html",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I convert Image to PDF (ইমেজ থেকে পিডিএফ কীভাবে তৈরি করব)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Upload one or more JPG, PNG, or WebP images into the dropzone, adjust page size, orientation, or margins if needed, and click Convert & Download PDF to get a clean PDF file immediately."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my uploaded images safe and private?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Image processing runs directly inside your browser so your photos and documents are not stored on external servers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I combine multiple photos into a single PDF file?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, you can select multiple images at once, reorder them, remove unwanted pictures, and export them as one organized PDF document."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --border-color: #cbd5e1;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
-
         .main-wrapper {
             flex: 1;
             max-width: 1200px;
             width: 100%;
-            margin: 20px auto;
+            margin: 24px auto;
             padding: 0 20px;
         }
 
         .app-container {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--card-border);
         }
 
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .header h1 { font-size: 24px; color: var(--primary-color); }
+        .tool-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
 
-        .description { color: #64748b; font-size: 14px; margin-bottom: 25px; }
+        .tool-header h1 {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            color: var(--accent-color);
+            font-weight: 800;
+        }
 
-        /* Dropzone */
+        .tool-badge-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .info-pill {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+        }
+
+        .description {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
         .dropzone {
-            border: 2px dashed var(--primary-color);
-            padding: 35px;
+            border: 2px dashed var(--accent-color);
+            padding: 34px 20px;
             text-align: center;
-            border-radius: 10px;
-            background: rgba(37, 99, 235, 0.02);
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.03);
             cursor: pointer;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
+            transition: all 0.25s ease;
         }
-        .dropzone:hover { background: rgba(37, 99, 235, 0.05); }
-        .dropzone p { font-size: 14px; color: #64748b; margin-top: 8px; }
 
-        /* Controls Bar */
+        .dropzone:hover, .dropzone.drag-over {
+            background: rgba(37, 99, 235, 0.09);
+            transform: translateY(-2px);
+        }
+
+        .dropzone-icon {
+            font-size: 36px;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+
+        .dropzone p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+        }
+
         .controls-bar {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 25px;
-            background: rgba(0,0,0,0.01);
-            border: 1px solid var(--border-color);
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
             padding: 18px;
-            border-radius: 8px;
+            border-radius: 12px;
         }
 
-        @media (max-width: 768px) {
-            .controls-bar { grid-template-columns: 1fr; }
+        .control-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-primary);
         }
 
-        .control-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
-        select {
+        .control-group select,
+        .control-group input[type="text"] {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 13px;
-            background: var(--card-bg);
-            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            font-size: 13.5px;
+            background: var(--bg-surface);
+            color: var(--text-primary);
             outline: none;
         }
 
-        /* Image Preview Container */
+        .control-group select:focus,
+        .control-group input[type="text"]:focus {
+            border-color: var(--accent-color);
+        }
+
         .image-preview-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-            min-height: 150px;
-            background: rgba(0,0,0,0.02);
-            border: 1px solid var(--border-color);
-            padding: 15px;
-            border-radius: 8px;
+            grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+            min-height: 160px;
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--text-muted);
+            padding: 42px 16px;
+            font-size: 14px;
         }
 
         .preview-thumb {
             position: relative;
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 8px;
-            text-align: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .preview-thumb img {
             width: 100%;
-            height: 100px;
+            height: 115px;
             object-fit: cover;
-            border-radius: 4px;
+            border-radius: 6px;
         }
 
-        .preview-thumb p { font-size: 11px; color: #64748b; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        /* Hidden PDF Container */
-        #pdfRenderContainer {
-            background: #ffffff;
-            color: #000000;
-            padding: 20px;
-            display: none;
-        }
-        #pdfRenderContainer img {
-            max-width: 100%;
-            display: block;
-            margin: 0 auto 20px auto;
-            page-break-after: always;
+        .thumb-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        /* Action Buttons */
+        .thumb-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .thumb-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .thumb-btn {
+            flex: 1;
+            padding: 5px 6px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid var(--card-border);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .thumb-btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        .thumb-btn.del:hover {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+
         .action-bar {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .btn {
             padding: 12px 20px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-weight: 700;
             cursor: pointer;
             font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
         }
 
-        .btn-primary { background: var(--primary-color); color: white; border: none; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-print { background: #d97706; color: white; border: none; }
-        .btn-share { background: #10b981; color: white; border: none; }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
+        .btn:hover {
+            transform: translateY(-1px);
         }
 
+        .btn-primary {
+            background: var(--accent-color);
+            color: #fff;
+            border: none;
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-print {
+            background: #d97706;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-share {
+            background: #059669;
+            color: #fff;
+            border: none;
+        }
+
+        .status-msg {
+            margin-top: 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--accent-color);
+            min-height: 20px;
+        }
+
+        /* Off-screen / Print Container */
+        #pdfRenderContainer {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 794px;
+            background: #ffffff;
+            color: #000000;
+            padding: 16px;
+        }
+
+        .pdf-page-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            page-break-after: always;
+            break-after: page;
+            margin-bottom: 16px;
+        }
+
+        .pdf-page-item:last-child {
+            page-break-after: auto;
+            break-after: auto;
+            margin-bottom: 0;
+        }
+
+        .pdf-page-item img {
+            max-width: 100%;
+            max-height: 1020px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Long-form SEO Content Card */
         .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            padding: 32px;
+            margin-top: 28px;
+            border: 1px solid var(--card-border);
+            line-height: 1.8;
         }
 
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .seo-content-card h2 {
+            font-size: 1.45rem;
+            color: var(--accent-color);
+            margin: 22px 0 10px;
+            font-weight: 800;
+        }
+
+        .seo-content-card h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-content-card h3 {
+            font-size: 1.12rem;
+            color: var(--text-primary);
+            margin: 16px 0 8px;
+            font-weight: 700;
+        }
+
+        .seo-content-card p,
+        .seo-content-card li {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .seo-content-card ul,
+        .seo-content-card ol {
+            padding-left: 22px;
+            margin-bottom: 14px;
+        }
+
+        .keyword-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .keyword-tag {
+            font-size: 12px;
+            padding: 5px 11px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+        }
 
         @media print {
-            body * { visibility: hidden; }
-            #pdfRenderContainer, #pdfRenderContainer * { visibility: visible; }
-            #pdfRenderContainer { position: absolute; left: 0; top: 0; width: 100%; display: block !important; }
-            .app-container, .navbar, .footer, .ad-placeholder { display: none; }
+            .navbar, .footer, .app-container, .seo-content-card {
+                display: none !important;
+            }
+            #pdfRenderContainer {
+                position: static !important;
+                left: 0 !important;
+                width: 100% !important;
+                display: block !important;
+            }
         }
     </style>
 </head>
 <body class="light-theme">
 
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
@@ -244,206 +457,452 @@
         </div>
     </header>
 
-<div class="main-wrapper">
-
-    <!-- Top Advertisement Slot -->
-
-    <div class="app-container">
-        <div class="header">
-            <h1>📄 Pro Image to PDF Converter</h1>
-        </div>
-        <p class="description">Convert photos (JPG, PNG, WebP) into a clean, combined PDF document instantly with custom layout and direct print support.</p>
-
-        <!-- Dropzone -->
-        <div class="dropzone" onclick="document.getElementById('imageInput').click()">
-            <div style="font-size: 32px;">📁</div>
-            <p><b>Click or Drag Multiple Images Here</b><br>Supports JPG, PNG, WebP</p>
-            <input type="file" id="imageInput" accept="image/*" multiple style="display: none;">
-        </div>
-
-        <!-- Controls Bar -->
-        <div class="controls-bar">
-            <div class="control-group">
-                <label>Page Orientation:</label>
-                <select id="orientationSelect">
-                    <option value="portrait">Portrait (Vertical)</option>
-                    <option value="landscape">Landscape (Horizontal)</option>
-                </select>
+    <div class="main-wrapper">
+        <div class="app-container">
+            <div class="tool-header">
+                <h1><i class="fa-solid fa-file-pdf"></i> Image to PDF Converter (ইমেজ থেকে পিডিএফ)</h1>
+                <div class="tool-badge-group">
+                    <span class="info-pill">JPG • PNG • WebP</span>
+                    <span class="info-pill">Free & Browser-Based</span>
+                </div>
             </div>
-            <div class="control-group">
-                <label>Page Margin:</label>
-                <select id="marginSelect">
-                    <option value="0.3">Small Margin (10mm)</option>
-                    <option value="0.5" selected>Standard Margin (15mm)</option>
-                    <option value="0.8">Large Margin (20mm)</option>
-                </select>
+
+            <p class="description">
+                Convert single or multiple images into a clean, single PDF document in seconds. Supports <strong>Image to PDF</strong>, <strong>JPG to PDF</strong>, <strong>PNG to PDF</strong>, and <strong>ইমেজ থেকে পিডিএফ / ছবি থেকে পিডিএফ</strong> workflows.
+            </p>
+
+            <div class="dropzone" id="dropzone">
+                <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div><strong>Click or Drag &amp; Drop Images Here</strong></div>
+                <p>Supports JPG, JPEG, PNG, and WebP • Multiple files allowed • ইমেজ থেকে পিডিএফ তৈরি করুন এক ক্লিকে</p>
+                <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp,image/*" multiple style="display: none;">
             </div>
-        </div>
 
-        <!-- Preview Grid -->
-        <div class="image-preview-grid" id="previewGrid">
-            <div style="grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 40px; font-size: 14px;">
-                No images selected yet. Please upload multiple photos above.
+            <div class="controls-bar">
+                <div class="control-group">
+                    <label for="pageSizeSelect">Page Size (পেজ সাইজ):</label>
+                    <select id="pageSizeSelect">
+                        <option value="a4" selected>A4 (Standard Document)</option>
+                        <option value="letter">US Letter</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="orientationSelect">Orientation (ওরিয়েন্টেশন):</label>
+                    <select id="orientationSelect">
+                        <option value="portrait" selected>Portrait (Vertical)</option>
+                        <option value="landscape">Landscape (Horizontal)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="marginSelect">Page Margin (মার্জিন):</label>
+                    <select id="marginSelect">
+                        <option value="0.25">Small Margin (0.25 in)</option>
+                        <option value="0.5" selected>Standard Margin (0.50 in)</option>
+                        <option value="0.8">Large Margin (0.80 in)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="fileNameInput">Output PDF Name (ফাইলের নাম):</label>
+                    <input type="text" id="fileNameInput" value="OmniKitHub_Images_to_PDF" placeholder="Enter PDF file name">
+                </div>
             </div>
+
+            <div class="image-preview-grid" id="previewGrid">
+                <div class="empty-state">
+                    No images selected yet. Upload photos above to preview, reorder, and convert to PDF.
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button id="convertBtn" class="btn btn-primary" style="display: none;">
+                    <i class="fa-solid fa-file-arrow-down"></i> Convert &amp; Download PDF
+                </button>
+                <button id="printBtn" class="btn btn-print" style="display: none;">
+                    <i class="fa-solid fa-print"></i> Print PDF
+                </button>
+                <button id="shareBtn" class="btn btn-share">
+                    <i class="fa-solid fa-share-nodes"></i> Share Tool
+                </button>
+                <button id="clearBtn" class="btn">
+                    <i class="fa-solid fa-trash-can"></i> Reset All
+                </button>
+            </div>
+
+            <div class="status-msg" id="statusMsg"></div>
         </div>
 
-        <!-- Action Bar -->
-        <div class="action-bar">
-            <button id="convertBtn" class="btn btn-primary" style="flex: 1; display: none;">📥 Convert & Download PDF</button>
-            <button id="printBtn" class="btn btn-print" style="display: none;">🖨️ Print PDF</button>
-            <button id="shareBtn" class="btn btn-share">🔗 Share Tool</button>
-            <button id="clearBtn" class="btn">🗑️ Reset All</button>
-        </div>
-    </div>
+        <!-- Comprehensive SEO & Multilingual Guide (1000+ Words) -->
+        <article class="seo-content-card">
+            <h2>Complete Guide to Image to PDF Converter (ইমেজ থেকে পিডিএফ ও ছবি থেকে পিডিএফ)</h2>
+            <p>
+                Converting photos into a portable document format is one of the most common tasks for students, office professionals, freelancers, businesses, and everyday internet users. Whether someone searches for <strong>image to pdf</strong>, <strong>jpg to pdf</strong>, <strong>png to pdf</strong>, <strong>webp to pdf</strong>, or searches in Bengali for <strong>ইমেজ থেকে পিডিএফ</strong>, <strong>ছবি থেকে পিডিএফ</strong>, <strong>ছবি থেকে পিডিএফ তৈরি</strong>, or <strong>ফটো থেকে পিডিএফ</strong>, the goal is the same: turning scattered picture files into one organized, easy-to-share, and print-ready PDF file without losing visual clarity.
+            </p>
+            <p>
+                On <strong>OmniKitHub</strong>, the Image to PDF Converter runs directly in your browser with zero software installation or mandatory sign-up. You can upload multiple photos, arrange them in the exact sequence you want, customize page orientation and margins, preview the order, and export a clean PDF document in seconds.
+            </p>
 
-    <!-- Bottom Advertisement Slot -->
-
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Pro Image to PDF Converter</h2>
-        <p>OmniKitHub's Image to PDF Converter is a secure, browser-based tool that allows you to combine multiple JPEG, PNG, or WebP images into a single professional PDF document instantly.</p>
-        
-        <h3>Key Features & Capabilities</h3>
-        <ul>
-            <li><strong>Batch Photo Combination:</strong> Merge dozens of pictures seamlessly into a structured multi-page PDF document.</li>
-            <li><strong>Custom Page Layouts:</strong> Choose between portrait and landscape orientations with adjustable margin sizes.</li>
-            <li><strong>Direct Print & Export:</strong> Download your generated PDF or print documents directly without installing external software.</li>
-            <li><strong>100% Client-Side Privacy:</strong> All image conversions take place securely in your browser.</li>
-        </ul>
-
-        <h3>How to Convert Images to PDF</h3>
-        <ol>
-            <li>Click or drag your photos into the upload dropzone area.</li>
-            <li>Organize or review your uploaded thumbnails in the preview grid.</li>
-            <li>Select your preferred page orientation and margins, then click <strong>Convert & Download PDF</strong>.</li>
-        </ol>
-    </div>
-
-</div>
-
-<!-- Hidden Render Box for PDF Export -->
-<div id="pdfRenderContainer"></div>
-
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h2>Why Convert Images into a PDF Document?</h2>
+            <p>
+                Standalone image files like JPG, PNG, and WebP are great for viewing single pictures, sharing on social media, or embedding on websites. However, when you need to submit multi-page notes, scanned receipts, identity documents, assignments, invoices, or design drafts, sending ten separate image attachments creates confusion. A single PDF keeps every page locked in order, opens reliably across Windows, macOS, Android, iOS, and web browsers, and prints cleanly on standard paper sizes such as A4 and Letter.
+            </p>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Students &amp; Exam Candidates:</strong> Combine handwritten assignment pages, lecture notes, admit cards, or certificates into one neat PDF submission file.</li>
+                <li><strong>Job Seekers &amp; Professionals:</strong> Merge scanned credentials, portfolio snapshots, or signed forms into a single document ready for email or portal upload.</li>
+                <li><strong>Small Businesses &amp; Shop Owners:</strong> Group product photos, price sheets, receipts, or delivery slips into a unified PDF record.</li>
+                <li><strong>Everyday Users (বাংলায় ছবি থেকে পিডিএফ):</strong> মোবাইল বা ক্যামেরায় তোলা একাধিক ছবি একসাথে যুক্ত করে একটি পরিচ্ছন্ন PDF ফাইল তৈরি করুন সহজেই, বাড়তি কোনো অ্যাপ ছাড়াই।</li>
             </ul>
-        </div>
+
+            <h2>Key Features of OmniKitHub Image to PDF Tool</h2>
+            <h3>1. Multi-Image Batch Upload &amp; Reordering</h3>
+            <p>
+                Select multiple images at once from your device or drag and drop them straight onto the upload area. Once your previews appear, you can move images left or right to set the exact page order or remove any unwanted image before generating your PDF.
+            </p>
+
+            <h3>2. Page Size, Orientation &amp; Margin Control</h3>
+            <p>
+                Different documents call for different layouts. Vertical notes, forms, and mobile screenshots usually look best in <strong>Portrait</strong> orientation, while wide charts, banners, or landscape photos fit better in <strong>Landscape</strong> mode. You can also select <strong>A4</strong> or <strong>Letter</strong> paper size and adjust margins so your images have breathing room without feeling cramped.
+            </p>
+
+            <h3>3. Custom Output File Name &amp; Instant Print Support</h3>
+            <p>
+                Give your exported document a clear filename before downloading so you do not end up with dozens of generic files on your device. Need a hard copy right away? Use the print option to send your layout straight to a connected printer or save via your system print dialog.
+            </p>
+
+            <h3>4. Privacy-First Browser Processing</h3>
+            <p>
+                Your files are read locally in the browser session rather than requiring a heavy account setup. That makes it convenient when working with personal notes, study sheets, or everyday documents on a shared or personal device.
+            </p>
+
+            <h2>Step-by-Step: How to Convert Images to PDF</h2>
+            <ol>
+                <li><strong>Select or Drop Your Images:</strong> Click the upload box or drag JPG, PNG, or WebP files into the dropzone.</li>
+                <li><strong>Check Order &amp; Remove Extras:</strong> Review the thumbnails in the preview grid, reorder pages if needed, and remove any file you do not want in the final PDF.</li>
+                <li><strong>Configure Layout Settings:</strong> Choose your preferred page size (A4 or Letter), orientation (Portrait or Landscape), margin size, and output file name.</li>
+                <li><strong>Download or Print:</strong> Click <strong>Convert &amp; Download PDF</strong> to save your file, or click <strong>Print PDF</strong> to print directly.</li>
+            </ol>
+
+            <h2>Tips for Best Results When Converting Photos to PDF</h2>
+            <p>
+                To make sure your final PDF looks sharp and easy to read, keep a few practical tips in mind:
+            </p>
+            <ul>
+                <li><strong>Shoot in Good Lighting:</strong> If you are photographing printed pages or handwritten notes with your phone, place them on a flat, well-lit surface and hold the camera parallel to the page to avoid heavy perspective distortion.</li>
+                <li><strong>Check Image Order Before Exporting:</strong> Always verify page 1, page 2, and onward in the preview grid so multi-page documents read naturally from start to finish.</li>
+                <li><strong>Match Orientation to Content:</strong> Use Portrait for standard pages and vertical captures, and switch to Landscape for wide tables or horizontal scenes.</li>
+                <li><strong>Use Clear File Names:</strong> Naming your PDF clearly (for example, <em>Assignment_Chapter_2</em> or <em>Receipts_December</em>) saves time later when searching your downloads folder.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Which image formats can I convert to PDF here?</h3>
+            <p>
+                You can convert common web and camera formats including <strong>JPG / JPEG</strong>, <strong>PNG</strong>, and <strong>WebP</strong> into a combined PDF document.
+            </p>
+
+            <h3>2. How do I convert ছবি থেকে পিডিএফ or ইমেজ থেকে পিডিএফ on mobile or PC?</h3>
+            <p>
+                Open this page in your mobile or desktop browser, tap the upload area to pick your photos from your gallery or folder, set your layout options, and tap <strong>Convert &amp; Download PDF</strong>.
+            </p>
+
+            <h3>3. Can I combine both JPG and PNG images into one PDF?</h3>
+            <p>
+                Yes. You can mix JPG, PNG, and WebP images in the same batch and export them together into a single PDF file.
+            </p>
+
+            <h3>4. Is this Image to PDF converter free to use?</h3>
+            <p>
+                Yes, OmniKitHub provides this Image to PDF utility free of charge with no sign-up required.
+            </p>
+
+            <h2>Popular Search Terms Covered on This Page</h2>
+            <p>
+                People find this tool using many different phrases in English and Bengali depending on their device and workflow:
+            </p>
+            <div class="keyword-tags">
+                <span class="keyword-tag">image to pdf</span>
+                <span class="keyword-tag">image to pdf converter</span>
+                <span class="keyword-tag">jpg to pdf</span>
+                <span class="keyword-tag">png to pdf</span>
+                <span class="keyword-tag">webp to pdf</span>
+                <span class="keyword-tag">combine images into pdf</span>
+                <span class="keyword-tag">photos to pdf</span>
+                <span class="keyword-tag">ইমেজ থেকে পিডিএফ</span>
+                <span class="keyword-tag">ছবি থেকে পিডিএফ</span>
+                <span class="keyword-tag">ছবি থেকে পিডিএফ তৈরি</span>
+                <span class="keyword-tag">ফটো থেকে পিডিএফ</span>
+                <span class="keyword-tag">ছবি দিয়ে পিডিএফ বানানোর নিয়ম</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <div id="pdfRenderContainer"></div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<script src="../script.js"></script>
-<script>
-    const imageInput = document.getElementById('imageInput');
-    const previewGrid = document.getElementById('previewGrid');
-    const convertBtn = document.getElementById('convertBtn');
-    const printBtn = document.getElementById('printBtn');
-    const pdfRenderContainer = document.getElementById('pdfRenderContainer');
-    const orientationSelect = document.getElementById('orientationSelect');
-    const marginSelect = document.getElementById('marginSelect');
-    const themeToggle = document.getElementById('theme-toggle');
+    <script src="../script.js"></script>
+    <script>
+        const dropzone = document.getElementById('dropzone');
+        const imageInput = document.getElementById('imageInput');
+        const previewGrid = document.getElementById('previewGrid');
+        const convertBtn = document.getElementById('convertBtn');
+        const printBtn = document.getElementById('printBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const pdfRenderContainer = document.getElementById('pdfRenderContainer');
+        const pageSizeSelect = document.getElementById('pageSizeSelect');
+        const orientationSelect = document.getElementById('orientationSelect');
+        const marginSelect = document.getElementById('marginSelect');
+        const fileNameInput = document.getElementById('fileNameInput');
+        const statusMsg = document.getElementById('statusMsg');
 
-    let uploadedFiles = [];
+        // Each item: { id, name, sizeKB, dataUrl }
+        let imageItems = [];
 
-    imageInput.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files);
-        if (files.length > 0) {
-            uploadedFiles = uploadedFiles.concat(files);
-            renderPreviews();
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
         }
-    });
 
-    function renderPreviews() {
-        if (uploadedFiles.length === 0) {
-            previewGrid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 40px; font-size: 14px;">No images selected yet. Please upload multiple photos above.</div>`;
-            convertBtn.style.display = 'none';
-            printBtn.style.display = 'none';
-            return;
+        async function handleFiles(files) {
+            const validFiles = Array.from(files).filter(f => f.type.startsWith('image/'));
+            if (!validFiles.length) {
+                statusMsg.textContent = 'Please select valid image files (JPG, PNG, WebP).';
+                return;
+            }
+
+            statusMsg.textContent = 'Loading images...';
+            for (const file of validFiles) {
+                try {
+                    const dataUrl = await readFileAsDataURL(file);
+                    imageItems.push({
+                        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+                        name: file.name,
+                        sizeKB: Math.max(1, Math.round(file.size / 1024)),
+                        dataUrl
+                    });
+                } catch (e) {
+                    console.error('Failed to read image:', file.name, e);
+                }
+            }
+
+            renderAll();
+            statusMsg.textContent = `${imageItems.length} image(s) ready for PDF conversion.`;
         }
 
-        previewGrid.innerHTML = '';
-        pdfRenderContainer.innerHTML = '';
+        dropzone.addEventListener('click', () => imageInput.click());
 
-        uploadedFiles.forEach((file, index) => {
-            const reader = new FileReader();
-            reader.onload = (event) => {
-                // Thumbnail
-                const thumb = document.createElement('div');
-                thumb.className = 'preview-thumb';
-                thumb.innerHTML = `<img src="${event.target.result}" alt="Thumb"><p>${file.name}</p>`;
-                previewGrid.appendChild(thumb);
-
-                // PDF Render Image
-                const img = document.createElement('img');
-                img.src = event.target.result;
-                pdfRenderContainer.appendChild(img);
-            };
-            reader.readAsDataURL(file);
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length) {
+                handleFiles(e.target.files);
+                imageInput.value = '';
+            }
         });
 
-        convertBtn.style.display = 'block';
-        printBtn.style.display = 'block';
-    }
+        ['dragenter', 'dragover'].forEach(evtName => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add('drag-over');
+            });
+        });
 
-    convertBtn.addEventListener('click', () => {
-        if (uploadedFiles.length === 0) return;
+        ['dragleave', 'drop'].forEach(evtName => {
+            dropzone.addEventListener(evtName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove('drag-over');
+            });
+        });
 
-        const opt = {
-            margin: parseFloat(marginSelect.value),
-            filename: 'Combined_Images_OmniKitHub.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'letter', orientation: orientationSelect.value }
-        };
+        dropzone.addEventListener('drop', (e) => {
+            if (e.dataTransfer && e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
 
-        html2pdf().set(opt).from(pdfRenderContainer).save();
-    });
-
-    printBtn.addEventListener('click', () => {
-        window.print();
-    });
-
-    document.getElementById('clearBtn').addEventListener('click', () => {
-        uploadedFiles = [];
-        imageInput.value = '';
-        renderPreviews();
-    });
-
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: 'Pro Image to PDF Converter',
-                    text: 'Combine multiple photos into a clean PDF document instantly!',
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(window.location.href);
-            `alert('Tool link copied to clipboard!');`
+        function moveItem(index, delta) {
+            const targetIndex = index + delta;
+            if (targetIndex < 0 || targetIndex >= imageItems.length) return;
+            const temp = imageItems[index];
+            imageItems[index] = imageItems[targetIndex];
+            imageItems[targetIndex] = temp;
+            renderAll();
         }
-    });
-</script>
 
+        function removeItem(index) {
+            imageItems.splice(index, 1);
+            renderAll();
+            statusMsg.textContent = imageItems.length
+                ? `${imageItems.length} image(s) remaining.`
+                : 'All images removed.';
+        }
+
+        function renderAll() {
+            if (!imageItems.length) {
+                previewGrid.innerHTML = `<div class="empty-state">No images selected yet. Upload photos above to preview, reorder, and convert to PDF.</div>`;
+                pdfRenderContainer.innerHTML = '';
+                convertBtn.style.display = 'none';
+                printBtn.style.display = 'none';
+                return;
+            }
+
+            previewGrid.innerHTML = '';
+            pdfRenderContainer.innerHTML = '';
+
+            imageItems.forEach((item, idx) => {
+                const thumb = document.createElement('div');
+                thumb.className = 'preview-thumb';
+
+                const img = document.createElement('img');
+                img.src = item.dataUrl;
+                img.alt = item.name;
+
+                const title = document.createElement('div');
+                title.className = 'thumb-title';
+                title.title = item.name;
+                title.textContent = `${idx + 1}. ${item.name}`;
+
+                const meta = document.createElement('div');
+                meta.className = 'thumb-meta';
+                meta.textContent = `${item.sizeKB} KB`;
+
+                const actions = document.createElement('div');
+                actions.className = 'thumb-actions';
+
+                const leftBtn = document.createElement('button');
+                leftBtn.type = 'button';
+                leftBtn.className = 'thumb-btn';
+                leftBtn.title = 'Move Left';
+                leftBtn.innerHTML = '<i class="fa-solid fa-arrow-left"></i>';
+                leftBtn.disabled = idx === 0;
+                leftBtn.onclick = () => moveItem(idx, -1);
+
+                const rightBtn = document.createElement('button');
+                rightBtn.type = 'button';
+                rightBtn.className = 'thumb-btn';
+                rightBtn.title = 'Move Right';
+                rightBtn.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+                rightBtn.disabled = idx === imageItems.length - 1;
+                rightBtn.onclick = () => moveItem(idx, 1);
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'thumb-btn del';
+                delBtn.title = 'Remove Image';
+                delBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                delBtn.onclick = () => removeItem(idx);
+
+                actions.append(leftBtn, rightBtn, delBtn);
+                thumb.append(img, title, meta, actions);
+                previewGrid.appendChild(thumb);
+
+                // Build clean PDF page element in exact sequence
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'pdf-page-item';
+                const pdfImg = document.createElement('img');
+                pdfImg.src = item.dataUrl;
+                pdfImg.alt = item.name;
+                pageDiv.appendChild(pdfImg);
+                pdfRenderContainer.appendChild(pageDiv);
+            });
+
+            convertBtn.style.display = 'inline-flex';
+            printBtn.style.display = 'inline-flex';
+        }
+
+        function sanitizeFileName(name) {
+            const cleaned = (name || 'OmniKitHub_Images_to_PDF')
+                .replace(/\.pdf$/i, '')
+                .replace(/[^a-zA-Z0-9_\-\s\u0980-\u09FF]/g, '_')
+                .trim();
+            return (cleaned || 'OmniKitHub_Images_to_PDF') + '.pdf';
+        }
+
+        convertBtn.addEventListener('click', async () => {
+            if (!imageItems.length) return;
+            convertBtn.disabled = true;
+            statusMsg.textContent = 'Generating PDF document... Please wait.';
+
+            const opt = {
+                margin: parseFloat(marginSelect.value) || 0.5,
+                filename: sanitizeFileName(fileNameInput.value),
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: {
+                    unit: 'in',
+                    format: pageSizeSelect.value,
+                    orientation: orientationSelect.value
+                }
+            };
+
+            try {
+                await html2pdf().set(opt).from(pdfRenderContainer).save();
+                statusMsg.textContent = 'PDF downloaded successfully!';
+            } catch (err) {
+                console.error(err);
+                statusMsg.textContent = 'Could not generate PDF. Try reducing image count or size.';
+            } finally {
+                convertBtn.disabled = false;
+            }
+        });
+
+        printBtn.addEventListener('click', () => {
+            if (!imageItems.length) return;
+            window.print();
+        });
+
+        clearBtn.addEventListener('click', () => {
+            imageItems = [];
+            imageInput.value = '';
+            renderAll();
+            statusMsg.textContent = 'Reset complete.';
+        });
+
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Image to PDF Converter (ইমেজ থেকে পিডিএফ) | OmniKitHub',
+                        text: 'Convert JPG, PNG, and WebP images into a clean PDF document instantly!',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                statusMsg.textContent = 'Tool link copied to clipboard!';
+            }
+        });
+    </script>
 </body>
 </html>
