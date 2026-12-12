@@ -1,496 +1,1189 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fancy Text Generator - 50+ Cool Fonts for Bio, Facebook & Gaming | OmniKitHub</title>
-    <meta name="description" content="Free online Fancy Text Generator. Convert normal text into 50+ cool font styles, bio text, aesthetic symbols, pubg names, and cursive lettering for Instagram, Facebook, TikTok, and Gaming profiles.">
-    <meta name="keywords" content="fancy text generator, cool font generator, instagram bio fonts, facebook stylish text, aesthetic text generator, cursive font generator, pubg name style, free fire stylish name, font changer online">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
 
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/fancy-text-generator.html">
+  <title>Fancy Text Generator – 50+ Stylish Fonts & Symbols | OmniKitHub</title>
+  <meta name="description" content="Free Fancy Text Generator with 50+ stylish Unicode fonts, cursive text, gaming names, aesthetic symbols and Instagram bio styles. বাংলা, हिन्दी ও English text support.">
+  <meta name="keywords" content="fancy text generator, stylish text generator, font changer, cool fonts, Instagram bio fonts, Facebook stylish text, gaming name generator, PUBG name style, Free Fire name, aesthetic symbols, বাংলা ফন্ট জেনারেটর, স্টাইলিশ নাম, फैंसी टेक्स्ट जनरेटर">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://omnikithub.com/tools/fancy-text-generator.html">
 
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Fancy Text & Font Generator (50+ Styles) - OmniKitHub">
-    <meta property="og:description" content="Instantly generate 50+ aesthetic font styles, symbols, and cool text for Instagram bios, Facebook, TikTok, and Gaming profiles.">
-    <meta property="og:url" content="https://omnikithub.com/tools/fancy-text-generator.html">
-    <meta property="og:type" content="website">
+  <meta property="og:title" content="Fancy Text Generator – 50+ Stylish Fonts | OmniKitHub">
+  <meta property="og:description" content="Turn ordinary text into 50+ stylish fonts, gaming names and decorative designs. Free online tool.">
+  <meta property="og:url" content="https://omnikithub.com/tools/fancy-text-generator.html">
+  <meta property="og:type" content="website">
 
-    <!-- External CSS & Icons -->
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema.org Markup -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Fancy Text & Font Generator",
-      "url": "https://omnikithub.com/tools/fancy-text-generator.html",
-      "applicationCategory": "UtilityApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Fancy Text Generator",
+    "url": "https://omnikithub.com/tools/fancy-text-generator.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    .fancy-tool,
+    .fancy-seo {
+      --fancy-primary: var(--accent-color, #2563eb);
+      --fancy-border: var(--card-border, #e2e8f0);
+      --fancy-bg: var(--bg-surface, #ffffff);
+      --fancy-input-bg: var(--bg-primary, #f8fafc);
+      --fancy-text: var(--text-primary, #1e293b);
+      --fancy-muted: var(--text-secondary, #64748b);
+
+      color: var(--fancy-text);
+    }
+
+    .fancy-wrapper {
+      max-width: 1050px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .fancy-tool {
+      background: var(--fancy-bg);
+      border: 1px solid var(--fancy-border);
+      border-radius: 20px;
+      padding: clamp(18px, 3vw, 32px);
+      box-shadow: var(--card-shadow, 0 5px 24px rgba(0,0,0,.06));
+    }
+
+    .fancy-heading {
+      margin-bottom: 22px;
+    }
+
+    .fancy-heading h1 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.3;
+      margin: 0 0 9px;
+      color: var(--fancy-text);
+    }
+
+    .fancy-heading p {
+      color: var(--fancy-muted);
+      line-height: 1.7;
+      font-size: .95rem;
+      margin: 0;
+    }
+
+    .fancy-input-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--fancy-text);
+    }
+
+    .fancy-input {
+      width: 100%;
+      min-height: 115px;
+      padding: 15px;
+      border: 1px solid var(--fancy-border);
+      border-radius: 12px;
+      background: var(--fancy-input-bg);
+      color: var(--fancy-text);
+      font: inherit;
+      font-size: 17px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .fancy-input:focus,
+    .fancy-search:focus {
+      border-color: var(--fancy-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--fancy-primary) 15%, transparent);
+    }
+
+    .fancy-input::placeholder {
+      color: var(--fancy-muted);
+      opacity: .8;
+    }
+
+    .fancy-input-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 7px 1px 20px;
+      font-size: .8rem;
+      color: var(--fancy-muted);
+    }
+
+    .fancy-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 17px;
+    }
+
+    .fancy-filter {
+      border: 1px solid var(--fancy-border);
+      background: var(--fancy-input-bg);
+      color: var(--fancy-text);
+      border-radius: 30px;
+      padding: 9px 15px;
+      font-size: .85rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .fancy-filter:hover,
+    .fancy-filter.active {
+      background: var(--fancy-primary);
+      color: #fff;
+      border-color: var(--fancy-primary);
+    }
+
+    .fancy-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .fancy-search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .fancy-search-wrap i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--fancy-muted);
+    }
+
+    .fancy-search {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px 10px 39px;
+      border: 1px solid var(--fancy-border);
+      border-radius: 10px;
+      background: var(--fancy-input-bg);
+      color: var(--fancy-text);
+      font: inherit;
+      outline: none;
+    }
+
+    .fancy-count {
+      white-space: nowrap;
+      color: var(--fancy-muted);
+      font-size: .83rem;
+    }
+
+    .fancy-results {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .fancy-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      min-width: 0;
+      padding: 14px 15px;
+      border: 1px solid var(--fancy-border);
+      border-radius: 12px;
+      background: var(--fancy-input-bg);
+      transition: border-color .2s, transform .2s;
+    }
+
+    .fancy-card:hover {
+      border-color: var(--fancy-primary);
+      transform: translateY(-1px);
+    }
+
+    .fancy-card-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fancy-card-name {
+      display: block;
+      margin-bottom: 7px;
+      font-size: .77rem;
+      font-weight: 700;
+      color: var(--fancy-muted);
+    }
+
+    .fancy-card-text {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      color: var(--fancy-text);
+      user-select: text;
+    }
+
+    .fancy-copy {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 13px;
+      background: var(--fancy-primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: .82rem;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .fancy-copy:hover {
+      opacity: .88;
+    }
+
+    .fancy-empty {
+      padding: 35px 15px;
+      text-align: center;
+      color: var(--fancy-muted);
+      border: 1px dashed var(--fancy-border);
+      border-radius: 12px;
+      line-height: 1.7;
+    }
+
+    .fancy-empty i {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      opacity: .7;
+    }
+
+    .fancy-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 17px;
+      border-top: 1px solid var(--fancy-border);
+    }
+
+    .fancy-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: 1px solid var(--fancy-border);
+      border-radius: 9px;
+      background: var(--fancy-input-bg);
+      color: var(--fancy-text);
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .fancy-action:hover {
+      border-color: var(--fancy-primary);
+    }
+
+    .fancy-action.share {
+      background: #059669;
+      border-color: #059669;
+      color: #fff;
+    }
+
+    .fancy-seo {
+      margin-top: 27px;
+      padding: clamp(19px, 3vw, 30px);
+      border: 1px solid var(--fancy-border);
+      border-radius: 18px;
+      background: var(--fancy-bg);
+      box-shadow: var(--card-shadow, 0 5px 24px rgba(0,0,0,.05));
+      line-height: 1.75;
+    }
+
+    .fancy-seo h2 {
+      color: var(--fancy-primary);
+      font-size: 1.4rem;
+      margin: 0 0 12px;
+    }
+
+    .fancy-seo h3 {
+      color: var(--fancy-text);
+      font-size: 1.08rem;
+      margin: 20px 0 8px;
+    }
+
+    .fancy-seo p,
+    .fancy-seo li {
+      color: var(--fancy-muted);
+      font-size: .94rem;
+    }
+
+    .fancy-seo ul,
+    .fancy-seo ol {
+      padding-left: 22px;
+      margin: 8px 0 14px;
+    }
+
+    .fancy-faq details {
+      border-top: 1px solid var(--fancy-border);
+      padding: 12px 0;
+    }
+
+    .fancy-faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--fancy-text);
+    }
+
+    .fancy-faq details p {
+      margin: 8px 0 0;
+    }
+
+    .fancy-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 15px);
+      z-index: 9999;
+      padding: 12px 18px;
+      max-width: calc(100% - 30px);
+      border-radius: 10px;
+      background: #059669;
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(0,0,0,.2);
+      opacity: 0;
+      visibility: hidden;
+      transition: .2s;
+      text-align: center;
+    }
+
+    .fancy-toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .fancy-tool button:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--fancy-primary) 40%, transparent);
+      outline-offset: 3px;
+    }
+
+    @media (min-width: 850px) {
+      .fancy-results {
+        grid-template-columns: 1fr 1fr;
       }
     }
-    </script>
 
-    <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --border-color: #e2e8f0;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
+    @media (max-width: 520px) {
+      .fancy-card {
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px;
+      }
 
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
+      .fancy-copy {
+        padding: 9px 10px;
+        font-size: .76rem;
+      }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
+      .fancy-search-row {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 7px;
+      }
 
-        .main-wrapper {
-            flex: 1;
-            max-width: 950px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
+      .fancy-count {
+        text-align: right;
+      }
 
-        .container {
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            border: 1px solid var(--border-color);
-        }
-
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .header h1 { color: var(--primary-color); font-size: 24px; }
-
-        .description { color: #64748b; font-size: 14px; margin-bottom: 25px; }
-
-        /* Input Area */
-        textarea {
-            width: 100%;
-            height: 100px;
-            padding: 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 18px;
-            background: var(--card-bg);
-            color: var(--text-color);
-            outline: none;
-            resize: vertical;
-            margin-bottom: 20px;
-        }
-
-        textarea:focus { border-color: var(--primary-color); }
-
-        /* Category Filter Tabs */
-        .filter-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .tab-btn {
-            padding: 8px 16px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background: rgba(0,0,0,0.02);
-            color: var(--text-color);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .tab-btn:hover, .tab-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        /* Output List */
-        .results-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .font-card {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 18px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            background: rgba(0,0,0,0.01);
-            transition: all 0.2s;
-        }
-
-        .font-card:hover {
-            border-color: var(--primary-color);
-            background: rgba(37, 99, 235, 0.02);
-        }
-
-        .font-text {
-            font-size: 18px;
-            word-break: break-all;
-            padding-right: 15px;
-        }
-
-        .btn-copy {
-            padding: 8px 16px;
-            border-radius: 6px;
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-            white-space: nowrap;
-            transition: background 0.2s;
-        }
-
-        .btn-copy:hover { background: var(--primary-hover); }
-
-        /* Action Bar */
-        .action-bar {
-            display: flex;
-            gap: 12px;
-            margin-top: 25px;
-            padding-top: 15px;
-            border-top: 1px solid var(--border-color);
-            flex-wrap: wrap;
-        }
-
-        .btn-sec {
-            padding: 9px 16px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .btn-share {
-            background: #10b981;
-            color: white;
-            border: none;
-        }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
-        }
-
-        .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
-        }
-
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
-
-        /* Toast Alert */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #10b981;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: 600;
-            display: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            z-index: 1000;
-        }
-    </style>
+      .fancy-actions .fancy-action {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
 </head>
+
 <body class="light-theme">
 
-    <!-- Navigation Header -->
-    <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </header>
-
-<div class="main-wrapper">
-
-    <!-- Top Advertisement Slot -->
-   <div class="container">
-        <div class="header">
-            <h1>✨ Fancy Text & Font Generator (50+ Styles)</h1>
-        </div>
-        <p class="description">Type your text below to instantly generate 50+ aesthetic fonts, cursive styles, glitch effects, gaming nicknames, and symbols for Instagram bios, Facebook, TikTok, and Gaming profiles.</p>
-
-        <!-- Text Input -->
-        <textarea id="inputText" placeholder="Type or paste your text here (e.g. OmniKitHub Stylish Text)..."></textarea>
-
-        <!-- Category Filters -->
-        <div class="filter-tabs">
-            <button class="tab-btn active" onclick="filterCategory('all')">🌟 All Styles (50+)</button>
-            <button class="tab-btn" onclick="filterCategory('social')">📱 FB & Insta Bio</button>
-            <button class="tab-btn" onclick="filterCategory('gaming')">🎮 Gaming & Cool</button>
-            <button class="tab-btn" onclick="filterCategory('symbols')">♥ Symbols & Decor</button>
-        </div>
-
-        <!-- Generated Font Results List -->
-        <div id="resultsList" class="results-list"></div>
-
-        <!-- Action Toolbar -->
-        <div class="action-bar">
-            <button id="downloadTxtBtn" class="btn-sec">📥 Download All (.TXT)</button>
-            <button id="shareBtn" class="btn-sec btn-share">🔗 Share Tool</button>
-            <button id="clearBtn" class="btn-sec">🗑️ Clear Input</button>
-        </div>
+  <header class="navbar">
+    <div class="container nav-container" style="max-width:100%!important;padding:0!important">
+      <a href="../index.html" class="logo" aria-label="OmniKitHub Home">
+        <i class="fa-solid fa-toolbox logo-icon" aria-hidden="true"></i>
+        <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+      </a>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Bottom Advertisement Slot -->
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Fancy Text & Font Generator</h2>
-        <p>OmniKitHub's Fancy Text Generator is a free online tool designed to convert ordinary alphanumeric text into over 50 unique cool fonts, aesthetic Unicode symbols, cursive lettering, and stylish gaming nicknames instantly.</p>
-        
-        <h3>Key Features & Categories</h3>
+  <main class="fancy-wrapper">
+
+    <section class="fancy-tool" aria-labelledby="fancy-title">
+
+      <div class="fancy-heading">
+        <h1 id="fancy-title">✨ Fancy Text &amp; Font Generator</h1>
+        <p>
+          Generate 50+ stylish fonts, cursive text, gaming names and aesthetic symbols.
+          Create cool text for Instagram, Facebook, TikTok, WhatsApp and gaming profiles.
+          বাংলা, हिन्दी ও English text support.
+        </p>
+      </div>
+
+      <label class="fancy-input-label" for="fancy-input">
+        Enter your text / আপনার লেখা লিখুন
+      </label>
+
+      <textarea
+        id="fancy-input"
+        class="fancy-input"
+        maxlength="500"
+        placeholder="Type or paste your text here... / এখানে আপনার লেখা লিখুন..."
+        spellcheck="false"
+        aria-describedby="fancy-input-help"
+      ></textarea>
+
+      <div class="fancy-input-meta">
+        <span id="fancy-input-help">Up to 500 characters. Your text stays in your browser.</span>
+        <span id="fancy-char-count">0 / 500</span>
+      </div>
+
+      <div class="fancy-filters" role="group" aria-label="Filter text styles">
+        <button class="fancy-filter active" type="button" data-category="all" aria-pressed="true">🌟 All Styles</button>
+        <button class="fancy-filter" type="button" data-category="social" aria-pressed="false">📱 Social Bio</button>
+        <button class="fancy-filter" type="button" data-category="gaming" aria-pressed="false">🎮 Gaming</button>
+        <button class="fancy-filter" type="button" data-category="symbols" aria-pressed="false">♥ Symbols</button>
+      </div>
+
+      <div class="fancy-search-row">
+        <div class="fancy-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="fancy-search"
+            class="fancy-search"
+            placeholder="Search styles... e.g. bold, cursive, heart"
+            aria-label="Search font styles"
+          >
+        </div>
+        <span class="fancy-count" id="fancy-style-count">0 styles</span>
+      </div>
+
+      <div id="fancy-results" class="fancy-results" aria-live="polite">
+        <div class="fancy-empty">
+          <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          Enter your text above to generate stylish versions.
+        </div>
+      </div>
+
+      <div class="fancy-actions">
+        <button id="fancy-download" class="fancy-action" type="button">
+          <i class="fa-solid fa-download" aria-hidden="true"></i> Download All TXT
+        </button>
+        <button id="fancy-share" class="fancy-action share" type="button">
+          <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share Tool
+        </button>
+        <button id="fancy-clear" class="fancy-action" type="button">
+          <i class="fa-solid fa-trash" aria-hidden="true"></i> Clear Input
+        </button>
+      </div>
+
+    </section>
+
+    <section class="fancy-seo">
+      <h2>About Fancy Text &amp; Stylish Font Generator</h2>
+
+      <p>
+        OmniKitHub's free Fancy Text Generator converts ordinary English letters and numbers
+        into stylish Unicode text, decorative designs, cursive lettering and gaming nicknames.
+        Generate more than 50 styles instantly without installing any app or font.
+      </p>
+
+      <h3>Features of This Stylish Text Generator</h3>
+      <ul>
+        <li><strong>Social Media Bio Fonts:</strong> Create bold, italic, script, circled and aesthetic text for Instagram, Facebook, TikTok and WhatsApp.</li>
+        <li><strong>Gaming Name Styles:</strong> Decorate PUBG, Free Fire and other gaming usernames with wings, crowns, swords and special symbols.</li>
+        <li><strong>Decorative Symbols:</strong> Add hearts, stars, flowers, butterflies, arrows, brackets and other decorations.</li>
+        <li><strong>One-click Copy:</strong> Copy any generated style and paste it into your preferred app.</li>
+        <li><strong>Download Text:</strong> Save all generated styles in a TXT file.</li>
+        <li><strong>Multilingual Input:</strong> Use English, Bangla, Hindi and other Unicode text with decorative styles.</li>
+      </ul>
+
+      <h3>How to Use the Fancy Font Generator</h3>
+      <ol>
+        <li>Type or paste your name, bio, caption or message into the text box.</li>
+        <li>Browse all styles or select Social Bio, Gaming or Symbols.</li>
+        <li>Use the search box to find a particular style.</li>
+        <li>Click Copy beside your preferred result.</li>
+        <li>Paste your copied text into your social media profile, chat or game where supported.</li>
+      </ol>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="fancy-faq">
+        <details>
+          <summary>Is this Fancy Text Generator free?</summary>
+          <p>Yes. You can generate, copy and download stylish text for free. No account or installation is required.</p>
+        </details>
+
+        <details>
+          <summary>Can I use these fonts on Instagram and Facebook?</summary>
+          <p>Most styles use Unicode characters, so you can paste them into many social media profiles and posts. Display and support may vary by platform and device.</p>
+        </details>
+
+        <details>
+          <summary>Does this tool support Bangla and Hindi?</summary>
+          <p>Yes. You can enter Bangla, Hindi and other Unicode scripts. Decorative frames and symbols work around multilingual text. Letter-based Unicode font transformations mainly apply to Latin letters and digits.</p>
+        </details>
+
+        <details>
+          <summary>Why do some fancy characters look different on my phone?</summary>
+          <p>Unicode character appearance depends on the fonts and operating system available on your device. Some apps may not support every decorative character.</p>
+        </details>
+
+        <details>
+          <summary>Does this tool upload or save my text?</summary>
+          <p>No. Text generation happens locally in your browser. This page does not send your entered text to a server.</p>
+        </details>
+      </div>
+
+      <h3>বাংলা - স্টাইলিশ টেক্সট জেনারেটর</h3>
+      <p>
+        এই ফ্রি Fancy Text Generator দিয়ে আপনার নাম, Facebook Bio, Instagram Bio,
+        Gaming Name এবং বিভিন্ন লেখাকে সুন্দর Symbol ও Decorative Style দিয়ে সাজাতে পারবেন।
+        বাংলা, ইংরেজি ও হিন্দি লেখা ব্যবহার করা যায়।
+      </p>
+
+      <h3>हिन्दी - फैंसी टेक्स्ट जनरेटर</h3>
+      <p>
+        इस मुफ्त Fancy Text Generator से आप अपने नाम, सोशल मीडिया बायो और गेमिंग
+        यूज़रनेम को सुंदर Unicode स्टाइल और सजावटी प्रतीकों से सजा सकते हैं।
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-container" style="max-width:100%!important">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">
+          <i class="fa-solid fa-toolbox logo-icon" aria-hidden="true"></i>
+          <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+        </a>
+        <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Legal &amp; Pages</h4>
         <ul>
-            <li><strong>Instagram & Facebook Bio Fonts:</strong> Create bold serif, sans-serif, italic, and cursive scripts to make your social media profiles stand out.</li>
-            <li><strong>Gaming & Esports Nicknames:</strong> Generate custom clan tags, sniper crosshairs, wings, and gothic lettering for PUBG, Free Fire, and modern games.</li>
-            <li><strong>Aesthetic Symbols & Decor:</strong> Decorate your text with hearts, stars, fire, butterflies, and decorative frames.</li>
-            <li><strong>Instant Copy & Download:</strong> Copy any style with a single click or download all generated variants into a text file.</li>
+          <li><a href="../pages/about.html">About Us</a></li>
+          <li><a href="../pages/contact.html">Contact Us</a></li>
+          <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../pages/terms.html">Terms of Service</a></li>
         </ul>
-
-        <h3>How to Use the Font Generator</h3>
-        <ol>
-            <li>Type or paste your desired word, name, or status message into the input box.</li>
-            <li>Browse through the instantly generated list or filter by category (Social, Gaming, or Symbols).</li>
-            <li>Click <strong>Copy</strong> next to your favorite style and paste it anywhere you like!</li>
-        </ol>
+      </div>
     </div>
 
-</div>
-
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
-            <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
-            </ul>
-        </div>
-    </div>
     <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-        </div>
+      <div class="container">
+        <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+      </div>
     </div>
-</footer>
+  </footer>
 
-<div id="toast" class="toast">Copied to clipboard!</div>
+  <div id="fancy-toast" class="fancy-toast" role="status" aria-live="polite"></div>
 
-<script src="../script.js"></script>
-<script>
-    const inputText = document.getElementById('inputText');
-    const resultsList = document.getElementById('resultsList');
-    const toast = document.getElementById('toast');
-    const themeToggle = document.getElementById('theme-toggle');
+  <script src="../script.js"></script>
 
-    let currentCategory = 'all';
+  <script>
+  (() => {
+    'use strict';
 
-    const mapStyle = (str, charMap) => {
-        return str.split('').map(c => charMap[c] || c).join('');
+    const input = document.getElementById('fancy-input');
+    const results = document.getElementById('fancy-results');
+    const search = document.getElementById('fancy-search');
+    const styleCount = document.getElementById('fancy-style-count');
+    const charCount = document.getElementById('fancy-char-count');
+    const toast = document.getElementById('fancy-toast');
+
+    let activeCategory = 'all';
+    let generatedResults = [];
+    let toastTimer = null;
+
+    /*
+     * Unicode mathematical alphabet generator.
+     * Unsupported characters remain unchanged.
+     */
+    function mathematicalStyle(upperBase, lowerBase, digitBase, exceptions = {}) {
+      return text => Array.from(text).map(char => {
+        if (exceptions[char]) return exceptions[char];
+
+        const code = char.codePointAt(0);
+
+        if (char >= 'A' && char <= 'Z' && upperBase !== null) {
+          return String.fromCodePoint(upperBase + code - 65);
+        }
+
+        if (char >= 'a' && char <= 'z' && lowerBase !== null) {
+          return String.fromCodePoint(lowerBase + code - 97);
+        }
+
+        if (char >= '0' && char <= '9' && digitBase !== null) {
+          return String.fromCodePoint(digitBase + code - 48);
+        }
+
+        return char;
+      }).join('');
+    }
+
+    function simpleMap(text, map) {
+      return Array.from(text).map(char => map[char] || char).join('');
+    }
+
+    const upsideDownMap = {
+      a:'ɐ', b:'q', c:'ɔ', d:'p', e:'ǝ', f:'ɟ', g:'ƃ',
+      h:'ɥ', i:'ᴉ', j:'ɾ', k:'ʞ', l:'ן', m:'ɯ', n:'u',
+      o:'o', p:'d', q:'b', r:'ɹ', s:'s', t:'ʇ', u:'n',
+      v:'ʌ', w:'ʍ', x:'x', y:'ʎ', z:'z',
+      A:'∀', B:'𐐒', C:'Ɔ', D:'◖', E:'Ǝ', F:'Ⅎ',
+      G:'⅁', J:'ſ', K:'⋊', L:'˥', M:'W', N:'N',
+      P:'Ԁ', Q:'Ό', R:'ᴚ', T:'⊥', U:'∩', V:'ᴧ',
+      W:'M', Y:'⅄',
+      '.':'˙', ',':"'", "'":',', '"':'„',
+      '!':'¡', '?':'¿', '[':']', ']':'[',
+      '(' : ')', ')' : '(', '{':'}', '}':'{',
+      '<':'>', '>':'<', '_':'‾'
     };
 
-    // Extended 50+ Font Generators
-    const fontGenerators = [
-        // Social / FB & Insta Bio Category
-        { name: 'Bold Serif', cat: 'social', gen: t => mapStyle(t, {'A':'𝐀','B':'𝐁','C':'𝐂','D':'𝐃','E':'𝐄','F':'𝐅','G':'𝐆','H':'𝐇','I':'𝐈','J':'𝐉','K':'𝐊','L':'𝐋','M':'𝐌','N':'𝐍','O':'𝐎','P':'𝐏','Q':'𝐉','R':'𝐑','S':'𝐒','T':'𝐓','U':'𝐔','V':'𝐕','W':'𝐖','X':'𝐗','Y':'𝐘','Z':'𝐙','a':'𝐚','b':'𝐛','c':'𝐜','d':'𝐝','e':'𝐞','f':'𝐟','g':'𝐠','h':'𝐡','i':'𝐢','j':'𝐣','k':'𝐤','l':'𝐥','m':'𝐦','n':'𝐧','o':'𝐨','p':'𝐩','q':'𝐪','r':'𝐫','s':'𝐬','t':'𝐭','u':'𝐮','v':'𝐯','w':'𝐰','x':'𝐱','y':'𝐲','z':'𝐳'}) },
-        { name: 'Bold Sans', cat: 'social', gen: t => mapStyle(t, {'A':'𝝖','B':'𝝗','C':'𝝘','D':'𝝙','E':'𝝚','F':'𝝛','G':'𝝜','H':'𝝝','I':'𝝞','J':'𝝟','K':'𝝠','L':'𝝡','M':'𝝢','N':'𝝣','O':'𝝤','P':'𝝥','Q':'𝝦','R':'𝝧','S':'𝝨','T':'𝝩','U':'𝝪','V':'𝝫','W':'𝝬','X':'𝝭','Y':'𝝮','Z':'𝝯','a':'𝗮','b':'𝗯','c':'𝗰','d':'𝗱','e':'𝗲','f':'𝗳','g':'𝗴','h':'𝗵','i':'𝗶','j':'𝗷','k':'𝗸','l':'𝗹','m':'𝗺','n':'𝗻','o':'𝗼','p':'𝗽','q':'𝗾','r':'𝗿','s':'𝘀','t':'𝘁','u':'𝘂','v':'𝘃','w':'𝘄','x':'𝘅','y':'𝘆','z':'𝘇'}) },
-        { name: 'Italic Serif', cat: 'social', gen: t => mapStyle(t, {'A':'𝐴','B':'𝐵','C':'𝐶','D':'𝐷','E':'𝐸','F':'𝐹','G':'𝐺','H':'𝐻','I':'𝐼','J':'𝐽','K':'𝐾','L':'𝐿','M':'𝑀','N':'𝑁','O':'𝑂','P':'𝑃','Q':'𝑄','R':'𝑅','S':'𝑆','T':'𝑇','U':'𝑈','V':'𝑉','W':'𝑾','X':'𝑋','Y':'𝑌','Z':'𝑍','a':'𝑎','b':'𝑏','c':'𝑐','d':'𝑑','e':'𝑒','f':'𝑓','g':'𝑔','h':'ℎ','i':'𝑖','j':'𝑗','k':'𝑘','l':'𝑙','m':'𝑚','n':'𝑛','o':'𝑜','p':'𝑝','q':'𝑞','r':'𝑟','s':'𝑠','t':'𝑡','u':'𝑢','v':'𝑣','w':'𝑤','x':'𝑥','y':'𝑦','z':'𝑧'}) },
-        { name: 'Bold Italic', cat: 'social', gen: t => mapStyle(t, {'A':'𝑨','B':'𝑩','C':'𝑪','D':'𝑫','E':'𝑬','F':'𝑭','G':'𝑮','H':'𝑯','I':'𝑰','J':'𝑵','K':'𝑲','L':'𝑳','M':'𝑴','N':'𝑵','O':'𝑶','P':'𝑷','Q':'𝑸','R':'𝑹','S':'𝑺','T':'𝑻','U':'𝑼','V':'𝑽','W':'𝑾','X':'𝑿','Y':'𝒀','Z':'𝒁','a':'𝒂','b':'𝒃','c':'𝒄','d':'𝒅','e':'𝒆','f':'𝒇','g':'𝒈','h':'𝒉','i':'𝒊','j':'𝒋','k':'𝒌','l':'𝒍','m':'𝒎','n':'𝒏','o':'𝒐','p':'𝒑','q':'𝒒','r':'𝒓','s':'𝒔','t':'𝒕','u':'𝒖','v':'𝒗','w':'𝒘','x':'𝒙','y':'𝒚','z':'𝒛'}) },
-        { name: 'Cursive Script', cat: 'social', gen: t => mapStyle(t, {'A':'𝒜','B':'ℬ','C':'𝒞','D':'𝒟','E':'ℰ','F':'ℱ','G':'𝒢','H':'ℋ','I':'ℐ','J':'𝒥','K':'𝒦','L':'ℒ','M':'ℳ','N':'𝒩','O':'𝒪','P':'𝒫','Q':'𝒬','R':'ℛ','S':'𝒮','T':'𝒯','U':'𝒰','V':'𝒱','W':'𝒲','X':'𝒳','Y':'𝒴','Z':'𝒵','a':'𝒶','b':'𝒷','c':'𝒸','d':'𝒹','e':'ℯ','f':'𝒻','g':'ℊ','h':'𝒽','i':'𝒾','j':'𝒿','k':'𝓀','l':'𝓁','m':'𝓂','n':'𝓃','o':'ℴ','p':'𝓅','q':'𝓆','r':'𝓇','s':'𝓈','t':'𝓉','u':'𝓊','v':'𝓋','w':'𝓌','x':'𝓍','y':'𝓎','z':'𝓏'}) },
-        { name: 'Bold Cursive', cat: 'social', gen: t => mapStyle(t, {'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗','I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜','N':'𝓝','O':'𝓞','P':'𝓟','Q':'𝓌','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧','Y':'𝓨','Z':'𝓩','a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱','i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶','n':'𝓷','o':'𝓸','p':'𝓹','q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁','y':'𝔂','z':'𝔃'}) },
-        { name: 'Bubble Circles', cat: 'social', gen: t => mapStyle(t, {'A':'Ⓐ','B':'Ⓑ','C':'Ⓒ','D':'Ⓓ','E':'Ⓔ','F':'Ⓕ','G':'Ⓖ','H':'Ⓗ','I':'Ⓘ','J':'Ⓙ','K':'Ⓚ','L':'Ⓛ','M':'Ⓜ','N':'Ⓝ','O':'Ⓞ','P':'Ⓟ','Q':'Ⓠ','R':'Ⓡ','S':'Ⓢ','T':'Ⓣ','U':'Ⓤ','V':'Ⓥ','W':'Ⓦ','X':'Ⓧ','Y':'Ⓨ','Z':'Ⓩ','a':'ⓐ','b':'ⓑ','c':'ⓒ','d':'ⓓ','e':'ⓔ','f':'ⓕ','g':'ⓖ','h':'ⓗ','i':'ⓘ','j':'ⓙ','k':'ⓚ','l':'ⓛ','m':'ⓜ','n':'ⓝ','o':'ⓞ','p':'ⓟ','q':'ⓠ','r':'ⓡ','s':'ⓢ','t':'ⓣ','u':'ⓤ','v':'ⓥ','w':'ⓦ','x':'ⓧ','y':'ⓨ','z':'ⓩ'}) },
-        { name: 'Filled Circles', cat: 'social', gen: t => mapStyle(t, {'A':'🅐','B':'🅑','C':'🅒','D':'🅓','E':'🅔','F':'🅟','G':'🅘','H':'🅨','I':'🅘','J':'🅵','K':'🅚','L':'🅛','M':'🅜','N':'🅝','O':'🅞','P':'🅟','Q':'🅠','R':'🅡','S':'🅢','T':'🅣','U':'🅤','V':'🅥','W':'🅯','X':'🅧','Y':'🅨','Z':'𝅩','a':'🅐','b':'🅑','c':'🅒','d':'🅓','e':'🅔','f':'🅟','g':'🅘','h':'🅨','i':'🅘','j':'🅵','k':'🅚','l':'🅛','m':'🅜','n':'🅝','o':'🅞','p':'𝅵','q':'🅠','r':'🅡','s':'🅢','t':'🅣','u':'🅤','v':'𝅘𝅥𝅲','w':'🅯','x':'🅧','y':'🅨','z':'𝅩'}) },
-        { name: 'Square Box', cat: 'social', gen: t => mapStyle(t, {'A':'🄰','B':'🄱','C':'🄲','D':'🄳','E':'🄴','F':'🄵','G':'🄷','H':'🄷','I':'🄸','J':'🄹','K':'🄺','L':'🄻','M':'🄼','N':'🄽','O':'🄾','P':'🄿','Q':'🅀','R':'🅁','S':'🅂','T':'🅃','U':'🅄','V':'🅅','W':'7','X':'🅈','Y':'🅈','Z':'🅑','a':'🄰','b':'🄱','c':'🄲','d':'🄳','e':'🄴','f':'🄵','g':'🄷','h':'🄷','i':'🄸','j':'🄹','k':'🄺','l':'🄻','m':'🄼','n':'🄽','o':'🄾','p':'🄿','q':'🅀','r':'🅁','s':'🅂','t':'🅃','u':'🅄','v':'🅅','w':'7','x':'🅈','y':'🅈','z':'🅑'}) },
-        { name: 'Filled Square', cat: 'social', gen: t => mapStyle(t, {'A':'🅰','B':'🅱','C':'🅂','D':'🅳','E':'🅴','F':'🅵','G':'🅶','H':'🅷','I':'🅸','J':'🅹','K':'🅺','L':'🅻','M':'🅰','N':'🅽','O':'🅾','P':'🅿','Q':'🅀','R':'🆁','S':'🅂','T':'🆃','U':'🆄','V':'🆏','W':'🆆','X':'🆇','Y':'🆈','Z':'🆉','a':'🅰','b':'🅱','c':'🅂','d':'🅳','e':'🅴','f':'🅵','g':'🅶','h':'🅷','i':'🅸','j':'🅹','k':'🅺','l':'🅻','m':'🅰','n':'🅽','o':'🅾','p':'🅿','q':'🅀','r':'🆁','s':'🅂','t':'🆃','u':'🆄','v':'🆏','w':'🆆','x':'🆇','y':'🆈','z':'🆉'}) },
-        { name: 'Small Capital', cat: 'social', gen: t => mapStyle(t, {'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ','l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ','v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'}) },
-        { name: 'Underline Accent', cat: 'social', gen: t => t.split('').join('\u0332') + '\u0332' },
-        { name: 'Double Underline', cat: 'social', gen: t => t.split('').join('\u0333') + '\u0333' },
-        { name: 'Strikethrough', cat: 'social', gen: t => t.split('').join('\u0336') + '\u0336' },
-        { name: 'Tilde Strike', cat: 'social', gen: t => t.split('').join('\u0334') + '\u0334' },
-        { name: 'Dot Underneath', cat: 'social', gen: t => t.split('').join('\u0323') + '\u0323' },
+    const smallCapsMap = {
+      a:'ᴀ', b:'ʙ', c:'ᴄ', d:'ᴅ', e:'ᴇ', f:'ғ',
+      g:'ɢ', h:'ʜ', i:'ɪ', j:'ᴊ', k:'ᴋ', l:'ʟ',
+      m:'ᴍ', n:'ɴ', o:'ᴏ', p:'ᴘ', q:'ǫ', r:'ʀ',
+      s:'s', t:'ᴛ', u:'ᴜ', v:'ᴠ', w:'ᴡ', x:'x',
+      y:'ʏ', z:'ᴢ'
+    };
 
-        // Gaming & Cool Category
-        { name: 'Double Struck', cat: 'gaming', gen: t => mapStyle(t, {'A':'𝔸','B':'𝔹','C':'ℂ','D':'𝔻','E':'𝔼','F':'𝔽','G':'𝔾','H':'ℍ','I':'𝕀','J':'𝕁','K':'𝕂','L':'𝕃','M':'𝕄','N':'ℕ','O':'𝕆','P':'ℙ','Q':'ℚ','R':'ℝ','S':'𝕊','T':'𝕋','U':'𝕌','V':'𝕍','W':'𝕎','X':'𝕏','Y':'𝕐','Z':'ℤ','a':'𝕒','b':'𝕓','c':'𝕔','d':'𝕕','e':'𝕖','f':'𝕗','g':'𝕘','h':'𝕙','i':'𝕚','j':'𝕛','k':'𝕜','l':'𝕝','m':'𝕞','n':'𝕟','o':'𝕠','p':'𝕡','q':'𝕢','r':'𝕣','s':'𝕤','t':'𝕥','u':'𝕦','v':'𝕔','w':'𝕨','x':'𝕩','y':'𝕪','z':'𝕫'}) },
-        { name: 'Old English Gothic', cat: 'gaming', gen: t => mapStyle(t, {'A':'𝔄','B':'𝔅','C':'ℭ','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔤','H':'ℌ','I':'ℑ','J':'𝔍','K':'𝔏','L':'𝔟','M':'𝔐','N':'𝔑','O':'𝔒','P':'𝔓','Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔘','V':'𝔙','W':'𝔚','X':'𝔛','Y':'𝔜','Z':'ℨ','a':'𝔞','b':'𝔟','c':'𝔠','d':'𝔡','e':'𝔢','f':'𝔣','g':'𝔤','h':'𝔮','i':'𝔦','j':'𝔟','k':'𝔨','l':'𝔩','m':'𝔪','n':'𝔫','o':'𝔬','p':'𝔟','q':'𝔮','r':'𝔯','s':'𝔰','t':'𝔱','u':'𝔲','v':'𝔳','w':'𝔴','x':'𝔵','y':'𝔶','z':'𝔷'}) },
-        { name: 'Bold Gothic', cat: 'gaming', gen: t => mapStyle(t, {'A':'𝕬','B':'𝕱','C':'𝕮','D':'𝕯','E':'𝕰','F':'𝕱','G':'𝕘','H':'𝕩','I':'𝕴','J':'𝕵','K':'𝕶','L':'𝕷','M':'𝕸','N':'𝕹','O':'𝕺','P':'𝕻','Q':'𝕼','R':'𝕽','S':'𝕾','T':'𝕿','U':'𝖀','V':'𝖁','W':'𝖂','X':'𝖃','Y':'𝖄','Z':'𝖅','a':'𝖆','b':'𝖇','c':'𝖈','d':'𝖉','e':'𝖊','f':'𝖋','g':'𝖌','h':'𝖍','i':'𝖎','j':'𝖟','k':'𝖐','l':'𝖑','m':'𝖒','n':'𝖓','o':'𝖔','p':'𝖞','q':'𝖖','r':'𝖗','s':'𝖘','t':'𝖙','u':'𝖚','v':'𝖛','w':'𝖜','x':'𝖝','y':'𝖞','z':'𝖟'}) },
-        { name: 'Monospace Code', cat: 'gaming', gen: t => mapStyle(t, {'A':'𝙰','B':'𝙱','C':'𝙲','D':'𝙳','E':'𝙴','F':'𝙵','G':'𝙶','H':'𝙷','I':'𝙸','J':'𝙹','K':'𝙺','L':'𝙻','M':'𝙼','N':'𝙽','O':'𝙾','P':'𝙿','Q':'𝌌','R':'𝚁','S':'𝚂','T':'𝚃','U':'𝚄','V':'𝚅','W':'𝚆','X':'𝚇','Y':'𝚈','Z':'𝚉','a':'𝚊','b':'𝚋','c':'𝚌','d':'𝚍','e':'𝚎','f':'𝚏','g':'𝚐','h':'𝚑','i':'𝚒','j':'𝚓','k':'𝚔','l':'𝚕','m':'𝚖','n':'𝚗','o':'𝚘','p':'𝚙','q':'𝚚','r':'𝚛','s':'𝚜','t':'𝚝','u':'𝚞','v':'𝚟','w':'𝚠','x':'𝚡','y':'𝚢','z':'𝚣'}) },
-        { name: 'Upside Down Flip', cat: 'gaming', gen: t => mapStyle(t.toLowerCase(), {'a':'ɐ','b':'q','c':'ɔ','d':'p','e':'ǝ','f':'ɟ','g':'ƃ','h':'ɥ','i':'ı','j':'ɾ','k':'ʞ','l':'l','m':'ɯ','n':'u','o':'o','p':'d','q':'b','r':'ɹ','s':'s','t':'ʇ','u':'n','v':'ʌ','w':'ʍ','x':'x','y':'ʎ','z':'z'}).split('').reverse().join('') },
-        { name: 'Gaming Wings Frame 1', cat: 'gaming', gen: t => `꧁༺ ${t} ༻꧂` },
-        { name: 'Gaming Wings Frame 2', cat: 'gaming', gen: t => `꧁𓊈 ${t} 𓊉꧂` },
-        { name: 'Gaming Sniper Cross', cat: 'gaming', gen: t => `▄︻┻═┳一 ${t} 一┳═┻︻▄` },
-        { name: 'Gaming Crown King', cat: 'gaming', gen: t => `👑 ${t} 👑` },
-        { name: 'Gaming Sword Shield', cat: 'gaming', gen: t => `⚔️ ${t} ⚔️` },
-        { name: 'PUBG Clan Style', cat: 'gaming', gen: t => `★彡 [${t}] 彡★` },
-        { name: 'Free Fire Boss', cat: 'gaming', gen: t => `꧁🇧🇩 ${t} 🇧🇩꧂` },
-        { name: 'Katana Samurai', cat: 'gaming', gen: t => `🗡️ ${t} 🗡️` },
+    const circledMap = {};
+    for (let i = 0; i < 26; i++) {
+      circledMap[String.fromCharCode(65 + i)] = String.fromCodePoint(0x24B6 + i);
+      circledMap[String.fromCharCode(97 + i)] = String.fromCodePoint(0x24D0 + i);
+    }
+    for (let i = 1; i <= 9; i++) {
+      circledMap[String(i)] = String.fromCodePoint(0x2460 + i - 1);
+    }
+    circledMap['0'] = '⓪';
 
-        // Symbols & Decorator Category
-        { name: 'Fire & Stars Decor', cat: 'symbols', gen: t => `🔥★ ${t} ★🔥` },
-        { name: 'Aesthetic Hearts', cat: 'symbols', gen: t => `♥․• ${t} •․♥` },
-        { name: 'Sparkles Wings', cat: 'symbols', gen: t => `✨💖 ${t} 💖✨` },
-        { name: 'Flower Garland', cat: 'symbols', gen: t => `🌸🌺 ${t} 🌺🌸` },
-        { name: 'Diamond Gem', cat: 'symbols', gen: t => `💎 ${t} 💎` },
-        { name: 'Music Notes', cat: 'symbols', gen: t => `🎵 ${t} 🎶` },
-        { name: 'Skull Danger', cat: 'symbols', gen: t => `☠️ ${t} ☠️` },
-        { name: 'Thunder Bolt', cat: 'symbols', gen: t => `⚡ ${t} ⚡` },
-        { name: 'Target Arrow', cat: 'symbols', gen: t => `🎯🏹 ${t} 🏹🎯` },
-        { name: 'Butterfly Fairy', cat: 'symbols', gen: t => `🦋 ${t} 🦋` },
-        { name: 'Star Ribbon', cat: 'symbols', gen: t => `🎗️⭐ ${t} ⭐🎗️` },
-        { name: 'Classic Bracket', cat: 'symbols', gen: t => `【 ${t} 】` },
-        { name: 'Japanese Bracket', cat: 'symbols', gen: t => `『 ${t} 』` },
-        { name: 'Double Arrow Box', cat: 'symbols', gen: t => `«« ${t} »»` },
-        { name: 'Infinity Symbol', cat: 'symbols', gen: t => `∞ ${t} ∞` },
-        { name: 'Sun & Moon', cat: 'symbols', gen: t => `🌙 ${t} ☀️` },
-        { name: 'Wave Lines', cat: 'symbols', gen: t => `〰️ ${t} 〰️` },
-        { name: 'Checkmark Verified', cat: 'symbols', gen: t => `✔ ${t} ✔` },
-        { name: 'Ghost Spooky', cat: 'symbols', gen: t => `👻 ${t} 👻` },
-        { name: 'Panda Cute', cat: 'symbols', gen: t => `🐼 ${t} 🐼` }
+    const fullwidthMap = {};
+    for (let i = 0; i < 26; i++) {
+      fullwidthMap[String.fromCharCode(65 + i)] = String.fromCodePoint(0xFF21 + i);
+      fullwidthMap[String.fromCharCode(97 + i)] = String.fromCodePoint(0xFF41 + i);
+    }
+    for (let i = 0; i < 10; i++) {
+      fullwidthMap[String(i)] = String.fromCodePoint(0xFF10 + i);
+    }
+    fullwidthMap[' '] = '　';
+
+    const superscriptMap = {
+      a:'ᵃ', b:'ᵇ', c:'ᶜ', d:'ᵈ', e:'ᵉ', f:'ᶠ',
+      g:'ᵍ', h:'ʰ', i:'ⁱ', j:'ʲ', k:'ᵏ', l:'ˡ',
+      m:'ᵐ', n:'ⁿ', o:'ᵒ', p:'ᵖ', r:'ʳ', s:'ˢ',
+      t:'ᵗ', u:'ᵘ', v:'ᵛ', w:'ʷ', x:'ˣ', y:'ʸ',
+      z:'ᶻ', '0':'⁰', '1':'¹', '2':'²', '3':'³',
+      '4':'⁴', '5':'⁵', '6':'⁶', '7':'⁷',
+      '8':'⁸', '9':'⁹', '+':'⁺', '-':'⁻',
+      '=':'⁼', '(':'⁽', ')':'⁾'
+    };
+
+    const subscriptMap = {
+      '0':'₀', '1':'₁', '2':'₂', '3':'₃',
+      '4':'₄', '5':'₅', '6':'₆', '7':'₇',
+      '8':'₈', '9':'₉', '+':'₊', '-':'₋',
+      '=':'₌', '(':'₍', ')':'₎',
+      a:'ₐ', e:'ₑ', h:'ₕ', i:'ᵢ', j:'ⱼ',
+      k:'ₖ', l:'ₗ', m:'ₘ', n:'ₙ', o:'ₒ',
+      p:'ₚ', r:'ᵣ', s:'ₛ', t:'ₜ', u:'ᵤ',
+      v:'ᵥ', x:'ₓ'
+    };
+
+    /*
+     * 18 text transformation styles.
+     */
+    const styles = [
+      {
+        name: 'Bold Serif',
+        category: 'social',
+        generate: mathematicalStyle(0x1D400, 0x1D41A, 0x1D7CE)
+      },
+      {
+        name: 'Italic Serif',
+        category: 'social',
+        generate: mathematicalStyle(0x1D434, 0x1D44E, null, { h:'ℎ' })
+      },
+      {
+        name: 'Bold Italic Serif',
+        category: 'social',
+        generate: mathematicalStyle(0x1D468, 0x1D482, null)
+      },
+      {
+        name: 'Sans Serif Bold',
+        category: 'social',
+        generate: mathematicalStyle(0x1D5D4, 0x1D5EE, 0x1D7EC)
+      },
+      {
+        name: 'Sans Serif Italic',
+        category: 'social',
+        generate: mathematicalStyle(0x1D608, 0x1D622, null)
+      },
+      {
+        name: 'Sans Serif Bold Italic',
+        category: 'social',
+        generate: mathematicalStyle(0x1D63C, 0x1D656, null)
+      },
+      {
+        name: 'Monospace',
+        category: 'social',
+        generate: mathematicalStyle(0x1D670, 0x1D68A, 0x1D7F6)
+      },
+      {
+        name: 'Double Struck',
+        category: 'social',
+        generate: mathematicalStyle(0x1D538, 0x1D552, 0x1D7D8, {
+          C:'ℂ', H:'ℍ', N:'ℕ', P:'ℙ', Q:'ℚ',
+          R:'ℝ', Z:'ℤ'
+        })
+      },
+      {
+        name: 'Fraktur Gothic',
+        category: 'gaming',
+        generate: mathematicalStyle(0x1D504, 0x1D51E, null, {
+          C:'ℭ', H:'ℌ', I:'ℑ', R:'ℜ', Z:'ℨ'
+        })
+      },
+      {
+        name: 'Bold Fraktur',
+        category: 'gaming',
+        generate: mathematicalStyle(0x1D56C, 0x1D586, null)
+      },
+      {
+        name: 'Cursive Script',
+        category: 'social',
+        generate: mathematicalStyle(0x1D49C, 0x1D4B6, null, {
+          B:'ℬ', E:'ℰ', F:'ℱ', H:'ℋ', I:'ℐ',
+          L:'ℒ', M:'ℳ', R:'ℛ',
+          e:'ℯ', g:'ℊ', o:'ℴ'
+        })
+      },
+      {
+        name: 'Bold Cursive',
+        category: 'social',
+        generate: mathematicalStyle(0x1D4D0, 0x1D4EA, null)
+      },
+      {
+        name: 'Circled Letters',
+        category: 'social',
+        generate: text => simpleMap(text, circledMap)
+      },
+      {
+        name: 'Fullwidth Text',
+        category: 'social',
+        generate: text => simpleMap(text, fullwidthMap)
+      },
+      {
+        name: 'Small Capital Letters',
+        category: 'social',
+        generate: text => simpleMap(text, smallCapsMap)
+      },
+      {
+        name: 'Upside Down Text',
+        category: 'gaming',
+        generate: text => Array.from(text).reverse().map(char => upsideDownMap[char] || char).join('')
+      },
+      {
+        name: 'Superscript Text',
+        category: 'social',
+        generate: text => simpleMap(text, superscriptMap)
+      },
+      {
+        name: 'Subscript Text',
+        category: 'social',
+        generate: text => simpleMap(text, subscriptMap)
+      }
     ];
 
-    function renderFonts() {
-        const input = inputText.value.trim() || 'OmniKitHub Stylish Text';
-        resultsList.innerHTML = '';
+    /*
+     * Decorative styles. These work with Bangla, Hindi,
+     * English and other Unicode scripts too.
+     */
+    const decorations = [
+      ['Gaming Wings 1', 'gaming', '꧁༺ ', ' ༻꧂'],
+      ['Gaming Wings 2', 'gaming', '꧁𓊈 ', ' 𓊉꧂'],
+      ['Royal Crown', 'gaming', '♛ ', ' ♛'],
+      ['King Style', 'gaming', '👑 ', ' 👑'],
+      ['Samurai Sword', 'gaming', '⚔️ ', ' ⚔️'],
+      ['Sniper Style', 'gaming', '︻デ═一 ', ' 一═デ︻'],
+      ['PUBG Clan Style', 'gaming', '★彡[ ', ' ]彡★'],
+      ['Free Fire Style', 'gaming', '꧁ঔৣ☬ ', ' ☬ঔৣ꧂'],
+      ['Dark Warrior', 'gaming', '☠︎ ', ' ☠︎'],
+      ['Shadow Hunter', 'gaming', '亗 ', ' 亗'],
 
-        fontGenerators.forEach(fg => {
-            if (currentCategory === 'all' || fg.cat === currentCategory) {
-                const generatedText = fg.gen(input);
+      ['Heart Decor', 'symbols', '♥ ', ' ♥'],
+      ['Double Heart', 'symbols', '♡♡ ', ' ♡♡'],
+      ['Sparkle Decor', 'symbols', '✨ ', ' ✨'],
+      ['Star Decor', 'symbols', '★ ', ' ★'],
+      ['Flower Decor', 'symbols', '✿ ', ' ✿'],
+      ['Butterfly Decor', 'symbols', '🦋 ', ' 🦋'],
+      ['Fire Decor', 'symbols', '🔥 ', ' 🔥'],
+      ['Diamond Decor', 'symbols', '◆ ', ' ◆'],
+      ['Moon Decor', 'symbols', '☾ ', ' ☽'],
+      ['Sun Decor', 'symbols', '☀ ', ' ☀'],
+      ['Music Decor', 'symbols', '♫ ', ' ♫'],
+      ['Thunder Decor', 'symbols', '⚡ ', ' ⚡'],
+      ['Infinity Decor', 'symbols', '∞ ', ' ∞'],
+      ['Arrow Decor', 'symbols', '➳ ', ' ➳'],
+      ['Butterfly Wings', 'symbols', 'Ƹ̵̡Ӝ̵̨̄Ʒ ', ' Ƹ̵̡Ӝ̵̨̄Ʒ'],
+      ['Cute Bear', 'symbols', 'ʕ•ᴥ•ʔ ', ' ʕ•ᴥ•ʔ'],
+      ['Aesthetic Frame', 'symbols', '୨୧ ', ' ୨୧'],
+      ['Japanese Brackets', 'symbols', '『 ', ' 』'],
+      ['Classic Brackets', 'symbols', '【 ', ' 】'],
+      ['Double Angle', 'symbols', '«« ', ' »»'],
+      ['Decorative Dots', 'symbols', '•° ', ' °•'],
+      ['Wave Decor', 'symbols', '〰️ ', ' 〰️'],
+      ['Verified Style', 'symbols', '✔ ', ' ✔'],
+      ['Cute Ribbon', 'symbols', '୨୧・ ', ' ・୨୧'],
+      ['Floral Frame', 'symbols', 'ꕤ ', ' ꕤ'],
+      ['Starry Frame', 'symbols', '⋆｡°✩ ', ' ✩°｡⋆'],
+      ['Minimal Line', 'symbols', '── ', ' ──'],
+      ['Royal Frame', 'gaming', '༺ ', ' ༻'],
+      ['Mystic Frame', 'gaming', '𓆩 ', ' 𓆪'],
+      ['Gothic Frame', 'gaming', '† ', ' †'],
+      ['Cross Frame', 'gaming', '✞ ', ' ✞'],
+      ['Diamond Wings', 'gaming', '◇◆ ', ' ◆◇']
+    ];
 
-                const card = document.createElement('div');
-                card.className = 'font-card';
-                card.innerHTML = `
-                    <div class="font-text">${generatedText}</div>
-                    <button class="btn-copy" onclick="copyFontText('${escapeQuotes(generatedText)}')">📋 Copy</button>
-                `;
-                resultsList.appendChild(card);
-            }
-        });
-    }
-
-    function escapeQuotes(str) {
-        return str.replace(/'/g, "\\'").replace(/"/g, '\\"');
-    }
-
-    function copyFontText(text) {
-        navigator.clipboard.writeText(text);
-        showToast();
-    }
-
-    function showToast() {
-        toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 2000);
-    }
-
-    function filterCategory(cat) {
-        currentCategory = cat;
-        document.querySelectorAll('.filter-tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
-        renderFonts();
-    }
-
-    // Action Buttons
-    document.getElementById('clearBtn').addEventListener('click', () => {
-        inputText.value = '';
-        renderFonts();
+    decorations.forEach(([name, category, prefix, suffix]) => {
+      styles.push({
+        name,
+        category,
+        generate: text => `${prefix}${text}${suffix}`
+      });
     });
 
-    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
-        const input = inputText.value.trim() || 'OmniKitHub Stylish Text';
-        let txtContent = `Fancy Text Styles for: "${input}"\n\n`;
-        fontGenerators.forEach(fg => {
-            txtContent += `${fg.name}:\n${fg.gen(input)}\n\n`;
-        });
+    let lastVisibleResults = [];
 
-        const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'fancy-text-styles.txt';
-        a.click();
-    });
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
 
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: 'Fancy Text & Font Generator',
-                    text: 'Check out these awesome font styles and bio generators!',
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Tool link copied to clipboard!');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function updateCharacterCount() {
+      const length = Array.from(input.value).length;
+      charCount.textContent = `${length} / 500`;
+    }
+
+    function getFilteredStyles() {
+      const query = search.value.trim().toLowerCase();
+
+      return styles.filter(style => {
+        const categoryMatch =
+          activeCategory === 'all' || style.category === activeCategory;
+
+        const searchMatch =
+          !query ||
+          style.name.toLowerCase().includes(query) ||
+          style.category.toLowerCase().includes(query);
+
+        return categoryMatch && searchMatch;
+      });
+    }
+
+    function createResultCard(style, index, generatedText) {
+      const card = document.createElement('article');
+      card.className = 'fancy-card';
+
+      const content = document.createElement('div');
+      content.className = 'fancy-card-content';
+
+      const name = document.createElement('span');
+      name.className = 'fancy-card-name';
+      name.textContent = style.name;
+
+      const output = document.createElement('div');
+      output.className = 'fancy-card-text';
+      output.textContent = generatedText;
+
+      const copyButton = document.createElement('button');
+      copyButton.type = 'button';
+      copyButton.className = 'fancy-copy';
+      copyButton.dataset.copyIndex = String(index);
+      copyButton.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> Copy';
+      copyButton.setAttribute('aria-label', `Copy ${style.name}`);
+
+      content.append(name, output);
+      card.append(content, copyButton);
+
+      return card;
+    }
+
+    function renderStyles() {
+      updateCharacterCount();
+
+      const text = input.value;
+      const filtered = getFilteredStyles();
+
+      results.replaceChildren();
+      lastVisibleResults = [];
+
+      styleCount.textContent = `${filtered.length} styles`;
+
+      if (!text.trim()) {
+        const empty = document.createElement('div');
+        empty.className = 'fancy-empty';
+        empty.innerHTML =
+          '<i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>' +
+          'Enter your text above to generate stylish versions.';
+        results.appendChild(empty);
+        return;
+      }
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'fancy-empty';
+        empty.innerHTML =
+          '<i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>' +
+          'No matching styles found. Try another search.';
+        results.appendChild(empty);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      filtered.forEach(style => {
+        let generatedText;
+
+        try {
+          generatedText = style.generate(text);
+        } catch (error) {
+          console.error(`Style generation failed: ${style.name}`, error);
+          generatedText = text;
         }
+
+        const index = lastVisibleResults.length;
+
+        lastVisibleResults.push({
+          name: style.name,
+          text: generatedText
+        });
+
+        fragment.appendChild(
+          createResultCard(style, index, generatedText)
+        );
+      });
+
+      results.appendChild(fragment);
+    }
+
+    async function copyText(text) {
+      if (!text) {
+        showToast('Nothing to copy.');
+        return false;
+      }
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (error) {
+        console.warn('Clipboard API unavailable. Trying fallback.', error);
+      }
+
+      // Fallback for browsers that do not support Clipboard API.
+      const temporary = document.createElement('textarea');
+      temporary.value = text;
+      temporary.setAttribute('readonly', '');
+      temporary.style.position = 'fixed';
+      temporary.style.opacity = '0';
+      temporary.style.pointerEvents = 'none';
+
+      document.body.appendChild(temporary);
+      temporary.select();
+      temporary.setSelectionRange(0, temporary.value.length);
+
+      let success = false;
+
+      try {
+        success = document.execCommand('copy');
+      } catch (error) {
+        console.error('Copy fallback failed:', error);
+      }
+
+      temporary.remove();
+      return success;
+    }
+
+    results.addEventListener('click', async event => {
+      const button = event.target.closest('[data-copy-index]');
+      if (!button) return;
+
+      const index = Number(button.dataset.copyIndex);
+      const item = lastVisibleResults[index];
+
+      if (!item) return;
+
+      const success = await copyText(item.text);
+
+      if (success) {
+        button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Copied';
+        showToast(`${item.name} copied!`);
+
+        setTimeout(() => {
+          button.innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> Copy';
+        }, 1500);
+      } else {
+        showToast('Copy failed. Please select and copy manually.');
+      }
     });
 
-    inputText.addEventListener('input', renderFonts);
+    document.querySelectorAll('.fancy-filter').forEach(button => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.category;
 
-    // Initial Load
-    renderFonts();
-</script>
+        document.querySelectorAll('.fancy-filter').forEach(filter => {
+          const active = filter === button;
+          filter.classList.toggle('active', active);
+          filter.setAttribute('aria-pressed', String(active));
+        });
+
+        renderStyles();
+      });
+    });
+
+    input.addEventListener('input', renderStyles);
+    search.addEventListener('input', renderStyles);
+
+    document.getElementById('fancy-clear').addEventListener('click', () => {
+      input.value = '';
+      search.value = '';
+      activeCategory = 'all';
+
+      document.querySelectorAll('.fancy-filter').forEach(button => {
+        const active = button.dataset.category === 'all';
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+
+      renderStyles();
+      input.focus();
+      showToast('Input cleared.');
+    });
+
+    document.getElementById('fancy-download').addEventListener('click', () => {
+      const text = input.value;
+
+      if (!text.trim()) {
+        showToast('Please enter some text first.');
+        input.focus();
+        return;
+      }
+
+      const lines = [
+        'OmniKitHub Fancy Text Generator',
+        `Original text: ${text}`,
+        `Total styles: ${styles.length}`,
+        '',
+        '========================================',
+        ''
+      ];
+
+      styles.forEach(style => {
+        let output;
+
+        try {
+          output = style.generate(text);
+        } catch (error) {
+          output = text;
+        }
+
+        lines.push(`${style.name}:`);
+        lines.push(output);
+        lines.push('');
+      });
+
+      const blob = new Blob(
+        ['\uFEFF' + lines.join('\r\n')],
+        { type: 'text/plain;charset=utf-8' }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = 'omnikithub-fancy-text-styles.txt';
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast('All styles downloaded.');
+    });
+
+    document.getElementById('fancy-share').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Fancy Text Generator - OmniKitHub',
+        text: 'Create 50+ stylish fonts, gaming names and aesthetic text for free!',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          showToast('Thanks for sharing!');
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          console.warn('Native share failed:', error);
+        }
+      }
+
+      const success = await copyText(shareData.url);
+      showToast(success ? 'Tool link copied!' : 'Unable to share the link.');
+    });
+
+    // Initial render.
+    renderStyles();
+
+    // Useful for debugging: the number of available styles.
+    console.info(`OmniKitHub Fancy Text Generator: ${styles.length} styles loaded.`);
+  })();
+  </script>
 
 </body>
 </html>
