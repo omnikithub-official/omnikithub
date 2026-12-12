@@ -1,328 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BMI & Calorie Calculator - OmniKitHub</title>
-    <meta name="description" content="Calculate Body Mass Index (BMI), Daily Calorie Maintenance (TDEE), and ideal body weight online for free.">
-    <meta name="keywords" content="bmi calculator online, calorie calculator, tdee calculator, ideal weight finder, fitness calculator">
-     
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .tool-container {
-            max-width: 900px;
-            margin: 30px auto;
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: var(--card-shadow);
-        }
-
-        .calc-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 600;
-            font-size: 0.9rem;
-            margin-bottom: 6px;
-            color: var(--text-primary);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--card-border);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        .action-btn {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: none;
-            background: var(--accent-color);
-            color: #fff;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background var(--transition-speed) ease;
-            margin-top: 10px;
-        }
-
-        .action-btn:hover { background: var(--accent-hover); }
-
-        .result-box {
-            background: var(--bg-primary);
-            border: 1px solid var(--card-border);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-        }
-
-        .bmi-val {
-            font-size: 3rem;
-            font-weight: 800;
-            color: var(--accent-color);
-            line-height: 1;
-            margin: 10px 0;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: #fff;
-            background: #10b981;
-            margin-bottom: 15px;
-        }
-
-        .calorie-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 8px;
-            padding: 12px;
-            margin-top: 10px;
-            text-align: left;
-            font-size: 0.88rem;
-        }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
-        }
-
-        .seo-content-card {
-            max-width: 900px;
-            margin: 30px auto;
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: var(--card-shadow);
-            line-height: 1.7;
-            text-align: left;
-        }
-
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--accent-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: var(--text-secondary); }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
-
-        @media (max-width: 768px) {
-            .calc-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI &amp; Calorie Calculator | বিএমআই ক্যালকুলেটর | बीएमआई कैलकुलेटर | OmniKitHub</title>
+<meta name="description" content="Free BMI, BMR and daily calorie (TDEE) calculator with healthy weight range and Asian cut-offs. বিএমআই ক্যালকুলেটর · बीएमआई कैलकुलेटर. Metric or imperial, private, no signup.">
+<meta name="keywords" content="bmi calculator, calorie calculator, tdee calculator, bmr calculator, healthy weight range, বিএমআই ক্যালকুলেটর, ওজন ও উচ্চতার হিসাব, बीएमआई कैलकुलेटर, कैलोरी कैलकुलेटर">
+<link rel="canonical" href="https://www.omnikithub.com/tools/bmi-calorie-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BMI & Calorie Calculator">
+<meta property="og:url" content="https://www.omnikithub.com/tools/bmi-calorie-calculator.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"BMI & Calorie Calculator","alternateName":["বিএমআই ক্যালকুলেটর","बीएमआई कैलकुलेटर"],"url":"https://www.omnikithub.com/tools/bmi-calorie-calculator.html","applicationCategory":"HealthApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"BMI & Calorie Calculator","item":"https://www.omnikithub.com/tools/bmi-calorie-calculator.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a healthy BMI?","acceptedAnswer":{"@type":"Answer","text":"For most adults the World Health Organization range for normal weight is a BMI of 18.5 to 24.9. For adults of Asian descent, health guidance often treats a BMI from 23 as the point where risk begins to rise."}},
+{"@type":"Question","name":"How is BMI calculated?","acceptedAnswer":{"@type":"Answer","text":"BMI equals weight in kilograms divided by height in metres squared."}},
+{"@type":"Question","name":"What is TDEE?","acceptedAnswer":{"@type":"Answer","text":"TDEE is total daily energy expenditure, the estimated calories you burn in a day including activity. It is your basal metabolic rate multiplied by an activity factor."}},
+{"@type":"Question","name":"Is BMI accurate for athletes?","acceptedAnswer":{"@type":"Answer","text":"Not always. BMI does not separate muscle from fat, so very muscular people can be classed as overweight even with low body fat."}},
+{"@type":"Question","name":"Can children use this calculator?","acceptedAnswer":{"@type":"Answer","text":"No. Adult BMI categories do not apply under 18. Children are assessed with age and sex based growth charts by a health professional."}},
+{"@type":"Question","name":"Is this medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. It gives general estimates only. Talk to a doctor or registered dietitian before changing your diet or exercise, especially if you have a health condition or are pregnant."}}
+]}]}
+</script>
+<style>
+.crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.crumbs a:hover{color:var(--accent-color)}
+.t-hero{padding:18px 0 8px}
+.t-hero h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.t-hero p{color:var(--text-secondary);max-width:740px;margin-top:8px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+@media(max-width:800px){.calc{grid-template-columns:1fr}}
+.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;box-shadow:var(--card-shadow)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.f input,.f select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:1rem}
+.f input:focus-visible,.f select:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--text-secondary)}
+.chk input{width:auto}
+.err{color:#dc2626;font-size:.9rem;min-height:20px}
+.big{font-size:clamp(2.4rem,8vw,3.2rem);font-weight:800;color:var(--accent-color);line-height:1}
+.cap{font-size:.8rem;font-weight:600;color:var(--text-secondary)}
+.badge{display:inline-block;padding:5px 16px;border-radius:20px;font-weight:700;font-size:.9rem;color:#fff;background:#10b981;margin:8px 0 12px}
+.scale{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#f59e0b 0 14%,#10b981 14% 40%,#f97316 40% 60%,#ef4444 60%);margin:10px 0 18px}
+.scale i{position:absolute;top:-4px;width:6px;height:20px;border-radius:3px;background:var(--text-primary);transform:translateX(-3px);transition:left .3s}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--card-border);font-size:.92rem}
+.kv b{text-align:right}
+.note{font-size:.82rem;color:var(--text-secondary);margin-top:10px}
+.article{max-width:820px;padding-bottom:20px}
+.article h2{font-size:1.4rem;margin:30px 0 10px}
+.article p,.article li{color:var(--text-secondary);margin-bottom:10px}
+.article ol,.article ul{padding-left:22px}
+.article table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0 16px}
+.article th,.article td{border:1px solid var(--card-border);padding:8px 10px;text-align:left;color:var(--text-secondary)}
+.article th{background:var(--accent-light);color:var(--text-primary)}
+.article .scroll{overflow-x:auto}
+.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface)}
+.article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+.article details p{margin:8px 0 0}
+.related{max-width:1100px;margin:36px auto 10px}
+.related h2{font-size:1.3rem;margin-bottom:14px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.rel-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--card-border);border-radius:14px;background:var(--bg-surface);transition:border-color .2s,transform .2s}
+.rel-card:hover{border-color:var(--accent-color);transform:translateY(-3px)}
+.rel-card:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.rel-card span{font-size:1.5rem}.rel-card b{font-size:1rem;color:var(--text-primary)}.rel-card small{font-size:.82rem;color:var(--text-secondary)}
+</style>
 </head>
 <body class="light-theme">
 
-    <!-- Navigation Header -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+<header class="navbar"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
 
-    <!-- Top Advertisement Slot -->
-<!---- Ad Space 1 (Top Banner Placeholder) -->
-    <!-- Main Tool Container -->
-    <main class="container">
-        <div class="tool-container">
-            <h1 style="font-size: 1.8rem; margin-bottom: 8px;">BMI & Calorie Calculator</h1>
-            <p style="color: var(--text-secondary); margin-bottom: 24px;">Calculate Body Mass Index (BMI) and daily maintenance calorie burn targets.</p>
+<main class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / BMI &amp; Calorie Calculator</nav>
+  <section class="t-hero">
+    <h1>BMI &amp; Calorie Calculator</h1>
+    <p>Check your body mass index, healthy weight range and daily calorie needs in seconds. Also known as বিএমআই ক্যালকুলেটর and बीएमआई कैलकुलेटर. Metric or imperial, free and private.</p>
+  </section>
 
-            <div class="calc-grid">
-                <div>
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                        <div class="form-group">
-                            <label>Gender:</label>
-                            <select id="gender" class="form-control">
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Age:</label>
-                            <input type="number" id="age" class="form-control" value="25">
-                        </div>
-                    </div>
+  <section class="calc" aria-label="BMI and calorie calculator">
+    <div class="panel">
+      <div class="g2">
+        <div class="f"><label for="unit">Units</label><select id="unit"><option value="m">Metric (cm, kg)</option><option value="i">Imperial (ft, lb)</option></select></div>
+        <div class="f"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+      </div>
+      <div class="g2">
+        <div class="f"><label for="age">Age (years)</label><input type="number" id="age" value="25" min="1" max="120" inputmode="numeric"></div>
+        <div class="f" id="wm"><label for="kg">Weight (kg)</label><input type="number" id="kg" value="70" step="0.1" inputmode="decimal"></div>
+        <div class="f" id="wi" hidden><label for="lb">Weight (lb)</label><input type="number" id="lb" value="154" step="0.1" inputmode="decimal"></div>
+      </div>
+      <div class="f" id="hm"><label for="cm">Height (cm)</label><input type="number" id="cm" value="175" step="0.5" inputmode="decimal"></div>
+      <div class="g2" id="hi" hidden>
+        <div class="f"><label for="ft">Height (ft)</label><input type="number" id="ft" value="5" min="1" max="8" inputmode="numeric"></div>
+        <div class="f"><label for="inch">Height (in)</label><input type="number" id="inch" value="9" min="0" max="11.9" step="0.5" inputmode="decimal"></div>
+      </div>
+      <div class="f"><label for="act">Activity level</label>
+        <select id="act"><option value="1.2">Sedentary: little or no exercise</option><option value="1.375">Light: exercise 1 to 3 days a week</option><option value="1.55" selected>Moderate: exercise 3 to 5 days a week</option><option value="1.725">Very active: exercise 6 to 7 days a week</option><option value="1.9">Extra active: hard training or physical job</option></select></div>
+      <label class="chk"><input type="checkbox" id="asia"> Use Asian BMI cut-offs (23 and 27.5)</label>
+      <div class="err" id="err" role="alert"></div>
+    </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                        <div class="form-group">
-                            <label>Height (cm):</label>
-                            <input type="number" id="height" class="form-control" value="175">
-                        </div>
-                        <div class="form-group">
-                            <label>Weight (kg):</label>
-                            <input type="number" id="weight" class="form-control" value="70">
-                        </div>
-                    </div>
+    <div class="panel" aria-live="polite">
+      <div class="cap">YOUR BMI</div>
+      <div class="big" id="bmi">–</div>
+      <div class="badge" id="cat">–</div>
+      <div class="scale" aria-hidden="true"><i id="ptr" style="left:50%"></i></div>
+      <div class="kv"><span>Healthy weight for your height</span><b id="hw">–</b></div>
+      <div class="kv"><span>BMR (calories at rest)</span><b id="bmr">–</b></div>
+      <div class="kv"><span>Maintain weight (TDEE)</span><b id="tdee">–</b></div>
+      <div class="kv"><span>Lose about 0.5 kg per week</span><b id="loss">–</b></div>
+      <div class="kv"><span>Gain about 0.5 kg per week</span><b id="gain">–</b></div>
+      <p class="note">Estimates only, not medical advice. Adult BMI categories apply from age 18.</p>
+    </div>
+  </section>
 
-                    <div class="form-group">
-                        <label>Activity Level:</label>
-                        <select id="activity" class="form-control">
-                            <option value="1.2">Sedentary (Little/no exercise)</option>
-                            <option value="1.375">Lightly Active (1-3 days/week)</option>
-                            <option value="1.55" selected>Moderately Active (3-5 days/week)</option>
-                            <option value="1.725">Very Active (6-7 days/week)</option>
-                        </select>
-                    </div>
+  <article class="article">
+    <h2>What is BMI?</h2>
+    <p>Body mass index, or BMI, is a simple number that compares your weight with your height. It is calculated by dividing your weight in kilograms by your height in metres squared. Doctors and public health teams use it as a quick screening tool because it needs nothing more than a scale and a tape measure. A BMI result does not diagnose any condition, but it helps show whether your weight is in a range that is generally linked with lower or higher health risks.</p>
 
-                    <button class="action-btn" onclick="calculateHealth()"><i class="fa-solid fa-heart-pulse"></i> Calculate Results</button>
-                </div>
+    <h2>BMI categories</h2>
+    <p>The World Health Organization groups adult BMI into the ranges below. Because people of Asian descent tend to carry more body fat and face higher metabolic risk at lower BMI values, an expert consultation by the WHO suggested using 23 and 27.5 as additional action points. You can switch to these cut-offs with the checkbox above.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Category</th><th>Standard (WHO)</th><th>Asian cut-offs</th></tr></thead>
+      <tbody>
+        <tr><td>Underweight</td><td>Below 18.5</td><td>Below 18.5</td></tr>
+        <tr><td>Normal</td><td>18.5 to 24.9</td><td>18.5 to 22.9</td></tr>
+        <tr><td>Overweight</td><td>25 to 29.9</td><td>23 to 27.4</td></tr>
+        <tr><td>Obese</td><td>30 and above</td><td>27.5 and above</td></tr>
+      </tbody>
+    </table></div>
 
-                <div class="result-box">
-                    <div style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600;">YOUR BODY MASS INDEX (BMI)</div>
-                    <div id="bmi-val" class="bmi-val">22.9</div>
-                    <div id="status-badge" class="status-badge">Normal Weight</div>
+    <h2>How the BMI is calculated</h2>
+    <p>The formula is BMI = weight (kg) ÷ height (m)². For example, a person who weighs 70 kg and is 1.75 m tall has a BMI of 70 ÷ (1.75 × 1.75), which is about 22.9. If you prefer pounds and inches, the calculator converts them for you, so you do not need to do any arithmetic.</p>
 
-                    <div style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; margin-top: 15px;">DAILY CALORIE NEEDS (TDEE)</div>
-                    
-                    <div class="calorie-card">
-                        <div style="display:flex; justify-content: space-between;">
-                            <span>Maintain Weight:</span>
-                            <strong id="cal-maintain" style="color: var(--accent-color);">2,250 kcal/day</strong>
-                        </div>
-                    </div>
-                    <div class="calorie-card">
-                        <div style="display:flex; justify-content: space-between;">
-                            <span>Weight Loss (-0.5kg/wk):</span>
-                            <strong id="cal-loss" style="color: #10b981;">1,750 kcal/day</strong>
-                        </div>
-                    </div>
-                    <div class="calorie-card">
-                        <div style="display:flex; justify-content: space-between;">
-                            <span>Weight Gain (+0.5kg/wk):</span>
-                            <strong id="cal-gain" style="color: #f59e0b;">2,750 kcal/day</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </main>
+    <h2>What BMI cannot tell you</h2>
+    <p>BMI is a screening measure, not a verdict on your health. It cannot tell muscle from fat, so a strong, muscular person can have a high BMI with low body fat. It does not show where fat is stored, and fat around the waist carries more risk than fat on the hips or thighs. It also ignores age-related muscle loss, which means an older adult can have a normal BMI and still carry too much fat. For a fuller picture, doctors also look at waist size, blood pressure, blood sugar, cholesterol, fitness and family history.</p>
 
-    <!-- Bottom Advertisement Slot -->
-    <!-- AdSense Friendly SEO Content Section -->
-    <section class="container">
-        <div class="seo-content-card">
-            <h2>About BMI & Daily Calorie Calculator</h2>
-            <p>Welcome to OmniKitHub's free online BMI and Calorie Calculator. This comprehensive health tool calculates your Body Mass Index to evaluate your weight status and estimates your Total Daily Energy Expenditure (TDEE) to guide your fitness goals.</p>
-            
-            <h3>Key Features & Health Metrics</h3>
-            <ul>
-                <li><strong>Accurate BMI Evaluation:</strong> Instantly categorizes your body mass index into underweight, normal, overweight, or obese ranges.</li>
-                <li><strong>TDEE & Calorie Targets:</strong> Calculates exact daily maintenance calories along with custom targets for safe weight loss or muscle gain.</li>
-                <li><strong>Activity Level Adjustment:</strong> Accounts for your weekly exercise routine ranging from sedentary to highly active lifestyles.</li>
-                <li><strong>100% Free & Private:</strong> Computes health data instantly in your browser with complete privacy.</li>
-            </ul>
+    <h2>Understanding BMR and TDEE</h2>
+    <p>Basal metabolic rate, or BMR, is the energy your body uses at complete rest to keep you breathing, warm and alive. This calculator estimates it with the Mifflin-St Jeor equation: 10 × weight in kg, plus 6.25 × height in cm, minus 5 × age, then plus 5 for men or minus 161 for women. Total daily energy expenditure, or TDEE, multiplies BMR by an activity factor to include everything you do in a day.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Activity level</th><th>Multiplier</th></tr></thead>
+      <tbody>
+        <tr><td>Sedentary</td><td>1.2</td></tr>
+        <tr><td>Light activity</td><td>1.375</td></tr>
+        <tr><td>Moderate activity</td><td>1.55</td></tr>
+        <tr><td>Very active</td><td>1.725</td></tr>
+        <tr><td>Extra active</td><td>1.9</td></tr>
+      </tbody>
+    </table></div>
 
-            <h3>How to Use the Calculator</h3>
-            <ol>
-                <li>Select your gender and enter your current age, height in centimeters, and weight in kilograms.</li>
-                <li>Choose your daily physical activity level from the dropdown options.</li>
-                <li>Click <strong>Calculate Results</strong> to view your precise BMI score and custom calorie targets.</li>
-            </ol>
-        </div>
-    </section>
+    <h2>Using the calorie targets sensibly</h2>
+    <p>The maintenance figure is roughly the number of calories that keeps your weight stable. A daily difference of about 500 calories adds up to roughly half a kilogram a week, which is why the lose and gain targets are set 500 above or below maintenance. These are averages, and real results vary with sleep, stress, hormones and how accurate your activity estimate is. As a safety limit, the loss target never goes below 1,200 calories a day for women or 1,500 for men. Eating below these levels without medical supervision is not recommended. Treat every number as a starting point, track your progress for a few weeks, and adjust gradually.</p>
 
-    <!-- Footer Section -->
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            
-            <div class="footer-links">
-                <h4>Legal & Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+    <h2>Healthy weight range</h2>
+    <p>The healthy weight shown for your height is the weight that would put your BMI inside the normal range, using the standard or Asian cut-offs you selected. It is a range rather than a single ideal number, because healthy bodies come in different builds.</p>
 
-    <script src="../script.js"></script>
-    <script>
-        function calculateHealth() {
-            const gender = document.getElementById('gender').value;
-            const age = parseFloat(document.getElementById('age').value) || 25;
-            const height = parseFloat(document.getElementById('height').value) || 170;
-            const weight = parseFloat(document.getElementById('weight').value) || 65;
-            const activity = parseFloat(document.getElementById('activity').value) || 1.55;
+    <h2>Who should be careful with these results</h2>
+    <ul>
+      <li><strong>Children and teenagers:</strong> BMI is interpreted with age and sex growth charts, so adult categories do not apply under 18.</li>
+      <li><strong>Pregnant or breastfeeding women:</strong> weight and calorie needs change, so follow your doctor or midwife.</li>
+      <li><strong>Athletes and very muscular people:</strong> BMI may overstate body fat.</li>
+      <li><strong>Older adults:</strong> a slightly higher BMI can be protective, and unplanned weight loss deserves a medical check.</li>
+      <li><strong>Anyone with a medical condition or a history of disordered eating:</strong> speak to a health professional before setting weight or calorie goals.</li>
+    </ul>
 
-            // BMI Calc
-            const heightInMeters = height / 100;
-            const bmi = weight / (heightInMeters * heightInMeters);
-            document.getElementById('bmi-val').innerText = bmi.toFixed(1);
+    <h2>Example: reading a result</h2>
+    <p>Imagine a 30-year-old woman who is 160 cm tall, weighs 62 kg and exercises three times a week. Her BMI is about 24.2, which is normal on the standard scale but already in the overweight band if you use the Asian cut-offs. Her BMR is roughly 1,310 calories, and with a moderate activity factor of 1.55 her maintenance level is around 2,030 calories a day. Seeing both versions side by side shows why the cut-off matters: the same body can fall into different categories depending on which guideline is used, so it is worth discussing your own number with a doctor who knows your history.</p>
 
-            const badge = document.getElementById('status-badge');
-            if (bmi < 18.5) {
-                badge.innerText = 'Underweight';
-                badge.style.background = '#f59e0b';
-            } else if (bmi <= 24.9) {
-                badge.innerText = 'Normal Weight';
-                badge.style.background = '#10b981';
-            } else if (bmi <= 29.9) {
-                badge.innerText = 'Overweight';
-                badge.style.background = '#f97316';
-            } else {
-                badge.innerText = 'Obese';
-                badge.style.background = '#ef4444';
-            }
+    <h2>Habits that matter more than a single number</h2>
+    <p>Regular movement, enough sleep, mostly unprocessed food, and steady routines usually matter more than any one measurement. Small changes that you can keep for months beat crash diets that you abandon in weeks. If your result is outside the normal range, treat it as a reason to start a conversation with a doctor, not as a judgement of yourself.</p>
 
-            // BMR Calc (Mifflin-St Jeor)
-            let bmr = (10 * weight) + (6.25 * height) - (5 * age);
-            bmr = gender === 'male' ? bmr + 5 : bmr - 161;
+    <h2>Frequently asked questions</h2>
+    <details><summary>What is a healthy BMI?</summary><p>For most adults the World Health Organization range for normal weight is a BMI of 18.5 to 24.9. For adults of Asian descent, health guidance often treats a BMI from 23 as the point where risk begins to rise.</p></details>
+    <details><summary>How is BMI calculated?</summary><p>BMI equals weight in kilograms divided by height in metres squared.</p></details>
+    <details><summary>What is TDEE?</summary><p>TDEE is total daily energy expenditure, the estimated calories you burn in a day including activity. It is your basal metabolic rate multiplied by an activity factor.</p></details>
+    <details><summary>Is BMI accurate for athletes?</summary><p>Not always. BMI does not separate muscle from fat, so very muscular people can be classed as overweight even with low body fat.</p></details>
+    <details><summary>Can children use this calculator?</summary><p>No. Adult BMI categories do not apply under 18. Children are assessed with age and sex based growth charts by a health professional.</p></details>
+    <details><summary>Is this medical advice?</summary><p>No. It gives general estimates only. Talk to a doctor or registered dietitian before changing your diet or exercise, especially if you have a health condition or are pregnant.</p></details>
+  </article>
+<section class="container related" aria-label="Related tools"><h2>Related tools</h2><div class="rel-grid"><a class="rel-card" href="age-calculator.html"><span>📅</span><b>Age Calculator</b><small>Exact age in years, months and days</small></a><a class="rel-card" href="percentage-calculator.html"><span>％</span><b>Percentage Calculator</b><small>Increase, decrease, discount and markup</small></a><a class="rel-card" href="unit-currency-converter.html"><span>🪙</span><b>Unit & Currency Converter</b><small>Length, weight, temperature and currency</small></a><a class="rel-card" href="emi-loan-calculator.html"><span>📊</span><b>EMI & Loan Calculator</b><small>Monthly instalment and total interest</small></a></div></section>
+</main>
 
-            const tdee = Math.round(bmr * activity);
-            document.getElementById('cal-maintain').innerText = tdee.toLocaleString() + ' kcal/day';
-            document.getElementById('cal-loss').innerText = Math.max(1200, tdee - 500).toLocaleString() + ' kcal/day';
-            document.getElementById('cal-gain').innerText = (tdee + 500).toLocaleString() + ' kcal/day';
-        }
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <p>Free online toolkit for daily text, media, PDF and web tasks.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+</footer>
 
-        calculateHealth();
-    </script>
+<script src="../script.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function n(i){var v=$(i).value;return v===''?NaN:+v}
+  function setUnit(){var im=$('unit').value==='i';$('wm').hidden=$('hm').hidden=im;$('wi').hidden=$('hi').hidden=!im;
+    if(im){$('lb').value=Math.round(n('kg')*2.20462*10)/10||'';var c=n('cm')/2.54;$('ft').value=Math.floor(c/12)||'';$('inch').value=Math.round((c%12)*2)/2||''}
+    else{$('kg').value=Math.round(n('lb')*0.453592*10)/10||'';$('cm').value=Math.round((n('ft')*12+n('inch'))*2.54*2)/2||''}
+    calc()}
+  function out(a){['bmi','cat','hw','bmr','tdee','loss','gain'].forEach(function(k){$(k).textContent=a||'–'});if(a){$('cat').style.background='#94a3b8'}}
+  function kcal(v){return Math.round(v).toLocaleString('en-US')+' kcal'}
+  function calc(){
+    var im=$('unit').value==='i',age=n('age'),kg=im?n('lb')*0.45359237:n('kg'),cm=im?(n('ft')*12+n('inch'))*2.54:n('cm'),e=$('err');
+    if(!(age>=1&&age<=120)){e.textContent='Enter an age between 1 and 120.';out();return}
+    if(!(cm>=90&&cm<=250)){e.textContent='Enter a height between 90 and 250 cm (about 3 ft to 8 ft 2 in).';out();return}
+    if(!(kg>=20&&kg<=400)){e.textContent='Enter a weight between 20 and 400 kg (about 44 to 880 lb).';out();return}
+    e.textContent='';
+    var m=cm/100,bmi=kg/(m*m),as=$('asia').checked,lo=18.5,hi=as?22.9:24.9;
+    $('bmi').textContent=bmi.toFixed(1);
+    $('ptr').style.left=Math.max(0,Math.min(100,(bmi-15)/25*100))+'%';
+    function wt(b){var w=b*m*m;return im?Math.round(w*2.20462)+' lb':Math.round(w*10)/10+' kg'}
+    $('hw').textContent=wt(lo)+' to '+wt(hi);
+    if(age<18){$('cat').textContent='Adult categories do not apply under 18';$('cat').style.background='#64748b';['bmr','tdee','loss','gain'].forEach(function(k){$(k).textContent='–'});return}
+    var c=$('cat'),t,col,ov=as?23:25,ob=as?27.5:30;
+    if(bmi<18.5){t='Underweight';col='#f59e0b'}else if(bmi<ov){t='Normal weight';col='#10b981'}else if(bmi<ob){t='Overweight';col='#f97316'}else{t='Obese';col='#ef4444'}
+    c.textContent=t;c.style.background=col;
+    var sx=$('sex').value,bmr=10*kg+6.25*cm-5*age+(sx==='m'?5:-161),td=bmr*parseFloat($('act').value),fl=sx==='m'?1500:1200;
+    $('bmr').textContent=kcal(bmr);$('tdee').textContent=kcal(td);
+    $('loss').textContent=td-500<fl?kcal(fl)+' (safe minimum)':kcal(td-500);
+    $('gain').textContent=kcal(td+500);
+  }
+  $('unit').onchange=setUnit;
+  ['sex','age','kg','lb','cm','ft','inch','act','asia'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+  calc();
+})();
+</script>
 </body>
 </html>
