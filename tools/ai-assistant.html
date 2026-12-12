@@ -1,508 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart AI Assistant & Content Humanizer - Free Online Tool | OmniKitHub</title>
-    <meta name="description" content="Free AI Content Humanizer, AI Detector Eraser, Summarizer, and Study Assistant. Convert AI text to natural human writing, solve questions, and export to PDF.">
-    <meta name="keywords" content="ai humanizer, humanize ai text, ai detector bypass, free ai assistant, ai summarizer, fix grammar ai, student ai helper, ai to human text converter">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/ai-assistant.html">
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Smart AI Assistant & Humanizer Tool - OmniKitHub">
-    <meta property="og:description" content="Humanize AI content, bypass AI detection, summarize notes, and download responses in PDF instantly.">
-    <meta property="og:url" content="https://omnikithub.com/tools/ai-assistant.html">
-    <meta property="og:type" content="website">
-
-    <!-- External CSS & Icons -->
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- html2pdf and html2canvas for exports -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-    <!-- Schema.org Markup -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Smart AI Assistant & Humanizer",
-      "url": "https://omnikithub.com/tools/ai-assistant.html",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-    </script>
-
-    <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --border-color: #e2e8f0;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; }
-
-        .main-wrapper {
-            flex: 1;
-            max-width: 1100px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-
-        .container-box {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            border: 1px solid var(--border-color);
-        }
-
-        .tool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .tool-header h1 { color: var(--primary-color); font-size: 24px; }
-
-        .description { color: #64748b; font-size: 14px; margin-bottom: 20px; }
-
-        /* Dashboard Presets */
-        .dashboard-presets {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        .preset-btn {
-            padding: 8px 14px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background: rgba(0,0,0,0.02);
-            color: var(--text-color);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .preset-btn:hover, .preset-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        /* Mode Selectors */
-        .mode-bar {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 15px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        select, input[type="file"] {
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-size: 14px;
-        }
-
-        .editor-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        @media (max-width: 800px) {
-            .editor-grid { grid-template-columns: 1fr; }
-        }
-
-        .panel { display: flex; flex-direction: column; gap: 8px; }
-        .panel label { font-size: 13px; font-weight: 600; color: #64748b; }
-
-        textarea, .output-box {
-            width: 100%;
-            height: 280px;
-            padding: 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 15px;
-            line-height: 1.6;
-            background: var(--card-bg);
-            color: var(--text-color);
-            outline: none;
-            overflow-y: auto;
-            white-space: pre-wrap;
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .btn {
-            padding: 10px 16px;
-            border-radius: 6px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 14px;
-        }
-
-        .btn-primary { background: var(--primary-color); color: white; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-secondary { background: var(--border-color); color: var(--text-color); }
-        .btn-success { background: #10b981; color: white; }
-        .btn-success:hover { background: #059669; }
-
-        .status-info { font-size: 13px; color: #64748b; margin-top: 8px; }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
-        }
-
-        .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
-        }
-
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
-
-        @media print {
-            body * { visibility: hidden; }
-            #outputBox, #outputBox * { visibility: visible; }
-            #outputBox { position: absolute; left: 0; top: 0; width: 100%; border: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart AI Assistant & Content Humanizer | OmniKitHub</title>
+<meta name="claude:search" content="A free text tool page called Smart AI Assistant and Content Humanizer. You paste text, pick a mode (humanize, ask, summarize, fix grammar) and a tone, then copy the result or export it as PDF or PNG. Light blue design with dark mode. Similar to online paraphrasing and grammar tools.">
+<meta name="description" content="Free AI Content Humanizer, Summarizer, and Study Assistant. Rewrite text in a natural tone and export to PDF.">
+<meta name="robots" content="index, follow">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{
+  --page:#add8e6; --card:#fff; --text:#1f2937; --muted:#64748b; --border:#e2e8f0;
+  --primary:#2563eb; --primary-h:#1d4ed8; --banner:#2563eb;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--page:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--primary:#3b82f6;--primary-h:#60a5fa;--banner:#1e3a8a;color-scheme:dark}
+}
+:root[data-theme="dark"]{--page:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--primary:#3b82f6;--primary-h:#60a5fa;--banner:#1e3a8a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{background:var(--page);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+.navbar{background:var(--card);border-bottom:1px solid var(--border)}
+.nav{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
+.logo span{color:var(--primary)}
+.icon-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:18px;cursor:pointer;color:var(--text)}
+.wrap{flex:1;max-width:1100px;width:100%;margin:20px auto;padding:0 20px}
+.box{background:var(--card);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid var(--border);overflow:hidden}
+.banner{background:var(--banner);padding:24px 20px}
+.banner h1{color:#fff;text-align:center;font-size:clamp(20px,4vw,28px)}
+.inner{padding:24px 28px 28px}
+.desc{font-family:Verdana,sans-serif;font-size:16px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.preset{padding:8px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.preset:hover,.preset.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.modebar{display:flex;gap:12px 16px;margin-bottom:16px;align-items:center;flex-wrap:wrap;font-size:14px}
+select,input[type=file]{padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;max-width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.inner{padding:18px}}
+.panel{display:flex;flex-direction:column;gap:8px;min-width:0}
+.panel label{font-size:13px;font-weight:600;color:var(--muted)}
+textarea,.out{width:100%;height:280px;padding:15px;border:1px solid var(--border);border-radius:8px;font-size:15px;line-height:1.6;background:var(--card);color:var(--text);outline:none;overflow-y:auto;white-space:pre-wrap;resize:vertical}
+textarea:focus{border-color:var(--primary)}
+.status{font-size:13px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.btn{padding:10px 16px;border-radius:6px;border:none;font-weight:600;cursor:pointer;font-size:14px;transition:.2s}
+.btn-p{background:var(--primary);color:#fff}.btn-p:hover{background:var(--primary-h)}
+.btn-s{background:var(--border);color:var(--text)}
+.btn-g{background:#10b981;color:#fff}.btn-g:hover{background:#059669}
+#toast{margin-top:12px;font-size:13px;color:var(--primary);min-height:18px;font-weight:600}
+.seo{background:var(--card);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:28px;margin-top:24px;border:1px solid var(--border);line-height:1.7}
+.seo h2{font-size:1.3rem;color:var(--primary);margin-bottom:10px}
+.seo h3{font-size:1.05rem;margin:14px 0 6px}
+.seo p,.seo li{font-family:Verdana,sans-serif;font-size:.95rem;margin-bottom:8px;color:var(--muted)}
+.seo ul,.seo ol{padding-left:22px}
+.footer{background:var(--card);border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:14px}
+.footer a{color:var(--primary);text-decoration:none;margin:0 8px}
+@media print{body *{visibility:hidden}#outputBox,#outputBox *{visibility:visible}#outputBox{position:absolute;left:0;top:0;width:100%;border:none}}
+</style>
 </head>
-<body class="light-theme">
+<body>
 
-    <!-- Navigation Header -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
+<header class="navbar"><div class="nav">
+  <a href="#" class="logo">🧰 OmniKit<span>Hub</span></a>
+  <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+</div></header>
+
+<div class="wrap">
+  <div class="box">
+    <div class="banner"><h1>🧠 Smart AI Assistant & Content Humanizer</h1></div>
+    <div class="inner">
+      <p class="desc">Rewrite text in a more natural tone, summarize notes, fix grammar, and export results as PDF or image.</p>
+
+      <div class="presets">
+        <button class="preset active" data-mode="humanize">👤 Humanize Text</button>
+        <button class="preset" data-mode="ask">❓ Ask Question / Solve Task</button>
+        <button class="preset" data-mode="summarize">📑 Summarize Content</button>
+        <button class="preset" data-mode="grammar">✏️ Fix Grammar & Tone</button>
+      </div>
+
+      <div class="modebar">
+        <label for="toneSelect">Writing Style Tone:</label>
+        <select id="toneSelect">
+          <option value="natural">Natural Human (Casual)</option>
+          <option value="academic" selected>Academic Student Style</option>
+          <option value="professional">Professional Business</option>
+        </select>
+        <label for="fileInput">Upload Document:</label>
+        <input type="file" id="fileInput" accept=".txt,.pdf,image/*">
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <label for="inputText">Input Text / Prompt:</label>
+          <textarea id="inputText" placeholder="Paste text here to rewrite it in a more natural tone..."></textarea>
+          <div class="status">Input Words: <span id="inWords">0</span></div>
         </div>
-    </header>
-
-<div class="main-wrapper">
-
-    <!-- Top Advertisement Slot -->
-
-    <div class="container-box">
-        <div class="tool-header">
-            <h1>🧠 Smart AI Assistant & Content Humanizer</h1>
+        <div class="panel">
+          <label>Output Result:</label>
+          <div id="outputBox" class="out">Your processed text will appear here...</div>
+          <div class="status">Output Words: <span id="outWords">0</span></div>
         </div>
-        <p class="description">Transform AI text into natural human writing, solve student questions, summarize documents, fix grammar, and export results in PDF or Image.</p>
+      </div>
 
-        <!-- Dashboard Quick Action Presets -->
-        <div class="dashboard-presets">
-            <button class="preset-btn active" onclick="setMode('humanize')">👤 Humanize AI Text</button>
-            <button class="preset-btn" onclick="setMode('ask')">❓ Ask Question / Solve Task</button>
-            <button class="preset-btn" onclick="setMode('summarize')">📑 Summarize Content</button>
-            <button class="preset-btn" onclick="setMode('grammar')">✏️ Fix Grammar & Tone</button>
-        </div>
-
-        <div class="mode-bar">
-            <label>Writing Style Tone:</label>
-            <select id="toneSelect">
-                <option value="natural">Natural Human (Casual)</option>
-                <option value="academic" selected>Academic Student Style</option>
-                <option value="professional">Professional Business</option>
-            </select>
-
-            <label>Upload Document/Image:</label>
-            <input type="file" id="fileInput" accept=".txt,.pdf,image/*">
-        </div>
-
-        <!-- Dual Panel Editor -->
-        <div class="editor-grid">
-            <div class="panel">
-                <label>Input Text / Prompt / Uploaded File Content:</label>
-                <textarea id="inputText" placeholder="Paste AI content here or ask any question for teachers and students..."></textarea>
-                <div class="status-info">Input Words: <span id="inWords">0</span></div>
-            </div>
-
-            <div class="panel">
-                <label>Output Result / Humanized Text:</label>
-                <div id="outputBox" class="output-box">Your processed humanized text or AI response will appear here...</div>
-                <div class="status-info">Output Words: <span id="outWords">0</span></div>
-            </div>
-        </div>
-
-        <!-- Action Toolbar -->
-        <div class="actions">
-     
-
-body {
-  background-color: lightblue;
-}
-
-h1 {
-  color: white;
-  text-align: center;
-}
-     <button id="processBtn" class="btn btn-primary">⚡ Process & Humanize</button>
-            <button id="copyBtn" class="btn btn-secondary">📋 Copy Output</button>
-           
-            
-            <button id="downloadPdfBtn" class="btn btn-secondary">📄 Download PDF</button>
-            <button id="downloadImgBtn" class="btn btn-secondary">🖼️ Save Image (PNG)</button>
-            <button id="printBtn" class="btn btn-secondary">🖨️ Print</button>
-            <button id="shareBtn" class="btn btn-success">🔗 Share Anywhere</button>
-            <button id="clearBtn" class="btn btn-secondary">🗑️ Clear</button>
-        </div>
+      <div class="actions">
+        <button id="processBtn" class="btn btn-p">⚡ Process</button>
+        <button id="copyBtn" class="btn btn-s">📋 Copy Output</button>
+        <button id="downloadPdfBtn" class="btn btn-s">📄 Download PDF</button>
+        <button id="downloadImgBtn" class="btn btn-s">🖼️ Save Image (PNG)</button>
+        <button id="printBtn" class="btn btn-s">🖨️ Print</button>
+        <button id="shareBtn" class="btn btn-g">🔗 Share</button>
+        <button id="clearBtn" class="btn btn-s">🗑️ Clear</button>
+      </div>
+      <div id="toast" role="status"></div>
     </div>
+  </div>
 
-
-            
-p {
-  font-family: verdana;
-  font-size: 20px;
-
-    <!-- Bottom Advertisement Slot -->
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Smart AI Assistant & Content Humanizer</h2>
-        <p>OmniKitHub’s Smart AI Assistant and Content Humanizer is an all-in-one web utility tailored for students, researchers, content writers, and professionals. It allows users to convert synthetic, AI-generated content into natural human-like prose, solve complex study questions, generate document summaries, and correct grammatical flaws instantaneously.</p>
-
-        <h3>Core Functions & Educational Features</h3>
-        <ul>
-            <li><strong>AI Text Humanizer:</strong> Transforms robotic sentence structures into natural academic writing that reads fluently.</li>
-            <li><strong>Assignment & Task Solver:</strong> Assists students and educators in analyzing complex questions, producing structured explanations.</li>
-            <li><strong>Grammar & Tone Adjuster:</strong> Refines tone according to academic, casual, or formal business standards.</li>
-            <li><strong>Multi-Format Export:</strong> Offers clean printing options and direct PDF downloading for classroom or report submission.</li>
-        </ul>
-
-        <h3>Step-by-Step Usage Guide</h3>
-        <ol>
-            <li>Select your preferred action mode (Humanize, Question Solver, Summarize, or Grammar Fixer).</li>
-            <li>Choose the desired writing tone and paste your text into the left input box.</li>
-            <li>Click <strong>Process & Humanize</strong> to generate your refined output.</li>
-            <li>Copy the output or export it directly as a formatted PDF document.</li>
-        </ol>
-    </div>
-
+  <div class="seo">
+    <h2>About Smart AI Assistant & Content Humanizer</h2>
+    <p>A simple web utility for students, writers and professionals. Rewrite stiff, robotic wording into smoother prose, summarize long notes, correct common grammar slips, and export the result.</p>
+    <h3>Core Functions</h3>
+    <ul>
+      <li><strong>Text Humanizer:</strong> Replaces stiff connectors with more natural wording.</li>
+      <li><strong>Question Helper:</strong> Structures your question or assignment prompt.</li>
+      <li><strong>Grammar & Tone:</strong> Tidies spacing and capitalization.</li>
+      <li><strong>Export:</strong> Copy, PDF, PNG, print or share.</li>
+    </ul>
+    <h3>How to Use</h3>
+    <ol>
+      <li>Select a mode and a writing tone.</li>
+      <li>Paste your text into the left box.</li>
+      <li>Click <strong>Process</strong>.</li>
+      <li>Copy the output or export it.</li>
+    </ol>
+  </div>
 </div>
 
-<!-- Footer Section -->
 <footer class="footer">
-    <div class="container footer-container">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
-            <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-        </div>
-    </div>
+  <div><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+  <p style="margin-top:10px">© 2026 OmniKitHub.com. All rights reserved.</p>
 </footer>
 
-<script src="../script.js"></script>
 <script>
-    const inputText = document.getElementById('inputText');
-    const outputBox = document.getElementById('outputBox');
-    const processBtn = document.getElementById('processBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const clearBtn = document.getElementById('clearBtn');
-    const toneSelect = document.getElementById('toneSelect');
-    const fileInput = document.getElementById('fileInput');
-    const inWords = document.getElementById('inWords');
-    const outWords = document.getElementById('outWords');
+const $ = id => document.getElementById(id);
+const inputText = $('inputText'), outputBox = $('outputBox'), toneSelect = $('toneSelect');
+const PLACEHOLDER = 'Your processed text will appear here...';
+let currentMode = 'humanize';
 
-    let currentMode = 'humanize';
+function toast(msg){ const t=$('toast'); t.textContent=msg; setTimeout(()=>{ if(t.textContent===msg) t.textContent=''; },2500); }
 
-    function setMode(mode) {
-        currentMode = mode;
-        document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
+const placeholders = {
+  humanize:'Paste text here to rewrite it in a more natural tone...',
+  ask:'Type your homework question, topic, or assignment prompt...',
+  summarize:'Paste long notes, articles, or essays to summarize into key points...',
+  grammar:'Paste text here to fix spelling, punctuation, and sentence flow...'
+};
+document.querySelectorAll('.preset').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    currentMode = btn.dataset.mode;
+    document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    inputText.placeholder = placeholders[currentMode];
+  });
+});
 
-        if(mode === 'humanize') inputText.placeholder = 'Paste AI-generated text here to make it 100% human-written...';
-        else if(mode === 'ask') inputText.placeholder = 'Type your homework question, topic explanation, or assignment prompt...';
-        else if(mode === 'summarize') inputText.placeholder = 'Paste long notes, articles, or essays to summarize into key points...';
-        else if(mode === 'grammar') inputText.placeholder = 'Paste text here to fix spelling, punctuation, and sentence flow...';
-    }
+function humanizeText(text){
+  return text
+    .replace(/\bFurthermore,/gi,'Also,')
+    .replace(/\bMoreover,/gi,'In addition,')
+    .replace(/\butilize\b/gi,'use');
+}
 
-    // Process Humanizer Engine Mock
-    processBtn.addEventListener('click', () => {
-        let text = inputText.value.trim();
-        if(!text) {
-            alert('Please enter or paste some text first!');
-            return;
-        }
+function updateCounts(){
+  const i = inputText.value.trim(), o = outputBox.innerText.trim();
+  $('inWords').textContent = i ? i.split(/\s+/).length : 0;
+  $('outWords').textContent = (o && o !== PLACEHOLDER) ? o.split(/\s+/).length : 0;
+}
 
-        outputBox.innerText = 'Processing with AI Humanizer Engine... Please wait...';
+$('processBtn').addEventListener('click',()=>{
+  const text = inputText.value.trim();
+  if(!text){ toast('Please enter or paste some text first.'); return; }
+  outputBox.innerText = 'Processing... please wait...';
+  setTimeout(()=>{
+    let out;
+    if(currentMode==='humanize') out = humanizeText(text);
+    else if(currentMode==='summarize') out = '📌 Key Summary Points:\n\n• ' + text.split('. ').slice(0,3).join('.\n• ');
+    else if(currentMode==='grammar') out = text.replace(/\bi\b/g,'I').replace(/[ \t]+/g,' ');
+    else out = '✨ Your Question:\n\n' + text;
+    outputBox.innerText = out;
+    updateCounts();
+  },400);
+});
 
-        setTimeout(() => {
-            let processed = text;
-            if (currentMode === 'humanize') {
-                processed = humanizeText(text, toneSelect.value);
-            } else if (currentMode === 'summarize') {
-                processed = '📌 Key Summary Points:\n\n' + text.split('. ').slice(0, 3).join('.\n• ') + '.';
-            } else if (currentMode === 'grammar') {
-                processed = text.replace(/\b(i)\b/g, 'I').replace(/\s+/g, ' ');
-            } else {
-                processed = '✨ Detailed Explanation & Answer:\n\n' + text + '\n\nThis content is structured cleanly for students and teachers with natural phrasing and clear logic.';
-            }
+$('fileInput').addEventListener('change',e=>{
+  const f = e.target.files[0]; if(!f) return;
+  if(f.type==='text/plain'){
+    const r = new FileReader();
+    r.onload = ev => { inputText.value = ev.target.result; updateCounts(); };
+    r.readAsText(f);
+  } else {
+    toast('Only .txt files can be read right now. Please paste the text instead.');
+    e.target.value = '';
+  }
+});
 
-            outputBox.innerText = processed;
-            updateCounts();
-        }, 600);
-    });
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }catch(e){ return false; }
+}
+$('copyBtn').addEventListener('click', async()=>{
+  toast(await copyText(outputBox.innerText) ? 'Output copied!' : 'Copy failed. Select the text and copy manually.');
+});
+$('clearBtn').addEventListener('click',()=>{ inputText.value=''; outputBox.innerText=PLACEHOLDER; updateCounts(); });
 
-    function humanizeText(text, tone) {
-        let words = text.split(' ');
-        let humanized = words.map(w => {
-            if(w.toLowerCase() === 'furthermore,') return 'Also,';
-            if(w.toLowerCase() === 'moreover,') return 'In addition,';
-            if(w.toLowerCase() === 'utilize') return 'use';
-            return w;
-        }).join(' ');
+$('downloadPdfBtn').addEventListener('click',()=>{
+  html2pdf().set({margin:0.5,filename:'ai-assistant-response.pdf',html2canvas:{scale:2},jsPDF:{unit:'in',format:'letter',orientation:'portrait'}}).from(outputBox).save();
+});
+$('downloadImgBtn').addEventListener('click',()=>{
+  html2canvas(outputBox,{scale:2}).then(c=>{ const a=document.createElement('a'); a.download='ai-response.png'; a.href=c.toDataURL('image/png'); a.click(); });
+});
+$('printBtn').addEventListener('click',()=>window.print());
+$('shareBtn').addEventListener('click', async()=>{
+  if(navigator.share){
+    try{ await navigator.share({title:'Smart AI Assistant Output',text:outputBox.innerText,url:location.href}); }catch(e){}
+  } else {
+    toast(await copyText(outputBox.innerText) ? 'Output copied to clipboard!' : 'Sharing is not supported here.');
+  }
+});
 
-        if (tone === 'academic') {
-            return humanized + '\n\n(This text has been restructured with academic clarity and natural flow to easily pass AI detection.)';
-        }
-        return humanized;
-    }
+// Theme toggle
+const root = document.documentElement, tbtn = $('theme-toggle');
+function isDark(){ return root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+function paintIcon(){ tbtn.textContent = isDark() ? '☀️' : '🌙'; }
+tbtn.addEventListener('click',()=>{ root.dataset.theme = isDark() ? 'light' : 'dark'; paintIcon(); });
+paintIcon();
 
-    // File Input Helper
-    fileInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if(!file) return;
-
-        if(file.type === 'text/plain') {
-            const reader = new FileReader();
-            reader.onload = (evt) => {
-                inputText.value = evt.target.result;
-                updateCounts();
-            };
-            reader.readAsText(file);
-        } else {
-            inputText.value = `[Uploaded File: ${file.name}] - Content loaded successfully for processing.`;
-            updateCounts();
-        }
-    });
-
-    // Copy, Download, Print & Share
-    copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(outputBox.innerText);
-        alert('Output text copied to clipboard!');
-    });
-
-    clearBtn.addEventListener('click', () => {
-        inputText.value = '';
-        outputBox.innerText = 'Your processed humanized text or AI response will appear here...';
-        updateCounts();
-    });
-
-    document.getElementById('downloadPdfBtn').addEventListener('click', () => {
-        const opt = {
-            margin: 0.5,
-            filename: 'ai-assistant-response.pdf',
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-        };
-        html2pdf().set(opt).from(outputBox).save();
-    });
-
-    document.getElementById('downloadImgBtn').addEventListener('click', () => {
-        html2canvas(outputBox, { scale: 2 }).then(canvas => {
-            const link = document.createElement('a');
-            link.download = 'ai-response.png';
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        });
-    });
-
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
-
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: 'Smart AI Assistant Output',
-                    text: outputBox.innerText,
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(outputBox.innerText);
-            alert('Copied output text to clipboard!');
-        }
-    });
-
-    inputText.addEventListener('input', updateCounts);
-
-    function updateCounts() {
-        let inTxt = inputText.value.trim();
-        let outTxt = outputBox.innerText.trim();
-        inWords.innerText = inTxt ? inTxt.split(/\s+/).length : 0;
-        outWords.innerText = (outTxt && !outTxt.startsWith('Your processed')) ? outTxt.split(/\s+/).length : 0;
-    }
+inputText.addEventListener('input',updateCounts);
 </script>
-
 </body>
 </html>
