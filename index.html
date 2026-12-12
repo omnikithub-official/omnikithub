@@ -1,544 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-   <title>OmniKitHub - Free Online Professional Utilities & AI Tools</title>
-    <meta name="description" content="OmniKitHub offers free tools, ultra-fast, secure online utility tools including AI assistant, PDF tools, media converters, generators, and calculators. No signup required.">
-    <meta name="keywords" content="online tools, AI assistant, pdf converter, image compressor, speech to text, qr generator, resume builder, speed test, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="anZQJ4qVf4AR0Him312YC7apktu8qpeurMBukTvjFNc" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-PFMPNZTRL0');
-    </script>
-     <!-- Google AdSense -->
-    <!-- এখানে আপনার গুগল অ্যাডসেন্সের মেটা ট্যাগটি পেস্ট করে দেবেন -->
-
-    <!-- OmniKitHub Futuristic Hexagon Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>">
-    
-    <!-- Open Graph SEO Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://omnikithub.com/">
-    <meta property="og:title" content="OmniKitHub - All-in-One Free Professional Utility Kit">
-    <meta property="og:description" content="Free tools, privacy-first, client-side web utilities and AI tools directly in your browser.">
-    
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
-    
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- High-End Animations & Dynamic UI Enhancements -->
-    <style>
-        .hero-section {
-            position: relative;
-            background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.12) 0%, transparent 75%);
-            padding: 65px 20px 40px;
-            overflow: hidden;
-        }
-
-        #particle-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .hero-container {
-            position: relative;
-            z-index: 1;
-        }
-
-        .typing-cursor {
-            display: inline-block;
-            width: 3px;
-            background-color: #2563eb;
-            margin-left: 4px;
-            animation: blink 0.75s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .tool-card {
-            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            border: 1px solid var(--border-color, #e2e8f0);
-            background: var(--card-bg, #ffffff);
-        }
-
-        .tool-card:hover {
-            transform: translateY(-6px) scale(1.02);
-            border-color: #2563eb !important;
-            box-shadow: 0 15px 35px -10px rgba(37, 99, 235, 0.22);
-        }
-
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-        }
-
-        /* Fixed Mobile & Cross Footer Consistency */
-        @media (max-width: 768px) {
-            .footer {
-                background-color: #0b1329 !important;
-                color: #f8fafc !important;
-            }
-            .footer-container {
-                flex-direction: column !important;
-                gap: 20px !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>OmniKitHub - Free Online Professional Utilities & AI Tools</title>
+<meta name="claude:search" content="OmniKitHub is a homepage listing 30 free online tools: AI text helpers, PDF and image tools, media converters, calculators and developer utilities. It has a live search box, category filters, dark mode and an animated hero. Similar to online toolkit directories.">
+<meta name="description" content="OmniKitHub offers free tools, ultra-fast, secure online utility tools including AI assistant, PDF tools, media converters, generators, and calculators. No signup required.">
+<meta name="keywords" content="online tools, AI assistant, pdf converter, image compressor, speech to text, qr generator, resume builder, speed test, omnikithub">
+<meta name="author" content="OmniKitHub">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="anZQJ4qVf4AR0Him312YC7apktu8qpeurMBukTvjFNc">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<!-- Google AdSense: এখানে আপনার গুগল অ্যাডসেন্সের মেটা ট্যাগটি পেস্ট করে দেবেন -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.omnikithub.com/">
+<meta property="og:title" content="OmniKitHub - Free Online Professional Utilities & AI Tools">
+<meta property="og:description" content="Free tools, privacy-first, client-side web utilities and AI tools directly in your browser.">
+<link rel="canonical" href="https://www.omnikithub.com/">
+<style>
+:root{--bg:#f1f5fb;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--pri:#2563eb;--pri2:#38bdf8;--tile:#eaf2ff;--foot:#0b1329;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1120;--card:#162033;--text:#f1f5f9;--muted:#94a3b8;--border:#273449;--pri:#3b82f6;--tile:#1e3a5f;--foot:#060b18;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1120;--card:#162033;--text:#f1f5f9;--muted:#94a3b8;--border:#273449;--pri:#3b82f6;--tile:#1e3a5f;--foot:#060b18;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{max-width:1180px;margin:0 auto;padding:0 20px}
+.navbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-container{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}
+.logo-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--pri2));font-size:18px}
+.highlight{color:var(--pri)}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:18px;cursor:pointer}
+.hero-section{position:relative;overflow:hidden;padding:72px 20px 56px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(37,99,235,.2),transparent 70%)}
+#particle-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-container{position:relative;z-index:1}
+.hero-title{font-size:clamp(28px,5.5vw,52px);line-height:1.15;font-weight:800;max-width:800px;margin:0 auto 14px;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-subtitle{color:var(--muted);font-size:clamp(14px,2.4vw,18px);min-height:30px;margin-bottom:28px}
+.typing-cursor{display:inline-block;width:3px;height:1em;vertical-align:-3px;background:var(--pri);margin-left:3px;animation:blink .75s infinite}
+@keyframes blink{50%{opacity:0}}
+.search-box{position:relative;max-width:640px;margin:0 auto}
+.search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+#tool-search{width:100%;padding:16px 20px 16px 50px;font-size:16px;border-radius:50px;border:1px solid var(--border);background:var(--card);color:var(--text);box-shadow:0 10px 30px -12px rgba(37,99,235,.35);outline:none}
+#tool-search:focus{border-color:var(--pri);box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.stats{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin-top:24px;font-size:14px;color:var(--muted);font-weight:600}
+.tools-section{padding-top:36px;padding-bottom:30px}
+.section-header h2{font-size:26px;margin-bottom:14px}
+.category-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filter-btn{padding:8px 16px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.filter-btn:hover{border-color:var(--pri)}
+.filter-btn.active{background:var(--pri);border-color:var(--pri);color:#fff}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.tool-card{position:relative;display:block;padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--border);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.tool-card:hover{transform:translateY(-6px);border-color:var(--pri);box-shadow:0 18px 36px -14px rgba(37,99,235,.35)}
+.card-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:var(--tile);font-size:24px;margin-bottom:12px}
+.card-badge{position:absolute;top:18px;right:18px;font-size:11px;font-weight:700;color:var(--pri);background:var(--tile);padding:3px 10px;border-radius:20px}
+.tool-card h3{font-size:16.5px;line-height:1.35;margin-bottom:6px}
+.tool-card p{font-size:13.5px;color:var(--muted)}
+.hidden{display:none!important}
+#no-results{text-align:center;color:var(--muted);padding:40px 0}
+.ad-placeholder{text-align:center;min-height:10px}
+.seo-info-section{padding-top:20px;padding-bottom:50px}
+.seo-info-section>h2{font-size:24px;margin-bottom:10px}
+.seo-info-section>p{color:var(--muted);max-width:850px}
+.features-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.feature-item{display:flex;gap:14px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.feature-item>span{font-size:26px}
+.feature-item h4{margin-bottom:4px}
+.feature-item p{font-size:14px;color:var(--muted)}
+.footer{background:var(--foot);color:#cbd5e1;padding-top:40px}
+.footer-container{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;padding-bottom:28px}
+.footer .logo{color:#fff;margin-bottom:10px}
+.footer-brand{max-width:360px;font-size:14px}
+.footer-links h4{color:#fff;margin-bottom:10px}
+.footer-links li{list-style:none;margin-bottom:6px}
+.footer-links a:hover{color:var(--pri2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:16px 0;text-align:center;font-size:13px}
+@media(max-width:600px){.hero-section{padding:48px 16px 40px}.tools-grid{grid-template-columns:1fr}.footer-container{flex-direction:column;gap:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="light-theme">
 
-    <!-- Navigation Header -->
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+<header class="navbar"><div class="container nav-container">
+  <a href="index.html" class="logo"><span class="logo-icon">🧰</span><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">🌙</button></div>
+</div></header>
 
-    <!-- Hero Section with Canvas Particles & Dynamic Text -->
-    <section class="hero-section">
-        <canvas id="particle-canvas"></canvas>
-        <div class="container hero-container">
-            <h1 class="hero-title">Free Online Professional Tools for Everyone</h1>
-            <p class="hero-subtitle"><span id="typed-text"></span><span class="typing-cursor">&nbsp;</span></p>
+<section class="hero-section">
+  <canvas id="particle-canvas"></canvas>
+  <div class="container hero-container">
+    <h1 class="hero-title">Free Online Professional Tools for Everyone</h1>
+    <p class="hero-subtitle"><span id="typed-text"></span><span class="typing-cursor"></span></p>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="tool-search" placeholder="Search tools (e.g., Speech to Text, PDF Merger, Speed Test)..." onkeyup="filterTools()" aria-label="Search tools">
+    </div>
+    <div class="stats"><span>⚡ 30 Free Tools</span><span>🔒 No Signup</span><span>📱 Mobile Friendly</span></div>
+  </div>
+</section>
 
-            <!-- Live Search Bar -->
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="tool-search" placeholder="Search tools (e.g., Speech to Text, PDF Merger, Speed Test)..." onkeyup="filterTools()">
-            </div>
-        </div>
-    </section>
+<!-- Ad Space 1 (Top Banner Placeholder) -->
 
-<!---- Ad Space 1 (Top Banner Placeholder) -->
-    
-    <!-- Main Tools Section -->
-    <main class="container tools-section">
-        <div class="section-header">
-            <h2>Explore Tools</h2>
-            <div class="category-filter">
-                <button class="filter-btn active" onclick="filterCategory('all')">All (30)</button>
-                <button class="filter-btn" onclick="filterCategory('ai-text')">AI & Text</button>
-                <button class="filter-btn" onclick="filterCategory('doc-career')">Document & Career</button>
-                <button class="filter-btn" onclick="filterCategory('pdf-image')">PDF & Image</button>
-                <button class="filter-btn" onclick="filterCategory('media')">Media & Audio</button>
-                <button class="filter-btn" onclick="filterCategory('calc-utilities')">Calculators & Utilities</button>
-            </div>
-        </div>
+<main class="container tools-section">
+  <div class="section-header">
+    <h2>Explore Tools</h2>
+    <div class="category-filter">
+      <button class="filter-btn active" data-cat="all" onclick="filterCategory('all')">All (30)</button>
+      <button class="filter-btn" data-cat="ai-text" onclick="filterCategory('ai-text')">AI & Text</button>
+      <button class="filter-btn" data-cat="doc-career" onclick="filterCategory('doc-career')">Document & Career</button>
+      <button class="filter-btn" data-cat="pdf-image" onclick="filterCategory('pdf-image')">PDF & Image</button>
+      <button class="filter-btn" data-cat="media" onclick="filterCategory('media')">Media & Audio</button>
+      <button class="filter-btn" data-cat="calc-utilities" onclick="filterCategory('calc-utilities')">Calculators & Utilities</button>
+      <button class="filter-btn" data-cat="developer" onclick="filterCategory('developer')">Developer</button>
+    </div>
+  </div>
 
-        <!-- 30 Tools Grid -->
-        <div class="tools-grid" id="tools-grid">
-            
-            <!-- Category 1: AI & Smart Text Tools -->
-            <a href="tools/speech-to-text.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-microphone-lines"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Speech to Text (Voice Typing)</h3>
-                <p>Convert spoken voice into instant editable text supporting multiple global languages.</p>
-            </a>
+  <div class="tools-grid" id="tools-grid">
+    <a href="tools/speech-to-text.html" class="tool-card" data-category="ai-text"><div class="card-icon">🎙️</div><div class="card-badge">AI & Text</div><h3>Speech to Text (Voice Typing)</h3><p>Convert spoken voice into instant editable text supporting multiple global languages.</p></a>
+    <a href="tools/text-to-handwriting.html" class="tool-card" data-category="ai-text"><div class="card-icon">✒️</div><div class="card-badge">AI & Text</div><h3>Text to Handwriting Maker</h3><p>Convert typed digital text into realistic handwritten pages for assignments and notes.</p></a>
+    <a href="tools/ai-assistant.html" class="tool-card" data-category="ai-text"><div class="card-icon">🤖</div><div class="card-badge">AI & Text</div><h3>Smart AI Assistant & Humanizer</h3><p>Ask queries, summarize documents, analyze images, and refine AI-written text into natural human style.</p></a>
+    <a href="tools/word-counter.html" class="tool-card" data-category="ai-text"><div class="card-icon">🔢</div><div class="card-badge">AI & Text</div><h3>Word, Character & Paragraph Counter</h3><p>Detailed breakdown of words, characters, sentences, paragraphs, and estimated reading duration.</p></a>
+    <a href="tools/fancy-text-generator.html" class="tool-card" data-category="ai-text"><div class="card-icon">🔤</div><div class="card-badge">AI & Text</div><h3>Fancy Text & Font Generator</h3><p>Generate stylish fonts and unique calligraphy symbols for social media bios and posts.</p></a>
+    <a href="tools/text-case-converter.html" class="tool-card" data-category="ai-text"><div class="card-icon">🔠</div><div class="card-badge">AI & Text</div><h3>Text Case Converter & Cleaner</h3><p>Convert text to UPPERCASE, lowercase, Title Case, camelCase, and clean extra line breaks.</p></a>
+    <a href="tools/plagiarism-ai-detector.html" class="tool-card" data-category="ai-text"><div class="card-icon">🛡️</div><div class="card-badge">AI & Text</div><h3>Plagiarism & AI Content Detector</h3><p>Analyze text uniqueness, verify originality score, and detect AI-generated patterns.</p></a>
+    <a href="tools/text-diff-checker.html" class="tool-card" data-category="ai-text"><div class="card-icon">🆚</div><div class="card-badge">Text & Code</div><h3>Text Diff & Compare Tool</h3><p>Compare two text documents or code side-by-side to highlight line differences instantly.</p></a>
 
-            <a href="tools/text-to-handwriting.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-pen-nib"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Text to Handwriting Maker</h3>
-                <p>Convert typed digital text into realistic handwritten pages for assignments and notes.</p>
-            </a>
+    <a href="tools/resume-builder.html" class="tool-card" data-category="doc-career"><div class="card-icon">📄</div><div class="card-badge">Career</div><h3>Smart CV & Resume Builder</h3><p>Create modern, ATS-friendly professional resumes and CVs with instant PDF export.</p></a>
+    <a href="tools/document-formatter.html" class="tool-card" data-category="doc-career"><div class="card-icon">📝</div><div class="card-badge">Document</div><h3>Assignment & Document Formatter</h3><p>Format academic assignments, structure headers, fonts, and clean up messy layouts.</p></a>
+    <a href="tools/policy-generator.html" class="tool-card" data-category="doc-career"><div class="card-icon">⚖️</div><div class="card-badge">Legal</div><h3>Privacy Policy & Terms Generator</h3><p>Generate AdSense-compliant legal pages, terms of service, and privacy policies instantly.</p></a>
 
-            <a href="tools/ai-assistant.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Smart AI Assistant & Humanizer</h3>
-                <p>Ask queries, summarize documents, analyze images, and refine AI-written text into natural human style.</p>
-            </a>
+    <a href="tools/photo-signature-resizer.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🪪</div><div class="card-badge">PDF & Image</div><h3>Photo Resizer & Signature Crop</h3><p>Crop and resize passport photos and digital signatures to exact dimensions for job/exam forms.</p></a>
+    <a href="tools/image-compressor.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🗜️</div><div class="card-badge">PDF & Image</div><h3>Image Compressor</h3><p>Reduce file size of JPG, PNG, WebP images significantly without sacrificing visual quality.</p></a>
+    <a href="tools/background-remover.html" class="tool-card" data-category="pdf-image"><div class="card-icon">✨</div><div class="card-badge">PDF & Image</div><h3>Background Remover</h3><p>Extract backgrounds from photos to generate clean transparent PNG cutouts automatically.</p></a>
+    <a href="tools/image-upscaler.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🔍</div><div class="card-badge">PDF & Image</div><h3>AI Image Upscaler & Enlarger</h3><p>Increase low-resolution image dimensions up to 4x with AI sharpening and noise reduction.</p></a>
+    <a href="tools/image-to-pdf.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🖼️</div><div class="card-badge">PDF & Image</div><h3>Image / JPG to PDF Converter</h3><p>Convert single or multiple image files into structured, single-document PDF files.</p></a>
+    <a href="tools/pdf-merger.html" class="tool-card" data-category="pdf-image"><div class="card-icon">📎</div><div class="card-badge">PDF & Image</div><h3>PDF Merger & Joiner</h3><p>Combine multiple separate PDF documents into one organized, unified PDF file.</p></a>
+    <a href="tools/pdf-word-converter.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🔁</div><div class="card-badge">PDF & Image</div><h3>PDF to Word / Word to PDF Converter</h3><p>Bi-directional converter to swap document formats seamlessly while preserving text integrity.</p></a>
 
-            <a href="tools/word-counter.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-calculator"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Word, Character & Paragraph Counter</h3>
-                <p>Detailed breakdown of words, characters, sentences, paragraphs, and estimated reading duration.</p>
-            </a>
+    <a href="tools/json-formatter.html" class="tool-card" data-category="developer"><div class="card-icon">🧩</div><div class="card-badge">Developer</div><h3>JSON Formatter &amp; Validator</h3><p>Format, validate and minify JSON with exact error locations.</p></a>
+    <a href="tools/video-to-mp3.html" class="tool-card" data-category="media"><div class="card-icon">🎵</div><div class="card-badge">Media</div><h3>Video to MP3 & Audio Extractor</h3><p>Extract background soundtrack or voice tracks from video files into high-quality MP3s.</p></a>
+    <a href="tools/screen-voice-recorder.html" class="tool-card" data-category="media"><div class="card-icon">🖥️</div><div class="card-badge">Media</div><h3>Online Screen & Voice Recorder</h3><p>Record browser tabs, full desktop screens, or microphone audio directly without extensions.</p></a>
 
-            <a href="tools/fancy-text-generator.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-font"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Fancy Text & Font Generator</h3>
-                <p>Generate stylish fonts and unique calligraphy symbols for social media bios and posts.</p>
-            </a>
+    <a href="tools/qr-generator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🔳</div><div class="card-badge">Utility</div><h3>Interactive QR Code Generator & Stylist</h3><p>Create styled custom QR codes with custom brand logos, colors, and download formats.</p></a>
+    <a href="tools/unit-currency-converter.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🪙</div><div class="card-badge">Calculator</div><h3>Unit & Currency Converter</h3><p>Convert metrics, length, weight, temperatures, and live global currency conversion rates.</p></a>
+    <a href="tools/age-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">📅</div><div class="card-badge">Calculator</div><h3>Age & Date Difference Calculator</h3><p>Calculate exact age in years, months, days, and total elapsed duration between dates.</p></a>
+    <a href="tools/emi-loan-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">📊</div><div class="card-badge">Calculator</div><h3>EMI & Loan Calculator</h3><p>Estimate monthly loan EMIs, interest breakdowns, and complete amortization schedules.</p></a>
+    <a href="tools/percentage-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">％</div><div class="card-badge">Calculator</div><h3>Percentage Calculator</h3><p>Quick percentage increases, decreases, discounts, and markups mathematical solutions.</p></a>
+    <a href="tools/bmi-calorie-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">❤️</div><div class="card-badge">Calculator</div><h3>BMI & Calorie Calculator</h3><p>Calculate Body Mass Index (BMI) and daily maintenance calorie burn targets.</p></a>
+    <a href="tools/internet-speed-test.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🚀</div><div class="card-badge">Network</div><h3>Internet Speed Test</h3><p>Measure real-time download speed, upload bandwidth rate, and connection latency.</p></a>
+    <a href="tools/page-speed-ping-tester.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🛰️</div><div class="card-badge">Network</div><h3>Page Speed & Ping Tester</h3><p>Evaluate website server response time, ping latency, and page performance score.</p></a>
+    <a href="tools/speed-test.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🔎</div><div class="card-badge">SEO Tool</div><h3>Meta & Source Inspector</h3><p>Analyze website SEO meta tags, title length, Open Graph cards, and view HTML source code instantly.</p></a>
+  </div>
+  <p id="no-results" class="hidden">No tools found. Try a different keyword.</p>
+</main>
 
-            <a href="tools/text-case-converter.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-text-height"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Text Case Converter & Cleaner</h3>
-                <p>Convert text to UPPERCASE, lowercase, Title Case, camelCase, and clean extra line breaks.</p>
-            </a>
+<!-- Ad Space 2 -->
+<div class="container ad-wrapper" style="margin:20px auto;"><div class="ad-placeholder">
+  <script>if(window.ezstandalone){ezstandalone.cmd.push(function(){ezstandalone.showAds({});});}</script>
+</div></div>
 
-            <a href="tools/plagiarism-ai-detector.html" class="tool-card" data-category="ai-text">
-                <div class="card-icon"><i class="fa-solid fa-shield-cat"></i></div>
-                <div class="card-badge">AI & Text</div>
-                <h3>Plagiarism & AI Content Detector</h3>
-                <p>Analyze text uniqueness, verify originality score, and detect AI-generated patterns.</p>
-            </a>
+<section class="container seo-info-section">
+  <h2>Why Use OmniKitHub for Daily Professional Tasks?</h2>
+  <p>OmniKitHub is an all-in-one suite of online utilities engineered to make digital tasks fast, efficient, and private. From AI document assistant processing and PDF tools to financial calculators and network diagnosis, OmniKitHub provides modern client-side utilities without complex software installations.</p>
+  <div class="features-list">
+    <div class="feature-item"><span>⚡</span><div><h4>Lightning Fast & Browser-Based</h4><p>Execute conversions, calculations, and AI processing straight in your web browser for speed.</p></div></div>
+    <div class="feature-item"><span>🔒</span><div><h4>100% Secure & Private</h4><p>Your uploaded files, text, and personal documents never leave your browser memory.</p></div></div>
+    <div class="feature-item"><span>📱</span><div><h4>Fully Responsive Design</h4><p>Optimized for laptops, mobile smartphones, and tablets for smooth accessibility on any screen.</p></div></div>
+  </div>
+</section>
 
-           <a href="tools/text-diff-checker.html" class="tool-card" data-category="ai-text">
-               <div class="card-icon"><i class="fa-solid fa-code-compare"></i></div>
-               <div class="card-badge">Text & Code</div>
-               <h3>Text Diff & Compare Tool</h3>
-              <p>Compare two text documents or code side-by-side to highlight line differences instantly.</p>
-           </a>
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><span class="logo-icon">🧰</span><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+      <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+    </div>
+    <div class="footer-links"><h4>Legal & Pages</h4><ul>
+      <li><a href="pages/about.html">About Us</a></li>
+      <li><a href="pages/contact.html">Contact Us</a></li>
+      <li><a href="pages/privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="pages/terms.html">Terms of Service</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
 
-            <!-- Category 2: Document & Career Tools -->
-            <a href="tools/resume-builder.html" class="tool-card" data-category="doc-career">
-                <div class="card-icon"><i class="fa-solid fa-file-user"></i></div>
-                <div class="card-badge">Career</div>
-                <h3>Smart CV & Resume Builder</h3>
-                <p>Create modern, ATS-friendly professional resumes and CVs with instant PDF export.</p>
-            </a>
+<script src="script.js"></script>
+<script>
+// Links: on the real site they stay relative; in a preview they point to the live site
+if(!/omnikithub\.com$/.test(location.hostname)){
+  document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^(tools|pages)\//.test(h))a.href='https://www.omnikithub.com/'+h;else if(h==='index.html')a.href='#';});
+}
 
-            <a href="tools/document-formatter.html" class="tool-card" data-category="doc-career">
-                <div class="card-icon"><i class="fa-solid fa-file-word"></i></div>
-                <div class="card-badge">Document</div>
-                <h3>Assignment & Document Formatter</h3>
-                <p>Format academic assignments, structure headers, fonts, and clean up messy layouts.</p>
-            </a>
+// Search + category filter (work together)
+let activeCat='all';
+function applyFilters(){
+  const q=document.getElementById('tool-search').value.trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('#tools-grid .tool-card').forEach(c=>{
+    const okCat=activeCat==='all'||c.dataset.category===activeCat;
+    const okQ=!q||c.textContent.toLowerCase().includes(q);
+    c.classList.toggle('hidden',!(okCat&&okQ));
+    if(okCat&&okQ)shown++;
+  });
+  document.getElementById('no-results').classList.toggle('hidden',shown>0);
+}
+function filterTools(){applyFilters();}
+function filterCategory(cat){
+  activeCat=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
+  applyFilters();
+}
 
-            <a href="tools/policy-generator.html" class="tool-card" data-category="doc-career">
-                <div class="card-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-                <div class="card-badge">Legal</div>
-                <h3>Privacy Policy & Terms Generator</h3>
-                <p>Generate AdSense-compliant legal pages, terms of service, and privacy policies instantly.</p>
-            </a>
+// Theme toggle (replaces the button so script.js can't toggle twice)
+const oldBtn=document.getElementById('theme-toggle');
+const tbtn=oldBtn.cloneNode(true);oldBtn.replaceWith(tbtn);
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const paint=()=>{tbtn.textContent=isDark()?'☀️':'🌙';};
+tbtn.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';paint();});
+paint();
 
-            <!-- Category 3: PDF & Image Utilities -->
-            <a href="tools/photo-signature-resizer.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-id-card"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>Photo Resizer & Signature Crop</h3>
-                <p>Crop and resize passport photos and digital signatures to exact dimensions for job/exam forms.</p>
-            </a>
+// Floating particles
+const canvas=document.getElementById('particle-canvas'),ctx=canvas.getContext('2d');
+function resizeCanvas(){canvas.width=canvas.parentElement.clientWidth;canvas.height=canvas.parentElement.clientHeight;}
+addEventListener('resize',resizeCanvas);resizeCanvas();
+class Particle{
+  constructor(){this.reset();}
+  reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*3+1;this.sy=-(Math.random()*.6+.2);this.sx=(Math.random()-.5)*.4;this.o=Math.random()*.5+.2;}
+  update(){this.y+=this.sy;this.x+=this.sx;if(this.y<0)this.y=canvas.height;if(this.x<0||this.x>canvas.width)this.x=Math.random()*canvas.width;}
+  draw(){ctx.fillStyle=`rgba(56,189,248,${this.o})`;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();}
+}
+const particles=Array.from({length:35},()=>new Particle());
+(function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw();});requestAnimationFrame(animate);})();
 
-            <a href="tools/image-compressor.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-file-image"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>Image Compressor</h3>
-                <p>Reduce file size of JPG, PNG, WebP images significantly without sacrificing visual quality.</p>
-            </a>
-
-            <a href="tools/background-remover.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>Background Remover</h3>
-                <p>Extract backgrounds from photos to generate clean transparent PNG cutouts automatically.</p>
-            </a>
-
-            <a href="tools/image-upscaler.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-expand"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>AI Image Upscaler & Enlarger</h3>
-                <p>Increase low-resolution image dimensions up to 4x with AI sharpening and noise reduction.</p>
-            </a>
-
-            <a href="tools/image-to-pdf.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-file-pdf"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>Image / JPG to PDF Converter</h3>
-                <p>Convert single or multiple image files into structured, single-document PDF files.</p>
-            </a>
-
-            <a href="tools/pdf-merger.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-object-group"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>PDF Merger & Joiner</h3>
-                <p>Combine multiple separate PDF documents into one organized, unified PDF file.</p>
-            </a>
-
-            <a href="tools/pdf-word-converter.html" class="tool-card" data-category="pdf-image">
-                <div class="card-icon"><i class="fa-solid fa-right-left"></i></div>
-                <div class="card-badge">PDF & Image</div>
-                <h3>PDF to Word / Word to PDF Converter</h3>
-                <p>Bi-directional converter to swap document formats seamlessly while preserving text integrity.</p>
-            </a>
-
-             <!-- Category 4: Media & Recorder Tools -->
-             <a href="tools/json-formatter.html" class="tool-card" data-category="developer">
-             <div class="card-icon"><i class="fa-solid fa-code"></i></div>
-             <div class="card-badge">Developer</div>
-             <h3>JSON Formatter &amp; Validator</h3>
-             <p>Format, validate and minify JSON with exact error locations.</p>
-             </a>
-
-            <a href="tools/video-to-mp3.html" class="tool-card" data-category="media">
-                <div class="card-icon"><i class="fa-solid fa-file-audio"></i></div>
-                <div class="card-badge">Media</div>
-                <h3>Video to MP3 & Audio Extractor</h3>
-                <p>Extract background soundtrack or voice tracks from video files into high-quality MP3s.</p>
-            </a>
-
-            <a href="tools/screen-voice-recorder.html" class="tool-card" data-category="media">
-                <div class="card-icon"><i class="fa-solid fa-display"></i></div>
-                <div class="card-badge">Media</div>
-                <h3>Online Screen & Voice Recorder</h3>
-                <p>Record browser tabs, full desktop screens, or microphone audio directly without extensions.</p>
-            </a>
-
-            <!-- Category 5: Calculators & Utilities -->
-            <a href="tools/qr-generator.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-qrcode"></i></div>
-                <div class="card-badge">Utility</div>
-                <h3>Interactive QR Code Generator & Stylist</h3>
-                <p>Create styled custom QR codes with custom brand logos, colors, and download formats.</p>
-            </a>
-
-            <a href="tools/unit-currency-converter.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-coins"></i></div>
-                <div class="card-badge">Calculator</div>
-                <h3>Unit & Currency Converter</h3>
-                <p>Convert metrics, length, weight, temperatures, and live global currency conversion rates.</p>
-            </a>
-
-            <a href="tools/age-calculator.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
-                <div class="card-badge">Calculator</div>
-                <h3>Age & Date Difference Calculator</h3>
-                <p>Calculate exact age in years, months, days, and total elapsed duration between dates.</p>
-            </a>
-
-            <a href="tools/emi-loan-calculator.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                <div class="card-badge">Calculator</div>
-                <h3>EMI & Loan Calculator</h3>
-                <p>Estimate monthly loan EMIs, interest breakdowns, and complete amortization schedules.</p>
-            </a>
-
-            <a href="tools/percentage-calculator.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-percent"></i></div>
-                <div class="card-badge">Calculator</div>
-                <h3>Percentage Calculator</h3>
-                <p>Quick percentage increases, decreases, discounts, and markups mathematical solutions.</p>
-            </a>
-
-            <a href="tools/bmi-calorie-calculator.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
-                <div class="card-badge">Calculator</div>
-                <h3>BMI & Calorie Calculator</h3>
-                <p>Calculate Body Mass Index (BMI) and daily maintenance calorie burn targets.</p>
-            </a>
-
-            <a href="tools/internet-speed-test.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
-                <div class="card-badge">Network</div>
-                <h3>Internet Speed Test</h3>
-                <p>Measure real-time download speed, upload bandwidth rate, and connection latency.</p>
-            </a>
-
-            <a href="tools/page-speed-ping-tester.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-server"></i></div>
-                <div class="card-badge">Network</div>
-                <h3>Page Speed & Ping Tester</h3>
-                <p>Evaluate website server response time, ping latency, and page performance score.</p>
-            </a>
-
-            <!-- Web Page Source Code & Meta Inspector Tool Card -->
-            <a href="tools/speed-test.html" class="tool-card" data-category="calc-utilities">
-                <div class="card-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
-                <div class="card-badge">SEO Tool</div>
-                <h3>Meta & Source Inspector</h3>
-                <p>Analyze website SEO meta tags, title length, Open Graph cards, and view HTML source code instantly.</p>
-            </a>
-        
-        </div>
-    </main>
-
-<!---- Ad Space 2 (Top Banner Placeholder) -->
-    <div class="container ad-wrapper" style="margin: 20px auto;">
-    <div class="ad-placeholder">
-        <script>
-            ezstandalone.cmd.push(function () {
-                ezstandalone.showAds({});
-            });
-        </script>
-       </div>
-       </div>
-
-    <!-- SEO Content Section -->
-    <section class="container seo-info-section">
-        <h2>Why Use OmniKitHub for Daily Professional Tasks?</h2>
-        <p>OmniKitHub is an all-in-one suite of online utilities engineered to make digital tasks fast, efficient, and private. From AI document assistant processing and PDF tools to financial calculators and network diagnosis, OmniKitHub provides modern client-side utilities without complex software installations.</p>
-        
-        <div class="features-list">
-            <div class="feature-item">
-                <i class="fa-solid fa-bolt"></i>
-                <div>
-                    <h4>Lightning Fast & Browser-Based</h4>
-                    <p>Execute conversions, calculations, and AI processing straight in your web browser for speed.</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <i class="fa-solid fa-shield-halved"></i>
-                <div>
-                    <h4>100% Secure & Private</h4>
-                    <p>Your uploaded files, text, and personal documents never leave your browser memory.</p>
-                </div>
-            </div>
-            <div class="feature-item">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-                <div>
-                    <h4>Fully Responsive Design</h4>
-                    <p>Optimized for laptops, mobile smartphones, and tablets for smooth accessibility on any screen.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer Section -->
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            
-            <div class="footer-links">
-                <h4>Legal & Pages</h4>
-                <ul>
-                    <li><a href="pages/about.html">About Us</a></li>
-                    <li><a href="pages/contact.html">Contact Us</a></li>
-                    <li><a href="pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- JavaScript File -->
-    <script src="script.js"></script>
-
-    <!-- Interactive Canvas Floating Particles & Dynamic Typewriter Script -->
-    <script>
-        // 1. Floating Particles Animation
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = canvas.parentElement.clientWidth;
-            canvas.height = canvas.parentElement.clientHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 3 + 1;
-                this.speedY = -(Math.random() * 0.6 + 0.2);
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.5 + 0.2;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                if (this.y < 0) this.y = canvas.height;
-                if (this.x < 0 || this.x > canvas.width) this.x = Math.random() * canvas.width;
-            }
-            draw() {
-                ctx.fillStyle = `rgba(56, 189, 248, ${this.opacity})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < 35; i++) {
-            particles.push(new Particle());
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
-
-        // 2. Dynamic Typewriter & Fade Effect
-        const phrases = [
-            "Fast, secure, and privacy-first client-side web tools & AI helpers.",
-            "Built for creators, developers, students, and digital professionals.",
-            "100% Free online utilities with zero software installation required."
-        ];
-        let pIndex = 0;
-        let cIndex = 0;
-        let isDeleting = false;
-        const targetElement = document.getElementById('typed-text');
-
-        function typeEffect() {
-            const currentPhrase = phrases[pIndex];
-            if (isDeleting) {
-                targetElement.textContent = currentPhrase.substring(0, cIndex - 1);
-                cIndex--;
-            } else {
-                targetElement.textContent = currentPhrase.substring(0, cIndex + 1);
-                cIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 30 : 60;
-
-            if (!isDeleting && cIndex === currentPhrase.length) {
-                typeSpeed = 2200; // Pause at top
-                isDeleting = true;
-            } else if (isDeleting && cIndex === 0) {
-                isDeleting = false;
-                pIndex = (pIndex + 1) % phrases.length;
-                typeSpeed = 400;
-            }
-
-            setTimeout(typeEffect, typeSpeed);
-        }
-        document.addEventListener('DOMContentLoaded', typeEffect);
-    </script>
+// Typewriter
+const phrases=["Fast, secure, and privacy-first client-side web tools & AI helpers.","Built for creators, developers, students, and digital professionals.","100% Free online utilities with zero software installation required."];
+let pI=0,cI=0,del=false;const el=document.getElementById('typed-text');
+function typeEffect(){
+  const cur=phrases[pI];
+  el.textContent=del?cur.substring(0,--cI):cur.substring(0,++cI);
+  let sp=del?30:60;
+  if(!del&&cI===cur.length){sp=2200;del=true;}
+  else if(del&&cI===0){del=false;pI=(pI+1)%phrases.length;sp=400;}
+  setTimeout(typeEffect,sp);
+}
+typeEffect();
+</script>
 </body>
 </html>
