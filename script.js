@@ -15,12 +15,12 @@ document.addEventListener("DOMContentLoaded", () => {
 function initTheme() {
     const themeToggleBtn = document.getElementById("theme-toggle");
     const body = document.body;
-    
+
     if (!themeToggleBtn) return;
 
     // Check saved theme preference or default to light theme
     const savedTheme = localStorage.getItem("omnikithub_theme") || "light";
-    
+
     if (savedTheme === "dark") {
         body.classList.remove("light-theme");
         body.classList.add("dark-theme");
@@ -64,7 +64,7 @@ function filterTools() {
     toolCards.forEach(card => {
         const titleEl = card.querySelector("h3");
         const descEl = card.querySelector("p");
-        
+
         const title = titleEl ? titleEl.innerText.toLowerCase() : "";
         const description = descEl ? descEl.innerText.toLowerCase() : "";
         const category = card.getAttribute("data-category") ? card.getAttribute("data-category").toLowerCase() : "";
@@ -90,13 +90,13 @@ function filterCategory(categoryName, element = null) {
 
     // Active button class toggle
     filterButtons.forEach(btn => btn.classList.remove("active"));
-    
+
     if (element) {
         element.classList.add("active");
     } else {
         // Find matching button if called via onclick attribute
         filterButtons.forEach(btn => {
-            if (btn.getAttribute("onclick") && btn.getAttribute("onclick").includes(categoryName)) {
+            if (btn.getAttribute("onclick") && btn.getAttribute("onclick").includes("'" + categoryName + "'")) {
                 btn.classList.add("active");
             }
         });
@@ -124,11 +124,11 @@ function initSearchAndCategory() {
 
     const filterButtons = document.querySelectorAll(".filter-btn");
     filterButtons.forEach(btn => {
-        btn.addEventListener("click", function(e) {
+        btn.addEventListener("click", function (e) {
             // Support both direct click binding and onclick attribute parsing
             let category = this.getAttribute("data-category");
             if (!category && this.getAttribute("onclick")) {
-                const match = this.getAttribute("onclick").exec(/['"]([^'"]+)['"]/);
+                const match = /['"]([^'"]+)['"]/.exec(this.getAttribute("onclick"));
                 if (match) category = match[1];
             }
             if (!category) category = "all";
@@ -334,10 +334,19 @@ function initAutoExportButtons() {
     });
 }
 
+/* ==========================================================================
+   6. Theme Sync: tool page-er `dark-mode` class ke `dark-theme`-er sathe mila
+   ========================================================================== */
+(function () {
+    const sync = () => document.body.classList.toggle("dark-mode", document.body.classList.contains("dark-theme"));
+    document.addEventListener("DOMContentLoaded", sync);
+    new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+
 // Auto Insert Futuristic Hexagon Favicon across all pages
-(function() {
+(function () {
     let faviconUrl = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>";
-    
+
     let link = document.querySelector("link[rel*='icon']");
     if (!link) {
         link = document.createElement('link');
@@ -347,28 +356,3 @@ function initAutoExportButtons() {
     link.rel = 'icon';
     link.href = faviconUrl;
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
