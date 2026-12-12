@@ -7,7 +7,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initAutoExportButtons();
     initSearchAndCategory();
 });
-
 /* --------------------------------------------------------------------------
    1. Dark / Light Theme Toggle Engine
    -------------------------------------------------------------------------- */
