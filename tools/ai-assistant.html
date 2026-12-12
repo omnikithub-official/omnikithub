@@ -1,244 +1,218 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Smart AI Assistant & Content Humanizer | OmniKitHub</title>
-<meta name="claude:search" content="A free text tool page called Smart AI Assistant and Content Humanizer. You paste text, pick a mode (humanize, ask, summarize, fix grammar) and a tone, then copy the result or export it as PDF or PNG. Light blue design with dark mode. Similar to online paraphrasing and grammar tools.">
-<meta name="description" content="Free AI Content Humanizer, Summarizer, and Study Assistant. Rewrite text in a natural tone and export to PDF.">
-<meta name="robots" content="index, follow">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Cleaner, Paraphrase & Summarizer – টেক্সট ঠিক করুন ও সারাংশ | OmniKitHub</title>
+<meta name="description" content="Free text paraphrase helper, grammar fixer, summarizer and text analyzer. ইংরেজি লেখা সহজ করুন, ভুল ঠিক করুন, সারাংশ বের করুন। No signup, ব্রাউজারেই কাজ হয়।">
+<meta name="keywords" content="paraphrase tool, grammar fixer, text summarizer, text analyzer, লেখা সহজ করার টুল, সারাংশ টুল, grammar thik korar tool, summary banano">
+<link rel="canonical" href="https://www.omnikithub.com/tools/ai-assistant.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text Cleaner, Paraphrase & Summarizer">
+<meta property="og:url" content="https://www.omnikithub.com/tools/ai-assistant.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Text Cleaner, Paraphrase & Summarizer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (Web Browser)","url":"https://www.omnikithub.com/tools/ai-assistant.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"Text Cleaner","item":"https://www.omnikithub.com/tools/ai-assistant.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"এটি কি AI টুল? Is this an AI tool?","acceptedAnswer":{"@type":"Answer","text":"না। এটি নিয়ম-ভিত্তিক টুল, ChatGPT-এর মতো AI নয়। No, it uses fixed word and sentence rules, not an AI model."}},
+{"@type":"Question","name":"সারাংশ কীভাবে বের হয়? How does the summarizer work?","acceptedAnswer":{"@type":"Answer","text":"টেক্সটের সবচেয়ে গুরুত্বপূর্ণ শব্দ গুনে সবচেয়ে বেশি স্কোরের বাক্যগুলো তুলে আনে। It scores sentences by word frequency and picks the top ones."}},
+{"@type":"Question","name":"আমার লেখা কি সার্ভারে যায়? Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"না, সব কাজ ব্রাউজারে হয়। No, everything runs in your browser."}}
+]}]}
+</script>
 <style>
-:root{
-  --page:#add8e6; --card:#fff; --text:#1f2937; --muted:#64748b; --border:#e2e8f0;
-  --primary:#2563eb; --primary-h:#1d4ed8; --banner:#2563eb;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--page:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--primary:#3b82f6;--primary-h:#60a5fa;--banner:#1e3a8a;color-scheme:dark}
-}
-:root[data-theme="dark"]{--page:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155;--primary:#3b82f6;--primary-h:#60a5fa;--banner:#1e3a8a;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
-body{background:var(--page);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-.navbar{background:var(--card);border-bottom:1px solid var(--border)}
-.nav{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
-.logo span{color:var(--primary)}
-.icon-btn{background:none;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:18px;cursor:pointer;color:var(--text)}
-.wrap{flex:1;max-width:1100px;width:100%;margin:20px auto;padding:0 20px}
-.box{background:var(--card);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid var(--border);overflow:hidden}
-.banner{background:var(--banner);padding:24px 20px}
-.banner h1{color:#fff;text-align:center;font-size:clamp(20px,4vw,28px)}
-.inner{padding:24px 28px 28px}
-.desc{font-family:Verdana,sans-serif;font-size:16px;color:var(--muted);margin-bottom:20px;line-height:1.6}
-.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
-.preset{padding:8px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
-.preset:hover,.preset.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.modebar{display:flex;gap:12px 16px;margin-bottom:16px;align-items:center;flex-wrap:wrap;font-size:14px}
-select,input[type=file]{padding:8px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;max-width:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.inner{padding:18px}}
-.panel{display:flex;flex-direction:column;gap:8px;min-width:0}
-.panel label{font-size:13px;font-weight:600;color:var(--muted)}
-textarea,.out{width:100%;height:280px;padding:15px;border:1px solid var(--border);border-radius:8px;font-size:15px;line-height:1.6;background:var(--card);color:var(--text);outline:none;overflow-y:auto;white-space:pre-wrap;resize:vertical}
-textarea:focus{border-color:var(--primary)}
-.status{font-size:13px;color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
-.btn{padding:10px 16px;border-radius:6px;border:none;font-weight:600;cursor:pointer;font-size:14px;transition:.2s}
-.btn-p{background:var(--primary);color:#fff}.btn-p:hover{background:var(--primary-h)}
-.btn-s{background:var(--border);color:var(--text)}
-.btn-g{background:#10b981;color:#fff}.btn-g:hover{background:#059669}
-#toast{margin-top:12px;font-size:13px;color:var(--primary);min-height:18px;font-weight:600}
-.seo{background:var(--card);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08);padding:28px;margin-top:24px;border:1px solid var(--border);line-height:1.7}
-.seo h2{font-size:1.3rem;color:var(--primary);margin-bottom:10px}
-.seo h3{font-size:1.05rem;margin:14px 0 6px}
-.seo p,.seo li{font-family:Verdana,sans-serif;font-size:.95rem;margin-bottom:8px;color:var(--muted)}
-.seo ul,.seo ol{padding-left:22px}
-.footer{background:var(--card);border-top:1px solid var(--border);padding:20px;text-align:center;color:var(--muted);font-size:14px}
-.footer a{color:var(--primary);text-decoration:none;margin:0 8px}
-@media print{body *{visibility:hidden}#outputBox,#outputBox *{visibility:visible}#outputBox{position:absolute;left:0;top:0;width:100%;border:none}}
+.crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.crumbs a:hover{color:var(--accent-color)}
+.t-hero{padding:18px 0 8px}
+.t-hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.t-hero p{color:var(--text-secondary);max-width:760px;margin-top:8px}
+.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--card-shadow)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.mode{padding:8px 16px;border-radius:30px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-secondary);font-weight:600;font-size:.9rem;cursor:pointer}
+.mode:hover,.mode.on{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+.mode:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:14px;font-size:.9rem;color:var(--text-secondary)}
+.row select,.row input[type=file]{padding:8px 10px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);max-width:100%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.cols label{display:block;font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+.cols textarea{width:100%;height:280px;padding:14px;border-radius:12px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.98rem;line-height:1.6;resize:vertical}
+.cnt{font-size:.8rem;color:var(--text-muted);margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{padding:11px 22px;border:0;border-radius:12px;background:var(--accent-color);color:#fff;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover{background:var(--accent-hover)}
+.btn.sec{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--card-border)}
+#msg{margin-top:10px;font-size:.9rem;color:var(--accent-color);min-height:20px;font-weight:600}
+.note{font-size:.85rem;color:var(--text-secondary);background:var(--accent-light);border-radius:10px;padding:10px 14px;margin-top:14px}
+.article{max-width:820px;padding-bottom:20px}
+.article h2{font-size:1.4rem;margin:28px 0 10px}
+.article p,.article li{color:var(--text-secondary);margin-bottom:10px}
+.article ol,.article ul{padding-left:22px}
+.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface)}
+.article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+.article details p{margin:8px 0 0}
 </style>
 </head>
-<body>
+<body class="light-theme">
 
-<header class="navbar"><div class="nav">
-  <a href="#" class="logo">🧰 OmniKit<span>Hub</span></a>
-  <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+<header class="navbar"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
 </div></header>
 
-<div class="wrap">
-  <div class="box">
-    <div class="banner"><h1>🧠 Smart AI Assistant & Content Humanizer</h1></div>
-    <div class="inner">
-      <p class="desc">Rewrite text in a more natural tone, summarize notes, fix grammar, and export results as PDF or image.</p>
+<main class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Text Cleaner</nav>
+  <section class="t-hero">
+    <h1>Text Cleaner, Paraphrase & Summarizer<br>টেক্সট ঠিক করুন, সহজ করুন, সারাংশ নিন</h1>
+    <p>ইংরেজি লেখার কঠিন শব্দ সহজ করুন, grammar ও spacing ঠিক করুন, লম্বা লেখার সারাংশ নিন। Free, no signup, লেখা আপনার ব্রাউজারেই থাকে।</p>
+  </section>
 
-      <div class="presets">
-        <button class="preset active" data-mode="humanize">👤 Humanize Text</button>
-        <button class="preset" data-mode="ask">❓ Ask Question / Solve Task</button>
-        <button class="preset" data-mode="summarize">📑 Summarize Content</button>
-        <button class="preset" data-mode="grammar">✏️ Fix Grammar & Tone</button>
-      </div>
-
-      <div class="modebar">
-        <label for="toneSelect">Writing Style Tone:</label>
-        <select id="toneSelect">
-          <option value="natural">Natural Human (Casual)</option>
-          <option value="academic" selected>Academic Student Style</option>
-          <option value="professional">Professional Business</option>
-        </select>
-        <label for="fileInput">Upload Document:</label>
-        <input type="file" id="fileInput" accept=".txt,.pdf,image/*">
-      </div>
-
-      <div class="grid">
-        <div class="panel">
-          <label for="inputText">Input Text / Prompt:</label>
-          <textarea id="inputText" placeholder="Paste text here to rewrite it in a more natural tone..."></textarea>
-          <div class="status">Input Words: <span id="inWords">0</span></div>
-        </div>
-        <div class="panel">
-          <label>Output Result:</label>
-          <div id="outputBox" class="out">Your processed text will appear here...</div>
-          <div class="status">Output Words: <span id="outWords">0</span></div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button id="processBtn" class="btn btn-p">⚡ Process</button>
-        <button id="copyBtn" class="btn btn-s">📋 Copy Output</button>
-        <button id="downloadPdfBtn" class="btn btn-s">📄 Download PDF</button>
-        <button id="downloadImgBtn" class="btn btn-s">🖼️ Save Image (PNG)</button>
-        <button id="printBtn" class="btn btn-s">🖨️ Print</button>
-        <button id="shareBtn" class="btn btn-g">🔗 Share</button>
-        <button id="clearBtn" class="btn btn-s">🗑️ Clear</button>
-      </div>
-      <div id="toast" role="status"></div>
+  <section class="panel" aria-label="Text tool">
+    <div class="modes" role="group" aria-label="Mode">
+      <button class="mode on" data-mode="para">✍️ Paraphrase · সহজ করুন</button>
+      <button class="mode" data-mode="grammar">✏️ Grammar Fix · ভুল ঠিক</button>
+      <button class="mode" data-mode="sum">📑 Summarize · সারাংশ</button>
+      <button class="mode" data-mode="stats">📊 Analyze · বিশ্লেষণ</button>
     </div>
-  </div>
+    <div class="row">
+      <label for="tone" id="toneL">Tone:</label>
+      <select id="tone"><option value="casual">Casual (সহজ)</option><option value="academic">Academic</option><option value="pro">Professional</option></select>
+      <label for="len" id="lenL" hidden>Length:</label>
+      <select id="len" hidden><option value=".2">Short</option><option value=".35" selected>Medium</option><option value=".5">Long</option></select>
+      <label for="fileIn">.txt ফাইল:</label>
+      <input type="file" id="fileIn" accept=".txt,text/plain">
+    </div>
+    <div class="cols">
+      <div><label for="inp">Input · আপনার লেখা</label>
+        <textarea id="inp" placeholder="এখানে ইংরেজি লেখা paste করুন…"></textarea>
+        <div class="cnt">Words: <span id="wi">0</span></div></div>
+      <div><label for="user-input">Output · ফলাফল</label>
+        <textarea id="user-input" readonly placeholder="ফলাফল এখানে আসবে…"></textarea>
+        <div class="cnt">Words: <span id="wo">0</span></div></div>
+    </div>
+    <div class="bar">
+      <button class="btn" id="go">⚡ Process · করুন</button>
+      <button class="btn sec" id="copy">📋 Copy</button>
+      <button class="btn sec" id="clr">🗑️ Clear</button>
+    </div>
+    <div class="omnikit-auto-buttons" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn sec print-btn" type="button">🖨️ Print / PDF</button>
+      <button class="btn sec png-btn" type="button">🖼️ PNG</button>
+      <button class="btn sec jpg-btn" type="button">📷 JPG</button>
+      <button class="btn sec share-btn" type="button">🔗 Share</button>
+    </div>
+    <div id="msg" role="status"></div>
+    <p class="note">ℹ️ এটি AI নয়। শব্দ ও বাক্যের নির্দিষ্ট নিয়মে কাজ করে, তাই ফলাফল একবার পড়ে নিন। Rule-based tool, please review the output. Paraphrase ও Grammar মোড ইংরেজি লেখার জন্য।</p>
+  </section>
 
-  <div class="seo">
-    <h2>About Smart AI Assistant & Content Humanizer</h2>
-    <p>A simple web utility for students, writers and professionals. Rewrite stiff, robotic wording into smoother prose, summarize long notes, correct common grammar slips, and export the result.</p>
-    <h3>Core Functions</h3>
-    <ul>
-      <li><strong>Text Humanizer:</strong> Replaces stiff connectors with more natural wording.</li>
-      <li><strong>Question Helper:</strong> Structures your question or assignment prompt.</li>
-      <li><strong>Grammar & Tone:</strong> Tidies spacing and capitalization.</li>
-      <li><strong>Export:</strong> Copy, PDF, PNG, print or share.</li>
-    </ul>
-    <h3>How to Use</h3>
+  <article class="article">
+    <h2>কীভাবে ব্যবহার করবেন · How to use</h2>
     <ol>
-      <li>Select a mode and a writing tone.</li>
-      <li>Paste your text into the left box.</li>
-      <li>Click <strong>Process</strong>.</li>
-      <li>Copy the output or export it.</li>
+      <li>একটি মোড বেছে নিন (Paraphrase, Grammar, Summarize, Analyze).</li>
+      <li>বাঁ পাশের বক্সে লেখা paste করুন, বা .txt ফাইল দিন.</li>
+      <li><strong>Process</strong> চাপুন, ডান পাশে ফলাফল আসবে.</li>
+      <li>Copy করুন, অথবা Print/PDF/Share ব্যবহার করুন.</li>
     </ol>
-  </div>
-</div>
+    <h2>প্রতিটি মোড কী করে · What each mode does</h2>
+    <ul>
+      <li><strong>Paraphrase:</strong> কঠিন শব্দ সহজ শব্দে বদলায় (utilize → use, approximately → about), বাড়তি ফিলার বাদ দেয়, আর tone অনুযায়ী contraction (don't / do not) ঠিক করে।</li>
+      <li><strong>Grammar Fix:</strong> ছোট হাতের i, দ্বিগুণ স্পেস, দ্বিগুণ শব্দ (the the), সাধারণ বানান ভুল (dont, recieve), বাক্যের শুরুর বড় হাতের অক্ষর ঠিক করে।</li>
+      <li><strong>Summarize:</strong> গুরুত্বপূর্ণ শব্দ গুনে সবচেয়ে ভালো স্কোরের বাক্যগুলো মূল ক্রমে সাজায়। বাংলা লেখাতেও কাজ করে।</li>
+      <li><strong>Analyze:</strong> শব্দ, বাক্য, অনুচ্ছেদ, পড়ার সময় ও সবচেয়ে বেশি ব্যবহৃত শব্দ দেখায়।</li>
+    </ul>
+    <h2>সাধারণ প্রশ্ন · FAQ</h2>
+    <details><summary>এটি কি AI টুল? · Is this an AI tool?</summary><p>না। এটি নিয়ম-ভিত্তিক টুল, ChatGPT-এর মতো AI নয়। No, it uses fixed word and sentence rules, not an AI model.</p></details>
+    <details><summary>সারাংশ কীভাবে বের হয়? · How does the summarizer work?</summary><p>টেক্সটের সবচেয়ে গুরুত্বপূর্ণ শব্দ গুনে সবচেয়ে বেশি স্কোরের বাক্যগুলো তুলে আনে। It scores sentences by word frequency and picks the top ones.</p></details>
+    <details><summary>আমার লেখা কি সার্ভারে যায়? · Is my text uploaded?</summary><p>না, সব কাজ ব্রাউজারে হয়। No, everything runs in your browser.</p></details>
+  </article>
+</main>
 
 <footer class="footer">
-  <div><a href="#">About Us</a><a href="#">Contact Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
-  <p style="margin-top:10px">© 2026 OmniKitHub.com. All rights reserved.</p>
+  <div class="footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <p>Free online toolkit for daily text, media, PDF and web tasks.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
 </footer>
 
+<script src="../script.js"></script>
 <script>
-const $ = id => document.getElementById(id);
-const inputText = $('inputText'), outputBox = $('outputBox'), toneSelect = $('toneSelect');
-const PLACEHOLDER = 'Your processed text will appear here...';
-let currentMode = 'humanize';
+(function(){
+  var $=function(i){return document.getElementById(i)}, inp=$('inp'), out=$('user-input'), mode='para';
+  var HINT={para:'ইংরেজি লেখা paste করুন, সহজ করে দেওয়া হবে…',grammar:'ইংরেজি লেখা paste করুন, ভুল ঠিক করা হবে…',sum:'লম্বা লেখা paste করুন (ইংরেজি বা বাংলা)…',stats:'যেকোনো লেখা paste করুন, বিশ্লেষণ পাবেন…'};
+  function say(t){var m=$('msg');m.textContent=t;setTimeout(function(){if(m.textContent===t)m.textContent=''},2800)}
+  function wc(s){s=s.trim();return s?s.split(/\s+/).length:0}
+  function counts(){$('wi').textContent=wc(inp.value);$('wo').textContent=wc(out.value)}
+  document.querySelectorAll('.mode').forEach(function(b){b.onclick=function(){
+    mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    inp.placeholder=HINT[mode];
+    var t=mode==='para',s=mode==='sum';
+    $('tone').hidden=$('toneL').hidden=!t;$('len').hidden=$('lenL').hidden=!s;
+  }});
 
-function toast(msg){ const t=$('toast'); t.textContent=msg; setTimeout(()=>{ if(t.textContent===msg) t.textContent=''; },2500); }
+  function cap(src,rep){return /^[A-Z]/.test(src)&&rep?rep.charAt(0).toUpperCase()+rep.slice(1):rep}
+  function applyMap(t,map){
+    map.forEach(function(p){t=t.replace(new RegExp('\\b'+p[0]+'\\b','gi'),function(m){return cap(m,p[1])})});return t}
+  var SIMPLE=[['furthermore','also'],['moreover','also'],['additionally','also'],['in addition','also'],['utilize','use'],['utilise','use'],['commence','start'],['approximately','about'],['numerous','many'],['purchase','buy'],['assist','help'],['endeavor','try'],['demonstrate','show'],['subsequently','later'],['consequently','so'],['therefore','so'],['nevertheless','still'],['facilitate','help'],['obtain','get'],['require','need'],['sufficient','enough'],['individuals','people'],['in order to','to'],['due to the fact that','because'],['a large number of','many'],['in the event that','if'],['with regard to','about'],['prior to','before'],['at this point in time','now']];
+  var FILL=[['it is important to note that',''],['it is worth noting that',''],['needless to say',''],['very',''],['really',''],['basically','']];
+  var CONTR=[['do not',"don't"],['does not',"doesn't"],['did not',"didn't"],['cannot',"can't"],['can not',"can't"],['will not',"won't"],['is not',"isn't"],['are not',"aren't"],['it is',"it's"],['that is',"that's"],['I am',"I'm"],['we are',"we're"],['they are',"they're"],['you are',"you're"]];
+  var EXPAND=CONTR.map(function(p){return [p[1].replace("'","[’']"),p[0]]});
+  EXPAND=[["don[’']t",'do not'],["doesn[’']t",'does not'],["didn[’']t",'did not'],["can[’']t",'cannot'],["won[’']t",'will not'],["isn[’']t",'is not'],["aren[’']t",'are not'],["it[’']s",'it is'],["that[’']s",'that is'],["I[’']m",'I am'],["we[’']re",'we are'],["they[’']re",'they are'],["you[’']re",'you are']];
+  function fixCaps(t){return t.replace(/(^|[.!?]\s+|\n\s*)([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
+  function tidy(t){return t.replace(/[ \t]{2,}/g,' ').replace(/ +([,.;:!?])/g,'$1').replace(/^[ ,]+/gm,'').replace(/ +\n/g,'\n')}
 
-const placeholders = {
-  humanize:'Paste text here to rewrite it in a more natural tone...',
-  ask:'Type your homework question, topic, or assignment prompt...',
-  summarize:'Paste long notes, articles, or essays to summarize into key points...',
-  grammar:'Paste text here to fix spelling, punctuation, and sentence flow...'
-};
-document.querySelectorAll('.preset').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    currentMode = btn.dataset.mode;
-    document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    inputText.placeholder = placeholders[currentMode];
-  });
-});
+  function paraphrase(t,tone){
+    t=applyMap(t,FILL);
+    if(tone==='casual'){t=applyMap(t,SIMPLE);t=applyMap(t,CONTR)}
+    else if(tone==='pro'){t=t.replace(/\ba lot of\b/gi,'many');EXPAND.forEach(function(p){t=t.replace(new RegExp('\\b'+p[0],'g'),p[1])})}
+    else{t=applyMap(t,[['a lot of','many'],['get','obtain'],['big','significant'],['show','demonstrate']]);EXPAND.forEach(function(p){t=t.replace(new RegExp('\\b'+p[0],'g'),p[1])})}
+    return fixCaps(tidy(t)).replace(/,\s*,/g,',')}
 
-function humanizeText(text){
-  return text
-    .replace(/\bFurthermore,/gi,'Also,')
-    .replace(/\bMoreover,/gi,'In addition,')
-    .replace(/\butilize\b/gi,'use');
-}
+  var TYPO=[['dont',"don't"],['cant',"can't"],['wont',"won't"],['doesnt',"doesn't"],['didnt',"didn't"],['isnt',"isn't"],['arent',"aren't"],['im',"I'm"],['ive',"I've"],['youre',"you're"],['thier','their'],['recieve','receive'],['definately','definitely'],['seperate','separate'],['occured','occurred'],['untill','until'],['alot','a lot'],['teh','the'],['wich','which'],['becuase','because']];
+  function grammar(t){
+    t=applyMap(t,TYPO);
+    t=t.replace(/\bi\b/g,'I').replace(/\b(\w+)(\s+\1\b)+/gi,'$1');
+    t=t.replace(/([a-z][.!?])(?=[A-Z])/g,'$1 ').replace(/([,;:])(?=[A-Za-z])/g,'$1 ');
+    t=fixCaps(tidy(t)).trim();
+    if(t&&!/[.!?।"”)]$/.test(t))t+='.';
+    return t}
 
-function updateCounts(){
-  const i = inputText.value.trim(), o = outputBox.innerText.trim();
-  $('inWords').textContent = i ? i.split(/\s+/).length : 0;
-  $('outWords').textContent = (o && o !== PLACEHOLDER) ? o.split(/\s+/).length : 0;
-}
+  var STOP=new Set('the a an and or but of to in on at for with by from is are was were be been it this that these those as not no so if then than also have has had do does did will would can could i you he she we they my your his her our their its'.split(' '));
+  function sentences(t){return t.replace(/\n+/g,' ').split(/(?<=[.!?।])\s+/).map(function(s){return s.trim()}).filter(Boolean)}
+  function words(t){return (t.toLowerCase().match(/[\p{L}\p{M}\p{N}']+/gu)||[])}
+  function freq(t){var f={};words(t).forEach(function(w){if(w.length>2&&!STOP.has(w))f[w]=(f[w]||0)+1});return f}
+  function summarize(t,ratio){
+    var S=sentences(t);if(S.length<4)return S.length?t.trim():'';
+    var f=freq(t),k=Math.max(1,Math.min(10,Math.round(S.length*ratio)));
+    var sc=S.map(function(s,i){var w=words(s).filter(function(x){return f[x]});var v=w.reduce(function(a,x){return a+f[x]},0);return {i:i,v:w.length?v/Math.pow(w.length,.7):0}});
+    var top=sc.sort(function(a,b){return b.v-a.v}).slice(0,k).sort(function(a,b){return a.i-b.i});
+    return top.map(function(x){return '• '+S[x.i]}).join('\n')}
+  function analyze(t){
+    var w=wc(t),S=sentences(t).length,P=t.split(/\n\s*\n/).filter(function(x){return x.trim()}).length;
+    var f=freq(t),top=Object.keys(f).sort(function(a,b){return f[b]-f[a]}).slice(0,8);
+    return 'Words · শব্দ: '+w+'\nCharacters · অক্ষর: '+t.length+' (spaces ছাড়া: '+t.replace(/\s/g,'').length+')\nSentences · বাক্য: '+S+'\nParagraphs · অনুচ্ছেদ: '+P+'\nReading time · পড়ার সময়: ~'+Math.max(1,Math.ceil(w/200))+' min\n\nTop keywords · বেশি ব্যবহৃত শব্দ:\n'+(top.length?top.map(function(k){return k+' ('+f[k]+')'}).join('\n'):'—')}
 
-$('processBtn').addEventListener('click',()=>{
-  const text = inputText.value.trim();
-  if(!text){ toast('Please enter or paste some text first.'); return; }
-  outputBox.innerText = 'Processing... please wait...';
-  setTimeout(()=>{
-    let out;
-    if(currentMode==='humanize') out = humanizeText(text);
-    else if(currentMode==='summarize') out = '📌 Key Summary Points:\n\n• ' + text.split('. ').slice(0,3).join('.\n• ');
-    else if(currentMode==='grammar') out = text.replace(/\bi\b/g,'I').replace(/[ \t]+/g,' ');
-    else out = '✨ Your Question:\n\n' + text;
-    outputBox.innerText = out;
-    updateCounts();
-  },400);
-});
-
-$('fileInput').addEventListener('change',e=>{
-  const f = e.target.files[0]; if(!f) return;
-  if(f.type==='text/plain'){
-    const r = new FileReader();
-    r.onload = ev => { inputText.value = ev.target.result; updateCounts(); };
-    r.readAsText(f);
-  } else {
-    toast('Only .txt files can be read right now. Please paste the text instead.');
-    e.target.value = '';
-  }
-});
-
-async function copyText(txt){
-  try{ await navigator.clipboard.writeText(txt); return true; }catch(e){ return false; }
-}
-$('copyBtn').addEventListener('click', async()=>{
-  toast(await copyText(outputBox.innerText) ? 'Output copied!' : 'Copy failed. Select the text and copy manually.');
-});
-$('clearBtn').addEventListener('click',()=>{ inputText.value=''; outputBox.innerText=PLACEHOLDER; updateCounts(); });
-
-$('downloadPdfBtn').addEventListener('click',()=>{
-  html2pdf().set({margin:0.5,filename:'ai-assistant-response.pdf',html2canvas:{scale:2},jsPDF:{unit:'in',format:'letter',orientation:'portrait'}}).from(outputBox).save();
-});
-$('downloadImgBtn').addEventListener('click',()=>{
-  html2canvas(outputBox,{scale:2}).then(c=>{ const a=document.createElement('a'); a.download='ai-response.png'; a.href=c.toDataURL('image/png'); a.click(); });
-});
-$('printBtn').addEventListener('click',()=>window.print());
-$('shareBtn').addEventListener('click', async()=>{
-  if(navigator.share){
-    try{ await navigator.share({title:'Smart AI Assistant Output',text:outputBox.innerText,url:location.href}); }catch(e){}
-  } else {
-    toast(await copyText(outputBox.innerText) ? 'Output copied to clipboard!' : 'Sharing is not supported here.');
-  }
-});
-
-// Theme toggle
-const root = document.documentElement, tbtn = $('theme-toggle');
-function isDark(){ return root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-function paintIcon(){ tbtn.textContent = isDark() ? '☀️' : '🌙'; }
-tbtn.addEventListener('click',()=>{ root.dataset.theme = isDark() ? 'light' : 'dark'; paintIcon(); });
-paintIcon();
-
-inputText.addEventListener('input',updateCounts);
+  $('go').onclick=function(){
+    var t=inp.value;if(!t.trim()){say('আগে কিছু লেখা দিন · Please enter some text');return}
+    out.value=mode==='para'?paraphrase(t,$('tone').value):mode==='grammar'?grammar(t):mode==='sum'?summarize(t,parseFloat($('len').value)):analyze(t);
+    counts();say('✓ হয়ে গেছে · Done');
+  };
+  $('copy').onclick=function(){
+    if(!out.value){say('কপি করার মতো কিছু নেই · Nothing to copy');return}
+    (navigator.clipboard?navigator.clipboard.writeText(out.value):Promise.reject()).then(function(){say('✓ Copied')},function(){out.select();say('Ctrl+C চাপুন · Press Ctrl+C')})};
+  $('clr').onclick=function(){inp.value=out.value='';counts()};
+  $('fileIn').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    if(!/\.txt$/i.test(f.name)&&f.type!=='text/plain'){say('শুধু .txt ফাইল চলে, অন্য ফাইলের লেখা paste করুন · Only .txt supported');e.target.value='';return}
+    var r=new FileReader();r.onload=function(ev){inp.value=ev.target.result;counts()};r.readAsText(f)};
+  inp.addEventListener('input',counts);
+})();
 </script>
 </body>
 </html>
