@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Text Pattern &amp; Writing Style Analyzer | এআই টেক্সট ও রচনা বিশ্লেষণ | AI Text Check Niyom | OmniKitHub</title>
-    <meta name="description" content="Analyze essays, articles, and drafts for writing rhythm, word variety, repetition, and AI-style phrasing patterns, with PDF report export. এআই কন্টেন্ট চেকার ও রচনা বিশ্লেষণ টুল।">
+    <meta name="description" content="Analyze essays, articles, and drafts for writing rhythm, word variety, repetition, and AI-style phrasing patterns, with Print Text Only, print layout, and PDF report export. এআই কন্টেন্ট চেকার ও রচনা বিশ্লেষণ টুল।">
     <meta name="keywords" content="plagiarism checker, ai content detector, chatgpt detector, free plagiarism scanner, ai probability checker, essay checker for students, original content detector, text originality score, ai text check niyom, এআই কন্টেন্ট চেকার, প্লেজিয়ারিজম চেক">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:title" content="AI Text Pattern &amp; Writing Style Analyzer | OmniKitHub">
-    <meta property="og:description" content="Inspect sentence variation, word variety, repeated phrases, and AI-style patterns with PDF export.">
+    <meta property="og:description" content="Inspect sentence variation, word variety, repeated phrases, and AI-style patterns with Print Text Only and PDF export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/plagiarism-ai-detector.html">
 
     <link rel="stylesheet" href="../style.css">
@@ -54,7 +54,7 @@
               "name": "How many words should I paste for a meaningful text pattern check?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "At least 50 to 150 words usually provide enough sentences and vocabulary variety for a clearer rhythm and repetition check."
+                "text": "At least 15 words are required to run, while 50 to 150 words usually provide enough sentences and vocabulary variety for a clearer rhythm and repetition check."
               }
             }
           ]
@@ -105,13 +105,15 @@
         .results-panel {
             display: none; border: 1px solid var(--card-border); border-radius: 14px;
             padding: 20px; background: var(--bg-primary); margin-bottom: 20px;
+            break-inside: avoid; page-break-inside: avoid;
         }
         .scores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px; }
         @media (max-width: 700px) { .scores-grid { grid-template-columns: 1fr; } }
 
         .score-card {
             background: var(--bg-surface); border: 1px solid var(--card-border);
-            padding: 18px; border-radius: 12px; text-align: center; break-inside: avoid;
+            padding: 18px; border-radius: 12px; text-align: center;
+            break-inside: avoid; page-break-inside: avoid;
         }
         .score-card h3 { font-size: 28px; margin: 0 0 6px; font-weight: 800; }
         .score-card p { font-size: 12.5px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; margin: 0; }
@@ -127,7 +129,8 @@
 
         .metric-box {
             background: var(--bg-surface); border: 1px solid var(--card-border);
-            border-radius: 10px; padding: 12px 14px; break-inside: avoid;
+            border-radius: 10px; padding: 12px 14px;
+            break-inside: avoid; page-break-inside: avoid;
         }
         .metric-box span { display: block; font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
         .metric-box strong { font-size: 15px; color: var(--text-primary); overflow-wrap: anywhere; }
@@ -135,7 +138,8 @@
         .analysis-box {
             background: var(--bg-surface); border: 1px solid var(--card-border);
             padding: 16px; border-radius: 12px; font-size: 14px; line-height: 1.65;
-            color: var(--text-primary); break-inside: avoid; overflow-wrap: anywhere;
+            color: var(--text-primary);
+            break-inside: avoid; page-break-inside: avoid; overflow-wrap: anywhere;
         }
 
         .action-bar { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -176,10 +180,12 @@
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
-        @page { size: A4; margin: 14mm; }
+        @page { size: A4 portrait; margin: 14mm; }
         @media print {
-            .no-print, header, footer, nav.crumbs, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
-            .tool-container { box-shadow: none; border: none; }
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print, header, footer, nav.crumbs, .seo-content-card, .visual-preview-card, .engagement-card, #omnikit-related-tools, .omnikit-auto-buttons { display: none !important; }
+            .main-wrapper { margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+            .tool-container { box-shadow: none !important; border: none !important; padding: 0 !important; }
         }
     </style>
 </head>
@@ -206,7 +212,7 @@
             </div>
 
             <p class="description">
-                Inspect essays, drafts, and articles for vocabulary variety, sentence rhythm, repeated phrases, and common AI-style transition patterns, then export a PDF or print report. Note: Local heuristic analysis cannot verify external web sources or guarantee authorship.
+                Inspect essays, drafts, and articles for vocabulary variety, sentence rhythm, repeated phrases, and common AI-style transition patterns, then use Print Text Only, print the report, or export a PDF. Note: Local heuristic analysis cannot verify external web sources or guarantee authorship.
             </p>
 
             <div class="upload-bar no-print">
@@ -218,8 +224,7 @@
             <textarea id="inputText" placeholder="Paste your essay, article, or draft here (at least 15 words required; 50+ words recommended for clearer rhythm metrics)..."></textarea>
 
             <div class="status-info">
-                <span>Words: <strong id="wordCount">0</strong></span>
-                <span>Characters: <strong id="charCount">0</strong></span>
+                <span>Words: <strong id="wordCount">0</strong> | Characters: <strong id="charCount">0</strong> | Read: <strong id="readTime">0 min</strong></span>
                 <span id="statusMsg" style="color:var(--accent-color);"></span>
             </div>
 
@@ -263,10 +268,11 @@
                 </div>
             </div>
 
-            <div class="action-bar no-print">
+            <div class="action-bar no-print" id="mainActionBar">
                 <button type="button" id="scanBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Analyze Text</button>
+                <button type="button" id="printTextOnlyBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Print Text Only</button>
                 <button type="button" id="copySummaryBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Summary</button>
-                <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Save .TXT</button>
+                <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-arrow-down"></i> Save .TXT</button>
                 <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Save PDF Report</button>
                 <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print Report</button>
                 <button type="button" id="shareBtn" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
@@ -284,7 +290,7 @@
             </div>
             <div class="meta">
                 <h2>Vocabulary Variety, Sentence Rhythm &amp; Phrase Repetition Metrics</h2>
-                <p>Measures unique word ratio, sentence length range, repeated 4-word n-grams, and common formulaic phrases locally.</p>
+                <p>Measures unique word ratio, sentence length range, repeated 4-word n-grams, and common formulaic phrases locally with Print Text Only and PDF export.</p>
             </div>
         </div>
 
@@ -305,11 +311,11 @@
                 Whether you search for <strong>plagiarism checker</strong>, <strong>ai content detector</strong>, <strong>chatgpt detector</strong>, <strong>free plagiarism scanner</strong>, <strong>ai probability checker</strong>, <strong>essay checker for students</strong>, <strong>ai text check niyom</strong>, or search in Bengali for <strong>এআই কন্টেন্ট চেকার</strong>, <strong>প্লেজিয়ারিজম চেক</strong>, and <strong>লেখার মৌলিকত্ব যাচাই</strong>, surface metrics like word diversity, sentence rhythm, repeated 4-word phrases, and formulaic transitions help spot stiff or repetitive phrasing during editing.
             </p>
 
-            <h3>How to Analyze a Draft</h3>
+            <h3>How to Analyze &amp; Print a Draft</h3>
             <ol>
                 <li>Paste text into the editor or load a <code>.txt</code> or <code>.md</code> file.</li>
                 <li>Click <strong>Analyze Text</strong> to review word variety, average sentence length, sentence length range, repeated phrases, and formulaic transition hits.</li>
-                <li>Edit repetitive or formulaic phrasing, then copy the summary or save a .TXT or PDF report.</li>
+                <li>Use <strong>Print Text Only</strong> for a clean plain-text A4 printout, or copy the summary and save a .TXT or PDF report.</li>
             </ol>
 
             <h3>Frequently Asked Questions</h3>
@@ -371,6 +377,15 @@
         const voteKey = `omnikit_vote_${TOOL_KEY}`;
         const likesKey = `omnikit_likes_${TOOL_KEY}`;
         const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+        const DRAFT_KEY = 'omnikithub_pattern_analyzer_draft_v1';
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
 
         function bumpUsage() {
             const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
@@ -424,6 +439,7 @@
         const inputText = $('inputText');
         const wordCountEl = $('wordCount');
         const charCountEl = $('charCount');
+        const readTimeEl = $('readTime');
         const statusMsg = $('statusMsg');
         const scanBtn = $('scanBtn');
         const resultsPanel = $('resultsPanel');
@@ -445,38 +461,59 @@
         }
 
         function updateCounts() {
-            const raw = inputText.value;
+            const raw = inputText ? inputText.value : '';
             const words = getWords(raw.trim());
-            wordCountEl.textContent = words.length;
-            charCountEl.textContent = raw.length;
+            if (wordCountEl) wordCountEl.textContent = words.length;
+            if (charCountEl) charCountEl.textContent = raw.length;
+            if (readTimeEl) {
+                readTimeEl.textContent = words.length === 0 ? '0 min' : `${Math.max(1, Math.ceil(words.length / 200))} min`;
+            }
+            try { localStorage.setItem(DRAFT_KEY, raw); } catch (_) {}
         }
 
-        inputText.addEventListener('input', () => {
-            statusMsg.textContent = '';
-            updateCounts();
-        });
+        function loadSavedDraft() {
+            try {
+                const saved = localStorage.getItem(DRAFT_KEY);
+                if (saved && inputText && !inputText.value) {
+                    inputText.value = saved;
+                }
+            } catch (_) {}
+        }
 
-        fileInput.addEventListener('change', e => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = evt => {
-                inputText.value = evt.target.result || '';
-                statusMsg.textContent = `Loaded ${file.name}.`;
+        if (inputText) {
+            inputText.addEventListener('input', () => {
+                if (statusMsg) statusMsg.textContent = '';
                 updateCounts();
-            };
-            reader.readAsText(file);
-            fileInput.value = '';
-        });
+            });
+        }
 
-        $('sampleBtn').addEventListener('click', () => {
-            inputText.value =
-                'Writing clearly takes practice and honest revision. When drafting an essay or guide, ' +
-                'short direct sentences can make a point punchy, while longer sentences explain context and nuance. ' +
-                'Reading your draft out loud often reveals awkward transitions or repeated phrases that can be tightened.';
-            statusMsg.textContent = 'Sample text loaded.';
-            updateCounts();
-        });
+        if (fileInput) {
+            fileInput.addEventListener('change', e => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = evt => {
+                    if (inputText) inputText.value = evt.target.result || '';
+                    if (statusMsg) statusMsg.textContent = `Loaded ${file.name}.`;
+                    updateCounts();
+                };
+                reader.readAsText(file);
+                fileInput.value = '';
+            });
+        }
+
+        if ($('sampleBtn')) {
+            $('sampleBtn').addEventListener('click', () => {
+                if (inputText) {
+                    inputText.value =
+                        'Writing clearly takes practice and honest revision. When drafting an essay or guide, ' +
+                        'short direct sentences can make a point punchy, while longer sentences explain context and nuance. ' +
+                        'Reading your draft out loud often reveals awkward transitions or repeated phrases that can be tightened.';
+                }
+                if (statusMsg) statusMsg.textContent = 'Sample text loaded.';
+                updateCounts();
+            });
+        }
 
         function countRepeatedFourGrams(words) {
             if (words.length < 4) return 0;
@@ -510,150 +547,282 @@
             return bestCount > 1 ? `${bestWord} (${bestCount}x)` : bestWord;
         }
 
-        scanBtn.addEventListener('click', () => {
-            const raw = inputText.value.trim();
-            const words = getWords(raw);
-            if (words.length < 15) {
-                statusMsg.textContent = 'Please enter at least 15 words to run text pattern analysis.';
-                return;
-            }
-
-            const sentences = raw.split(/[.!?।]+/).map(s => s.trim()).filter(Boolean);
-            const sentCount = Math.max(1, sentences.length);
-            const sentLengths = sentences.length
-                ? sentences.map(s => getWords(s).length).filter(n => n > 0)
-                : [words.length];
-            const minSent = Math.min(...sentLengths);
-            const maxSent = Math.max(...sentLengths);
-            const avgSentLen = words.length / sentCount;
-
-            const uniqueSet = new Set(words);
-            const uniqueRatio = uniqueSet.size / words.length;
-            const repeated4Grams = countRepeatedFourGrams(words);
-            const topWord = findTopWord(words);
-
-            const lower = raw.toLowerCase();
-            const stiffPhrases = [
-                'furthermore', 'moreover', 'in conclusion', 'it is important to note',
-                'delve', 'tapestry', 'testament', "in today's fast-paced world", 'as an ai'
-            ];
-            const matchedPhrases = stiffPhrases.filter(p => lower.includes(p));
-
-            let signal = 18 + matchedPhrases.length * 11;
-            if (uniqueRatio < 0.45) signal += 12;
-            if (avgSentLen >= 16 && avgSentLen <= 26 && sentCount >= 3) signal += 8;
-            if (repeated4Grams > 2) signal += 8;
-            signal = Math.max(8, Math.min(88, signal));
-
-            const varietyScore = Math.max(
-                12,
-                Math.min(96, Math.round(uniqueRatio * 100 + (repeated4Grams === 0 ? 10 : -repeated4Grams * 4)))
-            );
-
-            resultsPanel.style.display = 'block';
-            aiScoreEl.textContent = `${signal}%`;
-            originalScoreEl.textContent = `${varietyScore}%`;
-            aiBar.style.width = `${signal}%`;
-            origBar.style.width = `${varietyScore}%`;
-
-            uniqueRatioEl.textContent = `${(uniqueRatio * 100).toFixed(1)}%`;
-            avgSentLenEl.textContent = avgSentLen.toFixed(1);
-            sentRangeEl.textContent = `${minSent}–${maxSent} w`;
-            repeatPhrasesEl.textContent = String(repeated4Grams);
-
-            const phraseNote = matchedPhrases.length
-                ? ` Formulaic phrases spotted: ${matchedPhrases.join(', ')}.`
-                : ' No stiff formulaic phrases from the watchlist spotted.';
-
-            const detailMsg =
-                `Analyzed ${words.length} words across ${sentCount} sentence(s) (${minSent}–${maxSent} words/sentence). ` +
-                `Unique word ratio is ${(uniqueRatio * 100).toFixed(1)}%, average sentence length is ${avgSentLen.toFixed(1)} words, ` +
-                `most repeated word is ${topWord}, and ${repeated4Grams} repeated 4-word phrase(s) were detected.${phraseNote} ` +
-                `Local heuristic check only—does not search live web pages or guarantee authorship.`;
-
-            scanDetails.textContent = detailMsg;
-            lastSummaryText =
-                `AI-Style Signal: ${signal}% | Vocabulary & Rhythm Variety: ${varietyScore}% | ` +
-                `Unique Words: ${(uniqueRatio * 100).toFixed(1)}% | Avg Words/Sentence: ${avgSentLen.toFixed(1)} (${minSent}–${maxSent}) | ` +
-                `Repeated 4-Word Phrases: ${repeated4Grams} | Top Word: ${topWord}`;
-            statusMsg.textContent = 'Local pattern analysis complete.';
-        });
-
-        $('copySummaryBtn').addEventListener('click', () => {
-            if (!lastSummaryText) {
-                statusMsg.textContent = 'Run text analysis first to copy a summary.';
-                return;
-            }
-            (navigator.clipboard ? navigator.clipboard.writeText(lastSummaryText) : Promise.reject())
-                .then(() => { statusMsg.textContent = 'Copied analysis summary to clipboard.'; })
-                .catch(() => { statusMsg.textContent = 'Could not copy summary automatically.'; });
-        });
-
-        $('downloadTxtBtn').addEventListener('click', () => {
-            if (!lastSummaryText) {
-                statusMsg.textContent = 'Run text analysis first to save a .TXT report.';
-                return;
-            }
-            const content = `${lastSummaryText}\n\nDetails:\n${scanDetails.textContent}\n`;
-            const blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'OmniKitHub-Text-Analysis-Report.txt';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            statusMsg.textContent = 'Downloaded OmniKitHub-Text-Analysis-Report.txt';
-        });
-
-        $('clearBtn').addEventListener('click', () => {
-            inputText.value = '';
-            lastSummaryText = '';
-            resultsPanel.style.display = 'none';
-            statusMsg.textContent = '';
-            updateCounts();
-        });
-
-        $('downloadPdfBtn').addEventListener('click', () => {
-            if (resultsPanel.style.display === 'none') {
-                statusMsg.textContent = 'Run text analysis first to generate a PDF report.';
-                return;
-            }
-            if (!window.html2pdf) {
-                statusMsg.textContent = 'PDF exporter library did not load.';
-                return;
-            }
-            const opt = {
-                margin: 0.45,
-                filename: 'OmniKitHub-Text-Analysis-Report.pdf',
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-            };
-            html2pdf().set(opt).from($('reportArea')).save();
-            statusMsg.textContent = 'Exporting OmniKitHub-Text-Analysis-Report.pdf...';
-        });
-
-        $('printBtn').addEventListener('click', () => window.print());
-
-        $('shareBtn').addEventListener('click', async () => {
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Analyze text rhythm, word variety, and style patterns online.',
-                        url: window.location.href
-                    });
+        if (scanBtn) {
+            scanBtn.addEventListener('click', () => {
+                const raw = inputText ? inputText.value.trim() : '';
+                const words = getWords(raw);
+                if (words.length < 15) {
+                    if (statusMsg) statusMsg.textContent = 'Please enter at least 15 words to run text pattern analysis.';
                     return;
-                } catch (_) {}
-            }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                statusMsg.textContent = 'Tool link copied to clipboard.';
-            }
-        });
+                }
 
+                const sentences = raw.split(/[.!?।]+/).map(s => s.trim()).filter(Boolean);
+                const sentCount = Math.max(1, sentences.length);
+                const sentLengths = sentences.length
+                    ? sentences.map(s => getWords(s).length).filter(n => n > 0)
+                    : [words.length];
+                const minSent = Math.min(...sentLengths);
+                const maxSent = Math.max(...sentLengths);
+                const avgSentLen = words.length / sentCount;
+
+                const uniqueSet = new Set(words);
+                const uniqueRatio = uniqueSet.size / words.length;
+                const repeated4Grams = countRepeatedFourGrams(words);
+                const topWord = findTopWord(words);
+
+                const lower = raw.toLowerCase();
+                const stiffPhrases = [
+                    'furthermore', 'moreover', 'in conclusion', 'it is important to note',
+                    'delve', 'tapestry', 'testament', "in today's fast-paced world", 'as an ai'
+                ];
+                const matchedPhrases = stiffPhrases.filter(p => lower.includes(p));
+
+                let signal = 18 + matchedPhrases.length * 11;
+                if (uniqueRatio < 0.45) signal += 12;
+                if (avgSentLen >= 16 && avgSentLen <= 26 && sentCount >= 3) signal += 8;
+                if (repeated4Grams > 2) signal += 8;
+                signal = Math.max(8, Math.min(88, signal));
+
+                const varietyScore = Math.max(
+                    12,
+                    Math.min(96, Math.round(uniqueRatio * 100 + (repeated4Grams === 0 ? 10 : -repeated4Grams * 4)))
+                );
+
+                if (resultsPanel) resultsPanel.style.display = 'block';
+                if (aiScoreEl) aiScoreEl.textContent = `${signal}%`;
+                if (originalScoreEl) originalScoreEl.textContent = `${varietyScore}%`;
+                if (aiBar) aiBar.style.width = `${signal}%`;
+                if (origBar) origBar.style.width = `${varietyScore}%`;
+
+                if (uniqueRatioEl) uniqueRatioEl.textContent = `${(uniqueRatio * 100).toFixed(1)}%`;
+                if (avgSentLenEl) avgSentLenEl.textContent = avgSentLen.toFixed(1);
+                if (sentRangeEl) sentRangeEl.textContent = `${minSent}–${maxSent} w`;
+                if (repeatPhrasesEl) repeatPhrasesEl.textContent = String(repeated4Grams);
+
+                const phraseNote = matchedPhrases.length
+                    ? ` Formulaic phrases spotted: ${matchedPhrases.join(', ')}.`
+                    : ' No stiff formulaic phrases from the watchlist spotted.';
+
+                const detailMsg =
+                    `Analyzed ${words.length} words across ${sentCount} sentence(s) (${minSent}–${maxSent} words/sentence). ` +
+                    `Unique word ratio is ${(uniqueRatio * 100).toFixed(1)}%, average sentence length is ${avgSentLen.toFixed(1)} words, ` +
+                    `repeated 4-word phrases: ${repeated4Grams}, most frequent word: ${topWord}.${phraseNote} ` +
+                    `This is a local style heuristic only—not a web plagiarism check or authorship guarantee.`;
+
+                if (scanDetails) scanDetails.textContent = detailMsg;
+
+                lastSummaryText =
+                    `OmniKitHub Text Pattern Analysis\n` +
+                    `AI-Style Pattern Signal: ${signal}%\n` +
+                    `Vocabulary & Rhythm Variety: ${varietyScore}%\n` +
+                    `Unique Word Ratio: ${(uniqueRatio * 100).toFixed(1)}%\n` +
+                    `Avg. Words/Sentence: ${avgSentLen.toFixed(1)} (${minSent}–${maxSent} w)\n` +
+                    `Repeated 4-Word Phrases: ${repeated4Grams}\n` +
+                    `Most Frequent Word: ${topWord}\n` +
+                    `Notes: ${detailMsg}`;
+
+                if (statusMsg) statusMsg.textContent = 'Analysis complete.';
+            });
+        }
+
+        function handlePrintTextOnly() {
+            const rawText = inputText ? inputText.value.trim() : '';
+            if (!rawText && !lastSummaryText) {
+                if (statusMsg) statusMsg.textContent = 'Please enter text or run analysis before printing text only.';
+                return;
+            }
+
+            const paragraphs = (rawText || lastSummaryText)
+                .split(/\r?\n\r?\n/)
+                .map(block => `<p>${escapeHtml(block).replace(/\r?\n/g, '<br>')}</p>`)
+                .join('');
+
+            const summaryBlock = lastSummaryText
+                ? `<div class="summary-box"><strong>Analysis Summary</strong><pre>${escapeHtml(lastSummaryText)}</pre></div>`
+                : '';
+
+            const win = window.open('', '_blank', 'width=850,height=650');
+            if (!win) {
+                if (statusMsg) statusMsg.textContent = 'Popup blocked. Opening standard print view.';
+                window.print();
+                return;
+            }
+
+            win.document.open();
+            win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Text Pattern Report - Text Only</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 16mm;
+  }
+  body {
+    font-family: 'Hind Siliguri', Arial, Helvetica, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 12pt;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-head h1 { font-size: 14pt; margin: 0; }
+  .doc-head span { font-size: 10pt; color: #475569; }
+  .summary-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .summary-box pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 6px 0 0;
+    font-family: inherit;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+  p {
+    margin: 0 0 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+  <div class="doc-head">
+    <h1>Text Pattern &amp; Style Report (Text Only)</h1>
+    <span>OmniKitHub.com</span>
+  </div>
+  ${summaryBlock}
+  <main>${paragraphs}</main>
+</body>
+</html>`);
+            win.document.close();
+            if (statusMsg) statusMsg.textContent = 'Opened clean Text Only print dialog.';
+
+            setTimeout(() => {
+                try {
+                    win.focus();
+                    win.print();
+                } finally {
+                    setTimeout(() => {
+                        try { win.close(); } catch (_) {}
+                    }, 300);
+                }
+            }, 250);
+        }
+
+        if ($('printTextOnlyBtn')) {
+            $('printTextOnlyBtn').addEventListener('click', handlePrintTextOnly);
+        }
+
+        if ($('copySummaryBtn')) {
+            $('copySummaryBtn').addEventListener('click', () => {
+                const payload = lastSummaryText || (inputText ? inputText.value.trim() : '');
+                if (!payload) {
+                    if (statusMsg) statusMsg.textContent = 'Run an analysis or enter text first.';
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(payload)
+                        .then(() => { if (statusMsg) statusMsg.textContent = 'Summary copied to clipboard.'; })
+                        .catch(() => { if (statusMsg) statusMsg.textContent = 'Could not copy automatically.'; });
+                }
+            });
+        }
+
+        if ($('downloadTxtBtn')) {
+            $('downloadTxtBtn').addEventListener('click', () => {
+                const payload = lastSummaryText || (inputText ? inputText.value.trim() : '');
+                if (!payload) {
+                    if (statusMsg) statusMsg.textContent = 'Nothing to save yet.';
+                    return;
+                }
+                const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'omnikithub-text-pattern-report.txt';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                if (statusMsg) statusMsg.textContent = 'Saved omnikithub-text-pattern-report.txt';
+            });
+        }
+
+        if ($('downloadPdfBtn')) {
+            $('downloadPdfBtn').addEventListener('click', () => {
+                const area = $('reportArea');
+                if (!area || typeof html2pdf === 'undefined') {
+                    if (statusMsg) statusMsg.textContent = 'PDF export unavailable. Use Print Report.';
+                    return;
+                }
+                if (statusMsg) statusMsg.textContent = 'Generating PDF report...';
+                const opt = {
+                    margin: 12,
+                    filename: 'omnikithub-text-pattern-report.pdf',
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(area).save()
+                    .then(() => { if (statusMsg) statusMsg.textContent = 'Downloaded omnikithub-text-pattern-report.pdf'; })
+                    .catch(() => { if (statusMsg) statusMsg.textContent = 'PDF export failed. Try Print Report.'; });
+            });
+        }
+
+        if ($('printBtn')) {
+            $('printBtn').addEventListener('click', () => {
+                if (statusMsg) statusMsg.textContent = 'Opening print dialog...';
+                setTimeout(() => window.print(), 120);
+            });
+        }
+
+        if ($('shareBtn')) {
+            $('shareBtn').addEventListener('click', () => {
+                const url = window.location.href;
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url }).catch(() => {});
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url)
+                        .then(() => { if (statusMsg) statusMsg.textContent = 'Tool link copied to clipboard.'; })
+                        .catch(() => { if (statusMsg) statusMsg.textContent = url; });
+                }
+            });
+        }
+
+        if ($('clearBtn')) {
+            $('clearBtn').addEventListener('click', () => {
+                if (inputText) inputText.value = '';
+                if (resultsPanel) resultsPanel.style.display = 'none';
+                lastSummaryText = '';
+                try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+                if (statusMsg) statusMsg.textContent = 'Cleared text.';
+                updateCounts();
+            });
+        }
+
+        loadSavedDraft();
+        updateCounts();
         bumpUsage();
         initFeedback();
-        updateCounts();
     })();
     </script>
 </body>
