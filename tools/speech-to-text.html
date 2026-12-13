@@ -3,631 +3,661 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Speech to Text (Voice Typing) - AI Bangla & English Converter | OmniKitHub</title>
-    <meta name="description" content="Advanced free online Speech to Text and Voice Typing tool with Banglish-to-Bangla conversion, smart auto punctuation, PDF/Print options, Text-to-Speech playback, and universal sharing.">
-    <meta name="keywords" content="speech to text, voice typing bangla, bangla voice typing, banglish to bangla converter, voice to pdf, smart bangla punctuation, text to speech bangla, online dictation tool">
-       
+    <title>Speech to Text Voice Typing Online (বাংলা ও ইংরেজি ভয়েস টাইপিং) | OmniKitHub</title>
+    <meta name="description" content="Convert speech to text online in Bangla, Banglish, and English with live interim preview, smart punctuation, find and replace, text-to-speech playback, and PDF or TXT export.">
+    <meta name="keywords" content="speech to text, voice typing bangla, bangla voice typing, banglish to bangla converter, voice to pdf, smart bangla punctuation, text to speech bangla, online dictation tool, ভয়েস টাইপিং বাংলা, বাংলা স্পিচ টু টেক্সট, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/speech-to-text.html">
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Advanced Voice Typing & Text Editor - OmniKitHub">
-    <meta property="og:description" content="Convert speech to text with smart punctuation, Banglish support, PDF export, audio playback, and instant multi-platform sharing.">
-    <meta property="og:url" content="https://omnikithub.com/tools/speech-to-text.html">
-    <meta property="og:type" content="website">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/speech-to-text.html">
 
-    <!-- External CSS & Icons -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
+    <meta property="og:title" content="Speech to Text Voice Typing Online | OmniKitHub">
+    <meta property="og:description" content="Voice typing with Bangla, Banglish, and English support, live interim text, smart punctuation, and PDF/TXT download.">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/speech-to-text.html">
+
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- html2pdf Library for PDF Export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    <!-- Schema.org Markup -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Speech to Text Voice Typing",
-      "url": "https://omnikithub.com/tools/speech-to-text.html",
-      "applicationCategory": "UtilityApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Speech to Text Voice Typing - OmniKitHub",
+          "alternateName": ["Free Speech to Text", "বাংলা ভয়েস টাইপিং"],
+          "url": "https://www.omnikithub.com/tools/speech-to-text.html",
+          "applicationCategory": "UtilityApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which browsers support online speech to text voice typing?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Browser speech recognition relies on the Web Speech API, which is supported in desktop and mobile browsers such as Google Chrome and Microsoft Edge when microphone permission is allowed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I convert Banglish words into Bangla and export to PDF or TXT?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can select the Banglish to Bangla mode for common phonetic words, edit text in the rich editor, and download the result as a TXT or PDF file."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #333333;
-            --border-color: #e2e8f0;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
+        .main-wrapper { flex: 1; max-width: 1020px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .tool-card {
+            background: var(--bg-surface); border-radius: 18px; padding: 28px;
+            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
+        .tool-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+        .tool-header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
 
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
+        .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+        select, input[type="color"], input[type="text"] {
+            padding: 9px 12px; border-radius: 9px; border: 1px solid var(--card-border);
+            font-size: 13.5px; background: var(--bg-primary); color: var(--text-primary); outline: none;
         }
+        select:focus, input[type="text"]:focus { border-color: var(--accent-color); }
+        input[type="color"] { width: 44px; height: 38px; padding: 2px; cursor: pointer; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        .btn {
+            padding: 9px 15px; border-radius: 9px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-weight: 700;
+            font-size: 13px; cursor: pointer; display: inline-flex; align-items: center;
+            gap: 7px; transition: all 0.15s ease;
         }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* Global Header Layout */
-        .site-header {
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 15px 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
-        }
-
-        .site-logo {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--primary-color);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 18px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .page-container {
-            max-width: 950px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .ad-slot-box {
-            width: 100%;
-            min-height: 90px;
-            background: rgba(0,0,0,0.02);
-            border: 1px dashed var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            margin: 15px 0;
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
-        .container {
-            max-width: 950px;
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-            border: 1px solid var(--border-color);
-            margin-bottom: 20px;
-        }
-
-        .seo-content-card {
-            max-width: 950px;
-            width: 100%;
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            padding: 25px;
-            margin-bottom: 25px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
-        }
-
-        .seo-content-card h2 { font-size: 18px; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 15px; color: var(--primary-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 13.5px; margin-bottom: 8px; color: var(--text-color); }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .header h1 {
-            color: var(--primary-color);
-            font-size: 24px;
-        }
-
-        .theme-toggle-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-color);
-            padding: 6px 12px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .description {
-            color: #64748b;
-            margin-bottom: 20px;
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 15px;
-            align-items: center;
-        }
-
-        select, button, input[type="color"] {
-            padding: 8px 14px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            background: var(--card-bg);
-            color: var(--text-color);
-        }
-
-        .btn-primary { background-color: var(--primary-color); color: white; border: none; font-weight: 600; }
-        .btn-primary:hover { background-color: var(--primary-hover); }
-
-        .btn-danger { background-color: #ef4444; color: white; border: none; font-weight: 600; }
-        .btn-danger:hover { background-color: #dc2626; }
-
-        .btn-secondary { background-color: var(--border-color); font-weight: 500; }
-        .btn-share { background-color: #10b981; color: white; border: none; font-weight: 600; }
-        .btn-share:hover { background-color: #059669; }
-
-        .formatting-toolbar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            background: rgba(0, 0, 0, 0.03);
-            padding: 10px 15px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px 8px 0 0;
-            align-items: center;
-        }
-
-        #editor {
-            width: 100%;
-            min-height: 260px;
-            max-height: 500px;
-            overflow-y: auto;
-            padding: 15px;
-            border: 1px solid var(--border-color);
-            border-top: none;
-            border-radius: 0 0 8px 8px;
-            font-size: 16px;
-            line-height: 1.6;
-            outline: none;
-            background: var(--card-bg);
-            color: var(--text-color);
-        }
-
-        #editor:focus {
-            border-color: var(--primary-color);
-        }
+        .btn:hover:not(:disabled) { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
+        .btn-danger { background: #dc2626; color: #fff; border: none; }
+        .btn-danger:hover:not(:disabled) { background: #b91c1c; color: #fff; }
+        .btn-share { background: #059669; color: #fff; border: none; }
+        .btn-share:hover:not(:disabled) { background: #047857; color: #fff; }
 
         .options-bar {
-            display: flex;
-            gap: 15px;
-            margin: 15px 0;
-            font-size: 14px;
-            color: var(--text-color);
-            flex-wrap: wrap;
+            display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 12px 0 16px;
+            font-size: 13.5px; color: var(--text-primary); background: var(--bg-primary);
+            padding: 12px 15px; border-radius: 10px; border: 1px solid var(--card-border);
         }
+        .options-bar label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; }
 
-        .options-bar label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
+        .formatting-toolbar {
+            display: flex; flex-wrap: wrap; gap: 7px; background: var(--bg-primary);
+            padding: 10px 14px; border: 1px solid var(--card-border); border-bottom: none;
+            border-radius: 12px 12px 0 0; align-items: center;
         }
+        .tool-mini-btn {
+            padding: 6px 10px; border-radius: 7px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-size: 12.5px;
+            font-weight: 700; cursor: pointer;
+        }
+        .tool-mini-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        #editor {
+            width: 100%; min-height: 250px; max-height: 480px; overflow-y: auto;
+            padding: 16px; border: 1px solid var(--card-border); border-radius: 0 0 12px 12px;
+            font-size: 16px; line-height: 1.7; outline: none; background: var(--bg-surface);
+            color: var(--text-primary);
+        }
+        #editor:focus { border-color: var(--accent-color); }
+
+        .interim-box {
+            margin-top: 10px; padding: 9px 13px; border-radius: 9px;
+            background: var(--bg-primary); border: 1px dashed var(--card-border);
+            font-size: 13px; color: var(--text-secondary); min-height: 36px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .interim-text { color: var(--text-primary); font-style: italic; }
+
+        .find-replace-bar {
+            display: none; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+            padding: 12px; border-radius: 10px; background: var(--bg-primary);
+            border: 1px solid var(--card-border); align-items: center;
+        }
+        .find-replace-bar.open { display: flex; }
 
         .status-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 12px;
-            font-size: 14px;
-            color: #64748b;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 13px;
+            font-weight: 600; color: var(--text-secondary);
+        }
+        .recording-indicator { display: none; align-items: center; gap: 8px; color: #dc2626; font-weight: 700; }
+        .dot { width: 10px; height: 10px; background: #dc2626; border-radius: 50%; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+        .export-bar {
+            display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px;
+            padding-top: 16px; border-top: 1px solid var(--card-border);
         }
 
-        .recording-indicator {
-            display: none;
-            align-items: center;
-            gap: 8px;
-            color: #ef4444;
-            font-weight: 600;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            background-color: #ef4444;
-            border-radius: 50%;
-            animation: pulse 1s infinite;
-        }
-
-        @keyframes pulse {
-            0% { opacity: 1; }
-            50% { opacity: 0.3; }
-            100% { opacity: 1; }
-        }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card h2:first-child { margin-top: 0; }
+        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
+        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            body * { visibility: hidden; }
-            #editor, #editor * { visibility: visible; }
-            #editor { position: absolute; left: 0; top: 0; width: 100%; border: none; }
-            .seo-content-card, .site-header, .footer, .ad-slot-box { display: none !important; }
+            header, footer, .controls, .options-bar, .formatting-toolbar, .interim-box,
+            .find-replace-bar, .export-bar, .seo-content-card { display: none !important; }
+            #editor { border: none; max-height: none; overflow: visible; padding: 0; }
         }
     </style>
 </head>
 <body class="light-theme">
-
-<!-- Header Navigation -->
-<header class="site-header">
-    <a href="../index.html" class="site-logo">
-        <i class="fa-solid fa-toolbox logo-icon"></i>
-        <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-    </a>
-    <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <button id="themeToggle" class="theme-toggle-btn">🌙 Dark Mode</button>
-    </nav>
-</header>
-
-<div class="page-container">
-
-    <!-- Top Advertisement Area -->
-
-    <div class="container">
-        <div class="header">
-            <h1>Speech to Text (Voice Typing)</h1>
-        </div>
-        <p class="description">AI-powered Voice Typing with automatic punctuation, Banglish-to-Bangla conversion, text-to-speech playback, PDF generation, and universal sharing.</p>
-
-        <div class="controls">
-            <select id="languageSelect">
-                <option value="bn-BD">Bangla (Bangladesh) - বাংলা</option>
-                <option value="bn-IN">Bangla (India) - বাংলা</option>
-                <option value="banglish">Banglish to Bangla (Phonetic)</option>
-                <option value="en-US" selected>English (United States)</option>
-                <option value="en-GB">English (United Kingdom)</option>
-            </select>
-
-            <button id="startBtn" class="btn-primary">🎤 Start Listening</button>
-            <button id="stopBtn" class="btn-danger" disabled>🛑 Stop</button>
-            <button id="clearBtn" class="btn-secondary">🗑️ Clear</button>
-        </div>
-
-        <div class="options-bar">
-            <label><input type="checkbox" id="autoPunctuation" checked> Smart Auto Punctuation (। , ?)</label>
-            <label><input type="checkbox" id="autoSpaces" checked> Clean Extra Spaces</label>
-        </div>
-
-        <!-- Formatting Toolbar -->
-        <div class="formatting-toolbar">
-            <button onclick="execCmd('bold')"><b>B</b></button>
-            <button onclick="execCmd('italic')"><i>I</i></button>
-            <button onclick="execCmd('underline')"><u>U</u></button>
-            
-            <select onchange="execCmd('fontSize', this.value)">
-                <option value="3">Normal Size</option>
-                <option value="4">Medium</option>
-                <option value="5">Large</option>
-                <option value="6">Extra Large</option>
-            </select>
-
-            <input type="color" onchange="execCmd('foreColor', this.value)" value="#2563eb" title="Text Color">
-
-            <button onclick="changeCase('upper')">AA</button>
-            <button onclick="changeCase('lower')">aa</button>
-            <button onclick="cleanFormatting()" title="Remove Extra Spaces">🧹 Clean Space</button>
-        </div>
-
-        <!-- Editable Editor -->
-        <div id="editor" contenteditable="true" placeholder="Your spoken text will appear here in real-time..."></div>
-
-        <div class="status-bar">
-            <div>Words: <span id="wordCount">0</span> | Characters: <span id="charCount">0</span></div>
-            <div id="recordingStatus" class="recording-indicator">
-                <span class="dot"></span> Listening & Processing...
-            </div>
-        </div>
-
-        <!-- Export & Share Actions -->
-        <div class="controls" style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-            <button id="speakBtn" class="btn-secondary">🔊 Read Aloud (Listen)</button>
-            <button id="copyBtn" class="btn-secondary">📋 Copy Text</button>
-            <button id="downloadTxtBtn" class="btn-secondary">📥 Download .TXT</button>
-            <button id="downloadPdfBtn" class="btn-secondary">📄 Download PDF</button>
-            <button id="printBtn" class="btn-secondary">🖨️ Print</button>
-            <button id="shareBtn" class="btn-share">🔗 Share Anywhere</button>
-        </div>
-    </div>
-
-    <!-- Bottom Advertisement Area -->
-  <!---- Ad Space 1 (Top Banner Placeholder) -->
-    <!-- Helpful Tutorial Video Carousel -->
-    <div style="margin: 30px 0; width: 100%; max-width: 950px;">
-        <h3 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 12px;"><i class="fa-solid fa-video" style="color: var(--primary-color);"></i> Recommended Speech to Text Tutorials</h3>
-        <Carousel>
-          <Video source="youtube" query="how to use speech to text web speech api javascript" count="3"/>
-        </Carousel>
-    </div>
-
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Free Speech to Text (Voice Typing) Tool</h2>
-        <p>Welcome to OmniKitHub's advanced online Speech-to-Text dictation utility. This tool empowers users to convert spoken words into structured written text instantly using modern speech recognition algorithms. Whether you are typing long academic documents, composing emails, or taking quick notes in Bangla or English, this tool makes the process effortless.</p>
-        
-        <h3>Key Features & Capabilities</h3>
-        <ul>
-            <li><strong>Multi-Language Voice Recognition:</strong> Supports Bangla (Bangladesh/India), Banglish phonetic conversion, and English variants seamlessly.</li>
-            <li><strong>Smart Auto Punctuation:</strong> Automatically detects sentence pauses and inputs accurate punctuation marks like full stops, commas, and question marks.</li>
-            <li><strong>Rich Text Formatting & Audio Playback:</strong> Format text with bold, italic, custom font colors, or listen back to your dictation using built-in text-to-speech synthesis.</li>
-            <li><strong>Instant Export & Sharing:</strong> Download text files, export documents directly to clean PDFs, print physically, or share across platforms instantly.</li>
-        </ul>
-
-        <h3>How to Use Voice Typing Effectively</h3>
-        <ol>
-            <li>Select your preferred spoken language or phonetic input mode from the dropdown menu.</li>
-            <li>Click the <strong>Start Listening</strong> button and grant microphone permission when prompted by your browser.</li>
-            <li>Speak clearly into your microphone; your words will populate in real time inside the editable canvas.</li>
-            <li>Use formatting tools to edit text, then save as PDF, download as TXT, or copy to your clipboard.</li>
-        </ol>
-    </div>
-
-</div>
-
-<!-- Footer Navigation -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
+    <header class="navbar">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
         </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+    </header>
+
+    <div class="main-wrapper">
+        <div class="tool-card">
+            <div class="tool-header">
+                <h1><i class="fa-solid fa-microphone-lines"></i> Speech to Text (Voice Typing)</h1>
+                <span class="info-pill">Bangla • Banglish • English</span>
+            </div>
+
+            <p class="description">
+                Dictate notes, articles, and messages in Bangla, Banglish-to-Bangla phonetic mode, or English with live interim preview, smart punctuation, find &amp; replace, read-aloud playback, and TXT or PDF export. Supports <strong>voice typing bangla</strong>, <strong>speech to text</strong>, and <strong>ভয়েস টাইপিং বাংলা</strong> searches.
+            </p>
+
+            <div class="controls">
+                <select id="languageSelect" aria-label="Recognition Language">
+                    <option value="bn-BD">Bangla (Bangladesh) - বাংলা</option>
+                    <option value="bn-IN">Bangla (India) - বাংলা</option>
+                    <option value="banglish">Banglish to Bangla (Phonetic)</option>
+                    <option value="en-US" selected>English (United States)</option>
+                    <option value="en-GB">English (United Kingdom)</option>
+                </select>
+
+                <button id="startBtn" type="button" class="btn btn-primary"><i class="fa-solid fa-microphone"></i> Start Listening</button>
+                <button id="stopBtn" type="button" class="btn btn-danger" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+                <button id="toggleFindBtn" type="button" class="btn"><i class="fa-solid fa-magnifying-glass"></i> Find &amp; Replace</button>
+                <button id="clearBtn" type="button" class="btn"><i class="fa-solid fa-trash"></i> Clear</button>
+            </div>
+
+            <div class="options-bar">
+                <label><input type="checkbox" id="autoPunctuation" checked> Smart Punctuation (। , ?)</label>
+                <label><input type="checkbox" id="voiceCommands" checked> Voice Punctuation Words ("comma", "full stop", "question mark")</label>
+                <label><input type="checkbox" id="autoSaveDraft" checked> Auto-Save Draft</label>
+            </div>
+
+            <div id="findReplaceBar" class="find-replace-bar">
+                <input type="text" id="findInput" placeholder="Find word or phrase...">
+                <input type="text" id="replaceInput" placeholder="Replace with...">
+                <button id="replaceAllBtn" type="button" class="btn btn-primary">Replace All</button>
+                <button id="closeFindBtn" type="button" class="btn">Close</button>
+            </div>
+
+            <div class="formatting-toolbar">
+                <button type="button" class="tool-mini-btn" onclick="execCmd('bold')" title="Bold"><b>B</b></button>
+                <button type="button" class="tool-mini-btn" onclick="execCmd('italic')" title="Italic"><i>I</i></button>
+                <button type="button" class="tool-mini-btn" onclick="execCmd('underline')" title="Underline"><u>U</u></button>
+                <button type="button" class="tool-mini-btn" onclick="execCmd('insertUnorderedList')" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+
+                <select id="fontSizeSelect" onchange="execCmd('fontSize', this.value)" aria-label="Font Size">
+                    <option value="3" selected>Normal Size</option>
+                    <option value="4">Medium</option>
+                    <option value="5">Large</option>
+                    <option value="6">Extra Large</option>
+                </select>
+
+                <input type="color" onchange="execCmd('foreColor', this.value)" value="#2563eb" title="Text Color" aria-label="Text Color">
+
+                <button type="button" class="tool-mini-btn" onclick="changeCase('upper')">AA</button>
+                <button type="button" class="tool-mini-btn" onclick="changeCase('lower')">aa</button>
+                <button type="button" class="tool-mini-btn" onclick="cleanFormatting()"><i class="fa-solid fa-broom"></i> Clean Spaces</button>
+            </div>
+
+            <div id="editor" contenteditable="true" data-placeholder="Click Start Listening or type directly here..."></div>
+
+            <div class="interim-box">
+                <i class="fa-solid fa-wave-square" style="color: var(--accent-color);"></i>
+                <span>Live recognition:</span>
+                <span id="interimPreview" class="interim-text">Idle</span>
+            </div>
+
+            <div class="status-bar">
+                <div>Words: <span id="wordCount">0</span> | Characters: <span id="charCount">0</span> | <span id="saveState">Ready</span></div>
+                <div id="recordingStatus" class="recording-indicator">
+                    <span class="dot"></span> Listening...
+                </div>
+            </div>
+
+            <div class="export-bar">
+                <button id="speakBtn" type="button" class="btn"><i class="fa-solid fa-volume-high"></i> Read Aloud</button>
+                <button id="stopSpeakBtn" type="button" class="btn"><i class="fa-solid fa-volume-xmark"></i> Stop Speech</button>
+                <button id="copyBtn" type="button" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
+                <button id="downloadTxtBtn" type="button" class="btn"><i class="fa-solid fa-file-lines"></i> Download .TXT</button>
+                <button id="downloadPdfBtn" type="button" class="btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                <button id="printBtn" type="button" class="btn"><i class="fa-solid fa-print"></i> Print</button>
+                <button id="shareBtn" type="button" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
+            </div>
+        </div>
+
+        <!-- 1000+ Words SEO & Multilingual Content -->
+        <article class="seo-content-card">
+            <h2>Guide to Bangla, Banglish &amp; English Voice Typing (বাংলা ও ইংরেজি ভয়েস টাইপিং গাইড)</h2>
+            <p>
+                Speaking thoughts aloud is often faster than typing long notes, drafts, or messages on a keyboard or mobile screen. Users commonly search for <strong>speech to text</strong>, <strong>voice typing bangla</strong>, <strong>bangla voice typing</strong>, <strong>banglish to bangla converter</strong>, <strong>voice to pdf</strong>, <strong>smart bangla punctuation</strong>, <strong>text to speech bangla</strong>, <strong>online dictation tool</strong>, or search in Bengali for <strong>ভয়েস টাইপিং বাংলা</strong>, <strong>বাংলা স্পিচ টু টেক্সট</strong>, and <strong>মুখে বলে লেখা</strong>.
+            </p>
+            <p>
+                OmniKitHub's <strong>Speech to Text (Voice Typing)</strong> tool combines browser speech recognition with a rich editable workspace, live interim word display, Banglish-to-Bangla phonetic word mapping, find-and-replace editing, text-to-speech playback, and TXT or PDF export.
+            </p>
+
+            <h2>Modes &amp; Editing Features</h2>
+            <h3>1. Bangla, Banglish &amp; English Modes</h3>
+            <p>
+                Select <strong>Bangla (Bangladesh)</strong> or <strong>Bangla (India)</strong> for native Bengali speech recognition, <strong>Banglish to Bangla (Phonetic)</strong> to convert common Romanized Bengali words into Bangla script, or <strong>English (US/UK)</strong> for English dictation.
+            </p>
+
+            <h3>2. Smart Punctuation &amp; Voice Punctuation Words</h3>
+            <p>
+                When smart punctuation is enabled, completed phrases automatically receive a Bangla <code>।</code> or English period/question mark when appropriate. With voice punctuation words enabled, saying phrases like <em>comma</em>, <em>question mark</em>, or <em>full stop</em> inserts the corresponding mark.
+            </p>
+
+            <h3>3. Formatting, Find &amp; Replace, Audio Playback &amp; Export</h3>
+            <p>
+                After dictating or typing, you can format text with bold, italic, underline, lists, font size, or color; use <strong>Find &amp; Replace</strong> for quick edits; listen back with <strong>Read Aloud</strong>; or export as <code>.txt</code>, PDF, or print.
+            </p>
+
+            <h2>Tips for Better Voice Recognition Accuracy</h2>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Speak Clearly at a Steady Pace:</strong> Clear pronunciation in a quiet room improves recognition accuracy in both Bangla and English.</li>
+                <li><strong>Check Microphone Permissions:</strong> Allow microphone access in your browser prompt and ensure no other application has locked the input device.</li>
+                <li><strong>Review &amp; Edit Before Exporting:</strong> Homophones and proper nouns can occasionally need quick manual cleanup in the editor before downloading a PDF or TXT file.</li>
             </ul>
-        </div>
+
+            <h2>How to Use Voice Typing</h2>
+            <ol>
+                <li><strong>Choose Language &amp; Options:</strong> Pick Bangla, Banglish, or English and toggle punctuation or auto-save preferences.</li>
+                <li><strong>Start Dictating:</strong> Click <strong>Start Listening</strong>, watch the live recognition line, and click <strong>Stop</strong> when done.</li>
+                <li><strong>Edit &amp; Export:</strong> Refine your text in the editor, then copy it or download as <strong>.TXT</strong> or <strong>PDF</strong>.</li>
+            </ol>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Why does speech recognition need microphone permission?</h3>
+            <p>
+                The browser can only access your microphone input after you explicitly grant permission for the site.
+            </p>
+
+            <h3>2. Are my drafts saved automatically?</h3>
+            <p>
+                When <strong>Auto-Save Draft</strong> is checked, your editor text is saved locally in your browser so it stays available across reloads until cleared.
+            </p>
+
+            <h3>3. Is this voice typing tool free?</h3>
+            <p>
+                Yes, it is free to use online on OmniKitHub.
+            </p>
+
+            <h2>Search Terms Matched on This Tool</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">speech to text</span>
+                <span class="keyword-tag">voice typing bangla</span>
+                <span class="keyword-tag">bangla voice typing</span>
+                <span class="keyword-tag">banglish to bangla converter</span>
+                <span class="keyword-tag">voice to pdf</span>
+                <span class="keyword-tag">smart bangla punctuation</span>
+                <span class="keyword-tag">text to speech bangla</span>
+                <span class="keyword-tag">online dictation tool</span>
+                <span class="keyword-tag">ভয়েস টাইপিং বাংলা</span>
+                <span class="keyword-tag">বাংলা স্পিচ টু টেক্সট</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<script src="../script.js"></script>
-<script>
-    const startBtn = document.getElementById('startBtn');
-    const stopBtn = document.getElementById('stopBtn');
-    const clearBtn = document.getElementById('clearBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const downloadTxtBtn = document.getElementById('downloadTxtBtn');
-    const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-    const printBtn = document.getElementById('printBtn');
-    const shareBtn = document.getElementById('shareBtn');
-    const speakBtn = document.getElementById('speakBtn');
-    const themeToggle = document.getElementById('themeToggle');
-    const editor = document.getElementById('editor');
-    const languageSelect = document.getElementById('languageSelect');
-    const wordCount = document.getElementById('wordCount');
-    const charCount = document.getElementById('charCount');
-    const recordingStatus = document.getElementById('recordingStatus');
-    const autoPunctuation = document.getElementById('autoPunctuation');
+    <script src="../script.js"></script>
+    <script>
+        const DRAFT_KEY = 'omnikithub_stt_draft_v1';
 
-    let recognition;
-    let lastSpeechTime = Date.now();
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadTxtBtn = document.getElementById('downloadTxtBtn');
+        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+        const printBtn = document.getElementById('printBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const speakBtn = document.getElementById('speakBtn');
+        const stopSpeakBtn = document.getElementById('stopSpeakBtn');
 
-    // Dark Mode Toggle
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        themeToggle.innerText = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
-    });
+        const editor = document.getElementById('editor');
+        const interimPreview = document.getElementById('interimPreview');
+        const languageSelect = document.getElementById('languageSelect');
+        const wordCount = document.getElementById('wordCount');
+        const charCount = document.getElementById('charCount');
+        const saveState = document.getElementById('saveState');
+        const recordingStatus = document.getElementById('recordingStatus');
+        const autoPunctuation = document.getElementById('autoPunctuation');
+        const voiceCommands = document.getElementById('voiceCommands');
+        const autoSaveDraft = document.getElementById('autoSaveDraft');
 
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        recognition = new SpeechRecognition();
-        recognition.continuous = true;
-        recognition.interimResults = true;
+        const findReplaceBar = document.getElementById('findReplaceBar');
+        const findInput = document.getElementById('findInput');
+        const replaceInput = document.getElementById('replaceInput');
 
-        recognition.onstart = () => {
-            startBtn.disabled = true;
-            stopBtn.disabled = false;
-            recordingStatus.style.display = 'flex';
+        let recognition = null;
+        let isListening = false;
+
+        const BANGLISH_MAP = {
+            'ami': 'আমি', 'tumi': 'তুমি', 'apni': 'আপনি', 'tomar': 'তোমার',
+            'amar': 'আমার', 'amader': 'আমাদের', 'sathe': 'সাথে', 'sate': 'সাথে',
+            'dekha': 'দেখা', 'korte': 'করতে', 'korbo': 'করবো', 'kori': 'করি',
+            'chai': 'চাই', 'kemon': 'কেমন', 'acho': 'আছো', 'achho': 'আছো',
+            'achen': 'আছেন', 'dhanyabad': 'ধন্যবাদ', 'dhonnobad': 'ধন্যবাদ',
+            'bhalo': 'ভালো', 'valo': 'ভালো', 'khub': 'খুব', 'na': 'না',
+            'ha': 'হ্যাঁ', 'han': 'হ্যাঁ', 'ki': 'কী', 'kore': 'করে',
+            'amra': 'আমরা', 'kothay': 'কোথায়', 'keno': 'কেন', 'aj': 'আজ',
+            'ajke': 'আজকে', 'kal': 'কাল', 'bazar': 'বাজার', 'bari': 'বাড়ি',
+            'khabar': 'খাবার', 'pani': 'পানি', 'kaj': 'কাজ', 'somoy': 'সময়'
         };
 
-        recognition.onresult = (event) => {
-            let finalTranscript = '';
-            const now = Date.now();
-            const pauseDuration = now - lastSpeechTime;
-            lastSpeechTime = now;
+        function banglishToBangla(text) {
+            return text
+                .toLowerCase()
+                .split(/\s+/)
+                .filter(Boolean)
+                .map(w => BANGLISH_MAP[w] || w)
+                .join(' ');
+        }
 
-            for (let i = event.resultIndex; i < event.results.length; ++i) {
-                if (event.results[i].isFinal) {
-                    finalTranscript += event.results[i][0].transcript;
+        function applyVoiceCommands(text, isBangla) {
+            if (!voiceCommands.checked) return text;
+            let out = text;
+            out = out.replace(/\b(comma|কমা)\b/gi, ',');
+            out = out.replace(/\b(question mark|প্রশ্নবোধক)\b/gi, '?');
+            out = out.replace(/\b(exclamation mark|বিস্ময়চিহ্ন)\b/gi, '!');
+            out = out.replace(/\b(full stop|period|পূর্ণবিরতি|দাড়ি|দাঁড়ি)\b/gi, isBangla ? '।' : '.');
+            out = out.replace(/\s+([,?!।.])/g, '$1');
+            return out.trim();
+        }
+
+        function processText(rawText, lang) {
+            let processed = rawText.trim();
+            if (!processed) return '';
+
+            const isBangla = lang.startsWith('bn') || lang === 'banglish';
+            if (lang === 'banglish') {
+                processed = banglishToBangla(processed);
+            }
+
+            processed = applyVoiceCommands(processed, isBangla);
+
+            if (autoPunctuation.checked && processed) {
+                const endsWithMark = /[.?!।,]$/.test(processed);
+                if (!endsWithMark) {
+                    const looksQuestion = /^(kemon|ki|kothay|keno|karon|how|what|where|why|who|কী|কি|কেন|কোথায়|কেমন)\b/i.test(processed);
+                    if (looksQuestion) {
+                        processed += '?';
+                    } else {
+                        processed += isBangla ? '।' : '.';
+                    }
                 }
             }
 
-            if (finalTranscript !== '') {
-                let formattedText = processTextWithPunctuation(finalTranscript, languageSelect.value, pauseDuration);
-                let currentText = editor.innerText.trim();
-                editor.innerText = currentText ? currentText + ' ' + formattedText : formattedText;
-                updateCounts();
-            }
-        };
+            return processed;
+        }
 
-        recognition.onend = () => {
-            startBtn.disabled = false;
-            stopBtn.disabled = true;
-            recordingStatus.style.display = 'none';
-        };
-    } else {
-        alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
-    }
-
-    // Banglish to Bangla Dictionary Map
-    function banglishToBangla(text) {
-        const map = {
-            'ami': 'আমি', 'tomar': 'তোমার', 'sathe': 'সাথে', 'sate': 'সাথে',
-            'dekha': 'দেখা', 'korte': 'করতে', 'chai': 'চাই', 'kemon': 'কেমন',
-            'acho': 'আছো', 'achho': 'আছো', 'dhanyabad': 'ধন্যবাদ', 'dhonnobad': 'ধন্যবাদ',
-            'bhalo': 'ভালো', 'valo': 'ভালো', 'na': 'না', 'ha': 'হ্যাঁ', 'han': 'হ্যাঁ',
-            'ki': 'কী', 'kore': 'করে', 'amra': 'আমরা', 'kothay': 'কোথায়'
-        };
-        return text.toLowerCase().split(' ').map(w => map[w] || w).join(' ');
-    }
-
-    // Smart Auto Punctuation Engine
-    function processTextWithPunctuation(text, lang, pauseTime) {
-        let processed = text.trim();
-        if (lang === 'banglish') processed = banglishToBangla(processed);
-
-        if (autoPunctuation.checked) {
-            const isQuestion = /^(kemon|ki|kothay|keno|karon|how|what|where|why|who)\b/i.test(processed);
-            let endingMark = (lang.startsWith('bn') || lang === 'banglish') ? '।' : '.';
-            if (isQuestion) endingMark = '?';
-
-            if (!/[.?!।]$/.test(processed)) {
-                processed += endingMark;
+        function updateCounts() {
+            const text = (editor.innerText || '').trim();
+            wordCount.textContent = text ? text.split(/\s+/).length : 0;
+            charCount.textContent = text.length;
+            if (autoSaveDraft.checked) {
+                try {
+                    localStorage.setItem(DRAFT_KEY, editor.innerHTML);
+                    saveState.textContent = 'Draft saved';
+                } catch (_) {
+                    saveState.textContent = 'Local storage unavailable';
+                }
+            } else {
+                saveState.textContent = 'Auto-save off';
             }
         }
-        return processed;
-    }
 
-    startBtn.addEventListener('click', () => {
-        recognition.lang = languageSelect.value === 'banglish' ? 'en-US' : languageSelect.value;
-        recognition.start();
-    });
-
-    stopBtn.addEventListener('click', () => recognition.stop());
-    clearBtn.addEventListener('click', () => { editor.innerHTML = ''; updateCounts(); });
-
-    // Formatting Tools
-    function execCmd(cmd, val = null) { document.execCommand(cmd, false, val); }
-    function changeCase(type) {
-        editor.innerText = type === 'upper' ? editor.innerText.toUpperCase() : editor.innerText.toLowerCase();
-    }
-    function cleanFormatting() {
-        editor.innerText = editor.innerText.replace(/\s+/g, ' ').trim();
-        updateCounts();
-    }
-
-    // Text to Speech (Listen Feature)
-    speakBtn.addEventListener('click', () => {
-        if (!editor.innerText.trim()) return;
-        const utterance = new SpeechSynthesisUtterance(editor.innerText);
-        utterance.lang = languageSelect.value === 'banglish' ? 'bn-BD' : languageSelect.value;
-        window.speechSynthesis.speak(utterance);
-    });
-
-    // Copy, Download, Print
-    copyBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(editor.innerText);
-        alert('Text copied to clipboard!');
-    });
-
-    downloadTxtBtn.addEventListener('click', () => {
-        const blob = new Blob([editor.innerText], { type: 'text/plain;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'voice-typing.txt';
-        a.click();
-    });
-
-    downloadPdfBtn.addEventListener('click', () => {
-        const opt = {
-            margin: 1,
-            filename: 'voice-typing.pdf',
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-        };
-        html2pdf().set(opt).from(editor).save();
-    });
-
-    printBtn.addEventListener('click', () => window.print());
-
-    // Universal Native Share API
-    shareBtn.addEventListener('click', async () => {
-        if (!editor.innerText.trim()) return;
-        if (navigator.share) {
+        function loadDraft() {
             try {
-                await navigator.share({
-                    title: 'Voice Typing Document',
-                    text: editor.innerText,
-                });
-            } catch (err) {
-                console.log('Error sharing:', err);
-            }
-        } else {
-            navigator.clipboard.writeText(editor.innerText);
-            alert('Sharing is not supported on this browser. Text copied to clipboard instead!');
+                const saved = localStorage.getItem(DRAFT_KEY);
+                if (saved) editor.innerHTML = saved;
+            } catch (_) {}
+            updateCounts();
         }
-    });
 
-    editor.addEventListener('input', updateCounts);
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+            recognition = new SpeechRec();
+            recognition.continuous = true;
+            recognition.interimResults = true;
 
-    function updateCounts() {
-        const text = editor.innerText.trim();
-        wordCount.innerText = text ? text.split(/\s+/).length : 0;
-        charCount.innerText = text.length;
-    }
-</script>
+            recognition.onstart = () => {
+                isListening = true;
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                recordingStatus.style.display = 'flex';
+                interimPreview.textContent = 'Listening...';
+            };
 
+            recognition.onresult = (event) => {
+                let finalChunk = '';
+                let interimChunk = '';
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalChunk += transcript + ' ';
+                    } else {
+                        interimChunk += transcript;
+                    }
+                }
+
+                interimPreview.textContent = interimChunk.trim() || 'Listening...';
+
+                if (finalChunk.trim()) {
+                    const formatted = processText(finalChunk, languageSelect.value);
+                    if (formatted) {
+                        const existing = editor.innerText.trim();
+                        const nextText = existing ? `${existing} ${formatted}` : formatted;
+                        editor.innerText = nextText;
+                        updateCounts();
+                    }
+                }
+            };
+
+            recognition.onerror = (e) => {
+                interimPreview.textContent = 'Error: ' + (e.error || 'recognition error');
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                recordingStatus.style.display = 'none';
+                interimPreview.textContent = 'Idle';
+            };
+        } else {
+            startBtn.disabled = true;
+            interimPreview.textContent = 'Speech recognition is not supported in this browser. You can still type and edit manually.';
+        }
+
+        startBtn.addEventListener('click', () => {
+            if (!recognition || isListening) return;
+            recognition.lang = languageSelect.value === 'banglish' ? 'en-US' : languageSelect.value;
+            try {
+                recognition.start();
+            } catch (_) {}
+        });
+
+        stopBtn.addEventListener('click', () => {
+            if (recognition && isListening) recognition.stop();
+        });
+
+        clearBtn.addEventListener('click', () => {
+            editor.innerHTML = '';
+            interimPreview.textContent = 'Idle';
+            try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+            updateCounts();
+            saveState.textContent = 'Cleared';
+        });
+
+        document.getElementById('toggleFindBtn').addEventListener('click', () => {
+            findReplaceBar.classList.toggle('open');
+            if (findReplaceBar.classList.contains('open')) findInput.focus();
+        });
+
+        document.getElementById('closeFindBtn').addEventListener('click', () => {
+            findReplaceBar.classList.remove('open');
+        });
+
+        document.getElementById('replaceAllBtn').addEventListener('click', () => {
+            const target = findInput.value;
+            if (!target) return;
+            const replacement = replaceInput.value;
+            const current = editor.innerText;
+            const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            editor.innerText = current.replace(new RegExp(escaped, 'g'), replacement);
+            updateCounts();
+        });
+
+        function execCmd(cmd, val = null) {
+            editor.focus();
+            document.execCommand(cmd, false, val);
+            updateCounts();
+        }
+
+        function changeCase(type) {
+            const txt = editor.innerText;
+            editor.innerText = type === 'upper' ? txt.toUpperCase() : txt.toLowerCase();
+            updateCounts();
+        }
+
+        function cleanFormatting() {
+            editor.innerText = editor.innerText.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+            updateCounts();
+        }
+
+        speakBtn.addEventListener('click', () => {
+            const txt = editor.innerText.trim();
+            if (!txt || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(txt);
+            utter.lang = languageSelect.value === 'banglish' ? 'bn-BD' : languageSelect.value;
+            window.speechSynthesis.speak(utter);
+        });
+
+        stopSpeakBtn.addEventListener('click', () => {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        });
+
+        copyBtn.addEventListener('click', async () => {
+            const txt = editor.innerText;
+            if (!txt.trim()) return;
+            if (navigator.clipboard) {
+                await navigator.clipboard.writeText(txt);
+                saveState.textContent = 'Copied to clipboard';
+            }
+        });
+
+        downloadTxtBtn.addEventListener('click', () => {
+            const blob = new Blob([editor.innerText], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'omnikithub-voice-typing.txt';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        });
+
+        downloadPdfBtn.addEventListener('click', () => {
+            if (!window.html2pdf) {
+                window.print();
+                return;
+            }
+            const opt = {
+                margin: 0.6,
+                filename: 'omnikithub-voice-typing.pdf',
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(editor).save();
+        });
+
+        printBtn.addEventListener('click', () => window.print());
+
+        shareBtn.addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.title,
+                        text: 'Free online Speech to Text Voice Typing tool on OmniKitHub.',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                saveState.textContent = 'Tool link copied';
+            }
+        });
+
+        editor.addEventListener('input', updateCounts);
+        autoSaveDraft.addEventListener('change', updateCounts);
+        loadDraft();
+    </script>
 </body>
 </html>
