@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Case Converter & Cleaner Online (টেক্সট কেস কনভার্টার ও ক্লিনার) | OmniKitHub</title>
-    <meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and URL slug, plus remove extra spaces, blank lines, and duplicates. টেক্সট কেস ও লাইন ক্লিন করুন সহজেই।">
-    <meta name="keywords" content="case converter, text case converter, uppercase to lowercase, title case converter, camelcase converter, slug generator, remove duplicate lines, text cleaner, sentence case generator, টেক্সট কেস কনভার্টার, ডুপ্লিকেট লাইন রিমুভার, omnikithub">
+    <title>Text Case Converter &amp; Cleaner Online | টেক্সট কেস কনভার্টার ও ক্লিনার | Text Case Niyom | OmniKitHub</title>
+    <meta name="description" content="Convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and URL slug, plus remove extra spaces, blank lines, and duplicates. টেক্সট কেস কনভার্টার ও ক্লিনার টুল।">
+    <meta name="keywords" content="case converter, text case converter, uppercase to lowercase, title case converter, camelcase converter, slug generator, remove duplicate lines, text cleaner, sentence case generator, text case niyom, টেক্সট কেস কনভার্টার, ডুপ্লিকেট লাইন রিমুভার">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/text-case-converter.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -15,13 +15,14 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="Text Case Converter & Cleaner Online | OmniKitHub">
+    <meta property="og:title" content="Text Case Converter &amp; Cleaner Online | OmniKitHub">
     <meta property="og:description" content="Convert letter cases, generate URL slugs, clean extra spaces and duplicate lines, and export to TXT or PDF.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/text-case-converter.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -30,10 +31,10 @@
         {
           "@type": "WebApplication",
           "name": "Text Case Converter & Cleaner - OmniKitHub",
-          "alternateName": ["Text Case Converter", "টেক্সট কেস কনভার্টার ও ক্লিনার"],
+          "alternateName": ["Text Case Converter", "টেক্সট কেস কনভার্টার ও ক্লিনার", "ডুপ্লিকেট লাইন রিমুভার"],
           "url": "https://www.omnikithub.com/tools/text-case-converter.html",
           "applicationCategory": "UtilityApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -63,15 +64,18 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1040px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1040px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
         .tool-card {
             background: var(--bg-surface); border-radius: 18px; padding: 28px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
         .tool-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .tool-header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px; line-height: 1.65; }
 
         .stats-bar {
             display: flex; gap: 12px 20px; margin-bottom: 14px; font-size: 13px;
@@ -90,18 +94,18 @@
 
         .section-title {
             font-size: 12.5px; font-weight: 800; color: var(--text-primary);
-            margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.5px;
+            margin-bottom: 9px; text-transform: uppercase; letter-spacing: .5px;
         }
 
         .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .btn {
             padding: 8px 14px; border-radius: 9px; border: 1px solid var(--card-border);
             background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; transition: all 0.15s ease; font-size: 12.5px;
+            cursor: pointer; transition: all .15s ease; font-size: 12.5px;
             display: inline-flex; align-items: center; gap: 6px;
         }
         .btn:hover:not(:disabled) { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn:disabled { opacity: .45; cursor: not-allowed; }
         .btn-primary { background: var(--accent-color); color: #fff; border: none; }
         .btn-primary:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
         .btn-share { background: #059669; color: #fff; border: none; }
@@ -114,17 +118,20 @@
             border-top: 1px solid var(--card-border); flex-wrap: wrap;
         }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
+        .seo-content-card details p { margin: 8px 0 0; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            header, footer, .section-title, .btn-group, .action-bar, .status-line, .seo-content-card { display: none !important; }
+            header, footer, nav.crumbs, .section-title, .btn-group, .action-bar, .status-line, .seo-content-card { display: none !important; }
             .tool-card { box-shadow: none; border: none; padding: 0; }
             textarea { border: none; resize: none; }
         }
@@ -143,7 +150,9 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Text Case Converter</nav>
+
         <div class="tool-card" id="reportArea">
             <div class="tool-header">
                 <h1><i class="fa-solid fa-font"></i> Text Case Converter &amp; Cleaner</h1>
@@ -151,7 +160,7 @@
             </div>
 
             <p class="description">
-                Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and URL slugs, or clean extra spaces, blank lines, and duplicates in one click. Supports <strong>text case converter</strong>, <strong>remove duplicate lines</strong>, and <strong>টেক্সট কেস কনভার্টার</strong> searches.
+                Convert text between UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, and URL slugs, or clean extra spaces, blank lines, and duplicates in one click. Supports <strong>text case converter</strong>, <strong>remove duplicate lines</strong>, <strong>text case niyom</strong>, and <strong>টেক্সট কেস কনভার্টার</strong>.
             </p>
 
             <div class="stats-bar">
@@ -159,39 +168,42 @@
                 <span>Characters: <strong id="charCount">0</strong></span>
                 <span>Lines: <strong id="lineCount">0</strong></span>
                 <span>Unique Words: <strong id="uniqueWordCount">0</strong></span>
-                <span>Est. Read: <strong id="readTime">&lt; 1 min</strong></span>
+                <span>Est. Read: <strong id="readTime">0 min</strong></span>
             </div>
 
             <textarea id="inputText" placeholder="Type or paste your text here to convert case or clean lines..."></textarea>
 
             <div class="section-title">Case Conversions</div>
             <div class="btn-group">
-                <button type="button" class="btn" onclick="convertCase('upper')">UPPERCASE</button>
-                <button type="button" class="btn" onclick="convertCase('lower')">lowercase</button>
-                <button type="button" class="btn" onclick="convertCase('title')">Title Case</button>
-                <button type="button" class="btn" onclick="convertCase('sentence')">Sentence case</button>
-                <button type="button" class="btn" onclick="convertCase('camel')">camelCase</button>
-                <button type="button" class="btn" onclick="convertCase('pascal')">PascalCase</button>
-                <button type="button" class="btn" onclick="convertCase('snake')">snake_case</button>
-                <button type="button" class="btn" onclick="convertCase('slug')">url-slug-case</button>
-                <button type="button" class="btn" onclick="convertCase('alt')">aLtErNaTiNg</button>
-                <button type="button" class="btn" onclick="convertCase('invert')">iNvErT cAsE</button>
+                <button type="button" class="btn" data-case="upper">UPPERCASE</button>
+                <button type="button" class="btn" data-case="lower">lowercase</button>
+                <button type="button" class="btn" data-case="title">Title Case</button>
+                <button type="button" class="btn" data-case="sentence">Sentence case</button>
+                <button type="button" class="btn" data-case="camel">camelCase</button>
+                <button type="button" class="btn" data-case="pascal">PascalCase</button>
+                <button type="button" class="btn" data-case="snake">snake_case</button>
+                <button type="button" class="btn" data-case="slug">url-slug-case</button>
+                <button type="button" class="btn" data-case="alt">aLtErNaTiNg</button>
+                <button type="button" class="btn" data-case="invert">iNvErT cAsE</button>
             </div>
 
             <div class="section-title">Text Cleaners &amp; Sorting</div>
             <div class="btn-group">
-                <button type="button" class="btn" onclick="cleanText('spaces')"><i class="fa-solid fa-broom"></i> Collapse Extra Spaces</button>
-                <button type="button" class="btn" onclick="cleanText('trimLines')"><i class="fa-solid fa-align-left"></i> Trim Line Edges</button>
-                <button type="button" class="btn" onclick="cleanText('blank')"><i class="fa-solid fa-eraser"></i> Remove Blank Lines</button>
-                <button type="button" class="btn" onclick="cleanText('duplicates')"><i class="fa-solid fa-clone"></i> Remove Duplicate Lines</button>
-                <button type="button" class="btn" onclick="cleanText('stripLineBreaks')"><i class="fa-solid fa-link"></i> Join Lines</button>
-                <button type="button" class="btn" onclick="cleanText('sortAZ')"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A–Z</button>
-                <button type="button" class="btn" onclick="cleanText('sortZA')"><i class="fa-solid fa-arrow-up-z-a"></i> Sort Z–A</button>
-                <button type="button" class="btn" onclick="cleanText('reverseLines')"><i class="fa-solid fa-arrow-down-short-wide"></i> Reverse Lines</button>
+                <button type="button" class="btn" data-clean="spaces"><i class="fa-solid fa-broom"></i> Collapse Extra Spaces</button>
+                <button type="button" class="btn" data-clean="trimLines"><i class="fa-solid fa-align-left"></i> Trim Line Edges</button>
+                <button type="button" class="btn" data-clean="blank"><i class="fa-solid fa-eraser"></i> Remove Blank Lines</button>
+                <button type="button" class="btn" data-clean="duplicates"><i class="fa-solid fa-clone"></i> Remove Duplicate Lines</button>
+                <button type="button" class="btn" data-clean="stripLineBreaks"><i class="fa-solid fa-link"></i> Join Lines</button>
+                <button type="button" class="btn" data-clean="numberLines"><i class="fa-solid fa-list-ol"></i> Number Lines</button>
+                <button type="button" class="btn" data-clean="unnumberLines"><i class="fa-solid fa-list"></i> Strip Line Numbers</button>
+                <button type="button" class="btn" data-clean="sortAZ"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A–Z</button>
+                <button type="button" class="btn" data-clean="sortZA"><i class="fa-solid fa-arrow-up-z-a"></i> Sort Z–A</button>
+                <button type="button" class="btn" data-clean="reverseLines"><i class="fa-solid fa-arrow-down-short-wide"></i> Reverse Lines</button>
             </div>
 
             <div class="action-bar">
                 <button type="button" id="copyBtn" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy Output</button>
+                <button type="button" id="sampleBtn" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
                 <button type="button" id="undoBtn" class="btn" disabled><i class="fa-solid fa-rotate-left"></i> Undo</button>
                 <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Download .TXT</button>
                 <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Save PDF</button>
@@ -202,77 +214,36 @@
             <div id="statusLine" class="status-line" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
             <h2>Guide to Text Case Formatting, Slugs &amp; Line Cleaning (টেক্সট কেস পরিবর্তন, স্লাগ তৈরি ও লাইন পরিষ্কার গাইড)</h2>
             <p>
-                Writers, editors, students, and developers often need to reformat capitalization, turn headings into clean URL slugs, or tidy up pasted lists with extra spaces and duplicate lines. People frequently search for <strong>case converter</strong>, <strong>text case converter</strong>, <strong>uppercase to lowercase</strong>, <strong>title case converter</strong>, <strong>camelcase converter</strong>, <strong>slug generator</strong>, <strong>remove duplicate lines</strong>, <strong>text cleaner</strong>, <strong>sentence case generator</strong>, or search in Bengali for <strong>টেক্সট কেস কনভার্টার</strong>, <strong>ডুপ্লিকেট লাইন রিমুভার</strong>, and <strong>টেক্সট ক্লিনার</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>Text Case Converter &amp; Cleaner</strong> runs directly in your browser with instant word, character, line, and unique-word counts, plus an <strong>Undo</strong> button and export options for <code>.txt</code>, PDF, or print.
+                Whether you search for <strong>case converter</strong>, <strong>text case converter</strong>, <strong>uppercase to lowercase</strong>, <strong>title case converter</strong>, <strong>camelcase converter</strong>, <strong>slug generator</strong>, <strong>remove duplicate lines</strong>, <strong>text case niyom</strong>, or search in Bengali for <strong>টেক্সট কেস কনভার্টার</strong>, <strong>ডুপ্লিকেট লাইন রিমুভার</strong>, and <strong>টেক্সট ক্লিনার</strong>, quick case and line transformations save time in writing, SEO slug creation, and list cleanup.
             </p>
 
-            <h2>Case Styles &amp; Naming Formats</h2>
-            <h3>1. Standard Writing Cases</h3>
-            <p>
-                Use <strong>UPPERCASE</strong> for emphasis or acronyms, <strong>lowercase</strong> for uniform text, <strong>Title Case</strong> for headlines and titles, and <strong>Sentence case</strong> to capitalize the start of sentences.
-            </p>
-
-            <h3>2. Developer &amp; URL Formats</h3>
-            <p>
-                Programming and web workflows often use <strong>camelCase</strong>, <strong>PascalCase</strong>, or <strong>snake_case</strong> for identifiers and variables, while <strong>url-slug-case</strong> converts words into hyphen-separated lowercase slugs for clean web links.
-            </p>
-
-            <h3>3. Line Cleaning &amp; Sorting</h3>
-            <p>
-                Pasted lists often contain trailing spaces, empty lines, or repeated entries. Use <strong>Collapse Extra Spaces</strong>, <strong>Trim Line Edges</strong>, <strong>Remove Blank Lines</strong>, <strong>Remove Duplicate Lines</strong>, or <strong>Sort A–Z / Z–A</strong> to organize lists quickly.
-            </p>
-
-            <h2>Practical Tips for Text Cleanup</h2>
-            <ul>
-                <li><strong>Clean Lines Before Sorting or Deduplicating:</strong> Trimming leading and trailing spaces prevents two nearly identical lines from being treated as different items.</li>
-                <li><strong>Check Slugs Before Publishing:</strong> Review generated URL slugs to confirm they match your target keywords and readability preferences.</li>
-                <li><strong>Use Undo When Experimenting:</strong> If an alternating or case transformation is not what you want, click <strong>Undo</strong> to step back.</li>
-            </ul>
-
-            <h2>How to Use This Tool</h2>
+            <h3>How to Convert Case &amp; Clean Text</h3>
             <ol>
-                <li><strong>Paste or Type Text:</strong> Enter your text into the editor box and check the live counters above it.</li>
-                <li><strong>Apply a Case or Cleaner:</strong> Click any case format or line-cleaning button to transform the text immediately.</li>
-                <li><strong>Copy or Export:</strong> Copy the result to your clipboard or save it as <strong>.TXT</strong> or PDF.</li>
+                <li>Type or paste text into the editor (or click <strong>Load Sample</strong>) and inspect the word, line, and unique-word counters.</li>
+                <li>Click a case style button (UPPERCASE, Title Case, camelCase, snake_case, url-slug-case, etc.) or a line cleaner/sorter.</li>
+                <li>Use <strong>Undo</strong> if needed, then copy the output or export as <strong>.TXT</strong> or PDF.</li>
             </ol>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Can I undo accidental transformations?</h3>
-            <p>
-                Yes. The <strong>Undo</strong> button restores the text state prior to your last transformation or clear action.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>What is the difference between camelCase, PascalCase, snake_case, and URL slug?</summary><p>camelCase capitalizes words after the first word with no spaces, PascalCase capitalizes every word without spaces, snake_case joins words with underscores, and URL slugs join lowercase words with hyphens for web addresses.</p></details>
+            <details><summary>Can I undo accidental transformations?</summary><p>Yes. Click <strong>Undo</strong> to restore the previous text state.</p></details>
+            <details><summary>Are extra spaces cleaned before sorting or deduplicating?</summary><p>Use <strong>Trim Line Edges</strong> or <strong>Remove Blank Lines</strong> first if you want whitespace normalized before deduplicating or sorting.</p></details>
 
-            <h3>2. Does line sorting handle case differences?</h3>
-            <p>
-                Sorting uses standard locale comparison so lines are ordered cleanly in ascending (A–Z) or descending (Z–A) order.
-            </p>
-
-            <h3>3. Is this text case converter free?</h3>
-            <p>
-                Yes, it is free to use online on OmniKitHub.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">case converter</span>
                 <span class="keyword-tag">text case converter</span>
-                <span class="keyword-tag">uppercase to lowercase</span>
                 <span class="keyword-tag">title case converter</span>
                 <span class="keyword-tag">camelcase converter</span>
-                <span class="keyword-tag">slug generator</span>
                 <span class="keyword-tag">remove duplicate lines</span>
-                <span class="keyword-tag">text cleaner</span>
-                <span class="keyword-tag">sentence case generator</span>
+                <span class="keyword-tag">text case niyom</span>
                 <span class="keyword-tag">টেক্সট কেস কনভার্টার</span>
+                <span class="keyword-tag">ডুপ্লিকেট লাইন রিমুভার</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -302,14 +273,16 @@
 
     <script src="../script.js"></script>
     <script>
-        const inputText = document.getElementById('inputText');
-        const wordCount = document.getElementById('wordCount');
-        const charCount = document.getElementById('charCount');
-        const lineCount = document.getElementById('lineCount');
-        const uniqueWordCount = document.getElementById('uniqueWordCount');
-        const readTime = document.getElementById('readTime');
-        const undoBtn = document.getElementById('undoBtn');
-        const statusLine = document.getElementById('statusLine');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const inputText = $('inputText');
+        const wordCount = $('wordCount');
+        const charCount = $('charCount');
+        const lineCount = $('lineCount');
+        const uniqueWordCount = $('uniqueWordCount');
+        const readTime = $('readTime');
+        const undoBtn = $('undoBtn');
+        const statusLine = $('statusLine');
 
         let historyStack = [];
 
@@ -350,7 +323,7 @@
         }
 
         function convertCase(type) {
-            applyChange((text) => {
+            applyChange(text => {
                 if (type === 'upper') return text.toUpperCase();
                 if (type === 'lower') return text.toLowerCase();
                 if (type === 'title') {
@@ -397,18 +370,40 @@
         }
 
         function cleanText(type) {
-            applyChange((text) => {
+            applyChange(text => {
                 if (type === 'spaces') return text.replace(/[ \t]+/g, ' ').trim();
                 if (type === 'trimLines') return text.split(/\r?\n/).map(l => l.trim()).join('\n');
                 if (type === 'blank') return text.split(/\r?\n/).filter(line => line.trim() !== '').join('\n');
                 if (type === 'duplicates') return [...new Set(text.split(/\r?\n/))].join('\n');
                 if (type === 'stripLineBreaks') return text.replace(/\r?\n+/g, ' ').replace(/\s+/g, ' ').trim();
+                if (type === 'numberLines') {
+                    return text.split(/\r?\n/).map((line, i) => `${i + 1}. ${line}`).join('\n');
+                }
+                if (type === 'unnumberLines') {
+                    return text.split(/\r?\n/).map(line => line.replace(/^\s*\d+[\.\)]\s*/, '')).join('\n');
+                }
                 if (type === 'sortAZ') return text.split(/\r?\n/).sort((a, b) => a.localeCompare(b)).join('\n');
                 if (type === 'sortZA') return text.split(/\r?\n/).sort((a, b) => b.localeCompare(a)).join('\n');
                 if (type === 'reverseLines') return text.split(/\r?\n/).reverse().join('\n');
                 return text;
             }, type);
         }
+
+        document.querySelectorAll('[data-case]').forEach(btn => {
+            btn.addEventListener('click', () => convertCase(btn.dataset.case));
+        });
+
+        document.querySelectorAll('[data-clean]').forEach(btn => {
+            btn.addEventListener('click', () => cleanText(btn.dataset.clean));
+        });
+
+        $('sampleBtn').addEventListener('click', () => {
+            const sample = 'free online utility tools for developers\nClean Extra Spaces & Duplicate Lines\nfree online utility tools for developers';
+            if (inputText.value) pushUndo(inputText.value);
+            inputText.value = sample;
+            analyzeText();
+            statusLine.textContent = 'Loaded sample text.';
+        });
 
         undoBtn.addEventListener('click', () => {
             if (!historyStack.length) return;
@@ -418,7 +413,7 @@
             statusLine.textContent = 'Undid last change.';
         });
 
-        document.getElementById('copyBtn').addEventListener('click', async () => {
+        $('copyBtn').addEventListener('click', async () => {
             if (!inputText.value) return;
             if (navigator.clipboard) {
                 await navigator.clipboard.writeText(inputText.value);
@@ -426,40 +421,42 @@
             }
         });
 
-        document.getElementById('clearBtn').addEventListener('click', () => {
+        $('clearBtn').addEventListener('click', () => {
             if (inputText.value) pushUndo(inputText.value);
             inputText.value = '';
             analyzeText();
             statusLine.textContent = 'Cleared text.';
         });
 
-        document.getElementById('downloadTxtBtn').addEventListener('click', () => {
-            const blob = new Blob([inputText.value], { type: 'text/plain;charset=utf-8' });
+        $('downloadTxtBtn').addEventListener('click', () => {
+            const blob = new Blob(['\ufeff' + inputText.value], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = 'omnikithub-converted-text.txt';
             document.body.appendChild(a);
             a.click();
             a.remove();
+            statusLine.textContent = 'Downloaded omnikithub-converted-text.txt';
         });
 
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        $('downloadPdfBtn').addEventListener('click', () => {
             if (!window.html2pdf) {
                 window.print();
                 return;
             }
             const opt = {
-                margin: 0.5,
+                margin: 0.45,
                 filename: 'omnikithub-formatted-text.pdf',
                 html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(document.getElementById('reportArea')).save();
+            html2pdf().set(opt).from($('reportArea')).save();
+            statusLine.textContent = 'Exporting omnikithub-formatted-text.pdf...';
         });
 
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
+        $('printBtn').addEventListener('click', () => window.print());
 
-        document.getElementById('shareBtn').addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -467,8 +464,10 @@
                         text: 'Convert text cases and clean lines online on OmniKitHub.',
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 statusLine.textContent = 'Tool link copied to clipboard.';
             }
@@ -476,6 +475,7 @@
 
         inputText.addEventListener('input', analyzeText);
         analyzeText();
+    })();
     </script>
 </body>
 </html>
