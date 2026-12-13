@@ -1,39 +1,69 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pro Online Image Compressor & KB Reducer | OmniKitHub</title>
-    <meta name="description" content="Free online image compressor. Compress JPG, PNG, and WebP images, reduce image size in KB, resize photos, and download optimized images securely in your browser.">
-    <meta name="keywords" content="image compressor, compress jpg online, reduce image size in kb, png compressor, webp optimizer, image resizer, image size reducer, photo compressor">
+    <title>Pro Online Image Compressor &amp; KB Reducer | ছবি ছোট করার নিয়ম | Image Compress Korar Niyom | OmniKitHub</title>
+    <meta name="description" content="Free online image compressor. Compress JPG, PNG, and WebP images, reduce image size in KB, resize photos, and download optimized images in your browser. ছবি ছোট করার নিয়ম ও ইমেজ কম্প্রেসর টুল।">
+    <meta name="keywords" content="image compressor, compress jpg online, reduce image size in kb, png compressor, webp optimizer, image resizer, image compress korar niyom, ছবি ছোট করার নিয়ম, ইমেজ কম্প্রেসর">
 
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/image-compressor.html">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/image-compressor.html">
 
-    <meta property="og:title" content="Pro Online Image Compressor & KB Reducer - OmniKitHub">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <meta property="og:title" content="Pro Online Image Compressor &amp; KB Reducer - OmniKitHub">
     <meta property="og:description" content="Compress JPG, PNG, and WebP images, reduce file size, and resize photos for free.">
-    <meta property="og:url" content="https://omnikithub.com/tools/image-compressor.html">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/image-compressor.html">
     <meta property="og:type" content="website">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Pro Online Image Compressor",
-        "url": "https://omnikithub.com/tools/image-compressor.html",
-        "description": "Free online image compressor and resizer for JPG, PNG, and WebP images.",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        }
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": "Pro Online Image Compressor - OmniKitHub",
+                "alternateName": ["Pro Online Image Compressor", "ছবি ছোট করার নিয়ম", "ইমেজ কম্প্রেসর"],
+                "url": "https://www.omnikithub.com/tools/image-compressor.html",
+                "description": "Free online image compressor and resizer for JPG, PNG, and WebP images.",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "Any (Web Browser)",
+                "inLanguage": ["en", "bn"],
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Are my images uploaded to a server during compression?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "No. Image decoding, resizing, and compression happen locally in your browser."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Which format should I choose for smaller files or transparency?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "WebP usually gives smaller files with good visual quality, JPG works well for photos with a white background for transparent areas, and PNG preserves transparency."
+                        }
+                    }
+                ]
+            }
+        ]
     }
     </script>
 
@@ -52,7 +82,7 @@
             --ic-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
         }
 
-        body.dark-mode {
+        [data-theme="dark"], body.dark-mode {
             --ic-bg: #0f172a;
             --ic-card: #1e293b;
             --ic-text: #f8fafc;
@@ -64,16 +94,15 @@
             --ic-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
 
-        .ic-wrapper,
-        .ic-wrapper * {
-            box-sizing: border-box;
-        }
+        .crumbs { font-size: .85rem; color: var(--text-muted, var(--ic-muted)); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color, var(--ic-primary)); }
 
+        .ic-wrapper, .ic-wrapper * { box-sizing: border-box; }
         .ic-wrapper {
             flex: 1;
             width: 100%;
             max-width: 1100px;
-            margin: 25px auto;
+            margin: 16px auto 32px;
             padding: 0 20px;
             color: var(--ic-text);
         }
@@ -82,66 +111,44 @@
             background: var(--ic-card);
             border: 1px solid var(--ic-border);
             border-radius: 14px;
-            padding: 30px;
+            padding: 28px;
             box-shadow: var(--ic-shadow);
         }
 
-        .ic-header {
-            margin-bottom: 10px;
-        }
-
+        .ic-header { margin-bottom: 10px; }
         .ic-header h1 {
             color: var(--ic-primary);
-            font-size: 27px;
+            font-size: clamp(1.35rem, 2.8vw, 1.85rem);
             line-height: 1.3;
-            margin-bottom: 10px;
+            margin: 0 0 8px;
+            font-weight: 800;
         }
 
         .ic-description {
             color: var(--ic-muted);
-            font-size: 14px;
+            font-size: 14.5px;
             line-height: 1.7;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
-
-        /* Upload area */
 
         .ic-dropzone {
             border: 2px dashed var(--ic-primary);
             background: var(--ic-soft);
             border-radius: 12px;
-            padding: 40px 20px;
+            padding: 36px 20px;
             text-align: center;
             cursor: pointer;
-            transition: 0.2s ease;
-            margin-bottom: 25px;
+            transition: .2s ease;
+            margin-bottom: 22px;
             outline: none;
         }
-
-        .ic-dropzone:hover,
-        .ic-dropzone:focus-visible,
-        .ic-dropzone.dragover {
+        .ic-dropzone:hover, .ic-dropzone:focus-visible, .ic-dropzone.dragover {
             background: rgba(37, 99, 235, 0.12);
             border-color: var(--ic-primary-hover);
         }
-
-        .ic-upload-icon {
-            font-size: 42px;
-            color: var(--ic-primary);
-            margin-bottom: 12px;
-        }
-
-        .ic-dropzone h3 {
-            font-size: 17px;
-            margin-bottom: 8px;
-        }
-
-        .ic-dropzone p {
-            color: var(--ic-muted);
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
+        .ic-upload-icon { font-size: 40px; color: var(--ic-primary); margin-bottom: 10px; }
+        .ic-dropzone h3 { font-size: 17px; margin: 0 0 8px; }
+        .ic-dropzone p { color: var(--ic-muted); font-size: 13px; line-height: 1.6; margin: 0; }
         .ic-browse {
             display: inline-block;
             margin-top: 14px;
@@ -152,12 +159,7 @@
             font-weight: 600;
             font-size: 13px;
         }
-
-        .ic-file-input {
-            display: none;
-        }
-
-        /* File information */
+        .ic-file-input { display: none; }
 
         .ic-file-info {
             display: none;
@@ -167,103 +169,71 @@
             background: var(--ic-soft);
             border: 1px solid var(--ic-border);
             border-radius: 9px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
             overflow-wrap: anywhere;
         }
-
-        .ic-file-icon {
-            font-size: 25px;
-            color: var(--ic-primary);
-        }
-
-        .ic-file-name {
-            font-size: 13px;
-            font-weight: 700;
-            overflow-wrap: anywhere;
-        }
-
-        .ic-file-details {
-            color: var(--ic-muted);
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        /* Statistics */
+        .ic-file-icon { font-size: 25px; color: var(--ic-primary); }
+        .ic-file-name { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+        .ic-file-details { color: var(--ic-muted); font-size: 12px; margin-top: 4px; }
 
         .ic-stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 15px;
-            margin-bottom: 25px;
+            margin-bottom: 22px;
         }
-
         .ic-stat {
             background: var(--ic-soft);
             border: 1px solid var(--ic-border);
-            padding: 18px 12px;
+            padding: 16px 12px;
             border-radius: 10px;
             text-align: center;
             min-width: 0;
         }
-
         .ic-stat h3 {
-            font-size: 23px;
+            font-size: 22px;
             font-weight: 800;
             color: var(--ic-primary);
+            margin: 0;
             overflow-wrap: anywhere;
         }
-
-        .ic-stat:nth-child(2) h3 {
-            color: var(--ic-success);
-        }
-
-        .ic-stat:nth-child(3) h3 {
-            color: var(--ic-primary);
-        }
-
+        .ic-stat:nth-child(2) h3 { color: var(--ic-success); }
         .ic-stat p {
             font-size: 11px;
             color: var(--ic-muted);
             text-transform: uppercase;
             font-weight: 700;
-            margin-top: 5px;
-            letter-spacing: 0.4px;
+            margin: 5px 0 0;
+            letter-spacing: .4px;
         }
-
-        /* Settings */
 
         .ic-settings {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-bottom: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
         }
-
         .ic-control {
-            padding: 18px;
+            padding: 16px;
             border: 1px solid var(--ic-border);
             border-radius: 10px;
             background: var(--ic-soft);
             min-width: 0;
         }
-
         .ic-control label {
             display: block;
             font-size: 13px;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
-
         .ic-control input[type="range"] {
             width: 100%;
             cursor: pointer;
             accent-color: var(--ic-primary);
         }
-
-        .ic-control select,
-        .ic-control input[type="number"] {
+        .ic-control select, .ic-control input[type="number"] {
             width: 100%;
-            padding: 11px;
+            padding: 10px 12px;
             border: 1px solid var(--ic-border);
             border-radius: 7px;
             background: var(--ic-card);
@@ -271,25 +241,15 @@
             font-size: 14px;
             outline: none;
         }
-
-        .ic-control select:focus,
-        .ic-control input:focus {
-            border-color: var(--ic-primary);
-        }
-
+        .ic-control select:focus, .ic-control input:focus { border-color: var(--ic-primary); }
         .ic-control small {
             display: block;
             color: var(--ic-muted);
-            font-size: 11px;
+            font-size: 11.5px;
             line-height: 1.5;
             margin-top: 8px;
         }
-
-        .ic-quality-value {
-            color: var(--ic-primary);
-            font-weight: 800;
-        }
-
+        .ic-quality-value { color: var(--ic-primary); font-weight: 800; }
         .ic-range-labels {
             display: flex;
             justify-content: space-between;
@@ -297,24 +257,29 @@
             font-size: 11px;
             margin-top: 5px;
         }
-
-        /* Preview */
+        .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .pchip {
+            padding: 4px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--ic-border);
+            background: var(--ic-card);
+            color: var(--ic-text);
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pchip:hover { border-color: var(--ic-primary); color: var(--ic-primary); }
 
         .ic-preview {
             display: none;
-            margin: 25px 0;
+            margin: 22px 0;
             padding: 20px;
             border: 1px solid var(--ic-border);
             border-radius: 10px;
             background: var(--ic-soft);
             text-align: center;
         }
-
-        .ic-preview h3 {
-            font-size: 16px;
-            margin-bottom: 15px;
-        }
-
+        .ic-preview h3 { font-size: 16px; margin: 0 0 14px; }
         .ic-preview img {
             display: block;
             max-width: 100%;
@@ -325,39 +290,33 @@
             border: 1px solid var(--ic-border);
             background-color: var(--ic-card);
         }
-
         .ic-preview-meta {
             color: var(--ic-muted);
-            font-size: 12px;
+            font-size: 12.5px;
             margin-top: 12px;
             line-height: 1.6;
         }
 
-        /* Status */
-
         .ic-status {
             display: none;
             padding: 12px 15px;
-            margin: 15px 0;
+            margin: 14px 0;
             border-radius: 8px;
             font-size: 13px;
             line-height: 1.5;
         }
-
         .ic-status.success {
             display: block;
-            background: rgba(16, 185, 129, 0.10);
+            background: rgba(16, 185, 129, .10);
             color: var(--ic-success);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            border: 1px solid rgba(16, 185, 129, .3);
         }
-
         .ic-status.error {
             display: block;
-            background: rgba(239, 68, 68, 0.10);
+            background: rgba(239, 68, 68, .10);
             color: var(--ic-danger);
-            border: 1px solid rgba(239, 68, 68, 0.3);
+            border: 1px solid rgba(239, 68, 68, .3);
         }
-
         .ic-status.info {
             display: block;
             background: var(--ic-soft);
@@ -365,14 +324,7 @@
             border: 1px solid var(--ic-border);
         }
 
-        /* Buttons */
-
-        .ic-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
+        .ic-actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .ic-btn {
             display: inline-flex;
             align-items: center;
@@ -386,44 +338,14 @@
             font-size: 13px;
             font-weight: 700;
             cursor: pointer;
-            transition: 0.2s;
+            transition: .2s;
             min-height: 44px;
         }
-
-        .ic-btn:hover {
-            transform: translateY(-1px);
-            opacity: 0.9;
-        }
-
-        .ic-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .ic-btn-primary {
-            background: var(--ic-primary);
-            border-color: var(--ic-primary);
-            color: #fff;
-        }
-
-        .ic-btn-share {
-            background: #10b981;
-            border-color: #10b981;
-            color: #fff;
-        }
-
-        .ic-btn-reset {
-            background: var(--ic-card);
-            color: var(--ic-text);
-        }
-
-        .ic-download {
-            display: none;
-            flex: 1;
-        }
-
-        /* SEO section */
+        .ic-btn:hover { transform: translateY(-1px); opacity: .92; }
+        .ic-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+        .ic-btn-primary { background: var(--ic-primary); border-color: var(--ic-primary); color: #fff; }
+        .ic-btn-share { background: #10b981; border-color: #10b981; color: #fff; }
+        .ic-download { display: none; flex: 1; }
 
         .ic-seo {
             background: var(--ic-card);
@@ -434,89 +356,39 @@
             margin-top: 25px;
             line-height: 1.8;
         }
-
-        .ic-seo h2 {
-            color: var(--ic-primary);
-            font-size: 22px;
-            margin-bottom: 12px;
+        .ic-seo h2 { color: var(--ic-primary); font-size: 21px; margin: 20px 0 10px; font-weight: 800; }
+        .ic-seo h2:first-child { margin-top: 0; }
+        .ic-seo h3 { font-size: 16px; margin: 16px 0 8px; color: var(--ic-text); font-weight: 700; }
+        .ic-seo p, .ic-seo li { color: var(--ic-muted); font-size: 14.5px; }
+        .ic-seo ul, .ic-seo ol { padding-left: 22px; margin: 10px 0; }
+        .ic-seo li { margin-bottom: 7px; }
+        .ic-seo details {
+            border: 1px solid var(--ic-border);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: var(--ic-soft);
         }
-
-        .ic-seo h3 {
-            font-size: 16px;
-            margin: 20px 0 8px;
-            color: var(--ic-text);
-        }
-
-        .ic-seo p,
-        .ic-seo li {
-            color: var(--ic-muted);
-            font-size: 14px;
-        }
-
-        .ic-seo ul,
-        .ic-seo ol {
-            padding-left: 22px;
-            margin: 10px 0;
-        }
-
-        .ic-seo li {
-            margin-bottom: 7px;
-        }
+        .ic-seo summary { cursor: pointer; font-weight: 700; color: var(--ic-text); }
+        .ic-seo details p { margin: 8px 0 0; }
 
         @media (max-width: 650px) {
-            .ic-wrapper {
-                padding: 0 12px;
-                margin: 15px auto;
-            }
-
-            .ic-card,
-            .ic-seo {
-                padding: 19px;
-            }
-
-            .ic-header h1 {
-                font-size: 22px;
-            }
-
-            .ic-stats {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .ic-stat {
-                padding: 13px;
-            }
-
-            .ic-stat h3 {
-                font-size: 21px;
-            }
-
-            .ic-settings {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .ic-actions {
-                flex-direction: column;
-            }
-
-            .ic-btn {
-                width: 100%;
-            }
+            .ic-wrapper { padding: 0 12px; margin: 12px auto 24px; }
+            .ic-card, .ic-seo { padding: 18px; }
+            .ic-stats { grid-template-columns: 1fr; gap: 10px; }
+            .ic-actions { flex-direction: column; }
+            .ic-btn { width: 100%; }
         }
     </style>
 </head>
 
 <body class="light-theme">
-
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
-
             <div class="nav-actions">
                 <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
                     <i class="fa-solid fa-moon"></i>
@@ -526,20 +398,17 @@
     </header>
 
     <main class="ic-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Image Compressor</nav>
 
         <section class="ic-card">
-
             <div class="ic-header">
-                <h1><i class="fa-solid fa-compress"></i> Pro Image Compressor</h1>
+                <h1><i class="fa-solid fa-compress"></i> Pro Image Compressor (ছবি ছোট করার নিয়ম ও ইমেজ কম্প্রেসর)</h1>
             </div>
 
             <p class="ic-description">
-                Compress JPG, PNG, and WebP images online for free.
-                Reduce image file size in KB, resize photos, and optimize images
-                without uploading them to any server.
+                Compress JPG, PNG, and WebP images online for free. Reduce image file size in KB, resize photos, and optimize images locally in your browser. Supports <strong>image compressor</strong>, <strong>compress jpg online</strong>, <strong>image compress korar niyom</strong>, and <strong>ছবি ছোট করার নিয়ম</strong>.
             </p>
 
-            <!-- Upload Zone -->
             <div
                 class="ic-dropzone"
                 id="dropzone"
@@ -550,18 +419,14 @@
                 <div class="ic-upload-icon">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                 </div>
-
-                <h3>Drag & Drop Your Image Here</h3>
-
+                <h3>Drag &amp; Drop Your Image Here</h3>
                 <p>
                     Or click below to browse your device.<br>
                     Supported formats: JPG, JPEG, PNG and WebP.
                 </p>
-
                 <span class="ic-browse">
                     <i class="fa-solid fa-folder-open"></i> Choose Image
                 </span>
-
                 <input
                     type="file"
                     id="imageInput"
@@ -570,285 +435,126 @@
                 >
             </div>
 
-            <!-- Selected File Information -->
             <div class="ic-file-info" id="fileInfo">
                 <div class="ic-file-icon">
                     <i class="fa-solid fa-file-image"></i>
                 </div>
-
                 <div>
                     <div class="ic-file-name" id="fileName">No image selected</div>
                     <div class="ic-file-details" id="fileDetails"></div>
                 </div>
             </div>
 
-            <!-- Compression Statistics -->
             <div class="ic-stats">
                 <div class="ic-stat">
                     <h3 id="origSize">0 KB</h3>
                     <p>Original Size</p>
                 </div>
-
                 <div class="ic-stat">
                     <h3 id="compSize">0 KB</h3>
                     <p>Compressed Size</p>
                 </div>
-
                 <div class="ic-stat">
                     <h3 id="savedSize">0%</h3>
                     <p>Size Saved</p>
                 </div>
             </div>
 
-            <!-- Compression Settings -->
             <div class="ic-settings">
-
                 <div class="ic-control">
                     <label for="qualityRange">
                         Compression Quality:
                         <span class="ic-quality-value" id="qualityVal">80%</span>
                     </label>
-
-                    <input
-                        type="range"
-                        id="qualityRange"
-                        min="10"
-                        max="100"
-                        value="80"
-                    >
-
+                    <input type="range" id="qualityRange" min="10" max="100" value="80">
                     <div class="ic-range-labels">
                         <span>Smaller File</span>
                         <span>Better Quality</span>
                     </div>
-
-                    <small>
-                        Higher quality usually creates a larger file.
-                        This setting applies to JPG and WebP.
-                    </small>
+                    <div class="preset-row">
+                        <button type="button" class="pchip qchip" data-q="50">50%</button>
+                        <button type="button" class="pchip qchip" data-q="70">70%</button>
+                        <button type="button" class="pchip qchip" data-q="80">80%</button>
+                        <button type="button" class="pchip qchip" data-q="90">90%</button>
+                    </div>
+                    <small>Applies to JPG and WebP output.</small>
                 </div>
 
                 <div class="ic-control">
                     <label for="formatSelect">Output Image Format</label>
-
                     <select id="formatSelect">
                         <option value="image/webp">WebP (Recommended)</option>
                         <option value="image/jpeg">JPG / JPEG</option>
                         <option value="image/png">PNG</option>
                     </select>
-
-                    <small>
-                        PNG preserves transparency. JPG uses a white background
-                        for transparent areas.
-                    </small>
+                    <small>PNG preserves transparency. JPG uses a white background for transparent areas.</small>
                 </div>
 
                 <div class="ic-control">
                     <label for="maxDimension">Maximum Image Width / Height</label>
-
-                    <input
-                        type="number"
-                        id="maxDimension"
-                        min="1"
-                        max="12000"
-                        value="1920"
-                        placeholder="1920"
-                    >
-
-                    <small>
-                        Images larger than this dimension will be resized
-                        proportionally. Enter 0 to keep original dimensions.
-                    </small>
+                    <input type="number" id="maxDimension" min="0" max="12000" value="1920" placeholder="1920">
+                    <div class="preset-row">
+                        <button type="button" class="pchip dchip" data-d="1920">1920px</button>
+                        <button type="button" class="pchip dchip" data-d="1280">1280px</button>
+                        <button type="button" class="pchip dchip" data-d="800">800px</button>
+                        <button type="button" class="pchip dchip" data-d="0">Original (0)</button>
+                    </div>
+                    <small>Resizes proportionally when larger than max dimension. Enter 0 to keep original dimensions.</small>
                 </div>
-
             </div>
 
-            <!-- Status Message -->
-            <div
-                class="ic-status"
-                id="statusMessage"
-                role="status"
-                aria-live="polite"
-            ></div>
+            <div class="ic-status" id="statusMessage" role="status" aria-live="polite"></div>
 
-            <!-- Preview -->
             <div class="ic-preview" id="previewArea">
                 <h3><i class="fa-solid fa-eye"></i> Compressed Image Preview</h3>
-
                 <img id="outputImg" alt="Compressed image preview">
-
                 <div class="ic-preview-meta" id="previewMeta"></div>
             </div>
 
-            <!-- Actions -->
             <div class="ic-actions">
-
-                <button
-                    id="downloadBtn"
-                    class="ic-btn ic-btn-primary ic-download"
-                    disabled
-                >
-                    <i class="fa-solid fa-download"></i>
-                    Download Compressed Image
+                <button id="downloadBtn" class="ic-btn ic-btn-primary ic-download" disabled>
+                    <i class="fa-solid fa-download"></i> Download Compressed Image
                 </button>
-
                 <button id="shareBtn" class="ic-btn ic-btn-share">
-                    <i class="fa-solid fa-share-nodes"></i>
-                    Share Tool
+                    <i class="fa-solid fa-share-nodes"></i> Share Tool
                 </button>
-
-                <button id="clearBtn" class="ic-btn ic-btn-reset">
-                    <i class="fa-solid fa-rotate-left"></i>
-                    Reset
+                <button id="clearBtn" class="ic-btn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset
                 </button>
-
             </div>
-
         </section>
 
-        <!-- SEO Content -->
         <section class="ic-seo">
-
-            <h2>About Pro Image Compressor & KB Reducer</h2>
-
+            <h2>Guide to Compressing &amp; Resizing Images Online (ছবি ছোট করার নিয়ম ও ফাইল সাইজ কমানোর গাইড)</h2>
             <p>
-                OmniKitHub's Pro Image Compressor is a free online tool
-                designed to reduce image file sizes quickly and easily.
-                Whether you need to optimize photographs for websites,
-                prepare images for social media, or reduce image sizes
-                for online forms, this tool makes the process simple.
+                Whether you search for <strong>image compressor</strong>, <strong>compress jpg online</strong>, <strong>reduce image size in kb</strong>, <strong>png compressor</strong>, <strong>webp optimizer</strong>, <strong>image compress korar niyom</strong>, or search in Bengali for <strong>ছবি ছোট করার নিয়ম</strong>, <strong>ইমেজ কম্প্রেসর</strong>, and <strong>ছবির সাইজ কমানোর উপায়</strong>, optimizing images speeds up websites, email attachments, and online form uploads.
             </p>
 
-            <p>
-                You can convert images between JPG, PNG, and WebP formats,
-                adjust compression quality, and resize large images.
-                All processing happens directly in your browser, so your
-                photos are not uploaded to an external server.
-            </p>
-
-            <h3>Key Features & Benefits</h3>
-
-            <ul>
-                <li>
-                    <strong>Free Image Compression:</strong>
-                    Reduce the file size of your images without installing software.
-                </li>
-
-                <li>
-                    <strong>Multiple Output Formats:</strong>
-                    Export images as JPG, PNG, or WebP.
-                </li>
-
-                <li>
-                    <strong>Adjustable Quality:</strong>
-                    Control compression quality to balance file size and appearance.
-                </li>
-
-                <li>
-                    <strong>Image Resizing:</strong>
-                    Reduce large image dimensions while maintaining their proportions.
-                </li>
-
-                <li>
-                    <strong>Live Statistics:</strong>
-                    Compare original size, compressed size, and percentage saved.
-                </li>
-
-                <li>
-                    <strong>Privacy Friendly:</strong>
-                    Images are processed locally in your browser, not uploaded to our servers.
-                </li>
-
-                <li>
-                    <strong>Mobile Friendly:</strong>
-                    Compress images using desktop computers, tablets, or smartphones.
-                </li>
-            </ul>
-
-            <h3>How to Compress Images Online</h3>
-
+            <h3>How to Compress an Image</h3>
             <ol>
-                <li>Click Choose Image or drag and drop an image into the upload area.</li>
-                <li>Select your preferred output format: WebP, JPG, or PNG.</li>
-                <li>Adjust the compression quality if needed.</li>
-                <li>Choose a maximum image dimension or enter 0 to keep the original dimensions.</li>
-                <li>Check the compressed preview and file size statistics.</li>
-                <li>Click Download Compressed Image to save your optimized photo.</li>
+                <li>Select or drag a JPG, PNG, or WebP image into the upload area.</li>
+                <li>Choose output format (WebP, JPG, or PNG), adjust quality, and set maximum width/height (or 0 for original size).</li>
+                <li>Preview the output dimensions and size savings, then click <strong>Download Compressed Image</strong>.</li>
             </ol>
 
-            <h3>Which Image Format Should You Choose?</h3>
-
-            <p>
-                <strong>WebP:</strong> A modern image format that often provides
-                smaller files while maintaining good visual quality.
-            </p>
-
-            <p>
-                <strong>JPG:</strong> A widely supported format suitable for
-                photographs and everyday images. Transparent areas become white.
-            </p>
-
-            <p>
-                <strong>PNG:</strong> A suitable format for graphics, logos,
-                screenshots, and images that need transparency. PNG export
-                does not use the quality slider.
-            </p>
-
             <h3>Frequently Asked Questions</h3>
-
-            <p>
-                <strong>Is this image compressor free?</strong><br>
-                Yes. You can use this image compressor for free without creating an account.
-            </p>
-
-            <p>
-                <strong>Are my images uploaded to a server?</strong><br>
-                No. Image processing takes place locally in your browser.
-            </p>
-
-            <p>
-                <strong>Can I compress PNG images?</strong><br>
-                Yes. You can use PNG as the input or output format.
-                PNG export preserves transparency, although its file size
-                may not always become smaller.
-            </p>
-
-            <p>
-                <strong>Why is my compressed image sometimes larger?</strong><br>
-                Some images are already optimized. Converting between formats
-                or using a high quality setting can sometimes increase file size.
-            </p>
-
-            <p>
-                <strong>Does image compression reduce dimensions?</strong><br>
-                You can optionally resize images by setting a maximum width
-                and height. The image proportions are maintained.
-            </p>
-
+            <details><summary>Are my images uploaded to a server?</summary><p>No. All image decoding, resizing, and compression run locally in your browser.</p></details>
+            <details><summary>Why can a compressed image occasionally be larger?</summary><p>If an image is already heavily compressed or converted to a format with higher overhead at high quality, file size may not decrease.</p></details>
+            <details><summary>How does PNG compression behave here?</summary><p>PNG preserves transparency and does not use the lossy quality slider; choosing WebP or JPG usually gives smaller file sizes.</p></details>
         </section>
-
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-
-        <div class="container footer-container" style="max-width: 100% !important;">
-
+        <div class="container footer-container">
             <div class="footer-brand">
                 <a href="../index.html" class="logo">
                     <i class="fa-solid fa-toolbox logo-icon"></i>
                     <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
                 </a>
-
-                <p>
-                    Your ultimate free online toolkit for daily developer,
-                    text, media, PDF, and web tasks.
-                </p>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
             </div>
-
             <div class="footer-links">
-                <h4>Legal & Pages</h4>
-
+                <h4>Legal &amp; Pages</h4>
                 <ul>
                     <li><a href="../pages/about.html">About Us</a></li>
                     <li><a href="../pages/contact.html">Contact Us</a></li>
@@ -856,30 +562,23 @@
                     <li><a href="../pages/terms.html">Terms of Service</a></li>
                 </ul>
             </div>
-
         </div>
-
         <div class="footer-bottom">
             <div class="container">
                 <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
             </div>
         </div>
-
     </footer>
 
     <script src="../script.js"></script>
-
     <script>
     (() => {
         "use strict";
 
-        // DOM Elements
         const imageInput = document.getElementById("imageInput");
         const dropzone = document.getElementById("dropzone");
-
         const qualityRange = document.getElementById("qualityRange");
         const qualityVal = document.getElementById("qualityVal");
-
         const formatSelect = document.getElementById("formatSelect");
         const maxDimension = document.getElementById("maxDimension");
 
@@ -898,10 +597,8 @@
         const downloadBtn = document.getElementById("downloadBtn");
         const clearBtn = document.getElementById("clearBtn");
         const shareBtn = document.getElementById("shareBtn");
-
         const statusMessage = document.getElementById("statusMessage");
 
-        // Application State
         let originalFile = null;
         let originalWidth = 0;
         let originalHeight = 0;
@@ -911,31 +608,15 @@
         let processingId = 0;
         let processingTimer = null;
 
-        // Supported input formats
-        const supportedTypes = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
+        const supportedTypes = ["image/jpeg", "image/png", "image/webp"];
 
-        // Format bytes into readable units
         function formatBytes(bytes) {
-            if (!Number.isFinite(bytes) || bytes <= 0) {
-                return "0 KB";
-            }
-
-            if (bytes < 1024) {
-                return bytes + " Bytes";
-            }
-
-            if (bytes < 1024 * 1024) {
-                return (bytes / 1024).toFixed(1) + " KB";
-            }
-
+            if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
+            if (bytes < 1024) return bytes + " Bytes";
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
             return (bytes / (1024 * 1024)).toFixed(2) + " MB";
         }
 
-        // Show application messages
         function showStatus(message, type = "info") {
             statusMessage.textContent = message;
             statusMessage.className = "ic-status " + type;
@@ -946,14 +627,12 @@
             statusMessage.className = "ic-status";
         }
 
-        // Get the output file extension
         function getExtension(mimeType) {
             if (mimeType === "image/jpeg") return "jpg";
             if (mimeType === "image/png") return "png";
             return "webp";
         }
 
-        // Release previous output URL
         function releaseOutputURL() {
             if (outputURL) {
                 URL.revokeObjectURL(outputURL);
@@ -961,42 +640,27 @@
             }
         }
 
-        // Load image with browser decoding
         async function loadImage(file) {
-
             if (typeof createImageBitmap === "function") {
                 try {
-                    const bitmap = await createImageBitmap(file, {
-                        imageOrientation: "from-image"
-                    });
-
+                    const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
                     return {
                         image: bitmap,
                         width: bitmap.width,
                         height: bitmap.height,
                         cleanup: () => bitmap.close()
                     };
-
-                } catch (error) {
-                    // Fall back to HTML Image decoding.
-                }
+                } catch (_) {}
             }
 
             const temporaryURL = URL.createObjectURL(file);
-
             try {
                 const image = new Image();
-
                 await new Promise((resolve, reject) => {
                     image.onload = resolve;
-
-                    image.onerror = () => {
-                        reject(new Error("The selected image could not be opened."));
-                    };
-
+                    image.onerror = () => reject(new Error("The selected image could not be opened."));
                     image.src = temporaryURL;
                 });
-
                 return {
                     image,
                     width: image.naturalWidth,
@@ -1006,58 +670,40 @@
                         URL.revokeObjectURL(temporaryURL);
                     }
                 };
-
             } catch (error) {
                 URL.revokeObjectURL(temporaryURL);
                 throw error;
             }
         }
 
-        // Convert canvas into a Blob
         function canvasToBlob(canvas, mimeType, quality) {
             return new Promise((resolve, reject) => {
-
                 try {
-                    canvas.toBlob(
-                        blob => {
-                            if (!blob) {
-                                reject(new Error(
-                                    "Image compression failed. Please try another image."
-                                ));
-                                return;
-                            }
-
-                            resolve(blob);
-                        },
-                        mimeType,
-                        quality
-                    );
-
+                    canvas.toBlob(blob => {
+                        if (!blob) {
+                            reject(new Error("Image compression failed. Please try another image."));
+                            return;
+                        }
+                        resolve(blob);
+                    }, mimeType, quality);
                 } catch (error) {
                     reject(error);
                 }
-
             });
         }
 
-        // Update download button state
         function setDownloadReady(ready) {
             downloadBtn.style.display = ready ? "inline-flex" : "none";
             downloadBtn.disabled = !ready;
         }
 
-        // Main image compression function
         async function compressImage() {
-
             if (!originalFile) return;
 
             const currentId = ++processingId;
-
             clearTimeout(processingTimer);
-
             setDownloadReady(false);
             hideStatus();
-
             showStatus("Processing image... Please wait.", "info");
 
             releaseOutputURL();
@@ -1065,602 +711,210 @@
 
             const requestedType = formatSelect.value;
             const quality = Number(qualityRange.value) / 100;
-
             let maxSize = Number(maxDimension.value);
+            if (!Number.isFinite(maxSize) || maxSize < 0) maxSize = 0;
 
-            if (!Number.isFinite(maxSize) || maxSize < 0) {
-                maxDimension.value = 1920;
-                maxSize = 1920;
-            }
-
-            if (maxSize > 12000) {
-                maxDimension.value = 12000;
-                maxSize = 12000;
-            }
-
+            let loaded = null;
             try {
+                loaded = await loadImage(originalFile);
+                if (currentId !== processingId) return;
 
-                // Calculate output dimensions
-                let targetWidth = originalWidth;
-                let targetHeight = originalHeight;
+                let targetW = loaded.width;
+                let targetH = loaded.height;
 
-                if (maxSize > 0) {
-                    const largestDimension = Math.max(
-                        originalWidth,
-                        originalHeight
-                    );
-
-                    if (largestDimension > maxSize) {
-                        const ratio = maxSize / largestDimension;
-
-                        targetWidth = Math.max(
-                            1,
-                            Math.round(originalWidth * ratio)
-                        );
-
-                        targetHeight = Math.max(
-                            1,
-                            Math.round(originalHeight * ratio)
-                        );
-                    }
-                }
-
-                // Create canvas
-                const canvas = document.createElement("canvas");
-
-                canvas.width = targetWidth;
-                canvas.height = targetHeight;
-
-                const context = canvas.getContext("2d", {
-                    alpha: requestedType !== "image/jpeg"
-                });
-
-                if (!context) {
-                    throw new Error(
-                        "Your browser could not create an image canvas."
-                    );
-                }
-
-                // JPG does not support transparency.
-                // Use a white background for transparent pixels.
-                if (requestedType === "image/jpeg") {
-                    context.fillStyle = "#ffffff";
-                    context.fillRect(
-                        0,
-                        0,
-                        targetWidth,
-                        targetHeight
-                    );
-                }
-
-                // Draw resized image
-                context.drawImage(
-                    originalImageElement,
-                    0,
-                    0,
-                    targetWidth,
-                    targetHeight
-                );
-
-                // Check for newer processing request
-                if (currentId !== processingId) {
-                    canvas.width = 0;
-                    canvas.height = 0;
-                    return;
-                }
-
-                let blob = await canvasToBlob(
-                    canvas,
-                    requestedType,
-                    quality
-                );
-
-                canvas.width = 0;
-                canvas.height = 0;
-
-                // Some browsers may not support WebP encoding.
-                // If requested output format is unavailable,
-                // retry with JPEG.
-                if (blob.type !== requestedType) {
-
-                    if (requestedType === "image/webp") {
-
-                        const fallbackCanvas = document.createElement("canvas");
-
-                        fallbackCanvas.width = targetWidth;
-                        fallbackCanvas.height = targetHeight;
-
-                        const fallbackContext = fallbackCanvas.getContext("2d");
-
-                        if (!fallbackContext) {
-                            throw new Error("Image conversion is not supported.");
-                        }
-
-                        fallbackContext.fillStyle = "#ffffff";
-
-                        fallbackContext.fillRect(
-                            0,
-                            0,
-                            targetWidth,
-                            targetHeight
-                        );
-
-                        fallbackContext.drawImage(
-                            originalImageElement,
-                            0,
-                            0,
-                            targetWidth,
-                            targetHeight
-                        );
-
-                        blob = await canvasToBlob(
-                            fallbackCanvas,
-                            "image/jpeg",
-                            quality
-                        );
-
-                        fallbackCanvas.width = 0;
-                        fallbackCanvas.height = 0;
-
+                if (maxSize > 0 && (targetW > maxSize || targetH > maxSize)) {
+                    if (targetW >= targetH) {
+                        targetH = Math.max(1, Math.round((targetH * maxSize) / targetW));
+                        targetW = Math.round(maxSize);
                     } else {
-                        throw new Error(
-                            "Your browser does not support the selected output format."
-                        );
+                        targetW = Math.max(1, Math.round((targetW * maxSize) / targetH));
+                        targetH = Math.round(maxSize);
                     }
                 }
 
-                // Ignore outdated results
-                if (currentId !== processingId) {
-                    return;
+                const canvas = document.createElement("canvas");
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext("2d");
+                if (!ctx) throw new Error("Canvas context is unavailable.");
+
+                if (requestedType === "image/jpeg") {
+                    ctx.fillStyle = "#ffffff";
+                    ctx.fillRect(0, 0, targetW, targetH);
                 }
+                ctx.drawImage(loaded.image, 0, 0, targetW, targetH);
+
+                const blob = await canvasToBlob(canvas, requestedType, quality);
+                if (currentId !== processingId) return;
 
                 outputBlob = blob;
-                outputExtension = getExtension(blob.type);
-
+                outputExtension = getExtension(requestedType);
                 outputURL = URL.createObjectURL(blob);
 
                 outputImg.src = outputURL;
-
                 previewArea.style.display = "block";
+                previewMeta.textContent = `Output Dimensions: ${targetW} × ${targetH} px • Format: ${outputExtension.toUpperCase()} • Size: ${formatBytes(blob.size)}`;
 
-                // Update statistics
-                const originalBytes = originalFile.size;
-                const compressedBytes = blob.size;
-
-                const difference = originalBytes - compressedBytes;
-
-                const percentage = originalBytes > 0
-                    ? (difference / originalBytes) * 100
-                    : 0;
-
-                origSize.textContent = formatBytes(originalBytes);
-                compSize.textContent = formatBytes(compressedBytes);
-
-                if (percentage >= 0) {
-                    savedSize.textContent = percentage.toFixed(1) + "%";
-                } else {
-                    savedSize.textContent =
-                        "+" + Math.abs(percentage).toFixed(1) + "%";
-                }
-
-                previewMeta.textContent =
-                    "Output: " + blob.type +
-                    " | Dimensions: " +
-                    targetWidth + " × " + targetHeight +
-                    " | File size: " + formatBytes(compressedBytes);
+                compSize.textContent = formatBytes(blob.size);
+                const diff = originalFile.size - blob.size;
+                const pct = originalFile.size > 0 ? ((diff / originalFile.size) * 100).toFixed(1) : "0.0";
+                savedSize.textContent = diff >= 0 ? `${pct}%` : `-${Math.abs(Number(pct)).toFixed(1)}%`;
 
                 setDownloadReady(true);
-
-                if (difference > 0) {
-                    showStatus(
-                        "Image compressed successfully! You saved " +
-                        percentage.toFixed(1) + "% of the original file size.",
-                        "success"
-                    );
-                } else if (difference === 0) {
-                    showStatus(
-                        "Compression completed. The output file has the same size as the original.",
-                        "info"
-                    );
-                } else {
-                    showStatus(
-                        "Compression completed, but the output is larger than the original. Try a lower quality or another format.",
-                        "info"
-                    );
-                }
-
-            } catch (error) {
-
-                if (currentId !== processingId) return;
-
-                console.error("Image compression error:", error);
-
-                releaseOutputURL();
-                outputBlob = null;
-
-                previewArea.style.display = "none";
-
-                setDownloadReady(false);
-
                 showStatus(
-                    error.message || "Something went wrong while compressing your image.",
-                    "error"
+                    diff >= 0
+                        ? `Compressed successfully. Saved ${formatBytes(diff)} (${pct}%).`
+                        : "Output file is slightly larger than original at current settings.",
+                    diff >= 0 ? "success" : "info"
                 );
+            } catch (err) {
+                if (currentId !== processingId) return;
+                showStatus(err && err.message ? err.message : "Failed to compress image.", "error");
+            } finally {
+                if (loaded && typeof loaded.cleanup === "function") loaded.cleanup();
             }
         }
 
-        // Keep reference to the decoded image
-        let originalImageElement = null;
-        let imageCleanup = null;
-
-        // Process selected image
-        async function processFile(file) {
-
-            if (!file) return;
-
-            // Cancel older processing requests
-            processingId++;
-
+        function scheduleCompress() {
+            if (!originalFile) return;
             clearTimeout(processingTimer);
+            processingTimer = setTimeout(compressImage, 120);
+        }
 
-            hideStatus();
-
-            const validType = supportedTypes.includes(file.type);
-
+        async function handleSelectedFile(file) {
+            if (!file) return;
+            const validType = supportedTypes.includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
             if (!validType) {
-                imageInput.value = "";
-
-                showStatus(
-                    "Unsupported image format. Please choose a JPG, PNG, or WebP image.",
-                    "error"
-                );
-
+                showStatus("Please select a valid JPG, PNG, or WebP image.", "error");
                 return;
             }
-
-            if (file.size === 0) {
-                showStatus("The selected file is empty.", "error");
-                return;
-            }
-
-            // Reset old image data
-            if (imageCleanup) {
-                imageCleanup();
-                imageCleanup = null;
-            }
-
-            releaseOutputURL();
 
             originalFile = file;
-            outputBlob = null;
-
-            originalImageElement = null;
-
-            previewArea.style.display = "none";
-            setDownloadReady(false);
-
-            origSize.textContent = formatBytes(file.size);
-            compSize.textContent = "Processing...";
-            savedSize.textContent = "--";
-
-            fileName.textContent = file.name;
-
-            fileDetails.textContent =
-                formatBytes(file.size) + " | " + file.type;
-
             fileInfo.style.display = "flex";
-
-            showStatus("Loading your image...", "info");
-
-            try {
-
-                const loaded = await loadImage(file);
-
-                if (originalFile !== file) {
-                    loaded.cleanup();
-                    return;
-                }
-
-                originalImageElement = loaded.image;
-
-                originalWidth = loaded.width;
-                originalHeight = loaded.height;
-
-                imageCleanup = loaded.cleanup;
-
-                if (
-                    !originalWidth ||
-                    !originalHeight ||
-                    !Number.isFinite(originalWidth) ||
-                    !Number.isFinite(originalHeight)
-                ) {
-                    throw new Error("The image dimensions are invalid.");
-                }
-
-                fileDetails.textContent =
-                    formatBytes(file.size) +
-                    " | " + file.type +
-                    " | " + originalWidth + " × " + originalHeight;
-
-                // Compress automatically after upload
-                await compressImage();
-
-            } catch (error) {
-
-                console.error("Image loading error:", error);
-
-                compSize.textContent = "Error";
-                savedSize.textContent = "--";
-
-                showStatus(
-                    error.message || "Unable to load this image. Please try another file.",
-                    "error"
-                );
-            }
-        }
-
-        // Upload input
-        imageInput.addEventListener("change", event => {
-            const file = event.target.files[0];
-
-            if (file) {
-                processFile(file);
-            }
-        });
-
-        // Click dropzone to open file selector
-        dropzone.addEventListener("click", event => {
-
-            if (event.target.closest(".ic-browse") || event.target === dropzone) {
-                imageInput.click();
-            } else {
-                imageInput.click();
-            }
-        });
-
-        // Keyboard support
-        dropzone.addEventListener("keydown", event => {
-
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                imageInput.click();
-            }
-        });
-
-        // Drag and drop
-        ["dragenter", "dragover"].forEach(eventName => {
-
-            dropzone.addEventListener(eventName, event => {
-                event.preventDefault();
-                event.stopPropagation();
-
-                dropzone.classList.add("dragover");
-            });
-        });
-
-        ["dragleave", "dragend", "drop"].forEach(eventName => {
-
-            dropzone.addEventListener(eventName, event => {
-                event.preventDefault();
-                event.stopPropagation();
-
-                dropzone.classList.remove("dragover");
-            });
-        });
-
-        dropzone.addEventListener("drop", event => {
-
-            const file = event.dataTransfer.files[0];
-
-            if (file) {
-                imageInput.value = "";
-                processFile(file);
-            }
-        });
-
-        // Quality slider
-        qualityRange.addEventListener("input", () => {
-
-            qualityVal.textContent = qualityRange.value + "%";
-
-            if (originalFile) {
-                clearTimeout(processingTimer);
-
-                processingTimer = setTimeout(() => {
-                    compressImage();
-                }, 180);
-            }
-        });
-
-        // Output format
-        formatSelect.addEventListener("change", () => {
-
-            if (originalFile) {
-                compressImage();
-            }
-        });
-
-        // Resize setting
-        maxDimension.addEventListener("change", () => {
-
-            if (originalFile) {
-                compressImage();
-            }
-        });
-
-        // Download compressed image
-        downloadBtn.addEventListener("click", () => {
-
-            if (!outputBlob || !originalFile) return;
-
-            const originalName = originalFile.name.replace(/\.[^/.]+$/, "");
-
-            const link = document.createElement("a");
-
-            const downloadURL = URL.createObjectURL(outputBlob);
-
-            link.href = downloadURL;
-
-            link.download =
-                "Compressed_" + originalName + "." + outputExtension;
-
-            document.body.appendChild(link);
-
-            link.click();
-
-            link.remove();
-
-            setTimeout(() => {
-                URL.revokeObjectURL(downloadURL);
-            }, 1000);
-        });
-
-        // Reset tool
-        clearBtn.addEventListener("click", () => {
-
-            processingId++;
-
-            clearTimeout(processingTimer);
-
-            if (imageCleanup) {
-                imageCleanup();
-                imageCleanup = null;
-            }
-
-            releaseOutputURL();
-
-            originalFile = null;
-            originalImageElement = null;
-
-            originalWidth = 0;
-            originalHeight = 0;
-
-            outputBlob = null;
-
-            imageInput.value = "";
-
-            qualityRange.value = 80;
-            qualityVal.textContent = "80%";
-
-            formatSelect.value = "image/webp";
-            maxDimension.value = 1920;
-
-            origSize.textContent = "0 KB";
+            fileName.textContent = file.name;
+            origSize.textContent = formatBytes(file.size);
             compSize.textContent = "0 KB";
             savedSize.textContent = "0%";
 
-            fileName.textContent = "";
-            fileDetails.textContent = "";
-
-            fileInfo.style.display = "none";
-            previewArea.style.display = "none";
-
-            outputImg.removeAttribute("src");
-
-            previewMeta.textContent = "";
-
-            setDownloadReady(false);
-            hideStatus();
-
-            showStatus(
-                "Tool has been reset. Choose another image to start again.",
-                "success"
-            );
-
-            dropzone.focus();
-        });
-
-        // Clipboard fallback
-        async function copyText(text) {
-
-            if (navigator.clipboard && window.isSecureContext) {
-                await navigator.clipboard.writeText(text);
-                return true;
+            let loaded = null;
+            try {
+                loaded = await loadImage(file);
+                originalWidth = loaded.width;
+                originalHeight = loaded.height;
+                fileDetails.textContent = `Original Dimensions: ${originalWidth} × ${originalHeight} px • Size: ${formatBytes(file.size)}`;
+            } catch (_) {
+                originalWidth = 0;
+                originalHeight = 0;
+                fileDetails.textContent = `Size: ${formatBytes(file.size)}`;
+            } finally {
+                if (loaded && typeof loaded.cleanup === "function") loaded.cleanup();
             }
 
-            const textarea = document.createElement("textarea");
-
-            textarea.value = text;
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
-
-            document.body.appendChild(textarea);
-
-            textarea.select();
-
-            const successful = document.execCommand("copy");
-
-            textarea.remove();
-
-            if (!successful) {
-                throw new Error("Clipboard access is not available.");
-            }
-
-            return true;
+            compressImage();
         }
 
-        // Share tool
-        shareBtn.addEventListener("click", async () => {
+        qualityRange.addEventListener("input", () => {
+            qualityVal.textContent = qualityRange.value + "%";
+            scheduleCompress();
+        });
 
-            const shareData = {
-                title: "Pro Image Compressor - OmniKitHub",
-                text: "Compress JPG, PNG, and WebP images online for free!",
-                url: window.location.href
-            };
+        document.querySelectorAll(".qchip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                qualityRange.value = btn.dataset.q;
+                qualityVal.textContent = btn.dataset.q + "%";
+                scheduleCompress();
+            });
+        });
 
-            try {
+        document.querySelectorAll(".dchip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                maxDimension.value = btn.dataset.d;
+                scheduleCompress();
+            });
+        });
 
-                if (navigator.share) {
-                    await navigator.share(shareData);
-                } else {
-                    await copyText(window.location.href);
+        formatSelect.addEventListener("change", scheduleCompress);
+        maxDimension.addEventListener("input", scheduleCompress);
 
-                    showStatus(
-                        "Tool link copied to clipboard!",
-                        "success"
-                    );
-                }
+        dropzone.addEventListener("click", () => imageInput.click());
+        dropzone.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                imageInput.click();
+            }
+        });
+        imageInput.addEventListener("change", e => {
+            if (e.target.files && e.target.files[0]) handleSelectedFile(e.target.files[0]);
+            imageInput.value = "";
+        });
 
-            } catch (error) {
-
-                if (error.name === "AbortError") {
-                    return;
-                }
-
-                try {
-
-                    await copyText(window.location.href);
-
-                    showStatus(
-                        "Tool link copied to clipboard!",
-                        "success"
-                    );
-
-                } catch (copyError) {
-
-                    showStatus(
-                        "Unable to share automatically. Please copy the page URL from your browser.",
-                        "error"
-                    );
-                }
+        ["dragenter", "dragover"].forEach(ev => dropzone.addEventListener(ev, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.add("dragover");
+        }));
+        ["dragleave", "drop"].forEach(ev => dropzone.addEventListener(ev, e => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropzone.classList.remove("dragover");
+        }));
+        dropzone.addEventListener("drop", e => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+                handleSelectedFile(e.dataTransfer.files[0]);
             }
         });
 
-        // Release generated resources when leaving the page
-        window.addEventListener("pagehide", () => {
+        downloadBtn.addEventListener("click", () => {
+            if (!outputBlob || !outputURL || !originalFile) return;
+            const baseName = originalFile.name.replace(/\.[^.]+$/, "") || "compressed-image";
+            const a = document.createElement("a");
+            a.href = outputURL;
+            a.download = `${baseName}-omnikithub.${outputExtension}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showStatus("Download started.", "success");
+        });
 
+        clearBtn.addEventListener("click", () => {
+            processingId++;
             clearTimeout(processingTimer);
-
-            if (imageCleanup) {
-                imageCleanup();
-                imageCleanup = null;
-            }
-
+            originalFile = null;
+            originalWidth = 0;
+            originalHeight = 0;
+            outputBlob = null;
             releaseOutputURL();
+
+            fileInfo.style.display = "none";
+            fileName.textContent = "No image selected";
+            fileDetails.textContent = "";
+            origSize.textContent = "0 KB";
+            compSize.textContent = "0 KB";
+            savedSize.textContent = "0%";
+            previewArea.style.display = "none";
+            outputImg.removeAttribute("src");
+            previewMeta.textContent = "";
+            setDownloadReady(false);
+            hideStatus();
         });
 
+        shareBtn.addEventListener("click", async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.title,
+                        text: "Compress JPG, PNG, and WebP images online for free on OmniKitHub.",
+                        url: window.location.href
+                    });
+                    return;
+                } catch (_) {}
+            }
+            if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                showStatus("Tool link copied to clipboard.", "success");
+            }
+        });
     })();
     </script>
-
 </body>
 </html>
