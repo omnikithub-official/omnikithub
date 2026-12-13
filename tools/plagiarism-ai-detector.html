@@ -67,11 +67,13 @@
         .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
         .crumbs a:hover { color: var(--accent-color); }
 
-        .main-wrapper { flex: 1; max-width: 1020px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
-        .tool-container {
+        .main-wrapper { flex: 1; max-width: 1020px; width: 100%; margin: 16px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .tool-container, .visual-preview-card, .engagement-card, .seo-content-card {
             background: var(--bg-surface); border-radius: 18px;
-            box-shadow: var(--card-shadow); padding: 28px; border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+            overflow-wrap: break-word; word-wrap: break-word;
         }
+        .tool-container { padding: 28px; }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
         .header h1 { color: var(--accent-color); font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
@@ -84,14 +86,14 @@
         .upload-bar label { font-size: 13px; font-weight: 700; color: var(--text-primary); }
         input[type="file"] {
             padding: 6px 10px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-size: 13px;
+            background: var(--bg-surface); color: var(--text-primary); font-size: 13px; max-width: 100%;
         }
 
         textarea {
             width: 100%; height: 220px; padding: 16px; border: 1px solid var(--card-border);
             border-radius: 12px; font-size: 15px; line-height: 1.65;
             background: var(--bg-primary); color: var(--text-primary); outline: none;
-            resize: vertical; margin-bottom: 10px;
+            resize: vertical; margin-bottom: 10px; overflow-wrap: anywhere;
         }
         textarea:focus { border-color: var(--accent-color); }
 
@@ -109,7 +111,7 @@
 
         .score-card {
             background: var(--bg-surface); border: 1px solid var(--card-border);
-            padding: 18px; border-radius: 12px; text-align: center;
+            padding: 18px; border-radius: 12px; text-align: center; break-inside: avoid;
         }
         .score-card h3 { font-size: 28px; margin: 0 0 6px; font-weight: 800; }
         .score-card p { font-size: 12.5px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; margin: 0; }
@@ -125,15 +127,15 @@
 
         .metric-box {
             background: var(--bg-surface); border: 1px solid var(--card-border);
-            border-radius: 10px; padding: 12px 14px;
+            border-radius: 10px; padding: 12px 14px; break-inside: avoid;
         }
         .metric-box span { display: block; font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
-        .metric-box strong { font-size: 15px; color: var(--text-primary); }
+        .metric-box strong { font-size: 15px; color: var(--text-primary); overflow-wrap: anywhere; }
 
         .analysis-box {
             background: var(--bg-surface); border: 1px solid var(--card-border);
             padding: 16px; border-radius: 12px; font-size: 14px; line-height: 1.65;
-            color: var(--text-primary);
+            color: var(--text-primary); break-inside: avoid; overflow-wrap: anywhere;
         }
 
         .action-bar { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -149,20 +151,34 @@
         .btn-share { background: #059669; color: #fff; border: none; }
         .btn-share:hover { background: #047857; color: #fff; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); break-inside: avoid; }
         .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
         .seo-content-card details p { margin: 8px 0 0; }
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
+        @page { size: A4; margin: 14mm; }
         @media print {
-            .no-print, header, footer, nav.crumbs, .seo-content-card { display: none !important; }
+            .no-print, header, footer, nav.crumbs, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
             .tool-container { box-shadow: none; border: none; }
         }
     </style>
@@ -258,6 +274,31 @@
             </div>
         </div>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="10" y="26" width="10" height="14" rx="2" fill="#2563eb" fill-opacity="0.25" stroke="#2563eb" stroke-width="2"/>
+                    <rect x="27" y="16" width="10" height="24" rx="2" fill="#2563eb" fill-opacity="0.45" stroke="#2563eb" stroke-width="2"/>
+                    <rect x="44" y="10" width="10" height="30" rx="2" fill="#2563eb" fill-opacity="0.7" stroke="#2563eb" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>Vocabulary Variety, Sentence Rhythm &amp; Phrase Repetition Metrics</h2>
+                <p>Measures unique word ratio, sentence length range, repeated 4-word n-grams, and common formulaic phrases locally.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <article class="seo-content-card">
             <h2>Guide to Text Pattern Analysis, AI Style Signals &amp; Originality Checks (এআই টেক্সট ও রচনা বিশ্লেষণ গাইড)</h2>
             <p>
@@ -318,6 +359,68 @@
     <script>
     (function(){
         const $ = id => document.getElementById(id);
+
+        function todayIso() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        const TOOL_KEY = 'text_pattern_ai_analyzer';
+        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+        const totalKey = `omnikit_total_${TOOL_KEY}`;
+        const voteKey = `omnikit_vote_${TOOL_KEY}`;
+        const likesKey = `omnikit_likes_${TOOL_KEY}`;
+        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+        function bumpUsage() {
+            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+            localStorage.setItem(todayKey, String(todayVal));
+            localStorage.setItem(totalKey, String(totalVal));
+            if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+            if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+        }
+
+        function initFeedback() {
+            let likes = Number(localStorage.getItem(likesKey)) || 0;
+            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+            let currentVote = localStorage.getItem(voteKey) || '';
+
+            function syncUI() {
+                if ($('like-count')) $('like-count').textContent = String(likes);
+                if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                if ($('like-btn')) {
+                    $('like-btn').classList.toggle('active', currentVote === 'like');
+                    $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                }
+                if ($('dislike-btn')) {
+                    $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                    $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                }
+                localStorage.setItem(likesKey, String(likes));
+                localStorage.setItem(dislikesKey, String(dislikes));
+                localStorage.setItem(voteKey, currentVote);
+            }
+
+            if ($('like-btn')) {
+                $('like-btn').addEventListener('click', () => {
+                    if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                    else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                    syncUI();
+                });
+            }
+
+            if ($('dislike-btn')) {
+                $('dislike-btn').addEventListener('click', () => {
+                    if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                    else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                    syncUI();
+                });
+            }
+
+            syncUI();
+        }
+
         const inputText = $('inputText');
         const wordCountEl = $('wordCount');
         const charCountEl = $('charCount');
@@ -548,6 +651,8 @@
             }
         });
 
+        bumpUsage();
+        initFeedback();
         updateCounts();
     })();
     </script>
