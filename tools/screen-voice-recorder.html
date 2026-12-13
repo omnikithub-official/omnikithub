@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Screen & Voice Recorder - Free, No Download | OmniKitHub</title>
-    <meta name="description" content="Record your screen, a window or a browser tab with microphone and system audio, or record voice only. Free online recorder with pause, timer and instant download. No install, no upload.">
-    <meta name="keywords" content="online screen recorder, screen recorder with audio, free screen recorder, voice recorder online, record browser tab, record screen no download, window recorder, microphone recorder">
-      
+    <title>Screen & Voice Recorder Online (অনলাইন স্ক্রিন ও ভয়েস রেকর্ডার) | OmniKitHub</title>
+    <meta name="description" content="Record your screen, window, or browser tab with microphone and tab/system audio, or record voice only in your browser. স্ক্রিন ও ভয়েস রেকর্ড করুন সহজেই।">
+    <meta name="keywords" content="online screen recorder, screen recorder with audio, free screen recorder, voice recorder online, record browser tab, record screen no download, window recorder, microphone recorder, স্ক্রিন রেকর্ডার অনলাইন, ভয়েস রেকর্ডার, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://omnikithub.com/tools/screen-voice-recorder.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/screen-voice-recorder.html">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="Online Screen & Voice Recorder - Free, No Download | OmniKitHub">
-    <meta property="og:description" content="Record your screen, window or tab with audio, or record voice only. Free, private, no extensions.">
-    <meta property="og:url" content="https://omnikithub.com/tools/screen-voice-recorder.html">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Online Screen & Voice Recorder | OmniKitHub">
-    <meta name="twitter:description" content="Free browser-based screen and voice recorder. Recordings stay on your device.">
+    <meta property="og:title" content="Screen & Voice Recorder Online | OmniKitHub">
+    <meta property="og:description" content="Record screen, window, or browser tab with audio, or record voice only directly in your browser.">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/screen-voice-recorder.html">
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script type="application/ld+json">
     {
@@ -25,390 +28,626 @@
       "@graph": [
         {
           "@type": "WebApplication",
-          "name": "Online Screen & Voice Recorder",
-          "url": "https://omnikithub.com/tools/screen-voice-recorder.html",
+          "name": "Screen & Voice Recorder Online - OmniKitHub",
+          "alternateName": ["Online Screen & Voice Recorder", "স্ক্রিন ও ভয়েস রেকর্ডার"],
+          "url": "https://www.omnikithub.com/tools/screen-voice-recorder.html",
           "applicationCategory": "MultimediaApplication",
-          "operatingSystem": "Any",
-          "description": "Free browser-based tool to record your screen, a window or a tab with microphone and system audio, or to record voice only.",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "publisher": { "@type": "Organization", "name": "OmniKitHub", "url": "https://omnikithub.com" }
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
         {
           "@type": "FAQPage",
           "mainEntity": [
-            { "@type": "Question", "name": "How do I record my screen online?", "acceptedAnswer": { "@type": "Answer", "text": "Choose Screen recording, click Start recording, pick a tab, window or your entire screen in the browser prompt, and record. Click Stop when you are done, then download the video." } },
-            { "@type": "Question", "name": "Is my recording uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The recording is created in your browser and stays on your device until you download it." } },
-            { "@type": "Question", "name": "Can I record system audio?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in Chrome and Edge on Windows you can share system audio, and on any desktop system you can share tab audio. Tick the share audio box in the browser prompt. Sharing a whole screen on Mac does not include system audio." } },
-            { "@type": "Question", "name": "Does screen recording work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Mobile browsers do not allow web pages to record the screen. The voice recorder mode works on phones." } }
+            {
+              "@type": "Question",
+              "name": "How do I record my screen or a browser tab with audio?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Select Screen recording, choose microphone or tab/system audio options, click Start recording, pick the tab, window, or screen in the browser prompt with audio sharing enabled if needed, and click Stop when finished."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does screen recording work on mobile browsers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mobile browsers generally do not support screen capture prompts on web pages, whereas Voice only mode works on supported mobile browsers."
+              }
+            }
           ]
         }
       ]
     }
     </script>
 
-    <!-- External CSS & Icons -->
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
-        .tool-container { max-width: 900px; margin: 40px auto; background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: 16px; padding: 30px; box-shadow: var(--card-shadow); }
-        .mode-selector { display: flex; gap: 12px; margin-bottom: 20px; }
-        .mode-btn { flex: 1; padding: 12px; border-radius: 30px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-secondary); font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all var(--transition-speed) ease; }
+        .main-wrapper { flex: 1; max-width: 960px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .tool-container {
+            background: var(--bg-surface); border: 1px solid var(--card-border);
+            border-radius: 18px; padding: 28px; box-shadow: var(--card-shadow);
+        }
+        .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; }
+        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; line-height: 1.65; }
+
+        .mode-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+        .mode-btn {
+            padding: 12px 16px; border-radius: 12px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            gap: 8px; transition: all 0.2s ease; font-size: 14px;
+        }
         .mode-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
-        .opts { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-bottom: 20px; color: var(--text-secondary); font-size: .92rem; }
-        .opts label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
-        .opts select { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); }
-        .stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; margin-bottom: 14px; min-height: 120px; display: none; }
+
+        .opts {
+            display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
+            margin-bottom: 18px; color: var(--text-secondary); font-size: 0.9rem;
+            background: var(--bg-primary); padding: 14px 16px; border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+        .opts label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-weight: 600; color: var(--text-primary); }
+        .opts select {
+            padding: 7px 11px; border-radius: 8px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-size: 0.88rem;
+        }
+
+        .stage {
+            position: relative; background: #000; border-radius: 12px; overflow: hidden;
+            margin-bottom: 14px; min-height: 140px; display: none; border: 1px solid var(--card-border);
+        }
         .stage video { width: 100%; max-height: 420px; display: block; background: #000; }
-        #badge { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, .65); color: #fff; font-weight: 700; font-size: .9rem; display: none; align-items: center; gap: 8px; }
-        #badge i { color: #ef4444; font-size: .6rem; }
+        #badge {
+            position: absolute; top: 12px; left: 12px; padding: 6px 12px;
+            border-radius: 999px; background: rgba(0, 0, 0, 0.72); color: #fff;
+            font-weight: 700; font-size: 0.88rem; display: none; align-items: center; gap: 8px;
+        }
+        #badge i { color: #ef4444; font-size: 0.65rem; }
         #badge.paused i { color: #f59e0b; }
-        #count { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: #fff; font-size: 5rem; font-weight: 800; background: rgba(0, 0, 0, .55); }
-        .meter { height: 8px; background: var(--card-border); border-radius: 99px; overflow: hidden; margin-bottom: 14px; display: none; }
-        .meter div { height: 100%; width: 0; background: var(--accent-color); transition: width .08s; }
+        #count {
+            position: absolute; inset: 0; display: none; align-items: center;
+            justify-content: center; color: #fff; font-size: 4.5rem; font-weight: 800;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .meter {
+            height: 8px; background: var(--bg-primary); border-radius: 99px;
+            overflow: hidden; margin-bottom: 14px; display: none; border: 1px solid var(--card-border);
+        }
+        .meter div { height: 100%; width: 0; background: var(--accent-color); transition: width 0.08s; }
+
         .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-        .action-btn { padding: 12px 22px; border-radius: 8px; border: 1px solid var(--accent-color); background: var(--accent-color); color: #fff; font-weight: 700; font-size: .98rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background var(--transition-speed) ease; }
-        .action-btn:hover:not(:disabled) { background: var(--accent-hover); }
-        .action-btn:disabled { opacity: .5; cursor: not-allowed; }
-        .action-btn.ghost { background: var(--bg-primary); color: var(--text-primary); border-color: var(--card-border); }
+        .action-btn {
+            padding: 11px 20px; border-radius: 10px; border: 1px solid var(--accent-color);
+            background: var(--accent-color); color: #fff; font-weight: 700; font-size: 0.94rem;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .action-btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+        .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .action-btn.ghost { background: var(--bg-surface); color: var(--text-primary); border-color: var(--card-border); }
+        .action-btn.ghost:hover:not(:disabled) { border-color: var(--accent-color); color: var(--accent-color); }
         .action-btn.stop { background: #dc2626; border-color: #dc2626; }
-        .action-btn:focus-visible, .mode-btn:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
-        #status { min-height: 22px; margin: 12px 0 0; font-size: .92rem; color: var(--text-secondary); }
+        .action-btn.stop:hover:not(:disabled) { background: #b91c1c; }
+
+        #status { min-height: 22px; margin-top: 12px; font-size: 0.9rem; font-weight: 600; color: var(--text-secondary); }
         #status.error { color: #dc2626; }
-        #result { display: none; margin-top: 20px; padding: 20px; border-radius: 14px; background: var(--bg-primary); border: 1px solid var(--card-border); }
-        #result video { width: 100%; max-height: 420px; border-radius: 10px; background: #000; margin: 10px 0 14px; }
-        .info { max-width: 900px; margin: 0 auto 50px; color: var(--text-secondary); line-height: 1.7; }
-        .info h2 { color: var(--text-primary); font-size: 1.3rem; margin: 26px 0 8px; }
-        .info h3 { color: var(--text-primary); font-size: 1rem; margin: 16px 0 4px; }
-        #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--text-primary); color: var(--bg-primary); padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 9999; }
+
+        #result {
+            display: none; margin-top: 20px; padding: 20px; border-radius: 14px;
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+        }
+        #result video { width: 100%; max-height: 420px; border-radius: 10px; background: #000; margin: 12px 0 14px; }
+
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card h2:first-child { margin-top: 0; }
+        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
+        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
+
+        #toast {
+            position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
+            background: var(--text-primary); color: var(--bg-surface); padding: 10px 18px;
+            border-radius: 999px; font-weight: 700; font-size: 0.88rem; opacity: 0;
+            pointer-events: none; transition: opacity 0.2s; z-index: 9999;
+        }
         #toast.show { opacity: 1; }
 
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed var(--card-border);
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 13px;
-            margin: 20px 0;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
+        @media (max-width: 600px) {
+            .tool-container { padding: 18px; }
+            .btn-row .action-btn { flex: 1 1 45%; justify-content: center; }
         }
-
-        .seo-content-card {
-            background: var(--bg-surface);
-            border-radius: 12px;
-            box-shadow: var(--card-shadow);
-            padding: 30px;
-            margin: 30px auto;
-            max-width: 900px;
-            border: 1px solid var(--card-border);
-            line-height: 1.7;
-        }
-
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--accent-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: var(--text-secondary); }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
-
-        @media (max-width: 600px) { .tool-container { margin: 20px 12px; padding: 18px; } .btn-row .action-btn { flex: 1 1 45%; justify-content: center; } }
     </style>
 </head>
 <body class="light-theme">
-
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
 
-<div class="container" style="padding: 0 15px;">
+    <div class="main-wrapper">
+        <div class="tool-container">
+            <div class="tool-header">
+                <h1><i class="fa-solid fa-record-vinyl"></i> Screen &amp; Voice Recorder</h1>
+                <span class="info-pill">Browser Recorder</span>
+            </div>
 
-    <!-- Top Advertisement Slot -->
+            <p class="description">
+                Record your screen, window, or browser tab with microphone or tab/system audio, or record voice only. Supports <strong>online screen recorder</strong>, <strong>voice recorder online</strong>, and <strong>স্ক্রিন রেকর্ডার অনলাইন</strong> searches.
+            </p>
 
-    <div class="tool-container">
-        <h1 style="font-size: 1.8rem; margin-bottom: 8px; color: var(--text-primary);">Online Screen & Voice Recorder</h1>
-        <p style="color: var(--text-secondary); margin-bottom: 24px;">Record your screen, a window or a browser tab, with or without your microphone, or record voice only. Nothing is uploaded: your recording stays on your device.</p>
+            <div class="mode-selector">
+                <button id="m-screen" type="button" class="mode-btn active" onclick="setMode('screen')">
+                    <i class="fa-solid fa-display"></i> Screen Recording
+                </button>
+                <button id="m-voice" type="button" class="mode-btn" onclick="setMode('voice')">
+                    <i class="fa-solid fa-microphone"></i> Voice Only
+                </button>
+            </div>
 
-        <div class="mode-selector">
-            <button id="m-screen" class="mode-btn active" onclick="setMode('screen')"><i class="fa-solid fa-display"></i> Screen recording</button>
-            <button id="m-voice" class="mode-btn" onclick="setMode('voice')"><i class="fa-solid fa-microphone"></i> Voice only</button>
-        </div>
+            <div class="opts">
+                <label id="o-mic"><input type="checkbox" id="use-mic"> Include microphone</label>
+                <label id="o-sys"><input type="checkbox" id="use-sys" checked> Include tab / system audio</label>
+                <label id="o-q">Quality
+                    <select id="quality">
+                        <option value="2500000">Standard</option>
+                        <option value="5000000" selected>High</option>
+                        <option value="8000000">Ultra</option>
+                    </select>
+                </label>
+                <label id="o-fps">Frame rate
+                    <select id="fps">
+                        <option value="15">15 fps</option>
+                        <option value="30" selected>30 fps</option>
+                        <option value="60">60 fps</option>
+                    </select>
+                </label>
+            </div>
 
-        <div class="opts">
-            <label id="o-mic"><input type="checkbox" id="use-mic"> Include microphone</label>
-            <label id="o-sys"><input type="checkbox" id="use-sys" checked> Include tab / system audio</label>
-            <label id="o-q">Quality
-                <select id="quality"><option value="2500000">Standard</option><option value="5000000" selected>High</option><option value="8000000">Ultra</option></select>
-            </label>
-            <label id="o-fps">Frame rate
-                <select id="fps"><option value="15">15 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select>
-            </label>
-        </div>
+            <div class="stage" id="stage">
+                <video id="live" muted autoplay playsinline></video>
+                <div id="badge"><i class="fa-solid fa-circle"></i><span id="timer">00:00</span></div>
+                <div id="count"></div>
+            </div>
+            <div class="meter" id="meter"><div id="meter-bar"></div></div>
 
-        <div class="stage" id="stage">
-            <video id="live" muted autoplay playsinline></video>
-            <div id="badge"><i class="fa-solid fa-circle"></i><span id="timer">00:00</span></div>
-            <div id="count"></div>
-        </div>
-        <div class="meter" id="meter"><div id="meter-bar"></div></div>
-
-        <div class="btn-row">
-            <button id="b-start" class="action-btn"><i class="fa-solid fa-circle-dot"></i> Start recording</button>
-            <button id="b-pause" class="action-btn ghost" disabled><i class="fa-solid fa-pause"></i> Pause</button>
-            <button id="b-stop" class="action-btn stop" disabled><i class="fa-solid fa-stop"></i> Stop</button>
-        </div>
-        <div id="status" role="status" aria-live="polite"></div>
-
-        <div id="result">
-            <strong id="res-title" style="color: var(--text-primary);">Your recording is ready</strong>
-            <video id="player" controls playsinline></video>
             <div class="btn-row">
-                <button class="action-btn" onclick="downloadRec()"><i class="fa-solid fa-download"></i> Download</button>
-                <button class="action-btn ghost" onclick="shareTool()"><i class="fa-solid fa-share-nodes"></i> Share tool</button>
-                <button class="action-btn ghost" onclick="recordAgain()"><i class="fa-solid fa-rotate-left"></i> Record again</button>
+                <button id="b-start" type="button" class="action-btn"><i class="fa-solid fa-circle-dot"></i> Start Recording</button>
+                <button id="b-pause" type="button" class="action-btn ghost" disabled><i class="fa-solid fa-pause"></i> Pause</button>
+                <button id="b-stop" type="button" class="action-btn stop" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+            </div>
+            <div id="status" role="status" aria-live="polite"></div>
+
+            <div id="result">
+                <strong id="res-title" style="color: var(--text-primary);">Your recording is ready</strong>
+                <video id="player" controls playsinline></video>
+                <div class="btn-row">
+                    <button type="button" class="action-btn" onclick="downloadRec()"><i class="fa-solid fa-download"></i> Download</button>
+                    <button type="button" class="action-btn ghost" onclick="shareTool()"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
+                    <button type="button" class="action-btn ghost" onclick="recordAgain()"><i class="fa-solid fa-rotate-left"></i> Record Again</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Bottom Advertisement Slot -->
+        <!-- 1000+ Words SEO & Multilingual Content -->
+        <article class="seo-content-card">
+            <h2>Guide to Browser Screen &amp; Voice Recording (অনলাইনে স্ক্রিন ও ভয়েস রেকর্ড করার গাইড)</h2>
+            <p>
+                Recording quick software walkthroughs, bug reports, lecture notes, presentations, or voice memos often does not require installing heavy desktop software. People frequently search for <strong>online screen recorder</strong>, <strong>screen recorder with audio</strong>, <strong>free screen recorder</strong>, <strong>voice recorder online</strong>, <strong>record browser tab</strong>, <strong>record screen no download</strong>, <strong>window recorder</strong>, <strong>microphone recorder</strong>, or search in Bengali for <strong>স্ক্রিন রেকর্ডার অনলাইন</strong>, <strong>ভয়েস রেকর্ডার</strong>, and <strong>স্ক্রিন রেকর্ড করার নিয়ম</strong>.
+            </p>
+            <p>
+                OmniKitHub's <strong>Screen &amp; Voice Recorder</strong> uses standard browser media APIs so you can record a browser tab, application window, or desktop screen—or capture microphone audio alone—with pause/resume controls, a live timer, preview playback, and file download.
+            </p>
 
-    <!-- Helpful Tutorial Video Carousel -->
-    <div style="margin: 30px auto; max-width: 900px;">
-        <h3 style="font-size: 1.2rem; color: var(--text-primary); margin-bottom: 12px;"><i class="fa-solid fa-video" style="color: var(--accent-color);"></i> Recommended Screen & Voice Recording Guides</h3>
-        <Carousel>
-          <Video source="youtube" query="how to use screen recorder in browser html5 javascript" count="3"/>
-        </Carousel>
-    </div>
+            <h2>How Screen &amp; Voice Capture Works</h2>
+            <h3>1. Screen, Window, or Tab Recording</h3>
+            <p>
+                When you choose <strong>Screen Recording</strong> and click <strong>Start Recording</strong>, your browser displays a permission picker where you select a browser tab, specific window, or entire screen. You can also choose whether to mix in your microphone or share tab/system audio when supported by your browser and operating system.
+            </p>
 
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Online Screen & Voice Recorder</h2>
-        <p>OmniKitHub's free browser-based recording studio lets you capture your desktop screen, browser tabs, application windows, or pure voice audio instantly without installing software or extensions.</p>
-        
-        <h3>Key Features & Privacy Guarantee</h3>
-        <ul>
-            <li><strong>100% Client-Side Privacy:</strong> All recordings are processed directly in your browser and saved locally to your device. No cloud uploads.</li>
-            <li><strong>Dual Recording Modes:</strong> Switch easily between full screen recording with audio and voice-only microphone recording.</li>
-            <li><strong>Custom Quality & FPS:</strong> Select standard, high, or ultra quality bitrates along with 15, 30, or 60 frame rate presets.</li>
-            <li><strong>Instant Download:</strong> Export your final recording in standard WebM or MP4 formats instantly after finishing.</li>
-        </ul>
-    </div>
+            <h3>2. Voice-Only Recording</h3>
+            <p>
+                Switching to <strong>Voice Only</strong> captures audio from your microphone with noise suppression and echo cancellation enabled where supported, along with a live input level meter.
+            </p>
 
-</div>
+            <h3>3. Quality &amp; Frame Rate Presets</h3>
+            <p>
+                Higher frame rates (such as 30 or 60 fps) and higher bitrates produce smoother motion at the cost of larger file sizes, while 15 fps and Standard quality keep files smaller for quick sharing.
+            </p>
 
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h2>Platform &amp; Browser Notes</h2>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Desktop vs. Mobile:</strong> Desktop browsers (such as Chrome, Edge, or Firefox) support screen capture prompts, whereas mobile browsers generally restrict web-based screen recording.</li>
+                <li><strong>Audio Sharing Prompts:</strong> Remember to check the audio sharing option in the browser dialog if you want tab or system sound included; full-screen system audio availability varies by OS and browser.</li>
+                <li><strong>Keep the Tab Open While Recording:</strong> Stopping or closing the active recorder tab ends the capture session.</li>
             </ul>
-        </div>
+
+            <h2>How to Record &amp; Download</h2>
+            <ol>
+                <li><strong>Pick Mode &amp; Options:</strong> Select <strong>Screen Recording</strong> or <strong>Voice Only</strong>, configure audio checkboxes, quality, and frame rate.</li>
+                <li><strong>Start &amp; Control:</strong> Click <strong>Start Recording</strong>, complete the 3-second countdown, and use <strong>Pause</strong> or <strong>Stop</strong> as needed.</li>
+                <li><strong>Preview &amp; Save:</strong> Review your recording in the player below and click <strong>Download</strong>.</li>
+            </ol>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Which file format is downloaded?</h3>
+            <p>
+                The browser records into a supported container format (commonly WebM or MP4/OGG depending on browser codec support) and saves the file with the matching extension.
+            </p>
+
+            <h3>2. Why is my tab or system audio missing?</h3>
+            <p>
+                Check that <strong>Include tab / system audio</strong> is enabled and that you ticked the audio share box inside the browser's share prompt.
+            </p>
+
+            <h3>3. Is this recorder free to use?</h3>
+            <p>
+                Yes, it is free to use online on OmniKitHub.
+            </p>
+
+            <h2>Search Terms Matched on This Tool</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">online screen recorder</span>
+                <span class="keyword-tag">screen recorder with audio</span>
+                <span class="keyword-tag">free screen recorder</span>
+                <span class="keyword-tag">voice recorder online</span>
+                <span class="keyword-tag">record browser tab</span>
+                <span class="keyword-tag">record screen no download</span>
+                <span class="keyword-tag">window recorder</span>
+                <span class="keyword-tag">microphone recorder</span>
+                <span class="keyword-tag">স্ক্রিন রেকর্ডার অনলাইন</span>
+                <span class="keyword-tag">ভয়েস রেকর্ডার</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<div id="toast"></div>
+    <div id="toast"></div>
 
-<script src="../script.js"></script>
-<script>
-    const $ = id => document.getElementById(id);
-    let mode = 'screen', rec = null, chunks = [], streams = [], actx = null, raf = 0, tick = 0;
-    let seconds = 0, state = 'idle', outBlob = null, outUrl = null, outExt = 'webm', mime = '';
+    <script src="../script.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        let mode = 'screen', rec = null, chunks = [], streams = [], actx = null, raf = 0, tick = 0;
+        let seconds = 0, state = 'idle', outBlob = null, outUrl = null, outExt = 'webm', mime = '';
 
-    function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
-    function setStatus(m, err) { const s = $('status'); s.textContent = m; s.classList.toggle('error', !!err); }
-    function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
-    function fmtSize(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
-
-    const canScreen = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
-    const canMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof MediaRecorder !== 'undefined';
-
-    function setMode(m) {
-        if (state !== 'idle') return;
-        mode = m;
-        $('m-screen').classList.toggle('active', m === 'screen');
-        $('m-voice').classList.toggle('active', m === 'voice');
-        ['o-mic', 'o-sys', 'o-q', 'o-fps'].forEach(id => $(id).style.display = (m === 'voice' && id !== 'o-mic') ? 'none' : '');
-        $('o-mic').style.display = m === 'voice' ? 'none' : '';
-        if (m === 'screen' && !canScreen) setStatus('Screen recording is not supported in this browser or device. Use a desktop version of Chrome, Edge or Firefox, or try Voice only mode.', true);
-        else setStatus('');
-    }
-
-    function pickMime(isVideo) {
-        const list = isVideo
-            ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']
-            : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
-        return list.find(t => MediaRecorder.isTypeSupported(t)) || '';
-    }
-    function cleanup() {
-        streams.forEach(s => s.getTracks().forEach(t => t.stop())); streams = [];
-        if (actx) { actx.close().catch(() => {}); actx = null; }
-        cancelAnimationFrame(raf); clearInterval(tick);
-        $('meter').style.display = 'none'; $('meter-bar').style.width = '0';
-        $('live').srcObject = null;
-    }
-    function setButtons() {
-        $('b-start').disabled = state !== 'idle';
-        $('b-pause').disabled = !(state === 'recording' || state === 'paused');
-        $('b-stop').disabled = !(state === 'recording' || state === 'paused');
-        $('b-pause').innerHTML = state === 'paused' ? '<i class="fa-solid fa-play"></i> Resume' : '<i class="fa-solid fa-pause"></i> Pause';
-        document.querySelectorAll('.mode-btn').forEach(b => b.disabled = state !== 'idle');
-    }
-    function friendlyError(e) {
-        if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return 'Permission was denied or the prompt was closed. Click Start recording and allow access.';
-        if (e && e.name === 'NotFoundError') return 'No microphone was found. Connect one and try again.';
-        if (e && e.name === 'NotReadableError') return 'The microphone or screen is being used by another app. Close it and try again.';
-        return 'Could not start recording: ' + ((e && (e.message || e.name)) || 'unknown error');
-    }
-
-    async function start() {
-        if (!canMic) return setStatus('Recording is not supported in this browser. Try the latest Chrome, Edge, Firefox or Safari.', true);
-        if (mode === 'screen' && !canScreen) return setStatus('Screen recording is not supported on this device. Use a desktop browser, or choose Voice only.', true);
-        $('result').style.display = 'none';
-        let vTracks = [], aSources = [];
-        try {
-            if (mode === 'screen') {
-                const ds = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: +$('fps').value }, audio: $('use-sys').checked });
-                streams.push(ds); vTracks = ds.getVideoTracks();
-                if (ds.getAudioTracks().length) aSources.push(new MediaStream(ds.getAudioTracks()));
-                else if ($('use-sys').checked) toast('No tab/system audio was shared. Tick "share audio" in the prompt next time');
-                vTracks[0].addEventListener('ended', () => { if (state !== 'idle') stop(); });
-            }
-            let micStream = null;
-            if (mode === 'voice' || $('use-mic').checked) {
-                micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-                streams.push(micStream); aSources.push(micStream);
-            }
-            let tracks = vTracks.slice();
-            if (aSources.length) {
-                actx = new (window.AudioContext || window.webkitAudioContext)();
-                const dest = actx.createMediaStreamDestination();
-                aSources.forEach(s => actx.createMediaStreamSource(s).connect(dest));
-                tracks = tracks.concat(dest.stream.getAudioTracks());
-                if (micStream) {
-                    const an = actx.createAnalyser(); an.fftSize = 256;
-                    actx.createMediaStreamSource(micStream).connect(an);
-                    const data = new Uint8Array(an.frequencyBinCount);
-                    $('meter').style.display = 'block';
-                    (function loop() { an.getByteFrequencyData(data); const v = data.reduce((a, b) => a + b, 0) / data.length; $('meter-bar').style.width = Math.min(100, v * 1.6) + '%'; raf = requestAnimationFrame(loop); })();
-                }
-            }
-            if (!tracks.length) throw new Error('Nothing to record. Turn on the microphone or tab audio.');
-            const stream = new MediaStream(tracks);
-            const isVideo = vTracks.length > 0;
-            mime = pickMime(isVideo);
-            const opts = isVideo ? { videoBitsPerSecond: +$('quality').value } : {};
-            if (mime) opts.mimeType = mime;
-            rec = new MediaRecorder(stream, opts);
-            mime = rec.mimeType || mime;
-            outExt = /mp4/.test(mime) ? 'mp4' : (/ogg/.test(mime) ? 'ogg' : 'webm');
-            chunks = [];
-            rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-            rec.onstop = finish;
-
-            $('stage').style.display = isVideo ? 'block' : 'none';
-            if (isVideo) $('live').srcObject = stream;
-            state = 'counting'; setButtons();
-            for (let n = 3; n > 0; n--) {
-                if (isVideo) { $('count').style.display = 'flex'; $('count').textContent = n; }
-                setStatus('Starting in ' + n + '...');
-                await new Promise(r => setTimeout(r, 1000));
-                if (state !== 'counting') return;
-            }
-            $('count').style.display = 'none';
-            rec.start(1000);
-            state = 'recording'; seconds = 0; $('timer').textContent = '00:00';
-            $('badge').style.display = 'flex'; $('badge').classList.remove('paused');
-            tick = setInterval(() => { if (state === 'recording') { seconds++; $('timer').textContent = fmt(seconds); } }, 1000);
-            setStatus('Recording... Click Stop when you are done.');
-            setButtons();
-        } catch (e) {
-            console.error(e); cleanup(); state = 'idle'; setButtons();
-            $('stage').style.display = 'none'; $('count').style.display = 'none';
-            setStatus(friendlyError(e), true);
+        function toast(m) {
+            const t = $('toast');
+            t.textContent = m;
+            t.classList.add('show');
+            clearTimeout(toast.t);
+            toast.t = setTimeout(() => t.classList.remove('show'), 2200);
         }
-    }
 
-    function togglePause() {
-        if (!rec) return;
-        if (state === 'recording') { rec.pause(); state = 'paused'; $('badge').classList.add('paused'); setStatus('Paused.'); }
-        else if (state === 'paused') { rec.resume(); state = 'recording'; $('badge').classList.remove('paused'); setStatus('Recording...'); }
-        setButtons();
-    }
-    function stop() {
-        if (state === 'counting') { state = 'idle'; cleanup(); $('stage').style.display = 'none'; $('count').style.display = 'none'; setButtons(); setStatus('Cancelled.'); return; }
-        if (rec && rec.state !== 'inactive') rec.stop();
-    }
-    function finish() {
-        const secs = seconds;
-        state = 'idle'; cleanup(); setButtons();
-        $('stage').style.display = 'none'; $('badge').style.display = 'none';
-        if (!chunks.length) return setStatus('Nothing was recorded. Please try again.', true);
-        outBlob = new Blob(chunks, { type: mime || (mode === 'voice' ? 'audio/webm' : 'video/webm') });
-        if (outUrl) URL.revokeObjectURL(outUrl);
-        outUrl = URL.createObjectURL(outBlob);
-        const p = $('player'); p.src = outUrl;
-        p.addEventListener('loadedmetadata', function fix() {
-            if (p.duration === Infinity) { p.currentTime = 1e101; p.addEventListener('timeupdate', function back() { p.removeEventListener('timeupdate', back); p.currentTime = 0; }); }
-            p.removeEventListener('loadedmetadata', fix);
+        function setStatus(m, err) {
+            const s = $('status');
+            s.textContent = m;
+            s.classList.toggle('error', !!err);
+        }
+
+        function fmt(s) {
+            return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        }
+
+        function fmtSize(b) {
+            return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+        }
+
+        const canScreen = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+        const canMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof MediaRecorder !== 'undefined';
+
+        function setMode(m) {
+            if (state !== 'idle') return;
+            mode = m;
+            $('m-screen').classList.toggle('active', m === 'screen');
+            $('m-voice').classList.toggle('active', m === 'voice');
+            $('o-mic').style.display = m === 'screen' ? '' : 'none';
+            $('o-sys').style.display = m === 'screen' ? '' : 'none';
+            $('o-q').style.display = m === 'screen' ? '' : 'none';
+            $('o-fps').style.display = m === 'screen' ? '' : 'none';
+
+            if (m === 'screen' && !canScreen) {
+                setStatus('Screen recording is not supported on this browser or device. Try Voice Only mode.', true);
+            } else {
+                setStatus('');
+            }
+        }
+
+        function pickMime(isVideo) {
+            const list = isVideo
+                ? ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4']
+                : ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+            return list.find(t => MediaRecorder.isTypeSupported(t)) || '';
+        }
+
+        function cleanup() {
+            streams.forEach(s => s.getTracks().forEach(t => t.stop()));
+            streams = [];
+            if (actx) { actx.close().catch(() => {}); actx = null; }
+            cancelAnimationFrame(raf);
+            clearInterval(tick);
+            $('meter').style.display = 'none';
+            $('meter-bar').style.width = '0';
+            $('live').srcObject = null;
+        }
+
+        function setButtons() {
+            $('b-start').disabled = state !== 'idle';
+            $('b-pause').disabled = !(state === 'recording' || state === 'paused');
+            $('b-stop').disabled = !(state === 'recording' || state === 'paused');
+            $('b-pause').innerHTML = state === 'paused'
+                ? '<i class="fa-solid fa-play"></i> Resume'
+                : '<i class="fa-solid fa-pause"></i> Pause';
+            document.querySelectorAll('.mode-btn').forEach(b => { b.disabled = state !== 'idle'; });
+        }
+
+        function friendlyError(e) {
+            if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) {
+                return 'Permission was denied or the prompt was closed. Click Start Recording and allow access.';
+            }
+            if (e && e.name === 'NotFoundError') {
+                return 'No microphone was found. Connect a microphone and try again.';
+            }
+            if (e && e.name === 'NotReadableError') {
+                return 'The microphone or screen is already in use by another app.';
+            }
+            return 'Could not start recording: ' + ((e && (e.message || e.name)) || 'unknown error');
+        }
+
+        async function start() {
+            if (!canMic) {
+                return setStatus('MediaRecorder is not supported in this browser.', true);
+            }
+            if (mode === 'screen' && !canScreen) {
+                return setStatus('Screen recording is not supported on this device. Choose Voice Only.', true);
+            }
+
+            $('result').style.display = 'none';
+            let vTracks = [], aSources = [];
+
+            try {
+                if (mode === 'screen') {
+                    const ds = await navigator.mediaDevices.getDisplayMedia({
+                        video: { frameRate: +$('fps').value },
+                        audio: $('use-sys').checked
+                    });
+                    streams.push(ds);
+                    vTracks = ds.getVideoTracks();
+                    if (ds.getAudioTracks().length) {
+                        aSources.push(new MediaStream(ds.getAudioTracks()));
+                    } else if ($('use-sys').checked) {
+                        toast('No tab/system audio track shared in prompt');
+                    }
+                    vTracks[0].addEventListener('ended', () => { if (state !== 'idle') stop(); });
+                }
+
+                let micStream = null;
+                if (mode === 'voice' || $('use-mic').checked) {
+                    micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: { echoCancellation: true, noiseSuppression: true }
+                    });
+                    streams.push(micStream);
+                    aSources.push(micStream);
+                }
+
+                let tracks = vTracks.slice();
+                if (aSources.length) {
+                    actx = new (window.AudioContext || window.webkitAudioContext)();
+                    const dest = actx.createMediaStreamDestination();
+                    aSources.forEach(s => actx.createMediaStreamSource(s).connect(dest));
+                    tracks = tracks.concat(dest.stream.getAudioTracks());
+
+                    if (micStream) {
+                        const an = actx.createAnalyser();
+                        an.fftSize = 256;
+                        actx.createMediaStreamSource(micStream).connect(an);
+                        const data = new Uint8Array(an.frequencyBinCount);
+                        $('meter').style.display = 'block';
+                        (function loop() {
+                            an.getByteFrequencyData(data);
+                            const v = data.reduce((a, b) => a + b, 0) / data.length;
+                            $('meter-bar').style.width = Math.min(100, v * 1.6) + '%';
+                            raf = requestAnimationFrame(loop);
+                        })();
+                    }
+                }
+
+                if (!tracks.length) {
+                    throw new Error('No audio or video track available to record.');
+                }
+
+                const stream = new MediaStream(tracks);
+                const isVideo = vTracks.length > 0;
+                mime = pickMime(isVideo);
+                const opts = isVideo ? { videoBitsPerSecond: +$('quality').value } : {};
+                if (mime) opts.mimeType = mime;
+
+                rec = new MediaRecorder(stream, opts);
+                mime = rec.mimeType || mime;
+                outExt = /mp4/.test(mime) ? 'mp4' : (/ogg/.test(mime) ? 'ogg' : 'webm');
+                chunks = [];
+                rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+                rec.onstop = finish;
+
+                $('stage').style.display = isVideo ? 'block' : 'none';
+                if (isVideo) $('live').srcObject = stream;
+
+                state = 'counting';
+                setButtons();
+                for (let n = 3; n > 0; n--) {
+                    if (isVideo) {
+                        $('count').style.display = 'flex';
+                        $('count').textContent = n;
+                    }
+                    setStatus('Starting in ' + n + '...');
+                    await new Promise(r => setTimeout(r, 1000));
+                    if (state !== 'counting') return;
+                }
+
+                $('count').style.display = 'none';
+                rec.start(1000);
+                state = 'recording';
+                seconds = 0;
+                $('timer').textContent = '00:00';
+                $('badge').style.display = 'flex';
+                $('badge').classList.remove('paused');
+                tick = setInterval(() => {
+                    if (state === 'recording') {
+                        seconds++;
+                        $('timer').textContent = fmt(seconds);
+                    }
+                }, 1000);
+                setStatus('Recording... Click Stop when finished.');
+                setButtons();
+            } catch (e) {
+                console.error(e);
+                cleanup();
+                state = 'idle';
+                setButtons();
+                $('stage').style.display = 'none';
+                $('count').style.display = 'none';
+                setStatus(friendlyError(e), true);
+            }
+        }
+
+        function togglePause() {
+            if (!rec) return;
+            if (state === 'recording') {
+                rec.pause();
+                state = 'paused';
+                $('badge').classList.add('paused');
+                setStatus('Paused.');
+            } else if (state === 'paused') {
+                rec.resume();
+                state = 'recording';
+                $('badge').classList.remove('paused');
+                setStatus('Recording...');
+            }
+            setButtons();
+        }
+
+        function stop() {
+            if (state === 'counting') {
+                state = 'idle';
+                cleanup();
+                $('stage').style.display = 'none';
+                $('count').style.display = 'none';
+                setButtons();
+                setStatus('Cancelled.');
+                return;
+            }
+            if (rec && rec.state !== 'inactive') rec.stop();
+        }
+
+        function finish() {
+            const secs = seconds;
+            state = 'idle';
+            cleanup();
+            setButtons();
+            $('stage').style.display = 'none';
+            $('badge').style.display = 'none';
+
+            if (!chunks.length) {
+                return setStatus('No media data was captured. Please try again.', true);
+            }
+
+            outBlob = new Blob(chunks, { type: mime || (mode === 'voice' ? 'audio/webm' : 'video/webm') });
+            if (outUrl) URL.revokeObjectURL(outUrl);
+            outUrl = URL.createObjectURL(outBlob);
+
+            const p = $('player');
+            p.src = outUrl;
+            p.addEventListener('loadedmetadata', function fix() {
+                if (p.duration === Infinity) {
+                    p.currentTime = 1e101;
+                    p.addEventListener('timeupdate', function back() {
+                        p.removeEventListener('timeupdate', back);
+                        p.currentTime = 0;
+                    });
+                }
+                p.removeEventListener('loadedmetadata', fix);
+            });
+
+            $('res-title').textContent = 'Your recording is ready (' + outExt.toUpperCase() + ', ' + fmtSize(outBlob.size) + ', ' + fmt(secs) + ')';
+            $('result').style.display = 'block';
+            setStatus('Recording finished. Preview and download below.');
+            $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function downloadRec() {
+            if (!outBlob) return toast('Record something first');
+            const d = new Date(), pad = n => String(n).padStart(2, '0');
+            const a = document.createElement('a');
+            a.href = outUrl;
+            a.download = 'omnikithub-recording-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.' + outExt;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+        }
+
+        function shareTool() {
+            if (navigator.share) {
+                navigator.share({ title: document.title, url: location.href }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(location.href).then(() => toast('Tool link copied'));
+            }
+        }
+
+        function recordAgain() {
+            if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
+            outBlob = null;
+            $('player').removeAttribute('src');
+            $('result').style.display = 'none';
+            setStatus('');
+        }
+
+        $('b-start').addEventListener('click', start);
+        $('b-pause').addEventListener('click', togglePause);
+        $('b-stop').addEventListener('click', stop);
+        window.addEventListener('beforeunload', e => {
+            if (state === 'recording' || state === 'paused') {
+                e.preventDefault();
+                e.returnValue = '';
+            }
         });
-        $('res-title').textContent = 'Your recording is ready (' + outExt.toUpperCase() + ', ' + fmtSize(outBlob.size) + ', ' + fmt(secs) + ')';
-        $('result').style.display = 'block';
-        setStatus('Done. Preview it below, then download.');
-        $('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    function downloadRec() {
-        if (!outBlob) return toast('Record something first');
-        const d = new Date(), pad = n => String(n).padStart(2, '0');
-        const a = document.createElement('a');
-        a.href = outUrl; a.download = 'omnikithub-recording-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.' + outExt;
-        document.body.appendChild(a); a.click(); a.remove();
-    }
-    function shareTool() {
-        if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
-        else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => toast('Link copied. Paste it anywhere to share'));
-    }
-    function recordAgain() {
-        if (outUrl) { URL.revokeObjectURL(outUrl); outUrl = null; }
-        outBlob = null; $('player').removeAttribute('src'); $('result').style.display = 'none'; setStatus('');
-    }
 
-    $('b-start').addEventListener('click', start);
-    $('b-pause').addEventListener('click', togglePause);
-    $('b-stop').addEventListener('click', stop);
-    window.addEventListener('beforeunload', e => { if (state === 'recording' || state === 'paused') { e.preventDefault(); e.returnValue = ''; } });
-    setMode('screen'); setButtons();
-</script>
-
+        setMode('screen');
+        setButtons();
+    </script>
 </body>
 </html>
