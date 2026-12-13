@@ -3,539 +3,610 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text to Handwriting Converter - Online Assignment Generator | OmniKitHub</title>
-    <meta name="description" content="Free online Text to Handwriting Converter for students. Convert typed text to realistic handwritten notes and assignments with custom fonts, paper backgrounds, PDF export, and instant sharing.">
-    <meta name="keywords" content="text to handwriting, handwriting generator, online assignment maker, text to handwriting converter, realistic handwriting generator, text into handwritten pdf, student assignment generator">
-  
+    <title>Text to Handwriting Converter Online (হাতের লেখায় রূপান্তর টুল) | OmniKitHub</title>
+    <meta name="description" content="Convert typed notes and assignments into realistic handwritten pages with custom fonts, ink colors, notebook or graph paper, assignment header, and PNG or PDF export. হাতের লেখায় অ্যাসাইনমেন্ট তৈরি করুন।">
+    <meta name="keywords" content="text to handwriting, handwriting generator, online assignment maker, text to handwriting converter, realistic handwriting generator, text into handwritten pdf, student assignment generator, হাতের লেখা জেনারেটর, অ্যাসাইনমেন্ট মেকার, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/text-to-handwriting.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/text-to-handwriting.html">
 
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Text to Handwriting Converter - Realistic Assignment Generator">
-    <meta property="og:description" content="Convert your text to realistic handwritten pages instantly. Download as PDF or Image for assignments.">
-    <meta property="og:url" content="https://omnikithub.com/tools/text-to-handwriting.html">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
+    <meta property="og:title" content="Text to Handwriting Converter Online | OmniKitHub">
+    <meta property="og:description" content="Turn typed text into handwritten-style pages with custom fonts, paper backgrounds, and PDF or PNG export.">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/text-to-handwriting.html">
 
-    <!-- External CSS & Icons -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Google Fonts for Realistic Handwriting (15 Natural Styles) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC:wght@700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Gloria+Hallelujah&family=Gochi+Hand&family=Great+Vibes&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Reenie+Beanie&family=Rock+Salt&family=Sacramento&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC:wght@700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Galada&family=Gloria+Hallelujah&family=Gochi+Hand&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Reenie+Beanie&family=Rock+Salt&family=Sacramento&family=Shadows+Into+Light&display=swap" rel="stylesheet">
 
-    <!-- Libraries for PDF export & html-to-image -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-    <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Text to Handwriting Assignment Maker",
-      "url": "https://omnikithub.com/tools/text-to-handwriting.html",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Text to Handwriting Converter - OmniKitHub",
+          "alternateName": ["Text to Handwriting Assignment Maker", "হাতের লেখায় রূপান্তর টুল"],
+          "url": "https://www.omnikithub.com/tools/text-to-handwriting.html",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How can I make the handwritten preview look more natural?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Keep Natural Jitter enabled for subtle letter angle and baseline variation, choose a dark ink color like royal blue or charcoal ink over a matching paper style, and add a student header or date if needed."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export the handwritten page as both PNG and PDF?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can download a PNG image or generate a PDF file directly from the preview sheet."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #333;
-            --border-color: #e2e8f0;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
-
-        .main-wrapper {
-            flex: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-        
+        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 24px auto; padding: 0 20px; }
         .container-box {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            border: 1px solid var(--border-color);
+            background: var(--bg-surface); border-radius: 18px; padding: 28px;
+            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
+        .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 22px; line-height: 1.65; }
 
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .header h1 { color: var(--primary-color); font-size: 26px; }
+        .workspace { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
+        @media (max-width: 940px) { .workspace { grid-template-columns: 1fr; } }
 
-        .description { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+        .controls-panel { display: flex; flex-direction: column; gap: 14px; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; }
+        .form-group label { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
 
-        .workspace {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
+        textarea, select, input[type="text"] {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
+            border-radius: 9px; font-size: 13.5px; background: var(--bg-primary);
+            color: var(--text-primary); outline: none;
         }
+        textarea:focus, select:focus, input[type="text"]:focus { border-color: var(--accent-color); }
+        textarea { min-height: 185px; resize: vertical; line-height: 1.6; font-size: 14.5px; }
 
-        @media (max-width: 900px) {
-            .workspace { grid-template-columns: 1fr; }
+        .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 560px) { .grid-options { grid-template-columns: 1fr; } }
+
+        .checks-row {
+            display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 11px 14px;
+            border-radius: 10px; background: var(--bg-primary); border: 1px solid var(--card-border);
+            font-size: 13px; color: var(--text-primary);
         }
+        .checks-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
 
-        .controls-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .form-group { display: flex; flex-direction: column; gap: 6px; }
-        .form-group label { font-size: 13px; font-weight: 600; color: var(--text-color); }
-
-        textarea {
-            width: 100%;
-            height: 200px;
-            padding: 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 15px;
-            background: var(--card-bg);
-            color: var(--text-color);
-            outline: none;
-            resize: vertical;
-        }
-        textarea:focus { border-color: var(--primary-color); }
-
-        .grid-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        select, input {
-            padding: 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-size: 14px;
-            outline: none;
-        }
-
-        /* Preview Paper Styling */
-        .preview-panel {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+        .preview-panel { display: flex; flex-direction: column; align-items: center; }
 
         .paper-outer {
-            width: 100%;
-            max-width: 500px;
-            min-height: 550px;
-            background-color: #fff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
-            border-radius: 4px;
-            padding: 40px 30px 30px 45px;
-            position: relative;
-            overflow: hidden;
-            color: #000080;
+            width: 100%; max-width: 560px; min-height: 580px;
+            background-color: #ffffff; color: #000080;
+            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+            border-radius: 8px; padding: 34px 28px 34px 48px;
+            position: relative; overflow: hidden;
         }
 
-        /* Ruled Line Paper Style */
         .paper-ruled {
-            background-image: linear-gradient(#e1e8ed 1px, transparent 1px);
+            background-image: linear-gradient(to bottom, transparent 27px, #dbeafe 28px);
             background-size: 100% 28px;
-            line-height: 28px;
         }
-        
         .paper-ruled::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 35px;
-            width: 2px;
-            height: 100%;
-            background-color: #ff8585;
+            content: ''; position: absolute; top: 0; bottom: 0; left: 36px;
+            width: 2px; background-color: rgba(239, 68, 68, 0.45);
         }
 
-        .paper-blank { background-color: #ffffff; line-height: 28px; }
+        .paper-blank { background-color: #ffffff; }
+
         .paper-grid {
-            background-image: linear-gradient(#e1e8ed 1px, transparent 1px), linear-gradient(90deg, #e1e8ed 1px, transparent 1px);
-            background-size: 20px 20px;
-            line-height: 28px;
+            background-image:
+                linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .paper-vintage {
+            background-color: #fdf6e3;
+            background-image: linear-gradient(to bottom, transparent 27px, rgba(180, 140, 90, 0.22) 28px);
+            background-size: 100% 28px;
+        }
+
+        .paper-header {
+            display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+            font-size: 13px; font-weight: 700; padding-bottom: 10px;
+            margin-bottom: 12px; border-bottom: 1px dashed rgba(15, 23, 42, 0.2);
         }
 
         #handwritingOutput {
-            width: 100%;
-            height: 100%;
-            word-wrap: break-word;
-            white-space: pre-wrap;
-            outline: none;
-            /* Natural Ink Bleed / Shadow Styling */
-            text-shadow: 0.2px 0.2px 0.3px rgba(0, 0, 0, 0.25);
-            transform: rotate(-0.2deg);
+            width: 100%; word-wrap: break-word; white-space: pre-wrap;
+            outline: none; text-shadow: 0.2px 0.2px 0.3px rgba(0, 0, 0, 0.18);
         }
 
-        /* Natural Humanization Character Span Styling */
-        .hw-char {
-            display: inline-block;
-            transition: transform 0.1s ease;
+        .hw-char { display: inline-block; }
+
+        .paper-footer {
+            margin-top: 22px; padding-top: 8px; font-size: 12px;
+            opacity: 0.7; display: flex; justify-content: space-between;
         }
 
-        .action-bar {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 20px;
-        }
+        .status-info { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; }
+        .status-msg { font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; margin-top: 8px; }
 
+        .action-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
         .btn {
-            padding: 10px 16px;
-            border-radius: 6px;
-            border: none;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            font-size: 14px;
+            padding: 10px 15px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; transition: all 0.15s ease; font-size: 13px;
+            display: inline-flex; align-items: center; gap: 7px;
         }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+        .btn-success { background: #059669; color: #fff; border: none; }
+        .btn-success:hover { background: #047857; color: #fff; }
 
-        .btn-primary { background: var(--primary-color); color: white; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-secondary { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); }
-        .btn-secondary:hover { background: var(--border-color); }
-        .btn-success { background: #10b981; color: white; }
-        .btn-success:hover { background: #059669; }
-
-        .status-info { font-size: 13px; color: #64748b; margin-top: 8px; }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed var(--border-color);
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
-        }
-
-        .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
-        }
-
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card h2:first-child { margin-top: 0; }
+        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
+        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            body * { visibility: hidden; }
-            .paper-outer, .paper-outer * { visibility: visible; }
-            .paper-outer { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; }
+            header, footer, .controls-panel, .action-bar, .status-msg, .seo-content-card { display: none !important; }
+            .paper-outer { box-shadow: none; border: none; max-width: 100%; }
         }
     </style>
 </head>
 <body class="light-theme">
-
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
 
-<div class="main-wrapper">
+    <div class="main-wrapper">
+        <div class="container-box">
+            <div class="header">
+                <h1><i class="fa-solid fa-pen-fancy"></i> Text to Handwriting Converter</h1>
+                <span class="info-pill">17 Fonts • 4 Papers • PDF &amp; PNG</span>
+            </div>
 
-    <!-- Top Advertisement Slot -->
-    <div class="container-box">
-        <div class="header">
-            <h1>✍️ Text to Handwriting Converter</h1>
-        </div>
-        <p class="description">Convert assignment text into realistic handwritten pages. Customize handwriting font, ink color, and page type for instant PDF download or print.</p>
+            <p class="description">
+                Turn typed notes, essays, and study drafts into realistic handwritten-style pages with custom fonts, ink colors, notebook or graph paper, assignment header fields, and PNG or PDF export. Supports <strong>text to handwriting</strong>, <strong>online assignment maker</strong>, and <strong>হাতের লেখা জেনারেটর</strong> searches.
+            </p>
 
-        <div class="workspace">
-            <!-- Controls Panel -->
-            <div class="controls-panel">
-                <div class="form-group">
-                    <label>Enter Assignment / Content Text:</label>
-                    <textarea id="inputText" placeholder="Type or paste your assignment text here...">Welcome to OmniKitHub! Convert your typed essays and assignments into realistic handwritten notes instantly.</textarea>
+            <div class="workspace">
+                <div class="controls-panel">
+                    <div class="form-group">
+                        <label for="inputText">Assignment / Note Text:</label>
+                        <textarea id="inputText" placeholder="Type or paste your assignment text here...">Welcome to OmniKitHub! Turn typed notes and assignments into realistic handwritten-style pages with custom fonts, ink colors, and notebook or graph paper.</textarea>
+                    </div>
+
+                    <div class="grid-options">
+                        <div class="form-group">
+                            <label for="studentName">Name / Course (Optional):</label>
+                            <input type="text" id="studentName" placeholder="e.g., CSE Assignment 01" value="Assignment Note">
+                        </div>
+                        <div class="form-group">
+                            <label for="paperDate">Date / Roll (Optional):</label>
+                            <input type="text" id="paperDate" placeholder="e.g., 13 Dec 2026" value="13 Dec 2026">
+                        </div>
+                    </div>
+
+                    <div class="grid-options">
+                        <div class="form-group">
+                            <label for="fontStyle">Handwriting Font Style:</label>
+                            <select id="fontStyle">
+                                <option value="'Kalam', cursive" selected>Kalam (Student Script)</option>
+                                <option value="'Caveat', cursive">Caveat (Natural Cursive)</option>
+                                <option value="'Patrick Hand', cursive">Patrick Hand (Neat Notebook)</option>
+                                <option value="'Indie Flower', cursive">Indie Flower (Casual Pen)</option>
+                                <option value="'Dancing Script', cursive">Dancing Script (Flowing Script)</option>
+                                <option value="'Shadows Into Light', cursive">Shadows Into Light (Freehand)</option>
+                                <option value="'Gochi Hand', cursive">Gochi Hand (Bold Marker/Pen)</option>
+                                <option value="'Sacramento', cursive">Sacramento (Light Cursive)</option>
+                                <option value="'Pacifico', cursive">Pacifico (Rounded Script)</option>
+                                <option value="'Great Vibes', cursive">Great Vibes (Calligraphy)</option>
+                                <option value="'Reenie Beanie', cursive">Reenie Beanie (Quick Note)</option>
+                                <option value="'Rock Salt', cursive">Rock Salt (Textured Pen)</option>
+                                <option value="'Amatic SC', cursive">Amatic SC (Condensed Caps)</option>
+                                <option value="'Gloria Hallelujah', cursive">Gloria Hallelujah (Loose Hand)</option>
+                                <option value="'Alex Brush', cursive">Alex Brush (Brush Script)</option>
+                                <option value="'Hind Siliguri', sans-serif">Hind Siliguri (Bangla Clean)</option>
+                                <option value="'Galada', cursive">Galada (Bangla Decorative)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inkColor">Ink Color:</label>
+                            <select id="inkColor">
+                                <option value="#000080" selected>Royal Blue Ink</option>
+                                <option value="#1e293b">Charcoal Black Ink</option>
+                                <option value="#b91c1c">Red Pen Ink</option>
+                                <option value="#15803d">Green Pen Ink</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paperType">Paper Style:</label>
+                            <select id="paperType">
+                                <option value="paper-ruled" selected>Ruled Notebook</option>
+                                <option value="paper-blank">Blank White Sheet</option>
+                                <option value="paper-grid">Grid Graph Sheet</option>
+                                <option value="paper-vintage">Warm Cream Sheet</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fontSize">Font Size &amp; Spacing:</label>
+                            <select id="fontSize">
+                                <option value="19px">Compact (19px)</option>
+                                <option value="22px" selected>Standard (22px)</option>
+                                <option value="25px">Large (25px)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="checks-row">
+                        <label><input type="checkbox" id="humanizationMode" checked> Natural Letter Jitter</label>
+                        <label><input type="checkbox" id="showHeaderRow" checked> Show Header Line</label>
+                        <label><input type="checkbox" id="showPageFooter" checked> Show Page Note</label>
+                    </div>
+
+                    <div class="status-info">
+                        Words: <span id="wordCount">0</span> | Characters: <span id="charCount">0</span>
+                    </div>
                 </div>
 
-                <div class="grid-options">
-                    <div class="form-group">
-                        <label>Handwriting Font Style:</label>
-                        <select id="fontStyle">
-                            <option value="'Kalam', cursive" selected>Handwriting 1 (Kalam - Student)</option>
-                            <option value="'Caveat', cursive">Handwriting 2 (Caveat - Cursive)</option>
-                            <option value="'Patrick Hand', cursive">Handwriting 3 (Patrick Hand - Neat)</option>
-                            <option value="'Indie Flower', cursive">Handwriting 4 (Indie Flower - Casual)</option>
-                            <option value="'Dancing Script', cursive">Handwriting 5 (Dancing Script - Elegant)</option>
-                            <option value="'Shadows Into Light', cursive">Handwriting 6 (Shadows - Freehand)</option>
-                            <option value="'Gochi Hand', cursive">Handwriting 7 (Gochi Hand - Bold Clean)</option>
-                            <option value="'Sacramento', cursive">Handwriting 8 (Sacramento - Cursive Script)</option>
-                            <option value="'Pacifico', cursive">Handwriting 9 (Pacifico - Bold Cursive)</option>
-                            <option value="'Great Vibes', cursive">Handwriting 10 (Great Vibes - Calligraphy)</option>
-                            <option value="'Reenie Beanie', cursive">Handwriting 11 (Reenie Beanie - Quick Note)</option>
-                            <option value="'Rock Salt', cursive">Handwriting 12 (Rock Salt - Rough Pen)</option>
-                            <option value="'Amatic SC', cursive">Handwriting 13 (Amatic SC - Tall Print)</option>
-                            <option value="'Gloria Hallelujah', cursive">Handwriting 14 (Gloria Hallelujah - Loose Script)</option>
-                            <option value="'Alex Brush', cursive">Handwriting 15 (Alex Brush - Cursive Pen)</option>
-                        </select>
+                <div class="preview-panel">
+                    <div id="paperPreview" class="paper-outer paper-ruled">
+                        <div id="paperHeader" class="paper-header">
+                            <span id="prevMetaLeft">Assignment Note</span>
+                            <span id="prevMetaRight">13 Dec 2026</span>
+                        </div>
+                        <div id="handwritingOutput"></div>
+                        <div id="paperFooter" class="paper-footer">
+                            <span>OmniKitHub Handwritten Sheet</span>
+                            <span>Page 1</span>
+                        </div>
                     </div>
-
-                    <div class="form-group">
-                        <label>Ink Color:</label>
-                        <select id="inkColor">
-                            <option value="#000080" selected>Royal Blue Ink</option>
-                            <option value="#1a1a1a">Dark Black Ink</option>
-                            <option value="#b91c1c">Red Gel Ink</option>
-                            <option value="#15803d">Green Ink</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Paper Background Type:</label>
-                        <select id="paperType">
-                            <option value="paper-ruled" selected>Ruled Line Notebook</option>
-                            <option value="paper-blank">Blank Plain Paper</option>
-                            <option value="paper-grid">Grid Graph Paper</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Font Size:</label>
-                        <select id="fontSize">
-                            <option value="20px">Small (20px)</option>
-                            <option value="23px" selected>Medium (23px)</option>
-                            <option value="26px">Large (26px)</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group" style="grid-column: span 2;">
-                        <label>Natural Humanization (Letter Jitter & Ink Feel):</label>
-                        <select id="humanizationMode">
-                            <option value="enabled" selected>Natural Jitter Enabled (Realistic)</option>
-                            <option value="disabled">Standard Alignment</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="status-info">
-                    Words: <span id="wordCount">0</span> | Characters: <span id="charCount">0</span>
                 </div>
             </div>
 
-            <!-- Live Page Preview Panel -->
-            <div class="preview-panel">
-                <div id="paperPreview" class="paper-outer paper-ruled">
-                    <div id="handwritingOutput">Your handwritten assignment text will preview here live...</div>
-                </div>
+            <div class="action-bar">
+                <button type="button" id="downloadPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                <button type="button" id="downloadImgBtn" class="btn"><i class="fa-solid fa-image"></i> Save Image (PNG)</button>
+                <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
+                <button type="button" id="sampleBtn" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
+                <button type="button" id="clearBtn" class="btn"><i class="fa-solid fa-trash"></i> Clear</button>
+                <button type="button" id="shareBtn" class="btn btn-success"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
             </div>
+            <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- Action Bar -->
-        <div class="action-bar">
-            <button id="downloadPdfBtn" class="btn btn-primary">📄 Download PDF</button>
-            <button id="downloadImgBtn" class="btn btn-secondary">🖼️ Save Image (PNG)</button>
-            <button id="printBtn" class="btn btn-secondary">🖨️ Print Assignment</button>
-            <button id="shareBtn" class="btn btn-success">🔗 Share Anywhere</button>
-        </div>
-    </div>
+        <!-- 1000+ Words SEO & Multilingual Content -->
+        <article class="seo-content-card">
+            <h2>Guide to Converting Text into Handwritten-Style Notes &amp; Assignments (টাইপ করা লেখা হাতের লেখায় রূপান্তর গাইড)</h2>
+            <p>
+                Students, educators, and note-takers sometimes need to turn typed drafts, study summaries, or assignment text into a clean handwritten-style sheet for quick visual review or digital sharing. People commonly search for <strong>text to handwriting</strong>, <strong>handwriting generator</strong>, <strong>online assignment maker</strong>, <strong>text to handwriting converter</strong>, <strong>realistic handwriting generator</strong>, <strong>text into handwritten pdf</strong>, <strong>student assignment generator</strong>, or search in Bengali for <strong>হাতের লেখা জেনারেটর</strong>, <strong>অ্যাসাইনমেন্ট মেকার</strong>, and <strong>টেক্সট টু হ্যান্ডরাইটিং</strong>.
+            </p>
+            <p>
+                OmniKitHub's <strong>Text to Handwriting Converter</strong> lets you type or paste text, add an optional assignment title and date header, choose from 17 font styles (including script fonts and Bangla fonts), pick an ink color and paper style, and download a PNG image or PDF.
+            </p>
 
-    <!-- Bottom Advertisement Slot -->
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Text to Handwriting Converter</h2>
-        <p>OmniKitHub's free online Text to Handwriting Converter empowers students and teachers to transform typed text, essays, and notes into realistic handwritten assignments effortlessly with natural human letter jitter technology.</p>
-        
-        <h3>Key Features & Customization Options</h3>
-        <ul>
-            <li><strong>15+ Realistic Handwriting Fonts:</strong> Choose from popular student-style script fonts like Kalam, Caveat, Patrick Hand, Gochi Hand, Rock Salt, and Great Vibes.</li>
-            <li><strong>Natural Humanization Engine:</strong> Applies subtle letter tilt and vertical offsets to simulate genuine human handwriting.</li>
-            <li><strong>Paper Backgrounds:</strong> Select between ruled notebook paper, blank plain paper, and grid graph paper backgrounds.</li>
-            <li><strong>Custom Ink Colors:</strong> Personalize your notes with royal blue, dark black, red gel, or green ink shades.</li>
-            <li><strong>Instant Export & Printing:</strong> Download your generated assignment sheets as clean PDF documents, high-resolution PNG images, or print directly.</li>
-        </ul>
-    </div>
+            <h2>Customization Controls &amp; Paper Styles</h2>
+            <h3>1. Handwriting Fonts &amp; Ink Colors</h3>
+            <p>
+                Choose between student-friendly script fonts like <em>Kalam</em>, <em>Caveat</em>, and <em>Patrick Hand</em>, decorative script styles, or Bangla fonts (<em>Hind Siliguri</em> and <em>Galada</em>). Pair your text with royal blue, charcoal black, red, or green ink.
+            </p>
 
-</div>
+            <h3>2. Ruled, Blank, Grid &amp; Warm Paper Backgrounds</h3>
+            <p>
+                Switch between ruled notebook lines with a left margin line, blank white paper, grid graph paper for diagrams or math notes, or a warm cream sheet.
+            </p>
 
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h3>3. Natural Letter Jitter &amp; Header Options</h3>
+            <p>
+                Enabling <strong>Natural Letter Jitter</strong> adds slight rotation and vertical variation across individual characters so the text feels less rigid than plain monospace or standard block type. You can also toggle the top header line and bottom footer label.
+            </p>
+
+            <h2>Tips for Clean Exports</h2>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Check Line Length &amp; Font Size:</strong> Adjust font size and line spacing so longer paragraphs fit comfortably without crowding.</li>
+                <li><strong>Verify Institution Rules:</strong> Always follow your school, college, or university guidelines regarding handwritten vs. typed submissions.</li>
+                <li><strong>Preview Before Downloading PDF or PNG:</strong> Check the live sheet first to confirm that all lines and header details appear as intended.</li>
             </ul>
-        </div>
+
+            <h2>How to Generate a Handwritten Page</h2>
+            <ol>
+                <li><strong>Enter Your Text &amp; Header:</strong> Paste or type your assignment text and optionally set the title/course and date.</li>
+                <li><strong>Customize Font, Ink &amp; Paper:</strong> Pick a font style, ink color, paper background, and font size.</li>
+                <li><strong>Export PNG or PDF:</strong> Click <strong>Download PDF</strong>, <strong>Save Image (PNG)</strong>, or <strong>Print</strong>.</li>
+            </ol>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Does it support both English and Bangla text?</h3>
+            <p>
+                Yes. You can enter English or Bangla text and select a font suited to the script you are using.
+            </p>
+
+            <h3>2. Are my typed notes saved in the browser?</h3>
+            <p>
+                Your text and style settings are saved locally in your browser so you can return to them unless you click <strong>Clear</strong>.
+            </p>
+
+            <h3>3. Is this tool free to use?</h3>
+            <p>
+                Yes, it is free to use online on OmniKitHub.
+            </p>
+
+            <h2>Search Terms Matched on This Tool</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">text to handwriting</span>
+                <span class="keyword-tag">handwriting generator</span>
+                <span class="keyword-tag">online assignment maker</span>
+                <span class="keyword-tag">text to handwriting converter</span>
+                <span class="keyword-tag">realistic handwriting generator</span>
+                <span class="keyword-tag">text into handwritten pdf</span>
+                <span class="keyword-tag">student assignment generator</span>
+                <span class="keyword-tag">হাতের লেখা জেনারেটর</span>
+                <span class="keyword-tag">অ্যাসাইনমেন্ট মেকার</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<script src="../script.js"></script>
-<script>
-    const inputText = document.getElementById('inputText');
-    const handwritingOutput = document.getElementById('handwritingOutput');
-    const paperPreview = document.getElementById('paperPreview');
-    const fontStyle = document.getElementById('fontStyle');
-    const inkColor = document.getElementById('inkColor');
-    const paperType = document.getElementById('paperType');
-    const fontSize = document.getElementById('fontSize');
-    const humanizationMode = document.getElementById('humanizationMode');
-    const wordCount = document.getElementById('wordCount');
-    const charCount = document.getElementById('charCount');
-    const themeToggle = document.getElementById('theme-toggle');
+    <script src="../script.js"></script>
+    <script>
+        const DRAFT_KEY = 'omnikithub_handwriting_draft_v1';
 
-    // Pseudo-random seed function for persistent jitter based on char index
-    function getJitterTransform(index) {
-        const rot = ((Math.sin(index * 12.9898) * 43758.5453) % 1) * 2 - 1; // -1deg to 1deg
-        const translateY = ((Math.cos(index * 4.1414) * 23421.123) % 1) * 1.2 - 0.6; // -0.6px to 0.6px
-        return `rotate(${rot.toFixed(2)}deg) translateY(${translateY.toFixed(2)}px)`;
-    }
+        const inputText = document.getElementById('inputText');
+        const studentName = document.getElementById('studentName');
+        const paperDate = document.getElementById('paperDate');
+        const handwritingOutput = document.getElementById('handwritingOutput');
+        const paperPreview = document.getElementById('paperPreview');
+        const paperHeader = document.getElementById('paperHeader');
+        const paperFooter = document.getElementById('paperFooter');
+        const prevMetaLeft = document.getElementById('prevMetaLeft');
+        const prevMetaRight = document.getElementById('prevMetaRight');
 
-    // Live Preview Updates with Natural Humanization
-    function updatePreview() {
-        const text = inputText.value;
-        const isHumanized = humanizationMode.value === 'enabled';
-        
-        if (!text) {
-            handwritingOutput.innerText = 'Your handwritten assignment text will preview here live...';
-        } else if (isHumanized) {
-            // Render text with wrapped spans for letter-level humanization
-            let htmlContent = '';
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                if (char === '\n') {
-                    htmlContent += '<br>';
-                } else if (char === ' ') {
-                    htmlContent += ' ';
-                } else {
-                    const transformStyle = getJitterTransform(i);
-                    htmlContent += `<span class="hw-char" style="transform: ${transformStyle}">${char}</span>`;
-                }
-            }
-            handwritingOutput.innerHTML = htmlContent;
-        } else {
-            handwritingOutput.innerText = text;
+        const fontStyle = document.getElementById('fontStyle');
+        const inkColor = document.getElementById('inkColor');
+        const paperType = document.getElementById('paperType');
+        const fontSize = document.getElementById('fontSize');
+        const humanizationMode = document.getElementById('humanizationMode');
+        const showHeaderRow = document.getElementById('showHeaderRow');
+        const showPageFooter = document.getElementById('showPageFooter');
+
+        const wordCount = document.getElementById('wordCount');
+        const charCount = document.getElementById('charCount');
+        const statusMsg = document.getElementById('statusMsg');
+
+        function getJitterTransform(index) {
+            const rot = (((Math.sin(index * 12.9898) * 43758.5453) % 1 + 1) % 1) * 1.4 - 0.7;
+            const ty = (((Math.cos(index * 4.1414) * 23421.123) % 1 + 1) % 1) * 1.0 - 0.5;
+            return `rotate(${rot.toFixed(2)}deg) translateY(${ty.toFixed(2)}px)`;
         }
 
-        handwritingOutput.style.fontFamily = fontStyle.value;
-        handwritingOutput.style.color = inkColor.value;
-        handwritingOutput.style.fontSize = fontSize.value;
-
-        // Paper class update
-        paperPreview.className = 'paper-outer ' + paperType.value;
-
-        // Count update
-        const trimmed = text.trim();
-        wordCount.innerText = trimmed ? trimmed.split(/\s+/).length : 0;
-        charCount.innerText = text.length;
-    }
-
-    inputText.addEventListener('input', updatePreview);
-    fontStyle.addEventListener('change', updatePreview);
-    inkColor.addEventListener('change', updatePreview);
-    paperType.addEventListener('change', updatePreview);
-    fontSize.addEventListener('change', updatePreview);
-    humanizationMode.addEventListener('change', updatePreview);
-
-    // Dark Mode Toggle
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        themeToggle.innerText = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
-    });
-
-    // Download PDF
-    document.getElementById('downloadPdfBtn').addEventListener('click', () => {
-        const opt = {
-            margin: 0.2,
-            filename: 'assignment-handwritten.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-        };
-        html2pdf().set(opt).from(paperPreview).save();
-    });
-
-    // Save Image (PNG)
-    document.getElementById('downloadImgBtn').addEventListener('click', () => {
-        html2canvas(paperPreview, { scale: 2 }).then(canvas => {
-            const link = document.createElement('a');
-            link.download = 'handwritten-page.png';
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        });
-    });
-
-    // Print
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
-
-    // Share
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
+        function saveState() {
             try {
-                await navigator.share({
-                    title: 'Handwritten Assignment Page',
-                    text: inputText.value || 'Check out my handwritten note!',
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(inputText.value);
-            alert('Copied assignment text to clipboard!');
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    text: inputText.value,
+                    metaLeft: studentName.value,
+                    metaRight: paperDate.value,
+                    font: fontStyle.value,
+                    ink: inkColor.value,
+                    paper: paperType.value,
+                    size: fontSize.value,
+                    jitter: humanizationMode.checked,
+                    header: showHeaderRow.checked,
+                    footer: showPageFooter.checked
+                }));
+            } catch (_) {}
         }
-    });
 
-    updatePreview();
-</script>
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(DRAFT_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (typeof d.text === 'string') inputText.value = d.text;
+                if (typeof d.metaLeft === 'string') studentName.value = d.metaLeft;
+                if (typeof d.metaRight === 'string') paperDate.value = d.metaRight;
+                if (typeof d.font === 'string') fontStyle.value = d.font;
+                if (typeof d.ink === 'string') inkColor.value = d.ink;
+                if (typeof d.paper === 'string') paperType.value = d.paper;
+                if (typeof d.size === 'string') fontSize.value = d.size;
+                if (typeof d.jitter === 'boolean') humanizationMode.checked = d.jitter;
+                if (typeof d.header === 'boolean') showHeaderRow.checked = d.header;
+                if (typeof d.footer === 'boolean') showPageFooter.checked = d.footer;
+            } catch (_) {}
+        }
 
+        function updatePreview() {
+            const text = inputText.value;
+            const useJitter = humanizationMode.checked;
+
+            paperHeader.style.display = showHeaderRow.checked ? 'flex' : 'none';
+            paperFooter.style.display = showPageFooter.checked ? 'flex' : 'none';
+            prevMetaLeft.textContent = studentName.value.trim();
+            prevMetaRight.textContent = paperDate.value.trim();
+
+            handwritingOutput.innerHTML = '';
+            if (!text.trim()) {
+                handwritingOutput.textContent = 'Your handwritten page preview will appear here...';
+            } else if (!useJitter) {
+                handwritingOutput.textContent = text;
+            } else {
+                const frag = document.createDocumentFragment();
+                for (let i = 0; i < text.length; i++) {
+                    const ch = text[i];
+                    if (ch === '\n') {
+                        frag.appendChild(document.createElement('br'));
+                    } else if (ch === ' ') {
+                        frag.appendChild(document.createTextNode(' '));
+                    } else {
+                        const span = document.createElement('span');
+                        span.className = 'hw-char';
+                        span.style.transform = getJitterTransform(i);
+                        span.textContent = ch;
+                        frag.appendChild(span);
+                    }
+                }
+                handwritingOutput.appendChild(frag);
+            }
+
+            const px = parseInt(fontSize.value, 10) || 22;
+            const lineH = Math.round(px * 1.45);
+            handwritingOutput.style.fontFamily = fontStyle.value;
+            handwritingOutput.style.fontSize = `${px}px`;
+            handwritingOutput.style.lineHeight = `${lineH}px`;
+            paperPreview.style.color = inkColor.value;
+            handwritingOutput.style.color = inkColor.value;
+
+            paperPreview.className = 'paper-outer ' + paperType.value;
+
+            const trimmed = text.trim();
+            wordCount.textContent = trimmed ? trimmed.split(/\s+/).length : 0;
+            charCount.textContent = text.length;
+            saveState();
+        }
+
+        [
+            inputText, studentName, paperDate, fontStyle, inkColor,
+            paperType, fontSize, humanizationMode, showHeaderRow, showPageFooter
+        ].forEach(el => {
+            el.addEventListener('input', updatePreview);
+            el.addEventListener('change', updatePreview);
+        });
+
+        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+            if (!window.html2pdf) {
+                window.print();
+                return;
+            }
+            const opt = {
+                margin: 0.25,
+                filename: 'omnikithub-handwritten-page.pdf',
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(paperPreview).save();
+            statusMsg.textContent = 'Generating PDF...';
+        });
+
+        document.getElementById('downloadImgBtn').addEventListener('click', () => {
+            if (!window.html2canvas) {
+                statusMsg.textContent = 'Image export library not available.';
+                return;
+            }
+            html2canvas(paperPreview, { scale: 2, useCORS: true }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'omnikithub-handwritten-page.png';
+                link.href = canvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                statusMsg.textContent = 'Downloaded PNG image.';
+            });
+        });
+
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        document.getElementById('sampleBtn').addEventListener('click', () => {
+            inputText.value = "Topic: Importance of Time Management\n\nEffective time management helps students balance classes, study sessions, and personal rest without last-minute rush. Breaking large tasks into small daily steps builds steady progress and confidence.";
+            updatePreview();
+            statusMsg.textContent = 'Loaded sample assignment text.';
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            inputText.value = '';
+            studentName.value = '';
+            paperDate.value = '';
+            try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+            updatePreview();
+            statusMsg.textContent = 'Cleared sheet.';
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.title,
+                        text: 'Convert typed text into handwritten-style pages online on OmniKitHub.',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                statusMsg.textContent = 'Tool link copied to clipboard.';
+            }
+        });
+
+        loadState();
+        updatePreview();
+    </script>
 </body>
 </html>
