@@ -73,8 +73,9 @@
     <style>
         .crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
         .crumbs a:hover{color:var(--accent-color)}
-        .main-wrapper{flex:1;max-width:1200px;width:100%;margin:16px auto 32px;padding:0 20px}
-        .app-container{background:var(--bg-surface);border-radius:18px;padding:28px;box-shadow:var(--card-shadow);border:1px solid var(--card-border)}
+        .main-wrapper{flex:1;max-width:1200px;width:100%;margin:16px auto 32px;padding:0 20px;overflow-wrap:break-word;word-wrap:break-word}
+        .app-container,.visual-preview-card,.engagement-card,.seo-content-card{background:var(--bg-surface);border-radius:18px;box-shadow:var(--card-shadow);border:1px solid var(--card-border);overflow-wrap:break-word;word-wrap:break-word}
+        .app-container{padding:28px}
         .tool-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
         .tool-header h1{font-size:clamp(1.4rem,3vw,2rem);color:var(--accent-color);font-weight:800;margin:0}
         .tool-badge-group{display:flex;gap:8px;flex-wrap:wrap}
@@ -96,7 +97,7 @@
         .image-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;margin-bottom:20px;min-height:150px;background:var(--bg-primary);border:1px solid var(--card-border);padding:16px;border-radius:12px}
         .empty-state{grid-column:1/-1;text-align:center;color:var(--text-muted);padding:38px 16px;font-size:14px}
 
-        .preview-thumb{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px}
+        .preview-thumb{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px;min-width:0;break-inside:avoid}
         .thumb-img-wrap{width:100%;height:120px;border-radius:6px;overflow:hidden;background:var(--bg-primary);display:grid;place-items:center}
         .thumb-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;display:block;transition:transform .2s}
         .thumb-title{font-size:12px;font-weight:700;color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -115,17 +116,42 @@
         .btn-primary:hover:not(:disabled){background:var(--accent-hover)}
         .btn-print{background:#d97706;color:#fff;border:none}
         .btn-share{background:#059669;color:#fff;border:none}
+        .mini-sel{padding:11px 12px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:13px;font-weight:700}
 
-        .status-msg{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--accent-color);min-height:20px}
+        .status-msg{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--accent-color);min-height:20px;overflow-wrap:anywhere}
 
-        .seo-content-card{background:var(--bg-surface);border-radius:18px;box-shadow:var(--card-shadow);padding:32px;margin-top:26px;border:1px solid var(--card-border);line-height:1.8}
+        .visual-preview-card,.engagement-card{margin-top:20px;padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+        .visual-preview-card .thumb{flex:0 0 110px;height:76px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center}
+        .visual-preview-card .meta{flex:1;min-width:220px}
+        .visual-preview-card h2{font-size:1.05rem;margin:0 0 4px;color:var(--text-primary)}
+        .visual-preview-card p{margin:0;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
+
+        .engagement-card{justify-content:space-between}
+        .usage-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--text-secondary)}
+        .usage-pill{background:var(--bg-primary);border:1px solid var(--card-border);padding:6px 12px;border-radius:999px;font-weight:700;color:var(--text-primary)}
+        .feedback-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+        .vote-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+        .vote-btn.active,.vote-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+
+        .seo-content-card{padding:32px;margin-top:22px;line-height:1.8}
         .seo-content-card h2{font-size:1.42rem;color:var(--accent-color);margin:22px 0 10px;font-weight:800}
         .seo-content-card h2:first-child{margin-top:0}
         .seo-content-card h3{font-size:1.1rem;color:var(--text-primary);margin:16px 0 8px;font-weight:700}
         .seo-content-card p,.seo-content-card li{font-size:15px;margin-bottom:10px;color:var(--text-secondary)}
         .seo-content-card ul,.seo-content-card ol{padding-left:22px;margin-bottom:14px}
+        .seo-content-card details{border:1px solid var(--card-border);border-radius:10px;padding:12px 15px;margin-bottom:10px;background:var(--bg-primary);break-inside:avoid}
+        .seo-content-card summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+        .seo-content-card details p{margin:8px 0 0}
         .keyword-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
         .keyword-tag{font-size:12px;padding:5px 11px;border-radius:8px;background:var(--bg-primary);border:1px solid var(--card-border);color:var(--text-secondary)}
+
+        @page{size:A4;margin:14mm;}
+        @media (max-width:650px){
+            .main-wrapper{padding:0 12px;margin:12px auto 24px}
+            .app-container,.seo-content-card{padding:18px}
+            .action-bar{flex-direction:column;align-items:stretch}
+            .btn,.mini-sel{width:100%}
+        }
     </style>
 </head>
 <body class="light-theme">
@@ -223,6 +249,10 @@
                 <button type="button" id="convertBtn" class="btn btn-primary" disabled>
                     <i class="fa-solid fa-file-arrow-down"></i> Convert &amp; Download PDF
                 </button>
+                <select id="print-color-mode" class="mini-sel" aria-label="Print Color Mode">
+                    <option value="color" selected>Color Print</option>
+                    <option value="bw">Black &amp; White</option>
+                </select>
                 <button type="button" id="printBtn" class="btn btn-print" disabled>
                     <i class="fa-solid fa-print"></i> Print Layout
                 </button>
@@ -235,6 +265,31 @@
             </div>
 
             <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="9" y="6" width="32" height="36" rx="4" stroke="#2563eb" stroke-width="2.2"/>
+                    <rect x="23" y="10" width="32" height="36" rx="4" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2.2"/>
+                    <path d="M31 28H47M39 20V36" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>Multi-Image Ordering, Rotation &amp; A4/Letter PDF</h2>
+                <p>Arranges multiple images into 1, 2, or 4 per page layouts with rotation, page numbers, and instant local PDF generation.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
         </div>
 
         <article class="seo-content-card">
@@ -313,6 +368,67 @@
         const fileNameInput = $('fileNameInput');
         const pageNumChk = $('pageNumChk');
         const statusMsg = $('statusMsg');
+
+        function todayIso() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        const TOOL_KEY = 'image_to_pdf_converter';
+        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+        const totalKey = `omnikit_total_${TOOL_KEY}`;
+        const voteKey = `omnikit_vote_${TOOL_KEY}`;
+        const likesKey = `omnikit_likes_${TOOL_KEY}`;
+        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+        function bumpUsage() {
+            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+            localStorage.setItem(todayKey, String(todayVal));
+            localStorage.setItem(totalKey, String(totalVal));
+            if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+            if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+        }
+
+        function initFeedback() {
+            let likes = Number(localStorage.getItem(likesKey)) || 0;
+            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+            let currentVote = localStorage.getItem(voteKey) || '';
+
+            function syncUI() {
+                if ($('like-count')) $('like-count').textContent = String(likes);
+                if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                if ($('like-btn')) {
+                    $('like-btn').classList.toggle('active', currentVote === 'like');
+                    $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                }
+                if ($('dislike-btn')) {
+                    $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                    $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                }
+                localStorage.setItem(likesKey, String(likes));
+                localStorage.setItem(dislikesKey, String(dislikes));
+                localStorage.setItem(voteKey, currentVote);
+            }
+
+            if ($('like-btn')) {
+                $('like-btn').addEventListener('click', () => {
+                    if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                    else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                    syncUI();
+                });
+            }
+
+            if ($('dislike-btn')) {
+                $('dislike-btn').addEventListener('click', () => {
+                    if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                    else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                    syncUI();
+                });
+            }
+
+            syncUI();
+        }
 
         // { id, name, sizeKB, rotation, img }
         let items = [];
@@ -475,12 +591,11 @@
             printBtn.disabled = false;
         }
 
-        // Pure client-side multi-page JPEG-in-PDF builder (72 DPI points)
         function buildPdfBlob(pageJpegs, pageWpt, pageHpt) {
             const encoder = new TextEncoder();
             const chunks = [];
             let byteLen = 0;
-            const offsets = [0]; // 1-based object offsets
+            const offsets = [0];
 
             function pushStr(str) {
                 const buf = encoder.encode(str);
@@ -496,9 +611,7 @@
                 pushStr(`${id} 0 obj\n`);
             }
 
-            // Object 1: Catalog, Object 2: Pages
             const numPages = pageJpegs.length;
-            // Each page gets: Page obj, Content stream obj, plus XObject image obj(s)
             let nextObj = 3;
             const pageObjIds = [];
             const pageRecords = [];
@@ -527,10 +640,8 @@
                 const xobjEntries = rec.slots.map(s => `/Im${s.idx} ${s.imgObjId} 0 R`).join(' ');
                 const resources = `<< /XObject << ${xobjEntries} >> /ProcSet [/PDF /ImageC /Text] >>`;
 
-                // Build content stream
                 let streamCmds = '';
                 for (const s of rec.slots) {
-                    // PDF origin is bottom-left; s.yTop is distance from top in points
                     const yBottom = pageHpt - s.yTop - s.hPt;
                     streamCmds += `q ${s.wPt.toFixed(2)} 0 0 ${s.hPt.toFixed(2)} ${s.xPt.toFixed(2)} ${yBottom.toFixed(2)} cm /Im${s.idx} Do Q\n`;
                 }
@@ -574,7 +685,6 @@
             const perPage = parseInt(perPageSelect.value, 10) || 1;
             const marginMm = parseFloat(marginSelect.value) || 14;
 
-            // Base dimensions in points (1 mm = 2.83465 pt)
             let wPt = sizeKey === 'letter' ? 612 : 595.28;
             let hPt = sizeKey === 'letter' ? 792 : 841.89;
             if (orient === 'landscape') {
@@ -582,11 +692,10 @@
             }
 
             const mPt = marginMm * 2.83465;
-            const footerSpace = pageNumChk.checked ? 14 : 0;
+            const footerSpace = pageNumChk.checked ? 18 : 0;
             const availW = Math.max(40, wPt - mPt * 2);
             const availH = Math.max(40, hPt - mPt * 2 - footerSpace);
 
-            // Grid cells per page
             let cols = 1, rows = 1;
             if (perPage === 2) {
                 if (orient === 'portrait') { cols = 1; rows = 2; }
@@ -599,7 +708,6 @@
             const cellW = (availW - gapPt * (cols - 1)) / cols;
             const cellH = (availH - gapPt * (rows - 1)) / rows;
 
-            // Convert each item to JPEG bytes
             const encodedItems = [];
             for (const it of items) {
                 const c = getRotatedCanvas(it, 1600);
@@ -623,10 +731,12 @@
 
                     const imgRatio = group[g].pxW / group[g].pxH;
                     const cellRatio = cellW / cellH;
-                    let drawW = cellW, drawH = cellH;
+                    let drawW, drawH;
                     if (imgRatio > cellRatio) {
+                        drawW = cellW;
                         drawH = cellW / imgRatio;
                     } else {
+                        drawH = cellH;
                         drawW = cellH * imgRatio;
                     }
                     const xPt = cx + (cellW - drawW) / 2;
@@ -649,51 +759,98 @@
             return buildPdfBlob(pages, wPt, hPt);
         }
 
+        dropzone.addEventListener('click', () => imageInput.click());
+        dropzone.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                imageInput.click();
+            }
+        });
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropzone.classList.add('drag-over');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropzone.classList.remove('drag-over');
+            });
+        });
+        dropzone.addEventListener('drop', e => {
+            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+                addFiles(e.dataTransfer.files);
+            }
+        });
+        imageInput.addEventListener('change', () => {
+            if (imageInput.files && imageInput.files.length) {
+                addFiles(imageInput.files);
+                imageInput.value = '';
+            }
+        });
+
         convertBtn.addEventListener('click', async () => {
             if (!items.length || busy) return;
             busy = true;
             convertBtn.disabled = true;
-            say('Generating PDF file...');
-
+            say('Building PDF document...');
             try {
                 const blob = await generatePdfBlob();
-                const rawName = (fileNameInput.value || 'OmniKitHub_Images_to_PDF').trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
-                const filename = `${rawName || 'OmniKitHub_Images_to_PDF'}.pdf`;
                 const url = URL.createObjectURL(blob);
+                const cleanName = (fileNameInput.value || 'OmniKitHub_Images_to_PDF').replace(/[^\w\-]+/g, '_') || 'OmniKitHub_Images_to_PDF';
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = filename;
+                a.download = `${cleanName}.pdf`;
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 2000);
-                say(`Downloaded ${filename} (${Math.max(1, Math.round(blob.size / 1024))} KB).`);
-            } catch (err) {
-                console.error(err);
-                say('Could not generate PDF. Try fewer or smaller images.');
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+                say(`✓ PDF downloaded (${cleanName}.pdf).`);
+            } catch (_) {
+                say('Could not generate PDF. Please try again.');
             } finally {
                 busy = false;
                 convertBtn.disabled = !items.length;
             }
         });
 
-        printBtn.addEventListener('click', async () => {
-            if (!items.length || busy) return;
-            busy = true;
-            say('Preparing print view...');
+        printBtn.addEventListener('click', () => {
+            if (!items.length) return;
+            const isBW = $('print-color-mode') ? $('print-color-mode').value === 'bw' : false;
+            const marginMm = parseFloat(marginSelect.value) || 14;
+            const cardsHtml = items.map((it, idx) => {
+                const c = getRotatedCanvas(it, 1200);
+                const src = c.toDataURL('image/jpeg', 0.88);
+                return `<div class="page-box"><div class="cap">${idx + 1}. ${it.name}</div><img src="${src}" alt="${it.name}"></div>`;
+            }).join('');
+            const win = window.open('', '_blank', 'width=850,height=650');
+            if (!win) {
+                if (typeof printElementClean === 'function') printElementClean('#previewGrid', 'Image Layout');
+                else window.print();
+                return;
+            }
+            win.document.open();
+            win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Image Layout</title><style>@page{size:${pageSizeSelect.value === 'letter' ? 'letter' : 'A4'} ${orientationSelect.value};margin:${marginMm}mm;}body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;color:#111827;background:#fff;${isBW ? 'filter:grayscale(100%);' : ''}}.page-box{break-inside:avoid;page-break-inside:avoid;margin-bottom:14px;text-align:center}.cap{font-size:11px;color:#475569;margin-bottom:6px;text-align:left;overflow-wrap:anywhere}.page-box img{max-width:100%;max-height:75vh;height:auto;object-fit:contain}</style></head><body>${cardsHtml}</body></html>`);
+            win.document.close();
+            setTimeout(() => {
+                try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 200); }
+            }, 250);
+        });
+
+        shareBtn.addEventListener('click', async () => {
+            const shareUrl = window.location.href;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: document.title, url: shareUrl });
+                    return;
+                } catch (_) {}
+            }
             try {
-                const blob = await generatePdfBlob();
-                const url = URL.createObjectURL(blob);
-                const win = window.open(url, '_blank');
-                if (!win) {
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'OmniKitHub_Print.pdf';
-                    a.click();
-                }
-                say('PDF opened in a new tab for printing.');
-            } finally {
-                busy = false;
+                await navigator.clipboard.writeText(shareUrl);
+                say('✓ Tool link copied to clipboard.');
+            } catch (_) {
+                say(`Copy link: ${shareUrl}`);
             }
         });
 
@@ -703,23 +860,9 @@
             say('Reset complete.');
         });
 
-        shareBtn.addEventListener('click', async () => {
-            if (navigator.share) {
-                try { await navigator.share({ title: document.title, url: location.href }); return; } catch (_) {}
-            }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(location.href);
-                say('Tool link copied to clipboard.');
-            }
-        });
-
-        dropzone.addEventListener('click', () => imageInput.click());
-        dropzone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); imageInput.click(); } });
-        imageInput.addEventListener('change', e => { if (e.target.files.length) { addFiles(e.target.files); imageInput.value = ''; } });
-
-        ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag-over'); }));
-        ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag-over'); }));
-        dropzone.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+        bumpUsage();
+        initFeedback();
+        renderGrid();
     })();
     </script>
 </body>
