@@ -88,6 +88,16 @@
         }
         .form-control:focus { border-color: var(--accent-color); }
 
+        .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .preset-btn {
+            padding: 4px 10px; border-radius: 8px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-secondary);
+            font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
+        }
+        .preset-btn:hover, .preset-btn.active {
+            background: var(--accent-color); color: #fff; border-color: var(--accent-color);
+        }
+
         .result-badge {
             padding: 9px 16px; border-radius: 10px; background: var(--accent-color);
             color: #ffffff; font-weight: 800; font-size: 1.05rem;
@@ -99,13 +109,14 @@
             padding-top: 8px; border-top: 1px dashed var(--card-border);
         }
 
-        .action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .action-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
         .btn {
-            padding: 11px 18px; border-radius: 10px; border: 1px solid var(--card-border);
+            padding: 11px 16px; border-radius: 10px; border: 1px solid var(--card-border);
             background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
             cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px;
         }
         .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .status-msg { font-size: 0.86rem; font-weight: 700; color: var(--accent-color); }
 
         .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--border-color); line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
@@ -120,6 +131,12 @@
             .calc-row { flex-direction: column; align-items: stretch; }
             .form-control { width: 100%; }
             .result-badge { margin-left: 0; text-align: center; }
+        }
+
+        @media print {
+            header, footer, .action-bar, .preset-row, .seo-content-card { display: none !important; }
+            .main-wrapper { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+            .tool-container { box-shadow: none !important; border: 0 !important; padding: 12px !important; }
         }
     </style>
 </head>
@@ -218,16 +235,31 @@
                     <span>% off</span>
                     <span id="p5-res" class="result-badge">Final: 2000 (Save 500)</span>
                 </div>
+                <div class="preset-row" aria-label="Quick discount presets">
+                    <button type="button" class="preset-btn" onclick="setDiscount(5)">5% off</button>
+                    <button type="button" class="preset-btn" onclick="setDiscount(10)">10% off</button>
+                    <button type="button" class="preset-btn" onclick="setDiscount(15)">15% off</button>
+                    <button type="button" class="preset-btn active" onclick="setDiscount(20)">20% off</button>
+                    <button type="button" class="preset-btn" onclick="setDiscount(25)">25% off</button>
+                    <button type="button" class="preset-btn" onclick="setDiscount(50)">50% off</button>
+                </div>
                 <div class="formula-note" id="p5-note">Discount amount: 500 | Final price after 20% off: 2000</div>
             </div>
 
             <div class="action-bar">
+                <button type="button" class="btn" onclick="copyAllResults()">
+                    <i class="fa-regular fa-copy"></i> Copy All Results
+                </button>
+                <button type="button" class="btn" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i> Print
+                </button>
                 <button type="button" class="btn" onclick="resetDefaults()">
                     <i class="fa-solid fa-rotate-left"></i> Reset Default Values
                 </button>
                 <button type="button" class="btn" onclick="shareCalculator()">
                     <i class="fa-solid fa-share-nodes"></i> Share Calculator
                 </button>
+                <span id="status-msg" class="status-msg" role="status"></span>
             </div>
         </div>
 
@@ -267,7 +299,7 @@
                 <li><strong>Shopping &amp; Discounts:</strong> Quickly see both how much money you save and the final payable amount before checking out.</li>
                 <li><strong>Grades &amp; Scores:</strong> Convert raw points earned out of a total score into a percentage.</li>
                 <li><strong>Finances &amp; Budgets:</strong> Track monthly expense shifts or allocate a percentage of income toward savings and bills.</li>
-                <li><strong>বাংলায় দৈনন্দিন ব্যবহার:</strong> কেনাকাটায় ডিসকাউন্ট, পরীক্ষার নম্বর শতকরায় প্রকাশ, বা খরচের হার বাড়া-কমা সহজেই যাচাই করা যায়।</li>
+                <li><strong>বাংলায় দৈনন্দিন ব্যবহার:</strong> কেনাকাটায় ডিসকাউন্ট, পরীক্ষার নম্বর শতকরায় প্রকাশ, বা খরচের হার বাড়া-কমা সহজেই যাচাই করা যায়।</li>
             </ul>
 
             <h2>Frequently Asked Questions (FAQ)</h2>
@@ -329,6 +361,13 @@
 
     <script src="../script.js"></script>
     <script>
+        function showStatus(msg) {
+            const el = document.getElementById('status-msg');
+            el.textContent = msg;
+            clearTimeout(window._stTimer);
+            window._stTimer = setTimeout(() => { el.textContent = ''; }, 2200);
+        }
+
         function fmt(num) {
             if (!Number.isFinite(num)) return '0';
             return Number.isInteger(num) ? String(num) : String(Number(num.toFixed(4)));
@@ -387,6 +426,27 @@
             const finalPrice = price - saved;
             document.getElementById('p5-res').textContent = `Final: ${fmt(finalPrice)} (Save ${fmt(saved)})`;
             document.getElementById('p5-note').textContent = `Discount amount: ${fmt(saved)} | Final price after ${disc}% off: ${fmt(finalPrice)}`;
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.toggle('active', parseFloat(btn.textContent) === disc);
+            });
+        }
+
+        function setDiscount(val) {
+            document.getElementById('p5-disc').value = val;
+            calcMode5();
+        }
+
+        function copyAllResults() {
+            const summary = [
+                '1. Percentage of a Number: ' + document.getElementById('p1-res').textContent + ' (' + document.getElementById('p1-note').textContent + ')',
+                '2. Ratio Percentage: ' + document.getElementById('p2-res').textContent + ' (' + document.getElementById('p2-note').textContent + ')',
+                '3. Percentage Change: ' + document.getElementById('p3-res').textContent + ' (' + document.getElementById('p3-note').textContent + ')',
+                '4. Add/Subtract %: ' + document.getElementById('p4-res').textContent + ' (' + document.getElementById('p4-note').textContent + ')',
+                '5. Discount: ' + document.getElementById('p5-res').textContent + ' (' + document.getElementById('p5-note').textContent + ')'
+            ].join('\n');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(summary).then(() => showStatus('✓ Copied all results'));
+            }
         }
 
         function resetDefaults() {
@@ -406,6 +466,7 @@
             calcMode3();
             calcMode4();
             calcMode5();
+            showStatus('✓ Reset to defaults');
         }
 
         async function shareCalculator() {
@@ -416,9 +477,11 @@
                         text: 'Calculate percentages, percentage changes, and discounts online!',
                         url: window.location.href
                     });
+                    showStatus('✓ Shared');
                 } catch (_) {}
             } else if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
+                showStatus('✓ Link copied');
             }
         }
 
