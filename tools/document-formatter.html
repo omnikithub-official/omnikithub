@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Assignment &amp; Report Formatter with Cover Page | অ্যাসাইনমেন্ট ফরমেটার | असाइनमेंट फॉर्मेटर | OmniKitHub</title>
-<meta name="description" content="Free assignment and lab report formatter: cover page, headings, A4 margins, fonts, page numbers and PDF export. অ্যাসাইনমেন্ট কভার পেজ ও ফরম্যাট · असाइनमेंट कवर पेज और फॉर्मेट.">
+<meta name="description" content="Free assignment and lab report formatter: cover page, headings, A4 margins, fonts, page numbers, DOC export, clean text-area print and PDF export. অ্যাসাইনমেন্ট কভার পেজ ও ফরম্যাট · असाइनमेंट कवर पेज और फॉर्मेट.">
 <meta name="keywords" content="assignment formatter, assignment cover page maker, lab report format, A4 document formatter, assignment pdf maker, অ্যাসাইনমেন্ট কভার পেজ, অ্যাসাইনমেন্ট ফরম্যাট, असाइनमेंट कवर पेज, असाइनमेंट फॉर्मेट">
 <link rel="canonical" href="https://www.omnikithub.com/tools/document-formatter.html">
 <meta property="og:type" content="website">
@@ -35,25 +35,30 @@
 .app{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin:18px 0;align-items:start}
 @media(max-width:950px){.app{grid-template-columns:1fr}}
 .panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;box-shadow:var(--card-shadow)}
-.sec{font-size:.9rem;font-weight:700;color:var(--accent-color);border-bottom:1px solid var(--card-border);padding-bottom:4px;margin:16px 0 10px}
+.sec{font-size:.9rem;font-weight:700;color:var(--accent-color);border-bottom:1px solid var(--card-border);padding-bottom:4px;margin:16px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .sec:first-child{margin-top:0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:540px){.g2{grid-template-columns:1fr}}
 .f{margin-bottom:10px}
 .f label{display:block;font-size:.8rem;font-weight:600;color:var(--text-secondary);margin-bottom:4px}
 .f input[type=text],.f textarea,.f select,.f input[type=file]{width:100%;padding:9px 11px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.9rem}
 .f textarea{resize:vertical;min-height:60px}
-#body{min-height:190px}
+#body{min-height:210px}
 .f input:focus-visible,.f textarea:focus-visible,.f select:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.chip{border:1px solid var(--card-border);background:var(--accent-light);color:var(--accent-color);padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer}
+.chip{border:1px solid var(--card-border);background:var(--accent-light);color:var(--accent-color);padding:5px 10px;border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .12s ease}
 .chip:hover{background:var(--accent-color);color:#fff}
-.chk{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-secondary);margin:4px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-secondary);margin:5px 0;cursor:pointer}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.btn{padding:10px 18px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font-weight:700;cursor:pointer}
+.btn{padding:10px 16px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font-weight:700;cursor:pointer;font-size:.88rem;display:inline-flex;align-items:center;gap:6px;transition:all .14s ease}
+.btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
 .btn.p{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+.btn.p:hover{background:var(--accent-hover);color:#fff}
 #msg{font-size:.88rem;color:var(--accent-color);font-weight:600}#msg.err{color:#dc2626}
 .stat{font-size:.82rem;color:var(--text-secondary);margin-bottom:8px;display:flex;gap:16px;flex-wrap:wrap}
 .paper{background:#fff;color:#000;border:1px solid #94a3b8;padding:40px;font-family:Georgia,serif;font-size:14px;line-height:1.6;min-height:600px;overflow-wrap:anywhere}
+.paper .doc-hdr{font-size:.78em;color:#475569;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.paper .doc-hdr:empty{display:none}
 .paper .cover{text-align:center;margin-bottom:24px;padding-bottom:20px;border-bottom:2px dashed #cbd5e1}
 .paper .cover.pb{break-after:page;page-break-after:always;border-bottom:0}
 .paper .uni{font-size:1.45em;font-weight:700;text-transform:uppercase;margin-bottom:8px}
@@ -63,13 +68,25 @@
 .paper th,.paper td{border:1px solid #334155;padding:7px 9px;vertical-align:top;white-space:pre-line}
 .paper th{background:#f1f5f9;font-size:.85em;text-transform:uppercase}
 .paper h3{margin:16px 0 6px;font-size:1.15em;color:#1e3a8a;border-bottom:var(--hu,1px solid #e2e8f0);padding-bottom:3px;break-after:avoid}
+.paper h4{margin:12px 0 5px;font-size:1.02em;color:#0f172a;break-after:avoid}
 .paper p{margin-bottom:8px;text-align:justify}
-.paper ul{padding-left:22px;margin-bottom:8px}
+.paper ul,.paper ol{padding-left:22px;margin-bottom:8px}
+.paper hr.page-sep{border:0;border-top:2px dashed #94a3b8;margin:18px 0}
 .paper figure{text-align:center;margin:14px 0;break-inside:avoid}
 .paper figure img{max-width:100%;max-height:300px}
 .paper figcaption{font-size:.85em;color:#475569}
 .paper .dd{text-align:right;font-size:.8em;color:#64748b;margin-bottom:10px}
-@media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:absolute;left:0;top:0;width:100%;border:0!important}}
+
+@page { size: A4; margin: 12mm; }
+@media print{
+  header, footer, .crumbs, .t-hero, .panel[aria-label="Editor"], .stat, .sec, .article { display:none !important; }
+  main.container { max-width:100% !important; width:100% !important; padding:0 !important; margin:0 !important; }
+  .app { display:block !important; margin:0 !important; }
+  .panel[aria-label="Live preview"] { border:0 !important; box-shadow:none !important; padding:0 !important; background:#fff !important; }
+  #paper { width:100% !important; min-height:0 !important; border:0 !important; padding:12px !important; background:#fff !important; color:#000 !important; }
+  .paper hr.page-sep { border-top:1px solid #cbd5e1; page-break-after:always; break-after:page; }
+}
+
 .article{max-width:820px;padding-bottom:20px}
 .article h2{font-size:1.4rem;margin:30px 0 10px}
 .article p,.article li{color:var(--text-secondary);margin-bottom:10px}
@@ -91,12 +108,18 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Assignment Formatter</nav>
   <section class="t-hero">
     <h1>Assignment &amp; Report Formatter with Cover Page</h1>
-    <p>Build a clean A4 assignment or lab report with a cover page, headings, spacing and page numbers, then save it as PDF. Also known as অ্যাসাইনমেন্ট ফরমেটার and असाइनमेंट फॉर्मेटर. Free and private.</p>
+    <p>Build a clean A4 assignment or lab report with a cover page, headings, spacing and page numbers, then print from the text/document area or save as PDF. Also known as অ্যাসাইনমেন্ট ফরমেটার and असाइनमेंट फॉर्मेटर. Free and private.</p>
   </section>
 
   <div class="app">
     <section class="panel" aria-label="Editor">
-      <div class="sec">1. Cover page</div>
+      <div class="sec">
+        <span>1. Cover page</span>
+        <span style="display:flex;gap:6px;">
+          <button type="button" class="chip" id="tplAssign">Assignment</button>
+          <button type="button" class="chip" id="tplLab">Lab Report</button>
+        </span>
+      </div>
       <label class="chk"><input type="checkbox" id="cvOn" checked> Show cover page</label>
       <label class="chk"><input type="checkbox" id="cvPb" checked> Put cover on its own page</label>
       <div class="f"><label for="uni">University / institute</label><input type="text" id="uni" value="Your University Name"></div>
@@ -111,13 +134,20 @@ Department: CSE</textarea></div>
         <div class="f"><label for="to">Submitted to</label><textarea id="to">Teacher Name
 Lecturer, Department of CSE</textarea></div>
       </div>
-      <div class="f"><label for="dd">Date</label><input type="text" id="dd"></div>
+      <div class="g2">
+        <div class="f"><label for="dd">Date</label><input type="text" id="dd"></div>
+        <div class="f"><label for="hdr">Running header (optional)</label><input type="text" id="hdr" placeholder="e.g., CSE-101 Lab Report"></div>
+      </div>
 
       <div class="sec">2. Content</div>
       <div class="chips">
         <button type="button" class="chip" data-ins="# Heading">+ Heading</button>
+        <button type="button" class="chip" data-ins="## Subheading">+ Subheading</button>
         <button type="button" class="chip" data-ins="- Bullet point">+ Bullet</button>
+        <button type="button" class="chip" data-ins="1. First item">+ Numbered</button>
         <button type="button" class="chip" data-ins="**bold text**">+ Bold</button>
+        <button type="button" class="chip" data-ins="*italic text*">+ Italic</button>
+        <button type="button" class="chip" data-ins="---page---">+ Page Break</button>
         <button type="button" class="chip" id="tidy">Tidy spaces</button>
       </div>
       <div class="f"><textarea id="body"># 1. Introduction
@@ -151,18 +181,24 @@ Summarize what you learned.</textarea></div>
       </div>
       <label class="chk"><input type="checkbox" id="pn" checked> Add page numbers to the PDF</label>
       <div class="bar">
-        <button class="btn p" id="pdf" type="button">Save as PDF</button>
-        <button class="btn" id="prn" type="button">Print</button>
-        <button class="btn" id="clr" type="button">Clear content</button>
+        <button class="btn p" id="pdf" type="button"><i class="fa-solid fa-file-pdf"></i> Save as PDF</button>
+        <button class="btn" id="prn" type="button"><i class="fa-solid fa-print"></i> Print Text / A4</button>
+        <button class="btn" id="docBtn" type="button"><i class="fa-solid fa-file-word"></i> Save .DOC</button>
+        <button class="btn" id="cpyBtn" type="button"><i class="fa-solid fa-copy"></i> Copy Text</button>
+        <button class="btn" id="clr" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
         <span id="msg" role="status"></span>
       </div>
       <div class="omnikit-auto-buttons" hidden></div>
     </section>
 
     <section class="panel" aria-label="Live preview">
-      <div class="sec">Live A4 preview</div>
+      <div class="sec">
+        <span>Live A4 preview (Print Area)</span>
+        <button type="button" class="chip" id="quickPrintArea"><i class="fa-solid fa-print"></i> Print This Area</button>
+      </div>
       <div class="stat"><span id="wc">Words: 0</span><span id="pc">Estimated pages: 1</span></div>
       <div class="paper" id="paper">
+        <div class="doc-hdr" id="pHdr"></div>
         <div class="cover pb" id="cover">
           <div class="uni" id="pU"></div><div class="dt" id="pT"></div><div id="pN" style="font-weight:700;margin:4px 0"></div>
           <div class="cr" id="pC"></div>
@@ -177,24 +213,24 @@ Summarize what you learned.</textarea></div>
 
   <article class="article">
     <h2>What this formatter does</h2>
-    <p>This tool turns plain text into a neat A4 document that is ready to submit. You type or paste your own content, fill in the cover page details, choose a font and spacing, and the preview updates instantly. When you are happy with the layout, you can save the document as a PDF or print it. It is built for university and college students who need a clean assignment, lab report or project submission without opening a word processor.</p>
+    <p>This tool turns plain text into a neat A4 document that is ready to submit. You type or paste your own content, fill in the cover page details, choose a font and spacing, and the preview updates instantly. When you are happy with the layout, you can print directly from the document preview area, save as a <code>.DOC</code> file, or export as PDF. It is built for university and college students who need a clean assignment, lab report or project submission without opening a word processor.</p>
 
     <h2>How to use it</h2>
     <ol>
-      <li>Fill in the cover page: institute, course, your details and your teacher's details.</li>
-      <li>Write or paste your content. Start a line with <code>#</code> for a heading, with <code>-</code> for a bullet, and wrap words in <code>**double asterisks**</code> for bold.</li>
+      <li>Fill in the cover page: institute, course, your details and your teacher's details (or click Assignment / Lab Report preset).</li>
+      <li>Write or paste your content. Start a line with <code>#</code> for a heading, <code>##</code> for a subheading, <code>-</code> for a bullet, <code>1.</code> for a numbered item, <code>---page---</code> for a page break, and wrap words in <code>**double asterisks**</code> for bold or <code>*single asterisks*</code> for italic.</li>
       <li>Add a diagram or image and a caption if your report needs one.</li>
-      <li>Choose font, size, spacing, margins and border.</li>
-      <li>Check the live preview, then press Save as PDF or Print.</li>
+      <li>Choose font, size, spacing, margins, border and running header.</li>
+      <li>Check the live preview, then press Print This Area / Print Text / A4, Save .DOC, or Save as PDF.</li>
     </ol>
 
     <h2>Main features</h2>
     <ul>
       <li>Editable cover page with a submitted by and submitted to table.</li>
-      <li>Simple headings, bullet lists and bold text without any code.</li>
+      <li>Simple headings, subheadings, bullet lists, numbered lists, page breaks and bold/italic text without any code.</li>
       <li>Standard and handwriting-style fonts, chosen from a short, fast-loading list.</li>
-      <li>Adjustable margins, line spacing, page border and heading underline.</li>
-      <li>Automatic A4 page flow in the PDF, with optional page numbers.</li>
+      <li>Adjustable margins, line spacing, page border, running header and heading underline.</li>
+      <li>Clean print output focused on the document area, automatic A4 page flow in the PDF with optional page numbers, and <code>.DOC</code> export.</li>
       <li>Word count and an estimated page count while you type.</li>
     </ul>
 
@@ -223,7 +259,7 @@ Summarize what you learned.</textarea></div>
     <p>This tool only formats the text you give it. It does not write, rewrite or check your work, and it cannot make copied text original. Write your assignment in your own words, put direct quotations in quotation marks, and cite every source you rely on. Many institutions also have rules about using AI writing tools, so check your policy before you submit. A tidy layout helps your work look professional, but the ideas and the effort must be yours.</p>
 
     <h2>PDF or print?</h2>
-    <p>Saving as PDF creates an A4 file that keeps your fonts and layout on any device, which makes it the best choice for online submission. Print opens your browser's print dialog and prints only the document, which is useful for a paper copy or for the browser's own Save as PDF option. In the PDF, text flows onto new pages automatically, and the cover can sit on its own page. Because the border frames the whole document, it appears around the outer edges rather than on every page.</p>
+    <p>Saving as PDF creates an A4 file that keeps your fonts and layout on any device, which makes it the best choice for online submission. Print opens your browser's print dialog and prints only the document area, which is useful for a paper copy or for the browser's own Save as PDF option. In the PDF, text flows onto new pages automatically, and the cover can sit on its own page. Because the border frames the whole document, it appears around the outer edges rather than on every page.</p>
 
     <h2>Troubleshooting</h2>
     <ul>
@@ -261,29 +297,42 @@ Summarize what you learned.</textarea></div>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},paper=$('paper'),body=$('body');
-  var GF={'Kalam':'Kalam:wght@400;700','Caveat':'Caveat:wght@500','Patrick Hand':'Patrick+Hand','Indie Flower':'Indie+Flower','Dancing Script':'Dancing+Script:wght@500','Shadows Into Light':'Shadows+Into+Light','Gloria Hallelujah':'Gloria+Hallelujah'},loaded={},imgUrl=null;
+  var GF={'Kalam':'Kalam:wght@400;700','Caveat':'Caveat:wght@500','Patrick Hand':'Patrick+Hand','Indie Flower':'Indie+Flower','Dancing Script':'Dancing+Script:wght@500','Shadows Into Light':'Shadows Into Light','Gloria Hallelujah':'Gloria+Hallelujah'},loaded={},imgUrl=null;
   function say(t,e){var m=$('msg');m.textContent=t;m.className=e?'err':''}
   function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-  function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+  function inl(s){
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+      .replace(/\*([^*]+?)\*/g,'<i>$1</i>');
+  }
   function render(t){
-    var o='',ul=false;
-    function cl(){if(ul){o+='</ul>';ul=false}}
-    t.split(/\r?\n/).forEach(function(l){var m;
-      if((m=l.match(/^\s*#{1,3}\s+(.*)$/))){cl();o+='<h3>'+inl(m[1])+'</h3>'}
-      else if((m=l.match(/^\s*[-•*]\s+(.*)$/))){if(!ul){o+='<ul>';ul=true}o+='<li>'+inl(m[1])+'</li>'}
-      else if(!l.trim()){cl()}
+    var o='',ul=false,ol=false;
+    function cl(){
+      if(ul){o+='</ul>';ul=false}
+      if(ol){o+='</ol>';ol=false}
+    }
+    t.split(/\r?\n/).forEach(function(l){
+      var m,tr=l.trim();
+      if(/^-{3,}\s*page\s*-{3,}$/i.test(tr)){cl();o+='<hr class="page-sep">';return}
+      if((m=l.match(/^\s*#{2}\s+(.*)$/))){cl();o+='<h4>'+inl(m[1])+'</h4>'}
+      else if((m=l.match(/^\s*#\s+(.*)$/))){cl();o+='<h3>'+inl(m[1])+'</h3>'}
+      else if((m=l.match(/^\s*[-•*]\s+(.*)$/))){if(ol){o+='</ol>';ol=false}if(!ul){o+='<ul>';ul=true}o+='<li>'+inl(m[1])+'</li>'}
+      else if((m=l.match(/^\s*\d+[.)]\s+(.*)$/))){if(ul){o+='</ul>';ul=false}if(!ol){o+='<ol>';ol=true}o+='<li>'+inl(m[1])+'</li>'}
+      else if(!tr){cl()}
       else{cl();o+='<p>'+inl(l)+'</p>'}
     });cl();return o}
   function fontCss(v){return /[,]/.test(v)?v:"'"+v+"', cursive"}
   function ensureFont(v){if(GF[v]&&!loaded[v]){loaded[v]=1;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+GF[v]+'&display=swap';document.head.appendChild(l)}}
   function upd(){
     $('pU').textContent=$('uni').value;$('pT').textContent=$('dtype').value;$('pN').textContent=$('dno').value;
-    $('pC').textContent='Course: '+$('cn').value+(  $('cc').value?' ('+$('cc').value+')':'');
+    $('pC').textContent='Course: '+$('cn').value+($('cc').value?' ('+$('cc').value+')':'');
     $('pBy').textContent=$('by').value;$('pTo').textContent=$('to').value;$('pD').textContent=$('dd').value?'Date: '+$('dd').value:'';
+    var h=$('hdr').value.trim();
+    $('pHdr').innerHTML=h?'<span>'+esc(h)+'</span><span>'+esc($('dno').value)+'</span>':'';
     $('cover').hidden=!$('cvOn').checked;$('cover').classList.toggle('pb',$('cvPb').checked);
     $('pB').innerHTML=render(body.value);
-    var w=body.value.replace(/[#*•\-]/g,' ').trim().split(/\s+/).filter(Boolean).length,pp=Math.max(1,Math.ceil(w/+$('wpp').value));
-    $('wc').textContent='Words: '+w;$('pc').textContent='Estimated pages: '+pp+' (plus cover)';
+    var w=body.value.replace(/[#*•\-]|-{3,}page-{3,}/gi,' ').trim().split(/\s+/).filter(Boolean).length,pp=Math.max(1,Math.ceil(w/+$('wpp').value));
+    $('wc').textContent='Words: '+w;$('pc').textContent='Estimated pages: '+pp+($('cvOn').checked?' (plus cover)':'');
     var f=$('font').value;ensureFont(f);
     paper.style.fontFamily=fontCss(f);paper.style.fontSize=$('fs').value+'px';paper.style.lineHeight=$('ls').value;
     paper.style.padding=$('pad').value+'px';paper.style.border=$('bd').value;paper.style.setProperty('--hu',$('hu').value);
@@ -293,17 +342,43 @@ Summarize what you learned.</textarea></div>
     var s=body.selectionStart,e=body.selectionEnd,t=body.value,ins=b.dataset.ins,pre=s>0&&t[s-1]!=='\n'?'\n':'';
     body.value=t.slice(0,s)+pre+ins+'\n'+t.slice(e);body.focus();upd()}});
   $('tidy').onclick=function(){body.value=body.value.replace(/[ \t]+/g,' ').replace(/ +\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();upd()};
+  $('tplAssign').onclick=function(){
+    $('dtype').value='Assignment';
+    $('dno').value='Assignment No: 01';
+    body.value='# 1. Introduction\nIntroduce the assignment topic clearly.\n\n# 2. Key Concepts\n- Main concept one\n- Main concept two\n\n# 3. Analysis & Conclusion\nSummarize your findings and conclusion.';
+    upd();say('✓ Assignment template loaded');
+  };
+  $('tplLab').onclick=function(){
+    $('dtype').value='Lab Report';
+    $('dno').value='Experiment No: 01';
+    body.value='# 1. Experiment Name\nState the title of the laboratory experiment.\n\n# 2. Objective\n- Objective 1\n- Objective 2\n\n# 3. Apparatus & Theory\nList tools, components, or software used and brief theory.\n\n# 4. Procedure & Observations\n1. Step one\n2. Step two\n\n# 5. Conclusion\nState what was verified or observed.';
+    upd();say('✓ Lab report template loaded');
+  };
   $('img').onchange=function(){var f=this.files[0];if(imgUrl)URL.revokeObjectURL(imgUrl);
     if(!f||!/^image\//.test(f.type)){$('fig').hidden=true;return}
     imgUrl=URL.createObjectURL(f);$('pI').src=imgUrl;$('fig').hidden=false;upd()};
   $('cap').addEventListener('input',function(){$('pCap').textContent=this.value});
-  $('clr').onclick=function(){body.value='';upd();body.focus()};
+  $('clr').onclick=function(){body.value='';upd();body.focus();say('Cleared')};
   $('prn').onclick=function(){window.print()};
+  $('quickPrintArea').onclick=function(){window.print()};
+  $('cpyBtn').onclick=function(){
+    var txt=paper.innerText.trim();
+    if(!txt)return say('Nothing to copy',1);
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){say('✓ Copied document text')},function(){say('Copy failed',1)});
+  };
+  $('docBtn').onclick=function(){
+    var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+esc($('dno').value||'Document')+'</title></head><body style="font-family:Georgia,serif;font-size:12pt;line-height:1.6;">'+paper.innerHTML+'</body></html>';
+    var blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});
+    var url=URL.createObjectURL(blob);var a=document.createElement('a');
+    a.href=url;a.download='assignment-report.doc';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1500);
+    say('✓ Downloaded .DOC');
+  };
   function lib(cb){if(window.html2pdf)return cb();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=cb;s.onerror=function(){say('Could not load the PDF library. Check your connection and try again.',1)};document.head.appendChild(s)}
   $('pdf').onclick=function(){
     say('Preparing PDF…');
     lib(function(){(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
-      var w=html2pdf().set({margin:[0.5,0.5,0.6,0.5],filename:'assignment.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'in',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['h3','li','tr','figure']}}).from(paper).toPdf();
+      var w=html2pdf().set({margin:[0.5,0.5,0.6,0.5],filename:'assignment.pdf',image:{type:'jpeg',quality:0.95},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'in',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy'],avoid:['h3','h4','li','tr','figure']}}).from(paper).toPdf();
       w=w.get('pdf').then(function(pdf){
         if(!$('pn').checked)return;var n=pdf.internal.getNumberOfPages(),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
         for(var i=1;i<=n;i++){pdf.setPage(i);pdf.setFontSize(9);pdf.setTextColor(110);pdf.text('Page '+i+' of '+n,pw/2,ph-0.25,{align:'center'})}});
