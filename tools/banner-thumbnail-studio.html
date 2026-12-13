@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Banner &amp; Thumbnail Studio — Free Cover Maker | OmniKitHub</title>
+    <meta name="description" content="Create eye-catching thumbnails, blog banners, and social media cover graphics online for free with live preview, custom gradients, background photos, and PNG export.">
+    <meta name="keywords" content="social media banner studio, thumbnail maker online, youtube thumbnail creator, blog cover banner, free banner studio, omnikithub">
+    <meta name="author" content="OmniKitHub">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/banner-thumbnail-studio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/banner-thumbnail-studio.html">
+    <meta property="og:title" content="Social Media Banner & Thumbnail Studio | OmniKitHub">
+    <meta property="og:description" content="Design bold thumbnails and social banners directly in your browser with instant high-res PNG export.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Social Media Banner & Thumbnail Studio - OmniKitHub",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://www.omnikithub.com/tools/banner-thumbnail-studio.html"
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+    <style>
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+
+        .controls-panel, .canvas-panel, .studio-guide-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+        }
+        .controls-panel, .canvas-panel { padding: 24px; }
+
+        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .panel-top h1 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); color: var(--accent-color); font-weight: 800; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+
+        .sec-label {
+            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
+            padding-bottom: 5px; margin: 18px 0 11px;
+        }
+
+        .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .tpl-btn {
+            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
+        }
+        .tpl-btn.active, .tpl-btn:hover {
+            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        .field { margin-bottom: 11px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
+        input[type="text"], input[type="color"], select {
+            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
+            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
+            color: var(--text-primary); outline: none;
+        }
+        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
+        input:focus, select:focus { border-color: var(--accent-color); }
+        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
+
+        .file-mini {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 10px; padding: 9px 11px; font-size: 12px;
+        }
+
+        .banner-stage {
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 20px; min-height: 360px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .banner-card {
+            width: 100%; aspect-ratio: 16 / 9; border-radius: 16px;
+            padding: 28px 32px; color: #ffffff; position: relative; overflow: hidden;
+            display: flex; flex-direction: column; justify-content: space-between;
+            background: linear-gradient(135deg, #090d16 0%, #1d4ed8 55%, #7c3aed 100%);
+            box-shadow: 0 20px 44px rgba(15, 23, 42, .26);
+            transition: aspect-ratio .2s ease, background .2s ease;
+        }
+        .banner-card.ratio-og { aspect-ratio: 1.91 / 1; }
+        .banner-card.ratio-cover { aspect-ratio: 2 / 1; }
+
+        .banner-bg-photo {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.28; z-index: 0; pointer-events: none;
+        }
+        .banner-inner {
+            position: relative; z-index: 1; height: 100%;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        }
+
+        .banner-pill {
+            display: inline-block; align-self: flex-start; padding: 5px 12px;
+            border-radius: 999px; font-size: 11px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: .8px;
+            background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .banner-headline {
+            margin: 6px 0 0; font-size: clamp(22px, 3.2vw, 36px);
+            font-weight: 900; line-height: 1.12; text-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+        }
+        .banner-subline { margin: 8px 0 0; font-size: 13.5px; opacity: .92; max-width: 90%; }
+
+        .banner-bottom {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            font-size: 12px; font-weight: 700; opacity: .9;
+        }
+        .banner-brand-tag {
+            padding: 5px 12px; border-radius: 8px;
+            background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .btn {
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+
+        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
+        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
+        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
+        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
+        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
+        .guide-list li { margin-bottom: 6px; }
+
+        @media print {
+            body { background: #fff !important; }
+            header, footer, nav.crumbs, .controls-panel, .studio-guide-card, .canvas-panel h2 { display: none !important; }
+            .main-wrapper, .studio-workspace, .canvas-panel, .banner-stage { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Social Media Banner &amp; Thumbnail Studio</nav>
+
+        <div class="studio-workspace">
+            <div class="controls-panel">
+                <div class="panel-top">
+                    <h1><i class="fa-solid fa-panorama"></i> Banner &amp; Thumbnail Studio</h1>
+                    <span class="studio-badge">Studio #12 • Free</span>
+                </div>
+
+                <div class="sec-label">1. Starter Presets</div>
+                <div class="tpl-grid" id="bTplGrid">
+                    <button type="button" class="tpl-btn active" data-btpl="tech"><i class="fa-solid fa-bolt"></i> Tech Thumbnail</button>
+                    <button type="button" class="tpl-btn" data-btpl="blog"><i class="fa-solid fa-newspaper"></i> Blog Share Card</button>
+                    <button type="button" class="tpl-btn" data-btpl="guide"><i class="fa-solid fa-graduation-cap"></i> Tutorial Cover</button>
+                    <button type="button" class="tpl-btn" data-btpl="launch"><i class="fa-solid fa-rocket"></i> Product Launch</button>
+                </div>
+
+                <div class="sec-label">2. Title, Tag &amp; Channel</div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="bBadge">Top Highlight Tag</label>
+                        <input type="text" id="bBadge" value="STEP-BY-STEP GUIDE">
+                    </div>
+                    <div class="field">
+                        <label for="bChannel">Creator / Brand Label</label>
+                        <input type="text" id="bChannel" value="OmniKitHub Studio">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="bTitle">Main Thumbnail / Banner Title</label>
+                    <input type="text" id="bTitle" value="12 Browser Studios for Creators">
+                </div>
+
+                <div class="field">
+                    <label for="bSub">Subtitle / Hook Line</label>
+                    <input type="text" id="bSub" value="Fast visual & utility workspaces directly in your browser">
+                </div>
+
+                <div class="sec-label">3. Format, Font &amp; Gradient</div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label for="bRatio">Canvas Ratio</label>
+                        <select id="bRatio">
+                            <option value="16:9" selected>Thumbnail (16:9)</option>
+                            <option value="og">Social Card (1.91:1)</option>
+                            <option value="cover">Wide Banner (2:1)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="bFont">Font Style</label>
+                        <select id="bFont">
+                            <option value="'Montserrat', 'Hind Siliguri', sans-serif" selected>Montserrat Bold</option>
+                            <option value="'Poppins', 'Hind Siliguri', sans-serif">Poppins Modern</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="bSize">Headline (<span id="bSizeVal">34</span>px)</label>
+                        <input type="range" id="bSize" min="22" max="46" value="34">
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="field">
+                        <label for="bCol1">Gradient Start</label>
+                        <input type="color" id="bCol1" value="#090d16">
+                    </div>
+                    <div class="field">
+                        <label for="bCol2">Gradient Mid</label>
+                        <input type="color" id="bCol2" value="#1d4ed8">
+                    </div>
+                    <div class="field">
+                        <label for="bCol3">Gradient End</label>
+                        <input type="color" id="bCol3" value="#7c3aed">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Optional Background Photo</label>
+                    <div class="file-mini">
+                        <input type="file" id="bBgInput" accept="image/*">
+                        <button type="button" id="bClearBgBtn" class="btn" style="padding:6px 10px;font-size:11.5px;">Remove Photo</button>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" id="dlBannerPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export High-Res PNG</button>
+                    <button type="button" id="printBannerBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
+                    <button type="button" id="resetBannerBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="canvas-panel">
+                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
+                    <i class="fa-solid fa-eye"></i> Live Banner &amp; Thumbnail Canvas
+                </h2>
+                <div class="banner-stage">
+                    <div class="banner-card" id="bannerCard">
+                        <img id="bannerBgPhoto" class="banner-bg-photo" alt="" style="display:none;">
+                        <div class="banner-inner">
+                            <div>
+                                <span class="banner-pill" id="outBBadge">STEP-BY-STEP GUIDE</span>
+                                <h3 class="banner-headline" id="outBTitle">12 Browser Studios for Creators</h3>
+                                <p class="banner-subline" id="outBSub">Fast visual &amp; utility workspaces directly in your browser</p>
+                            </div>
+                            <div class="banner-bottom">
+                                <span class="banner-brand-tag" id="outBChannel">OmniKitHub Studio</span>
+                                <span id="outBRatioTxt">1280 × 720 px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="studio-guide-card">
+            <h2>How to Create High-Clarity Thumbnails &amp; Social Banners</h2>
+            <p>Social Media Banner &amp; Thumbnail Studio helps creators, bloggers, and educators design crisp cover graphics and video thumbnails directly in the browser with instant high-resolution PNG export.</p>
+
+            <h3>Tips for Eye-Catching Covers &amp; Thumbnails</h3>
+            <ul class="guide-list">
+                <li><strong>Keep headlines short and punchy:</strong> Three to six bold words are much easier to read on mobile feeds than a long sentence.</li>
+                <li><strong>Use high-contrast gradients or dimmed photos:</strong> Strong contrast ensures your main title stands out clearly at small thumbnail sizes.</li>
+                <li><strong>Match the aspect ratio to your placement:</strong> Choose 16:9 for video thumbnails, 1.91:1 for link/blog share cards, or 2:1 for wide header banners.</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+        const statusMsg = $('statusMsg');
+        let bgImgSrc = '';
+
+        const bPresets = {
+            tech: { badge: 'STEP-BY-STEP GUIDE', title: '12 Browser Studios for Creators', sub: 'Fast visual & utility workspaces directly in your browser', channel: 'OmniKitHub Studio', ratio: '16:9', c1: '#090d16', c2: '#1d4ed8', c3: '#7c3aed' },
+            blog: { badge: 'FEATURED ARTICLE', title: 'Speed Up Your Web Workflow', sub: 'Practical tips, clean layouts, and instant browser tools', channel: 'OmniKitHub Blog', ratio: 'og', c1: '#0f172a', c2: '#0284c7', c3: '#0d9488' },
+            guide: { badge: 'TUTORIAL', title: 'Complete Beginner Walkthrough', sub: 'Everything you need to know from setup to final export', channel: 'OmniKitHub Academy', ratio: '16:9', c1: '#1e1b4b', c2: '#4338ca', c3: '#ec4899' },
+            launch: { badge: 'NEW RELEASE', title: 'Creative Studio Suite Is Live', sub: 'Design, convert, and export without heavy software installs', channel: 'OmniKitHub', ratio: 'cover', c1: '#111827', c2: '#7c3aed', c3: '#f59e0b' }
+        };
+
+        function setStatus(m) {
+            if (statusMsg) statusMsg.textContent = m || '';
+        }
+
+        function getExportSize() {
+            const r = $('bRatio').value;
+            if (r === 'og') return { w: 1200, h: 630, label: '1200 × 630 px' };
+            if (r === 'cover') return { w: 1600, h: 800, label: '1600 × 800 px' };
+            return { w: 1280, h: 720, label: '1280 × 720 px' };
+        }
+
+        function wrapLines(ctx, text, maxW) {
+            const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return [''];
+            const lines = [];
+            let cur = words[0];
+            for (let i = 1; i < words.length; i++) {
+                const test = `${cur} ${words[i]}`;
+                if (ctx.measureText(test).width <= maxW) {
+                    cur = test;
+                } else {
+                    lines.push(cur);
+                    cur = words[i];
+                }
+            }
+            lines.push(cur);
+            return lines;
+        }
+
+        function renderBanner() {
+            const sizeInfo = getExportSize();
+            $('bSizeVal').textContent = $('bSize').value;
+            $('outBBadge').textContent = $('bBadge').value || 'BANNER';
+            $('outBTitle').textContent = $('bTitle').value || 'Headline';
+            $('outBTitle').style.fontSize = `${$('bSize').value}px`;
+            $('outBSub').textContent = $('bSub').value || '';
+            $('outBChannel').textContent = $('bChannel').value || 'OmniKitHub';
+            $('outBRatioTxt').textContent = sizeInfo.label;
+
+            const card = $('bannerCard');
+            card.style.fontFamily = $('bFont').value;
+            card.style.background = `linear-gradient(135deg, ${$('bCol1').value} 0%, ${$('bCol2').value} 55%, ${$('bCol3').value} 100%)`;
+
+            card.classList.remove('ratio-og', 'ratio-cover');
+            if ($('bRatio').value === 'og') card.classList.add('ratio-og');
+            if ($('bRatio').value === 'cover') card.classList.add('ratio-cover');
+
+            const bgEl = $('bannerBgPhoto');
+            if (bgImgSrc) {
+                bgEl.src = bgImgSrc;
+                bgEl.style.display = 'block';
+            } else {
+                bgEl.removeAttribute('src');
+                bgEl.style.display = 'none';
+            }
+        }
+
+        function drawFittedBgImage(ctx, im, w, h) {
+            const iw = im.naturalWidth || im.width || w;
+            const ih = im.naturalHeight || im.height || h;
+            const scale = Math.max(w / iw, h / ih);
+            const dw = iw * scale;
+            const dh = ih * scale;
+            const dx = (w - dw) / 2;
+            const dy = (h - dh) / 2;
+            ctx.save();
+            ctx.globalAlpha = 0.28;
+            ctx.drawImage(im, dx, dy, dw, dh);
+            ctx.restore();
+        }
+
+        function exportBannerPng() {
+            const { w, h } = getExportSize();
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, $('bCol1').value);
+            grad.addColorStop(0.55, $('bCol2').value);
+            grad.addColorStop(1, $('bCol3').value);
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            const drawTextLayer = () => {
+                const pad = Math.round(w * 0.055);
+                const innerW = w - pad * 2;
+                const fontFam = $('bFont').value.includes('Poppins') ? 'Arial, sans-serif' : '"Hind Siliguri", Arial, sans-serif';
+
+                ctx.fillStyle = '#ffffff';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'top';
+
+                const badgePx = Math.max(16, Math.round(w * 0.015));
+                ctx.font = `bold ${badgePx}px ${fontFam}`;
+                ctx.fillText(($('bBadge').value || 'BANNER').toUpperCase(), pad, pad);
+
+                const titlePx = Math.max(28, Math.round((Number($('bSize').value) || 34) * (w / 640)));
+                ctx.font = `900 ${titlePx}px ${fontFam}`;
+                const tLines = wrapLines(ctx, $('bTitle').value || 'Headline', innerW);
+                let y = pad + badgePx + Math.round(h * 0.045);
+                tLines.forEach(line => {
+                    ctx.fillText(line, pad, y);
+                    y += Math.round(titlePx * 1.15);
+                });
+
+                const subPx = Math.max(18, Math.round(w * 0.021));
+                ctx.font = `600 ${subPx}px ${fontFam}`;
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                const sLines = wrapLines(ctx, $('bSub').value || '', Math.round(innerW * 0.9));
+                y += Math.round(h * 0.02);
+                sLines.forEach(line => {
+                    ctx.fillText(line, pad, y);
+                    y += Math.round(subPx * 1.38);
+                });
+
+                const chanPx = Math.max(16, Math.round(w * 0.017));
+                ctx.fillStyle = '#ffffff';
+                ctx.font = `bold ${chanPx}px ${fontFam}`;
+                ctx.fillText($('bChannel').value || 'OmniKitHub', pad, h - pad - chanPx);
+
+                const link = document.createElement('a');
+                link.download = `omnikit-banner-${w}x${h}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                setStatus(`Exported ${w} × ${h} px PNG.`);
+            };
+
+            if (bgImgSrc) {
+                const im = new Image();
+                im.onload = () => {
+                    drawFittedBgImage(ctx, im, w, h);
+                    drawTextLayer();
+                };
+                im.onerror = drawTextLayer;
+                im.src = bgImgSrc;
+            } else {
+                drawTextLayer();
+            }
+        }
+
+        document.querySelectorAll('.tpl-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const p = bPresets[btn.dataset.btpl];
+                if (!p) return;
+                document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                $('bBadge').value = p.badge;
+                $('bTitle').value = p.title;
+                $('bSub').value = p.sub;
+                $('bChannel').value = p.channel;
+                $('bRatio').value = p.ratio;
+                $('bCol1').value = p.c1;
+                $('bCol2').value = p.c2;
+                $('bCol3').value = p.c3;
+                renderBanner();
+                setStatus(`Applied "${btn.textContent.trim()}" preset.`);
+            });
+        });
+
+        ['bBadge', 'bChannel', 'bTitle', 'bSub', 'bRatio', 'bFont', 'bSize', 'bCol1', 'bCol2', 'bCol3'].forEach(id => {
+            $(id).addEventListener('input', renderBanner);
+            $(id).addEventListener('change', renderBanner);
+        });
+
+        $('bBgInput').addEventListener('change', e => {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                bgImgSrc = ev.target.result;
+                renderBanner();
+                setStatus('Background image applied.');
+            };
+            reader.readAsDataURL(f);
+        });
+
+        $('bClearBgBtn').addEventListener('click', () => {
+            bgImgSrc = '';
+            $('bBgInput').value = '';
+            renderBanner();
+            setStatus('Background image removed.');
+        });
+
+        $('dlBannerPngBtn').addEventListener('click', exportBannerPng);
+        $('printBannerBtn').addEventListener('click', () => window.print());
+        $('resetBannerBtn').addEventListener('click', () => {
+            bgImgSrc = '';
+            $('bBgInput').value = '';
+            $('bSize').value = '34';
+            $('bFont').value = "'Montserrat', 'Hind Siliguri', sans-serif";
+            document.querySelector('.tpl-btn[data-btpl="tech"]').click();
+            setStatus('Reset Banner & Thumbnail Studio.');
+        });
+
+        renderBanner();
+    })();
+    </script>
+</body>
+</html>
