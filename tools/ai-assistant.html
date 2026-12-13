@@ -31,7 +31,7 @@
 .t-hero{padding:18px 0 8px}
 .t-hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.5px;line-height:1.2;color:var(--accent-color)}
 .t-hero p{color:var(--text-secondary);max-width:760px;margin-top:8px;line-height:1.65}
-.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;margin:18px 0;box-shadow:var(--card-shadow)}
+.panel,.visual-preview-card,.engagement-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;margin:18px 0;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
 .modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .mode{padding:8px 16px;border-radius:30px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-secondary);font-weight:600;font-size:.9rem;cursor:pointer;transition:all .15s ease}
 .mode:hover,.mode.on{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
@@ -43,19 +43,34 @@
 @media(max-width:760px){.cols{grid-template-columns:1fr}}
 .cols label{display:block;font-size:.85rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px}
 .cols textarea{width:100%;height:280px;padding:14px;border-radius:12px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.98rem;line-height:1.65;resize:vertical}
-.cnt{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--text-muted);margin-top:5px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.cnt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.8rem;color:var(--text-muted);margin-top:5px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 .btn{padding:10px 18px;border:0;border-radius:12px;background:var(--accent-color);color:#fff;font-weight:700;cursor:pointer;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
 .btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
 .btn.sec{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--card-border)}
 .btn.sec:hover{border-color:var(--accent-color);color:var(--accent-color)}
+.mini-select{padding:9px 12px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.88rem;font-weight:700}
 #msg{margin-top:12px;font-size:.9rem;color:var(--accent-color);min-height:20px;font-weight:600}
-.note{font-size:.85rem;color:var(--text-secondary);background:var(--accent-light);border-radius:10px;padding:11px 14px;margin-top:14px;line-height:1.6}
+.note{font-size:.85rem;color:var(--text-secondary);background:var(--accent-light);border-radius:10px;padding:11px 14px;margin-top:14px;line-height:1.6;break-inside:avoid}
+
+.visual-preview-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.visual-preview-card .thumb{flex:0 0 110px;height:76px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center}
+.visual-preview-card .meta{flex:1;min-width:220px}
+.visual-preview-card h2{font-size:1.05rem;margin:0 0 4px;color:var(--text-primary)}
+.visual-preview-card p{margin:0;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
+
+.engagement-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.usage-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--text-secondary)}
+.usage-pill{background:var(--bg-primary);border:1px solid var(--card-border);padding:6px 12px;border-radius:999px;font-weight:700;color:var(--text-primary)}
+.feedback-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vote-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vote-btn.active,.vote-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+
 .article{max-width:860px;padding-bottom:24px}
 .article h2{font-size:1.4rem;margin:26px 0 10px;color:var(--accent-color)}
 .article p,.article li{color:var(--text-secondary);margin-bottom:10px;line-height:1.7}
 .article ol,.article ul{padding-left:22px}
-.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface)}
+.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface);break-inside:avoid}
 .article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
 .article details p{margin:8px 0 0}
 </style>
@@ -115,7 +130,7 @@
         <label for="user-input">Output · ফলাফল</label>
         <textarea id="user-input" readonly placeholder="ফলাফল এখানে আসবে…"></textarea>
         <div class="cnt">
-          <span>Words: <strong id="wo">0</strong></span>
+          <span>Words: <strong id="wo">0</strong> | ~A4 Pages: <strong id="po">0</strong></span>
           <span>Chars: <strong id="co">0</strong></span>
         </div>
       </div>
@@ -127,6 +142,16 @@
       <button type="button" class="btn sec" id="dlTxt">💾 Save .TXT</button>
       <button type="button" class="btn sec" id="useOut">⇄ Use Output</button>
       <button type="button" class="btn sec" id="clr">🗑️ Clear</button>
+      <select id="print-margin" class="mini-select" aria-label="Print Margin">
+        <option value="15mm" selected>Margin: Normal</option>
+        <option value="8mm">Margin: Narrow</option>
+        <option value="22mm">Margin: Wide</option>
+      </select>
+      <select id="print-color-mode" class="mini-select" aria-label="Print Color Mode">
+        <option value="color" selected>Color Print</option>
+        <option value="bw">Black &amp; White</option>
+      </select>
+      <button type="button" class="btn sec" id="clean-print-btn"><i class="fa-solid fa-print"></i> Clean Print</button>
     </div>
 
     <div class="omnikit-auto-buttons" style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
@@ -140,13 +165,39 @@
     <p class="note">ℹ️ এটি AI নয়। শব্দ ও বাক্যের নির্দিষ্ট নিয়মে কাজ করে, তাই ফলাফল একবার পড়ে নিন। Rule-based tool, please review the output. Paraphrase ও Grammar মোড ইংরেজি লেখার জন্য; Summarize ও Analyze বাংলা-ইংরেজি উভয় লেখায় কাজ করে।</p>
   </section>
 
+  <div class="visual-preview-card" aria-label="Tool visual preview">
+    <div class="thumb">
+      <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="8" y="6" width="48" height="36" rx="5" stroke="#2563eb" stroke-width="2.5"/>
+        <line x1="16" y1="16" x2="48" y2="16" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16" y1="24" x2="42" y2="24" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16" y1="32" x2="34" y2="32" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <h2>Clean Text &amp; A4 Page Flow</h2>
+      <p>Refines wording, fixes spacing and punctuation, estimates A4 page count (~300 words/page), and prints only your output text without page chrome.</p>
+    </div>
+  </div>
+
+  <div class="engagement-card" aria-label="Tool usage and feedback">
+    <div class="usage-stats">
+      <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+      <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+    </div>
+    <div class="feedback-group">
+      <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+      <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+    </div>
+  </div>
+
   <article class="article">
     <h2>কীভাবে ব্যবহার করবেন · How to use</h2>
     <ol>
       <li>একটি মোড বেছে নিন (Paraphrase, Grammar Fix, Summarize, Analyze).</li>
       <li>বাঁ পাশের বক্সে লেখা paste করুন, Sample চাপুন, বা .txt ফাইল দিন।</li>
       <li><strong>Process</strong> চাপুন, ডান পাশে ফলাফল আসবে। প্রয়োজনে <strong>Use Output</strong> চেপে আউটপুটকে ইনপুটে নিয়ে পরবর্তী ধাপে কাজ করুন।</li>
-      <li>Copy করুন, .TXT সেভ করুন, অথবা Print/PDF/Share ব্যবহার করুন।</li>
+      <li>Copy করুন, .TXT সেভ করুন, অথবা Clean Print / Print / PDF / Share ব্যবহার করুন।</li>
     </ol>
 
     <h2>প্রতিটি মোড কী করে · What each mode does</h2>
@@ -191,6 +242,71 @@
     stats: 'যেকোনো লেখা paste করুন, বিশ্লেষণ পাবেন…'
   };
 
+  function todayIso() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  const TOOL_KEY = 'text_cleaner_paraphrase';
+  const todayKey = 'omnikit_today_' + TOOL_KEY + '_' + todayIso();
+  const totalKey = 'omnikit_total_' + TOOL_KEY;
+  const voteKey = 'omnikit_vote_' + TOOL_KEY;
+  const likesKey = 'omnikit_likes_' + TOOL_KEY;
+  const dislikesKey = 'omnikit_dislikes_' + TOOL_KEY;
+
+  function bumpUsage() {
+    const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+    const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+    localStorage.setItem(todayKey, String(todayVal));
+    localStorage.setItem(totalKey, String(totalVal));
+    $('tool-today-count').textContent = todayVal;
+    $('tool-total-count').textContent = totalVal;
+  }
+
+  function initFeedback() {
+    let likes = Number(localStorage.getItem(likesKey)) || 0;
+    let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+    let currentVote = localStorage.getItem(voteKey) || '';
+
+    function syncUI() {
+      $('like-count').textContent = likes;
+      $('dislike-count').textContent = dislikes;
+      $('like-btn').classList.toggle('active', currentVote === 'like');
+      $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+      $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+      $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+      localStorage.setItem(likesKey, String(likes));
+      localStorage.setItem(dislikesKey, String(dislikes));
+      localStorage.setItem(voteKey, currentVote);
+    }
+
+    $('like-btn').addEventListener('click', () => {
+      if (currentVote === 'like') {
+        currentVote = '';
+        likes = Math.max(0, likes - 1);
+      } else {
+        if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1);
+        currentVote = 'like';
+        likes += 1;
+      }
+      syncUI();
+    });
+
+    $('dislike-btn').addEventListener('click', () => {
+      if (currentVote === 'dislike') {
+        currentVote = '';
+        dislikes = Math.max(0, dislikes - 1);
+      } else {
+        if (currentVote === 'like') likes = Math.max(0, likes - 1);
+        currentVote = 'dislike';
+        dislikes += 1;
+      }
+      syncUI();
+    });
+
+    syncUI();
+  }
+
   function say(t) {
     const m = $('msg');
     m.textContent = t;
@@ -206,10 +322,63 @@
   }
 
   function counts() {
+    const outWords = wc(out.value);
     $('wi').textContent = wc(inp.value);
     $('ci').textContent = inp.value.length;
-    $('wo').textContent = wc(out.value);
+    $('wo').textContent = outWords;
+    $('po').textContent = outWords ? Math.max(1, Math.ceil(outWords / 300)) : 0;
     $('co').textContent = out.value.length;
+  }
+
+  function printOutputClean() {
+    const text = out.value;
+    if (!text || !text.trim()) {
+      say('প্রিন্ট করার মতো ফলাফল নেই · Nothing to print');
+      return;
+    }
+    const margin = $('print-margin')?.value || '15mm';
+    const isBW = $('print-color-mode')?.value === 'bw';
+    const escaped = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    const paras = escaped.split(/\r?\n\r?\n/)
+      .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
+      .join('');
+
+    const win = window.open('', '_blank', 'width=850,height=650');
+    if (!win) {
+      window.print();
+      return;
+    }
+    win.document.open();
+    win.document.write(`<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>Text Output</title>
+<style>
+  @page { size: A4; margin: ${margin}; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    ${isBW ? 'filter: grayscale(100%);' : ''}
+  }
+  p { margin: 0 0 12px; break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>${paras}</body>
+</html>`);
+    win.document.close();
+    setTimeout(() => {
+      try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 200); }
+    }, 250);
   }
 
   document.querySelectorAll('.mode').forEach(btn => {
@@ -450,6 +619,8 @@
     say('Cleared');
   });
 
+  $('clean-print-btn').addEventListener('click', printOutputClean);
+
   $('fileIn').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     if (!f) return;
@@ -469,6 +640,8 @@
   });
 
   inp.addEventListener('input', counts);
+  bumpUsage();
+  initFeedback();
   counts();
 })();
 </script>
