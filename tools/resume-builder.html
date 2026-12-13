@@ -3,594 +3,606 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro ATS Resume & CV Builder Online | OmniKitHub</title>
-    <meta name="description" content="Build professional ATS-friendly resumes and CVs online for free. Customize colors, fonts, photo shape, separate addresses, experience, references, and export high-quality PDF.">
-    <meta name="keywords" content="resume builder, cv maker, free cv builder, ats resume generator, online resume maker, custom resume styles, download resume pdf">
-   
+    <title>ATS Resume & CV Builder Online (সিভি ও রিজিউমি মেকার) | OmniKitHub</title>
+    <meta name="description" content="Build clean, ATS-friendly resumes and CVs online with custom colors, fonts, photo shape, separate addresses, experience, references, and PDF download. সহজেই সিভি ও রিজিউমি তৈরি করুন।">
+    <meta name="keywords" content="resume builder, cv maker, free cv builder, ats resume generator, online resume maker, custom resume styles, download resume pdf, সিভি বানানোর নিয়ম, রিজিউমি মেকার, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/resume-builder.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/resume-builder.html">
 
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Pro ATS Resume & CV Builder - OmniKitHub">
-    <meta property="og:description" content="Create customizable professional CVs with live style picker, separate addresses, photo shapes, and instant PDF download.">
-    <meta property="og:url" content="https://omnikithub.com/tools/resume-builder.html">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
+    <meta property="og:title" content="ATS Resume & CV Builder Online | OmniKitHub">
+    <meta property="og:description" content="Create customizable CVs with live style options, separate addresses, photo shapes, and instant PDF export.">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/resume-builder.html">
 
-    <!-- External CSS & Icons -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- html2pdf Library for High Quality PDF Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Smart ATS CV & Resume Builder",
-      "url": "https://omnikithub.com/tools/resume-builder.html",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "ATS Resume & CV Builder - OmniKitHub",
+          "alternateName": ["Pro Resume Builder", "সিভি ও রিজিউমি মেকার"],
+          "url": "https://www.omnikithub.com/tools/resume-builder.html",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How can I make a resume more compatible with Applicant Tracking Systems (ATS)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use clear standard section headings like Summary, Work Experience, Education, and Skills, avoid dense decorative graphics over text, and include relevant role keywords naturally."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I download my resume as a PDF directly from this page?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Fill in your details, preview the live CV sheet, and click Download Resume PDF or use Print CV to save as PDF."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
         :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --border-color: #cbd5e1;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-            --cv-font: 'Arial', sans-serif;
+            --cv-accent: #2563eb;
+            --cv-font: Arial, sans-serif;
             --photo-radius: 50%;
         }
 
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
-
-        .main-wrapper {
-            flex: 1;
-            max-width: 1250px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-
-        .app-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        @media (max-width: 900px) {
-            .app-container { grid-template-columns: 1fr; }
-        }
+        .main-wrapper { flex: 1; max-width: 1280px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .app-container { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; }
+        @media (max-width: 940px) { .app-container { grid-template-columns: 1fr; } }
 
         .editor-card, .preview-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            border: 1px solid var(--border-color);
+            background: var(--bg-surface); border-radius: 18px; padding: 26px;
+            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
-
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .header h1 { font-size: 24px; color: var(--primary-color); }
+        .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .header h1 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); color: var(--accent-color); font-weight: 800; }
+        .info-pill { font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
 
         .section-title {
-            font-size: 15px;
-            font-weight: 700;
-            margin: 18px 0 10px 0;
-            color: var(--primary-color);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 4px;
-            text-transform: uppercase;
+            font-size: 12.5px; font-weight: 800; margin: 18px 0 10px;
+            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
+            padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;
         }
 
         .form-group { margin-bottom: 12px; }
-        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text-color); }
+        .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-primary); }
 
         input[type="text"], input[type="email"], textarea, input[type="file"], select {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 14px;
-            background: var(--card-bg);
-            color: var(--text-color);
-            outline: none;
+            width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
+            border-radius: 9px; font-size: 13.5px; background: var(--bg-primary);
+            color: var(--text-primary); outline: none;
         }
+        input:focus, textarea:focus, select:focus { border-color: var(--accent-color); }
+        textarea { height: 82px; resize: vertical; line-height: 1.55; }
 
-        textarea { height: 75px; resize: vertical; line-height: 1.5; }
+        .customizer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 600px) { .customizer-grid { grid-template-columns: 1fr; } }
 
-        .customizer-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 10px;
-        }
-
-        /* CV Live Paper Design */
         .cv-paper {
-            background: #ffffff;
-            color: #000000;
-            padding: 35px;
-            border-radius: 4px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            min-height: 700px;
-            font-family: var(--cv-font);
+            background: #ffffff; color: #0f172a; padding: 32px; border-radius: 10px;
+            border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
+            min-height: 680px; font-family: var(--cv-font);
         }
 
         .cv-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 15px;
-            margin-bottom: 15px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px;
+            border-bottom: 2px solid var(--cv-accent); padding-bottom: 14px; margin-bottom: 14px;
         }
-
         .cv-photo {
-            width: 90px;
-            height: 90px;
-            border-radius: var(--photo-radius);
-            object-fit: cover;
-            border: 2px solid var(--primary-color);
-            display: none;
+            width: 92px; height: 92px; border-radius: var(--photo-radius);
+            object-fit: cover; border: 2px solid var(--cv-accent); display: none; flex-shrink: 0;
         }
-
-        .cv-name { font-size: 26px; font-weight: bold; color: #1e293b; text-transform: uppercase; }
-        .cv-role { font-size: 15px; color: var(--primary-color); font-weight: 600; margin-top: 3px; }
-        .cv-contact { font-size: 12px; color: #475569; margin-top: 5px; line-height: 1.5; }
+        .cv-name { font-size: 24px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.4px; }
+        .cv-role { font-size: 14.5px; color: var(--cv-accent); font-weight: 700; margin-top: 3px; }
+        .cv-contact { font-size: 12px; color: #475569; margin-top: 6px; line-height: 1.55; }
 
         .cv-section-heading {
-            font-size: 14px;
-            font-weight: bold;
-            color: #1e293b;
-            border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 3px;
-            margin: 15px 0 8px 0;
-            text-transform: uppercase;
+            font-size: 13px; font-weight: 800; color: #0f172a;
+            border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;
+            margin: 15px 0 7px; text-transform: uppercase; letter-spacing: 0.5px;
         }
-
         .cv-text { font-size: 13px; line-height: 1.6; color: #334155; white-space: pre-line; }
 
-        .cv-signature-img {
-            max-height: 40px;
-            margin-top: 10px;
-            display: none;
-        }
+        .cv-signature-img { max-height: 44px; margin-top: 8px; display: none; }
+        .status-note { font-size: 12.5px; font-weight: 600; color: var(--accent-color); min-height: 18px; margin-top: 10px; }
 
-        /* Action Buttons */
-        .action-bar {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
+        .action-bar { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
         .btn {
-            padding: 10px 16px;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 13px;
+            padding: 10px 15px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+            transition: all 0.15s ease;
         }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+        .btn-share { background: #059669; color: #fff; border: none; }
+        .btn-share:hover { background: #047857; color: #fff; }
 
-        .btn-primary { background: var(--primary-color); color: white; border: none; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-share { background: #10b981; color: white; border: none; }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
-        }
-
-        .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
-        }
-
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card h2:first-child { margin-top: 0; }
+        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
+        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            body * { visibility: hidden; }
-            #cvPaper, #cvPaper * { visibility: visible; }
-            #cvPaper { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; padding: 0; }
-            .editor-card, .header, .action-bar, .ad-placeholder, .footer { display: none !important; }
+            header, footer, .editor-card, .action-bar, .seo-content-card, .status-note { display: none !important; }
+            .cv-paper { box-shadow: none; border: none; padding: 0; }
         }
     </style>
 </head>
 <body class="light-theme">
-
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
 
-<div class="main-wrapper">
-
-    <!-- Top Advertisement Slot -->
-    <div class="app-container">
-        <!-- Left Editor -->
-        <div class="editor-card">
-            <div class="header">
-                <h1>📄 Pro Resume Builder</h1>
-            </div>
-
-            <div class="section-title">1. Design & Style Customizer</div>
-            <div class="customizer-grid">
-                <div class="form-group">
-                    <label>Theme Color:</label>
-                    <select id="colorPicker">
-                        <option value="#2563eb">Classic Blue</option>
-                        <option value="#0f172a">Dark Slate</option>
-                        <option value="#059669">Emerald Green</option>
-                        <option value="#7c3aed">Royal Purple</option>
-                        <option value="#dc2626">Crimson Red</option>
-                    </select>
+    <div class="main-wrapper">
+        <div class="app-container">
+            <!-- Left Form -->
+            <div class="editor-card">
+                <div class="header">
+                    <h1><i class="fa-solid fa-file-user"></i> Resume &amp; CV Builder</h1>
+                    <span class="info-pill">Live Preview • PDF Export</span>
                 </div>
-                <div class="form-group">
-                    <label>Font Style:</label>
-                    <select id="fontPicker">
-                        <option value="Arial, sans-serif">Arial</option>
-                        <option value="'Times New Roman', serif">Times New Roman</option>
-                        <option value="'Courier New', monospace">Courier New</option>
-                        <option value="Georgia, serif">Georgia</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Photo Shape:</label>
-                    <select id="shapePicker">
-                        <option value="50%">Circle (Gol)</option>
-                        <option value="8px">Square (Rounded)</option>
-                    </select>
-                </div>
-            </div>
 
-            <div class="section-title">2. Personal & Contact Information</div>
-            <div class="form-group">
-                <label>Profile Photo:</label>
-                <input type="file" id="photoInput" accept="image/*">
-            </div>
-            <div class="form-group">
-                <label>Full Name:</label>
-                <input type="text" id="nameInput" value="John Doe">
-            </div>
-            <div class="form-group">
-                <label>Professional Title / Role:</label>
-                <input type="text" id="roleInput" value="Software Engineer & Web Developer">
-            </div>
-            <div class="form-group">
-                <label>Email & Phone Number:</label>
-                <input type="text" id="contactInput" value="john.doe@email.com | +880 1234 567890">
-            </div>
-            <div class="form-group">
-                <label>Present Address:</label>
-                <input type="text" id="presentAddressInput" value="House 42, Road 7, Dhanmondi, Dhaka - 1205">
-            </div>
-            <div class="form-group">
-                <label>Permanent Address:</label>
-                <input type="text" id="permanentAddressInput" value="Village: Sonapur, PO: Amtali, Barguna">
-            </div>
-            <div class="form-group">
-                <label>LinkedIn & GitHub / Portfolio URL:</label>
-                <input type="text" id="socialInput" value="linkedin.com/in/johndoe | github.com/johndoe">
-            </div>
-
-            <div class="section-title">3. Professional Summary</div>
-            <div class="form-group">
-                <textarea id="summaryInput">Dedicated and results-driven computer science professional with strong expertise in web development, front-end optimization, and software tools.</textarea>
-            </div>
-
-            <div class="section-title">4. Work Experience</div>
-            <div class="form-group">
-                <textarea id="expInput">• Senior Web Developer at TechFirm (2024 - Present)
-- Led front-end design and optimized web tools.
-- Junior Software Engineer at SoftCode (2022 - 2024)
-- Built interactive web applications and API features.</textarea>
-            </div>
-
-            <div class="section-title">5. Education & Technical Skills</div>
-            <div class="form-group">
-                <textarea id="eduInput">B.Sc. in Computer Science & Engineering (2022-2026)
-Skills: HTML5, CSS3, JavaScript, WordPress, Git, Vercel, Cloudflare, SEO Optimization.</textarea>
-            </div>
-
-            <div class="section-title">6. References & Signature</div>
-            <div class="form-group">
-                <label>References:</label>
-                <textarea id="refInput">Dr. Alex Morgan - Professor, CSE Department
-Email: alex.morgan@university.edu | Phone: +880 1987 654321</textarea>
-            </div>
-            <div class="form-group">
-                <label>Signature Image (Optional):</label>
-                <input type="file" id="signInput" accept="image/*">
-            </div>
-
-            <div class="action-bar">
-                <button id="downloadPdfBtn" class="btn btn-primary">📥 Download Resume PDF</button>
-                <button id="printBtn" class="btn">🖨️ Print CV</button>
-                <button id="shareBtn" class="btn btn-share">🔗 Share Tool</button>
-                <button id="clearBtn" class="btn">🗑️ Clear All</button>
-            </div>
-        </div>
-
-        <!-- Right Live Preview -->
-        <div class="preview-card">
-            <h3 style="margin-bottom: 15px; color: var(--primary-color);">Live CV Preview & Customization</h3>
-            
-            <div class="cv-paper" id="cvPaper">
-                <div class="cv-top" id="cvTopBorder">
-                    <div>
-                        <div class="cv-name" id="prevName">John Doe</div>
-                        <div class="cv-role" id="prevRole" style="color: var(--primary-color);">Software Engineer & Web Developer</div>
-                        <div class="cv-contact" id="prevContact">
-                            📧 john.doe@email.com | 📞 +880 1234 567890<br>
-                            🏠 <b>Present:</b> House 42, Road 7, Dhanmondi, Dhaka - 1205<br>
-                            🏡 <b>Permanent:</b> Village: Sonapur, PO: Amtali, Barguna<br>
-                            🌐 linkedin.com/in/johndoe | github.com/johndoe
-                        </div>
+                <div class="section-title">1. Design &amp; Style Customizer</div>
+                <div class="customizer-grid">
+                    <div class="form-group">
+                        <label for="colorPicker">Accent Color:</label>
+                        <select id="colorPicker">
+                            <option value="#2563eb" selected>Classic Blue</option>
+                            <option value="#0f172a">Dark Slate</option>
+                            <option value="#059669">Emerald Green</option>
+                            <option value="#7c3aed">Royal Purple</option>
+                            <option value="#dc2626">Crimson Red</option>
+                        </select>
                     </div>
-                    <img id="prevPhoto" class="cv-photo" alt="Profile Photo">
+                    <div class="form-group">
+                        <label for="fontPicker">Font Family:</label>
+                        <select id="fontPicker">
+                            <option value="Arial, sans-serif" selected>Arial</option>
+                            <option value="Georgia, serif">Georgia</option>
+                            <option value="'Times New Roman', serif">Times New Roman</option>
+                            <option value="'Courier New', monospace">Courier New</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="shapePicker">Photo Shape:</label>
+                        <select id="shapePicker">
+                            <option value="50%" selected>Circle</option>
+                            <option value="8px">Rounded Square</option>
+                        </select>
+                    </div>
                 </div>
 
-                <div class="cv-section-heading">Professional Summary</div>
-                <div class="cv-text" id="prevSummary">Dedicated and results-driven computer science professional...</div>
+                <div class="section-title">2. Personal &amp; Contact Information</div>
+                <div class="form-group">
+                    <label for="photoInput">Profile Photo (Optional):</label>
+                    <input type="file" id="photoInput" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="nameInput">Full Name:</label>
+                    <input type="text" id="nameInput" value="Alimul Hasan">
+                </div>
+                <div class="form-group">
+                    <label for="roleInput">Target Role / Headline:</label>
+                    <input type="text" id="roleInput" value="Computer Science Student &amp; Web Developer">
+                </div>
+                <div class="form-group">
+                    <label for="contactInput">Email &amp; Phone:</label>
+                    <input type="text" id="contactInput" value="contact@omnikithub.com | +880 1700 000000">
+                </div>
+                <div class="form-group">
+                    <label for="presentAddressInput">Present Address:</label>
+                    <input type="text" id="presentAddressInput" value="East Bashabo Bazar, Dhaka - 1214">
+                </div>
+                <div class="form-group">
+                    <label for="permanentAddressInput">Permanent Address:</label>
+                    <input type="text" id="permanentAddressInput" value="Bangladesh">
+                </div>
+                <div class="form-group">
+                    <label for="socialInput">Portfolio / GitHub / LinkedIn:</label>
+                    <input type="text" id="socialInput" value="https://www.omnikithub.com">
+                </div>
 
-                <div class="cv-section-heading">Work Experience</div>
-                <div class="cv-text" id="prevExp">• Senior Web Developer at TechFirm...</div>
+                <div class="section-title">3. Professional Summary</div>
+                <div class="form-group">
+                    <textarea id="summaryInput">Computer science undergraduate and web tool builder focused on clean interfaces, performance optimization, and practical browser utilities.</textarea>
+                </div>
 
-                <div class="cv-section-heading">Education & Skills</div>
-                <div class="cv-text" id="prevEdu">B.Sc. in Computer Science & Engineering...</div>
+                <div class="section-title">4. Experience &amp; Projects</div>
+                <div class="form-group">
+                    <textarea id="expInput">• Web Tools Builder — OmniKitHub (2025 - Present)
+- Built and maintained browser-based utility tools and SEO-structured pages.
+- Digital Logic &amp; Statistics Coursework Labs
+- Practiced circuit simulation, data analysis, and structured documentation.</textarea>
+                </div>
 
-                <div class="cv-section-heading">References</div>
-                <div class="cv-text" id="prevRef">Dr. Alex Morgan - Professor...</div>
+                <div class="section-title">5. Education &amp; Skills</div>
+                <div class="form-group">
+                    <textarea id="eduInput">B.Sc. in Computer Science &amp; Engineering
+Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
+                </div>
 
-                <div class="cv-section-heading">Signature</div>
-                <img id="prevSign" class="cv-signature-img" alt="Digital Signature">
-                <div id="signTextName" style="font-size: 13px; font-weight: bold; margin-top: 5px;">John Doe</div>
+                <div class="section-title">6. References &amp; Signature</div>
+                <div class="form-group">
+                    <label for="refInput">References:</label>
+                    <textarea id="refInput">Available upon request.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="signInput">Signature Image (Optional):</label>
+                    <input type="file" id="signInput" accept="image/*">
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" id="downloadPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download Resume PDF</button>
+                    <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print CV</button>
+                    <button type="button" id="shareBtn" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
+                    <button type="button" id="clearBtn" class="btn"><i class="fa-solid fa-trash"></i> Clear Draft</button>
+                </div>
+                <div id="statusNote" class="status-note" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- Right Live Preview -->
+            <div class="preview-card">
+                <h2 style="font-size: 17px; margin-bottom: 12px; color: var(--accent-color); font-weight: 800;">
+                    <i class="fa-solid fa-eye"></i> Live CV Preview
+                </h2>
+
+                <div class="cv-paper" id="cvPaper">
+                    <div class="cv-top" id="cvTopBorder">
+                        <div>
+                            <div class="cv-name" id="prevName">ALIMUL HASAN</div>
+                            <div class="cv-role" id="prevRole">Computer Science Student &amp; Web Developer</div>
+                            <div class="cv-contact" id="prevContact"></div>
+                        </div>
+                        <img id="prevPhoto" class="cv-photo" alt="Profile Photo">
+                    </div>
+
+                    <div class="cv-section-heading">Professional Summary</div>
+                    <div class="cv-text" id="prevSummary"></div>
+
+                    <div class="cv-section-heading">Experience &amp; Projects</div>
+                    <div class="cv-text" id="prevExp"></div>
+
+                    <div class="cv-section-heading">Education &amp; Skills</div>
+                    <div class="cv-text" id="prevEdu"></div>
+
+                    <div class="cv-section-heading">References</div>
+                    <div class="cv-text" id="prevRef"></div>
+
+                    <div class="cv-section-heading">Signature</div>
+                    <img id="prevSign" class="cv-signature-img" alt="Signature">
+                    <div id="signTextName" style="font-size: 13px; font-weight: 700; margin-top: 6px; color: #0f172a;"></div>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Bottom Advertisement Slot -->
-    <!-- Helpful Tutorial Video Carousel -->
-    <div style="margin: 30px 0;">
-        <h3 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 12px;"><i class="fa-solid fa-video" style="color: var(--primary-color);"></i> Recommended ATS Resume & CV Building Guides</h3>
-        <Carousel>
-          <Video source="youtube" query="how to create an ATS friendly resume cv online" count="3"/>
-        </Carousel>
-    </div>
+        <!-- 1000+ Words SEO & Multilingual Content -->
+        <article class="seo-content-card">
+            <h2>Guide to Building an ATS-Friendly Resume &amp; CV (সিভি ও রিজিউমি তৈরির পূর্ণাঙ্গ গাইড)</h2>
+            <p>
+                A well-structured resume or curriculum vitae (CV) helps recruiters and hiring systems quickly understand your skills, experience, education, and contact details. Job seekers and students frequently search for <strong>resume builder</strong>, <strong>cv maker</strong>, <strong>free cv builder</strong>, <strong>ats resume generator</strong>, <strong>online resume maker</strong>, <strong>custom resume styles</strong>, <strong>download resume pdf</strong>, or search in Bengali for <strong>সিভি বানানোর নিয়ম</strong>, <strong>রিজিউমি মেকার</strong>, and <strong>চাকরির সিভি তৈরি</strong>.
+            </p>
+            <p>
+                OmniKitHub's <strong>Resume &amp; CV Builder</strong> lets you edit sections live, pick accent colors and fonts, choose circle or rounded-square photo framing, add present and permanent addresses, attach a signature image, and export a PDF.
+            </p>
 
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Pro ATS Resume & CV Builder</h2>
-        <p>OmniKitHub's free ATS Resume Builder helps job seekers, students, and professionals design clean, modern, and Applicant Tracking System (ATS) compliant resumes. Customize colors, fonts, photo shapes, and separate address details instantly.</p>
-        
-        <h3>Key Features & Capabilities</h3>
-        <ul>
-            <li><strong>ATS-Friendly Layout:</strong> Clean formatting and clear headings ensure maximum compatibility with automated corporate hiring filters.</li>
-            <li><strong>Live Style Customizer:</strong> Personalize your CV with selectable theme palettes, font families, and photo border styles.</li>
-            <li><strong>Detailed Sections:</strong> Add present and permanent addresses, work experience, education, technical skills, references, and digital signatures.</li>
-            <li><strong>Instant High-Quality PDF Export:</strong> Download or print your professional resume ready for job applications.</li>
-        </ul>
-    </div>
+            <h2>How to Write Strong Resume Sections</h2>
+            <h3>1. Clear Header &amp; Contact Info</h3>
+            <p>
+                Keep your name, target role, email, phone number, and relevant links (such as a portfolio or GitHub) easy to scan at the top of the page. Include present and permanent addresses only when helpful for the role or local application format.
+            </p>
 
-</div>
+            <h3>2. Focused Summary &amp; Action-Oriented Experience</h3>
+            <p>
+                Write a concise two- to three-sentence summary tailored to the role. Under experience or projects, start bullet points with clear action verbs and highlight what you built, improved, or delivered rather than vague duties alone.
+            </p>
 
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h3>3. Education, Skills &amp; References</h3>
+            <p>
+                List your degree, institution or focus area, and relevant technical or domain skills cleanly. You can include referee details when requested or write <em>Available upon request</em>.
+            </p>
+
+            <h2>ATS &amp; Formatting Best Practices</h2>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Use Standard Section Labels:</strong> Clear headings like <em>Summary</em>, <em>Experience</em>, <em>Education</em>, and <em>Skills</em> are easy for both humans and resume parsers to read.</li>
+                <li><strong>Keep Text Selectable &amp; Legible:</strong> Avoid overly tiny fonts or heavy visual clutter that reduces readability on screen or in print.</li>
+                <li><strong>Tailor Per Application:</strong> Adjust your target role, summary, and top skills to match each job description honestly.</li>
             </ul>
-        </div>
+
+            <h2>How to Create &amp; Export Your CV</h2>
+            <ol>
+                <li><strong>Customize Style:</strong> Choose an accent color, font family, and photo shape.</li>
+                <li><strong>Fill in Your Details:</strong> Update contact info, addresses, summary, experience, education, skills, references, and optional photo or signature.</li>
+                <li><strong>Download PDF or Print:</strong> Click <strong>Download Resume PDF</strong> or <strong>Print CV</strong> to save your document.</li>
+            </ol>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Are my edits saved if I refresh the page?</h3>
+            <p>
+                Text fields and style settings are saved locally in your browser's storage so your draft stays available unless you click <strong>Clear Draft</strong>.
+            </p>
+
+            <h3>2. Can I upload both a profile photo and a signature?</h3>
+            <p>
+                Yes. Both profile photo and signature inputs accept standard image files and appear in the live preview when selected.
+            </p>
+
+            <h3>3. Is this resume builder free?</h3>
+            <p>
+                Yes, it is free to use online on OmniKitHub.
+            </p>
+
+            <h2>Search Terms Matched on This Tool</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">resume builder</span>
+                <span class="keyword-tag">cv maker</span>
+                <span class="keyword-tag">free cv builder</span>
+                <span class="keyword-tag">ats resume generator</span>
+                <span class="keyword-tag">online resume maker</span>
+                <span class="keyword-tag">custom resume styles</span>
+                <span class="keyword-tag">download resume pdf</span>
+                <span class="keyword-tag">সিভি বানানোর নিয়ম</span>
+                <span class="keyword-tag">রিজিউমি মেকার</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<script src="../script.js"></script>
-<script>
-    const nameInput = document.getElementById('nameInput');
-    const roleInput = document.getElementById('roleInput');
-    const contactInput = document.getElementById('contactInput');
-    const presentAddressInput = document.getElementById('presentAddressInput');
-    const permanentAddressInput = document.getElementById('permanentAddressInput');
-    const socialInput = document.getElementById('socialInput');
-    const summaryInput = document.getElementById('summaryInput');
-    const expInput = document.getElementById('expInput');
-    const eduInput = document.getElementById('eduInput');
-    const refInput = document.getElementById('refInput');
+    <script src="../script.js"></script>
+    <script>
+        const STORAGE_KEY = 'omnikithub_resume_draft_v1';
 
-    const colorPicker = document.getElementById('colorPicker');
-    const fontPicker = document.getElementById('fontPicker');
-    const shapePicker = document.getElementById('shapePicker');
-    const cvPaper = document.getElementById('cvPaper');
-    const prevRole = document.getElementById('prevRole');
-    const cvTopBorder = document.getElementById('cvTopBorder');
-    const prevPhoto = document.getElementById('prevPhoto');
+        const nameInput = document.getElementById('nameInput');
+        const roleInput = document.getElementById('roleInput');
+        const contactInput = document.getElementById('contactInput');
+        const presentAddressInput = document.getElementById('presentAddressInput');
+        const permanentAddressInput = document.getElementById('permanentAddressInput');
+        const socialInput = document.getElementById('socialInput');
+        const summaryInput = document.getElementById('summaryInput');
+        const expInput = document.getElementById('expInput');
+        const eduInput = document.getElementById('eduInput');
+        const refInput = document.getElementById('refInput');
 
-    const prevName = document.getElementById('prevName');
-    const prevContact = document.getElementById('prevContact');
-    const prevSummary = document.getElementById('prevSummary');
-    const prevExp = document.getElementById('prevExp');
-    const prevEdu = document.getElementById('prevEdu');
-    const prevRef = document.getElementById('prevRef');
-    const signTextName = document.getElementById('signTextName');
+        const colorPicker = document.getElementById('colorPicker');
+        const fontPicker = document.getElementById('fontPicker');
+        const shapePicker = document.getElementById('shapePicker');
+        const cvPaper = document.getElementById('cvPaper');
+        const prevPhoto = document.getElementById('prevPhoto');
 
-    const photoInput = document.getElementById('photoInput');
-    const signInput = document.getElementById('signInput');
-    const prevSign = document.getElementById('prevSign');
-    const themeToggle = document.getElementById('theme-toggle');
+        const prevName = document.getElementById('prevName');
+        const prevRole = document.getElementById('prevRole');
+        const prevContact = document.getElementById('prevContact');
+        const prevSummary = document.getElementById('prevSummary');
+        const prevExp = document.getElementById('prevExp');
+        const prevEdu = document.getElementById('prevEdu');
+        const prevRef = document.getElementById('prevRef');
+        const signTextName = document.getElementById('signTextName');
+        const statusNote = document.getElementById('statusNote');
 
-    function updatePreview() {
-        prevName.innerText = nameInput.value || 'YOUR NAME';
-        prevRole.innerText = roleInput.value || 'PROFESSIONAL TITLE';
-        
-        let contactHtml = `📧 ${contactInput.value || 'Email | Phone'}`;
-        if(presentAddressInput.value) contactHtml += `<br>🏠 <b>Present:</b> ${presentAddressInput.value}`;
-        if(permanentAddressInput.value) contactHtml += `<br>🏡 <b>Permanent:</b> ${permanentAddressInput.value}`;
-        if(socialInput.value) contactHtml += `<br>🌐 ${socialInput.value}`;
-        prevContact.innerHTML = contactHtml;
+        const photoInput = document.getElementById('photoInput');
+        const signInput = document.getElementById('signInput');
+        const prevSign = document.getElementById('prevSign');
 
-        prevSummary.innerText = summaryInput.value || '';
-        prevExp.innerText = expInput.value || '';
-        prevEdu.innerText = eduInput.value || '';
-        prevRef.innerText = refInput.value || '';
-        signTextName.innerText = nameInput.value || '';
-    }
+        function esc(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
 
-    // Customizer Styles
-    colorPicker.addEventListener('change', (e) => {
-        const val = e.target.value;
-        document.documentElement.style.setProperty('--primary-color', val);
-        prevRole.style.color = val;
-        cvTopBorder.style.borderColor = val;
-        prevPhoto.style.borderColor = val;
-    });
+        function applyStyle() {
+            const accent = colorPicker.value;
+            document.documentElement.style.setProperty('--cv-accent', accent);
+            document.documentElement.style.setProperty('--cv-font', fontPicker.value);
+            document.documentElement.style.setProperty('--photo-radius', shapePicker.value);
+            prevRole.style.color = accent;
+            prevPhoto.style.borderColor = accent;
+            document.getElementById('cvTopBorder').style.borderColor = accent;
+            cvPaper.style.fontFamily = fontPicker.value;
+            prevPhoto.style.borderRadius = shapePicker.value;
+        }
 
-    fontPicker.addEventListener('change', (e) => {
-        cvPaper.style.fontFamily = e.target.value;
-    });
+        function saveDraft() {
+            try {
+                const payload = {
+                    name: nameInput.value,
+                    role: roleInput.value,
+                    contact: contactInput.value,
+                    present: presentAddressInput.value,
+                    permanent: permanentAddressInput.value,
+                    social: socialInput.value,
+                    summary: summaryInput.value,
+                    exp: expInput.value,
+                    edu: eduInput.value,
+                    ref: refInput.value,
+                    color: colorPicker.value,
+                    font: fontPicker.value,
+                    shape: shapePicker.value
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (_) {}
+        }
 
-    shapePicker.addEventListener('change', (e) => {
-        prevPhoto.style.borderRadius = e.target.value;
-    });
+        function loadDraft() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (typeof d.name === 'string') nameInput.value = d.name;
+                if (typeof d.role === 'string') roleInput.value = d.role;
+                if (typeof d.contact === 'string') contactInput.value = d.contact;
+                if (typeof d.present === 'string') presentAddressInput.value = d.present;
+                if (typeof d.permanent === 'string') permanentAddressInput.value = d.permanent;
+                if (typeof d.social === 'string') socialInput.value = d.social;
+                if (typeof d.summary === 'string') summaryInput.value = d.summary;
+                if (typeof d.exp === 'string') expInput.value = d.exp;
+                if (typeof d.edu === 'string') eduInput.value = d.edu;
+                if (typeof d.ref === 'string') refInput.value = d.ref;
+                if (typeof d.color === 'string') colorPicker.value = d.color;
+                if (typeof d.font === 'string') fontPicker.value = d.font;
+                if (typeof d.shape === 'string') shapePicker.value = d.shape;
+            } catch (_) {}
+        }
 
-    [nameInput, roleInput, contactInput, presentAddressInput, permanentAddressInput, socialInput, summaryInput, expInput, eduInput, refInput].forEach(inp => {
-        inp.addEventListener('input', updatePreview);
-    });
+        function updatePreview() {
+            applyStyle();
+            prevName.textContent = nameInput.value.trim() || 'YOUR NAME';
+            prevRole.textContent = roleInput.value.trim() || 'TARGET ROLE';
 
-    // Image Handlers
-    photoInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if(file) {
+            const lines = [];
+            if (contactInput.value.trim()) lines.push(`📧 ${esc(contactInput.value.trim())}`);
+            if (presentAddressInput.value.trim()) lines.push(`🏠 <strong>Present:</strong> ${esc(presentAddressInput.value.trim())}`);
+            if (permanentAddressInput.value.trim()) lines.push(`🏡 <strong>Permanent:</strong> ${esc(permanentAddressInput.value.trim())}`);
+            if (socialInput.value.trim()) lines.push(`🌐 ${esc(socialInput.value.trim())}`);
+            prevContact.innerHTML = lines.join('<br>');
+
+            prevSummary.textContent = summaryInput.value;
+            prevExp.textContent = expInput.value;
+            prevEdu.textContent = eduInput.value;
+            prevRef.textContent = refInput.value;
+            signTextName.textContent = nameInput.value.trim();
+            saveDraft();
+        }
+
+        [colorPicker, fontPicker, shapePicker].forEach(el => el.addEventListener('change', updatePreview));
+        [
+            nameInput, roleInput, contactInput, presentAddressInput, permanentAddressInput,
+            socialInput, summaryInput, expInput, eduInput, refInput
+        ].forEach(inp => inp.addEventListener('input', updatePreview));
+
+        photoInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = (evt) => {
                 prevPhoto.src = evt.target.result;
                 prevPhoto.style.display = 'block';
             };
             reader.readAsDataURL(file);
-        }
-    });
+        });
 
-    signInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if(file) {
+        signInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = (evt) => {
                 prevSign.src = evt.target.result;
                 prevSign.style.display = 'block';
             };
             reader.readAsDataURL(file);
-        }
-    });
+        });
 
-    // Dark Mode Toggle
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        themeToggle.innerText = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
-    });
+        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+            if (!window.html2pdf) {
+                statusNote.textContent = 'PDF library did not load. You can use Print CV to save as PDF.';
+                return;
+            }
+            const cleanName = (nameInput.value.trim() || 'Resume').replace(/[^a-zA-Z0-9_-]+/g, '_');
+            const opt = {
+                margin: 0.35,
+                filename: `${cleanName}_Resume.pdf`,
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(cvPaper).save();
+            statusNote.textContent = `Exporting ${cleanName}_Resume.pdf...`;
+        });
 
-    // Actions
-    document.getElementById('downloadPdfBtn').addEventListener('click', () => {
-        const opt = {
-            margin: 0.3,
-            filename: `${nameInput.value.replace(/\s+/g, '_')}_Resume.pdf`,
-            html2canvas: { scale: 2 },
-            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-        };
-        html2pdf().set(opt).from(cvPaper).save();
-    });
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
 
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            [
+                nameInput, roleInput, contactInput, presentAddressInput, permanentAddressInput,
+                socialInput, summaryInput, expInput, eduInput, refInput
+            ].forEach(el => { el.value = ''; });
+            photoInput.value = '';
+            signInput.value = '';
+            prevPhoto.removeAttribute('src');
+            prevSign.removeAttribute('src');
+            prevPhoto.style.display = 'none';
+            prevSign.style.display = 'none';
+            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+            statusNote.textContent = 'Draft cleared.';
+            updatePreview();
+        });
 
-    document.getElementById('clearBtn').addEventListener('click', () => {
-        nameInput.value = ''; roleInput.value = ''; contactInput.value = '';
-        presentAddressInput.value = ''; permanentAddressInput.value = ''; socialInput.value = '';
-        summaryInput.value = ''; expInput.value = ''; eduInput.value = ''; refInput.value = '';
-        prevPhoto.style.display = 'none'; prevSign.style.display = 'none';
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.title,
+                        text: 'Build an ATS-friendly resume or CV online and export as PDF.',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                statusNote.textContent = 'Tool link copied to clipboard.';
+            }
+        });
+
+        loadDraft();
         updatePreview();
-    });
-
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: 'Pro ATS CV Builder',
-                    text: 'Create a free professional customizable CV online!',
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Tool link copied to clipboard!');
-        }
-    });
-
-    updatePreview();
-</script>
-
+    </script>
 </body>
 </html>
