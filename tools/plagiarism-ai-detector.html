@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Text Pattern & Writing Style Analyzer (এআই টেক্সট ও রচনা বিশ্লেষণ) | OmniKitHub</title>
-    <meta name="description" content="Analyze essays, articles, and drafts for writing rhythm, word variety, repetition, and AI-style phrasing patterns, with PDF report export. রচনা ও আর্টিকেলের লেখার ধরণ ও পুনরাবৃত্তি যাচাই করুন।">
-    <meta name="keywords" content="plagiarism checker, ai content detector, chatgpt detector, free plagiarism scanner, ai probability checker, essay checker for students, original content detector, text originality score, এআই কন্টেন্ট চেকার, প্লেজিয়ারিজম চেক, omnikithub">
+    <title>AI Text Pattern &amp; Writing Style Analyzer | এআই টেক্সট ও রচনা বিশ্লেষণ | AI Text Check Niyom | OmniKitHub</title>
+    <meta name="description" content="Analyze essays, articles, and drafts for writing rhythm, word variety, repetition, and AI-style phrasing patterns, with PDF report export. এআই কন্টেন্ট চেকার ও রচনা বিশ্লেষণ টুল।">
+    <meta name="keywords" content="plagiarism checker, ai content detector, chatgpt detector, free plagiarism scanner, ai probability checker, essay checker for students, original content detector, text originality score, ai text check niyom, এআই কন্টেন্ট চেকার, প্লেজিয়ারিজম চেক">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/plagiarism-ai-detector.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -15,13 +15,14 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="AI Text Pattern & Writing Style Analyzer | OmniKitHub">
+    <meta property="og:title" content="AI Text Pattern &amp; Writing Style Analyzer | OmniKitHub">
     <meta property="og:description" content="Inspect sentence variation, word variety, repeated phrases, and AI-style patterns with PDF export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/plagiarism-ai-detector.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -30,10 +31,10 @@
         {
           "@type": "WebApplication",
           "name": "AI Text Pattern & Writing Style Analyzer - OmniKitHub",
-          "alternateName": ["Plagiarism & AI Content Detector", "এআই টেক্সট বিশ্লেষক"],
+          "alternateName": ["Plagiarism & AI Content Detector", "এআই টেক্সট বিশ্লেষক", "এআই কন্টেন্ট চেকার"],
           "url": "https://www.omnikithub.com/tools/plagiarism-ai-detector.html",
           "applicationCategory": "EducationalApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -63,13 +64,16 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1020px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1020px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
         .tool-container {
             background: var(--bg-surface); border-radius: 18px;
             box-shadow: var(--card-shadow); padding: 28px; border: 1px solid var(--card-border);
         }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .header h1 { color: var(--accent-color); font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 800; }
+        .header h1 { color: var(--accent-color); font-size: clamp(1.3rem, 2.8vw, 1.85rem); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
         .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px; line-height: 1.65; }
 
@@ -100,29 +104,31 @@
             display: none; border: 1px solid var(--card-border); border-radius: 14px;
             padding: 20px; background: var(--bg-primary); margin-bottom: 20px;
         }
-        .scores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+        .scores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px; }
         @media (max-width: 700px) { .scores-grid { grid-template-columns: 1fr; } }
 
         .score-card {
             background: var(--bg-surface); border: 1px solid var(--card-border);
             padding: 18px; border-radius: 12px; text-align: center;
         }
-        .score-card h3 { font-size: 28px; margin-bottom: 6px; font-weight: 800; }
-        .score-card p { font-size: 12.5px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; }
+        .score-card h3 { font-size: 28px; margin: 0 0 6px; font-weight: 800; }
+        .score-card p { font-size: 12.5px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; margin: 0; }
 
         .progress-bar { height: 8px; background: var(--bg-primary); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-        .progress-fill { height: 100%; width: 0%; transition: width 0.4s ease; }
+        .progress-fill { height: 100%; width: 0%; transition: width .35s ease; }
 
         .metrics-strip {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px;
         }
-        @media (max-width: 700px) { .metrics-strip { grid-template-columns: 1fr; } }
+        @media (max-width: 820px) { .metrics-strip { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .metrics-strip { grid-template-columns: 1fr; } }
+
         .metric-box {
             background: var(--bg-surface); border: 1px solid var(--card-border);
             border-radius: 10px; padding: 12px 14px;
         }
         .metric-box span { display: block; font-size: 11.5px; color: var(--text-secondary); font-weight: 600; }
-        .metric-box strong { font-size: 16px; color: var(--text-primary); }
+        .metric-box strong { font-size: 15px; color: var(--text-primary); }
 
         .analysis-box {
             background: var(--bg-surface); border: 1px solid var(--card-border);
@@ -134,7 +140,7 @@
         .btn {
             padding: 10px 16px; border-radius: 10px; border: 1px solid var(--card-border);
             background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; transition: all 0.2s ease; font-size: 13.5px;
+            cursor: pointer; transition: all .15s ease; font-size: 13.5px;
             display: inline-flex; align-items: center; gap: 7px;
         }
         .btn:hover { transform: translateY(-1px); border-color: var(--accent-color); color: var(--accent-color); }
@@ -143,17 +149,20 @@
         .btn-share { background: #059669; color: #fff; border: none; }
         .btn-share:hover { background: #047857; color: #fff; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
+        .seo-content-card details p { margin: 8px 0 0; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            .no-print, header, footer, .seo-content-card { display: none !important; }
+            .no-print, header, footer, nav.crumbs, .seo-content-card { display: none !important; }
             .tool-container { box-shadow: none; border: none; }
         }
     </style>
@@ -171,7 +180,9 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Text Pattern Analyzer</nav>
+
         <div class="tool-container" id="reportArea">
             <div class="header">
                 <h1><i class="fa-solid fa-magnifying-glass-chart"></i> Text Pattern &amp; AI Style Analyzer</h1>
@@ -185,29 +196,29 @@
             <div class="upload-bar no-print">
                 <label for="fileInput"><i class="fa-solid fa-file-lines"></i> Load Text File (.TXT, .MD):</label>
                 <input type="file" id="fileInput" accept=".txt,.md,text/plain">
-                <button type="button" class="btn" onclick="loadSampleText()"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
+                <button type="button" class="btn" id="sampleBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
             </div>
 
-            <textarea id="inputText" placeholder="Paste your essay, article, or draft here (at least 25 words recommended for meaningful rhythm metrics)..."></textarea>
+            <textarea id="inputText" placeholder="Paste your essay, article, or draft here (at least 15 words required; 50+ words recommended for clearer rhythm metrics)..."></textarea>
 
             <div class="status-info">
                 <span>Words: <strong id="wordCount">0</strong></span>
                 <span>Characters: <strong id="charCount">0</strong></span>
-                <span id="statusMsg" style="color: var(--accent-color);"></span>
+                <span id="statusMsg" style="color:var(--accent-color);"></span>
             </div>
 
             <div id="resultsPanel" class="results-panel">
                 <div class="scores-grid">
                     <div class="score-card">
-                        <h3 id="aiScore" style="color: #d97706;">0%</h3>
+                        <h3 id="aiScore" style="color:#d97706;">0%</h3>
                         <p>AI-Style Pattern Signal</p>
-                        <div class="progress-bar"><div id="aiBar" class="progress-fill" style="background: #d97706;"></div></div>
+                        <div class="progress-bar"><div id="aiBar" class="progress-fill" style="background:#d97706;"></div></div>
                     </div>
 
                     <div class="score-card">
-                        <h3 id="originalScore" style="color: #059669;">100%</h3>
+                        <h3 id="originalScore" style="color:#059669;">100%</h3>
                         <p>Vocabulary &amp; Rhythm Variety</p>
-                        <div class="progress-bar"><div id="origBar" class="progress-fill" style="background: #059669;"></div></div>
+                        <div class="progress-bar"><div id="origBar" class="progress-fill" style="background:#059669;"></div></div>
                     </div>
                 </div>
 
@@ -224,16 +235,21 @@
                         <span>Repeated 4-Word Phrases</span>
                         <strong id="repeatPhrases">0</strong>
                     </div>
+                    <div class="metric-box">
+                        <span>Most Repeated Word</span>
+                        <strong id="topWord">-</strong>
+                    </div>
                 </div>
 
                 <div class="analysis-box">
                     <strong><i class="fa-solid fa-circle-info"></i> Heuristic Breakdown &amp; Limitation Note:</strong>
-                    <p id="scanDetails" style="margin-top: 8px;"></p>
+                    <p id="scanDetails" style="margin:8px 0 0;"></p>
                 </div>
             </div>
 
             <div class="action-bar no-print">
                 <button type="button" id="scanBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Analyze Text</button>
+                <button type="button" id="copySummaryBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Summary</button>
                 <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Save PDF Report</button>
                 <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print Report</button>
                 <button type="button" id="shareBtn" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
@@ -241,76 +257,35 @@
             </div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
-            <h2>Guide to Text Pattern Analysis, AI Style Signals &amp; Originality Checks (রচনার ধরণ, এআই প্যাটার্ন ও মৌলিকত্ব যাচাই গাইড)</h2>
+            <h2>Guide to Text Pattern Analysis, AI Style Signals &amp; Originality Checks (এআই টেক্সট ও রচনা বিশ্লেষণ গাইড)</h2>
             <p>
-                Writers, students, editors, and researchers frequently check drafts for repetitive phrasing, stiff transitions, word variety, and potential AI-generated patterns before submitting assignments or publishing articles. People often look for terms like <strong>plagiarism checker</strong>, <strong>ai content detector</strong>, <strong>chatgpt detector</strong>, <strong>free plagiarism scanner</strong>, <strong>ai probability checker</strong>, <strong>essay checker for students</strong>, <strong>original content detector</strong>, or search in Bengali for <strong>এআই কন্টেন্ট চেকার</strong>, <strong>প্লেজিয়ারিজম চেক</strong>, and <strong>লেখার মৌলিকত্ব যাচাই</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>Text Pattern &amp; AI Style Analyzer</strong> runs directly in your browser to inspect surface writing characteristics—such as lexical diversity, sentence length averages, repeated four-word phrases, and common formulaic transition words—and lets you export a formatted PDF or print summary.
+                Whether you search for <strong>plagiarism checker</strong>, <strong>ai content detector</strong>, <strong>chatgpt detector</strong>, <strong>free plagiarism scanner</strong>, <strong>ai probability checker</strong>, <strong>essay checker for students</strong>, <strong>ai text check niyom</strong>, or search in Bengali for <strong>এআই কন্টেন্ট চেকার</strong>, <strong>প্লেজিয়ারিজম চেক</strong>, and <strong>লেখার মৌলিকত্ব যাচাই</strong>, surface metrics like word diversity, sentence rhythm, repeated 4-word phrases, and formulaic transitions help spot stiff or repetitive phrasing during editing.
             </p>
 
-            <h2>What Surface Text Signals Actually Measure</h2>
-            <h3>1. Unique Word Ratio &amp; Repetition</h3>
-            <p>
-                Repeating the exact same words or multi-word phrases across a short passage can signal unedited repetition or rigid phrasing. Checking repeated 4-word sequences helps you spot accidental duplication in a draft.
-            </p>
-
-            <h3>2. Sentence Length &amp; Rhythm</h3>
-            <p>
-                Natural human writing often mixes shorter and longer sentences depending on emphasis, whereas uniform or overly formulaic phrasing can feel mechanical. Reviewing average words per sentence helps keep paragraphs readable.
-            </p>
-
-            <h3>3. Formulaic Transition Words</h3>
-            <p>
-                Overusing stiff transitional phrases—such as <em>furthermore</em>, <em>moreover</em>, <em>in conclusion</em>, or <em>it is important to note</em>—can make an article sound templated. Revising in your own natural voice improves clarity and authenticity.
-            </p>
-
-            <h2>Honest Limitations of Browser-Based Detection</h2>
-            <ul>
-                <li><strong>No Live Web Database Check:</strong> Because this tool runs locally in your browser without a live search or copyright index, it cannot check whether sentences match external websites, books, or academic databases.</li>
-                <li><strong>No Guaranteed AI Verdict:</strong> AI text detectors and heuristic style scores are probabilistic indicators, not proof. Human writers can sometimes write formally, and AI-assisted drafts can be edited to sound natural.</li>
-                <li><strong>Keep Original Notes &amp; Citations:</strong> Always cite sources properly and keep your research notes or revision history for academic and editorial work.</li>
-            </ul>
-
-            <h2>How to Use This Tool Effectively</h2>
+            <h3>How to Analyze a Draft</h3>
             <ol>
-                <li><strong>Paste or Load Your Draft:</strong> Paste text into the editor or load a <code>.txt</code> or <code>.md</code> file.</li>
-                <li><strong>Run the Pattern Check:</strong> Click <strong>Analyze Text</strong> to view the heuristic signal, word variety, sentence average, and repeated phrase count.</li>
-                <li><strong>Refine &amp; Export:</strong> Edit repetitive sentences in the editor, then save a PDF report or print if needed.</li>
+                <li>Paste text into the editor or load a <code>.txt</code> or <code>.md</code> file.</li>
+                <li>Click <strong>Analyze Text</strong> to review word variety, average sentence length, repeated phrases, and formulaic transition hits.</li>
+                <li>Edit repetitive or formulaic phrasing, then copy the summary or save a PDF report.</li>
             </ol>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Does this tool guarantee 100% plagiarism-free status?</h3>
-            <p>
-                No. A true plagiarism check requires comparing text against external web pages and indexed sources, which a standalone browser page cannot perform reliably on its own.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>Can a browser tool verify external plagiarism or AI authorship?</summary><p>No. A browser-only heuristic tool cannot search live web sources or guarantee authorship; treat style scores as editing signals rather than proof.</p></details>
+            <details><summary>How many words work best for a pattern check?</summary><p>At least 15 words are required to run, while 50+ words give a clearer picture of sentence rhythm and word variety.</p></details>
+            <details><summary>Is my text uploaded to a server?</summary><p>No. Word counts and heuristic pattern metrics run locally in your browser.</p></details>
 
-            <h3>2. Why is a minimum word count recommended?</h3>
-            <p>
-                Very short snippets do not have enough sentences or vocabulary samples to produce meaningful rhythm or repetition metrics.
-            </p>
-
-            <h3>3. Is my text uploaded to a server?</h3>
-            <p>
-                Text analysis and word counting run locally in your browser.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">plagiarism checker</span>
                 <span class="keyword-tag">ai content detector</span>
                 <span class="keyword-tag">chatgpt detector</span>
-                <span class="keyword-tag">free plagiarism scanner</span>
-                <span class="keyword-tag">ai probability checker</span>
                 <span class="keyword-tag">essay checker for students</span>
-                <span class="keyword-tag">original content detector</span>
+                <span class="keyword-tag">ai text check niyom</span>
                 <span class="keyword-tag">এআই কন্টেন্ট চেকার</span>
-                <span class="keyword-tag">প্লেজিয়ারিজম চেক</span>
+                <span class="keyword-tag">প্লেজিয়ারিজম চেক</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -340,25 +315,29 @@
 
     <script src="../script.js"></script>
     <script>
-        const inputText = document.getElementById('inputText');
-        const wordCountEl = document.getElementById('wordCount');
-        const charCountEl = document.getElementById('charCount');
-        const statusMsg = document.getElementById('statusMsg');
-        const scanBtn = document.getElementById('scanBtn');
-        const resultsPanel = document.getElementById('resultsPanel');
-        const aiScoreEl = document.getElementById('aiScore');
-        const originalScoreEl = document.getElementById('originalScore');
-        const aiBar = document.getElementById('aiBar');
-        const origBar = document.getElementById('origBar');
-        const uniqueRatioEl = document.getElementById('uniqueRatio');
-        const avgSentLenEl = document.getElementById('avgSentLen');
-        const repeatPhrasesEl = document.getElementById('repeatPhrases');
-        const scanDetails = document.getElementById('scanDetails');
-        const fileInput = document.getElementById('fileInput');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const inputText = $('inputText');
+        const wordCountEl = $('wordCount');
+        const charCountEl = $('charCount');
+        const statusMsg = $('statusMsg');
+        const scanBtn = $('scanBtn');
+        const resultsPanel = $('resultsPanel');
+        const aiScoreEl = $('aiScore');
+        const originalScoreEl = $('originalScore');
+        const aiBar = $('aiBar');
+        const origBar = $('origBar');
+        const uniqueRatioEl = $('uniqueRatio');
+        const avgSentLenEl = $('avgSentLen');
+        const repeatPhrasesEl = $('repeatPhrases');
+        const topWordEl = $('topWord');
+        const scanDetails = $('scanDetails');
+        const fileInput = $('fileInput');
+
+        let lastSummaryText = '';
 
         function getWords(txt) {
-            const matches = txt.toLowerCase().match(/[\p{L}\p{N}]+/gu);
-            return matches || [];
+            return txt.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
         }
 
         function updateCounts() {
@@ -373,11 +352,11 @@
             updateCounts();
         });
 
-        fileInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
+        fileInput.addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (evt) => {
+            reader.onload = evt => {
                 inputText.value = evt.target.result || '';
                 statusMsg.textContent = `Loaded ${file.name}.`;
                 updateCounts();
@@ -386,14 +365,14 @@
             fileInput.value = '';
         });
 
-        function loadSampleText() {
+        $('sampleBtn').addEventListener('click', () => {
             inputText.value =
-                "Writing clearly takes practice and honest revision. When drafting an essay or guide, " +
-                "short direct sentences can make a point punchy, while longer sentences explain context and nuance. " +
-                "Reading your draft out loud often reveals awkward transitions or repeated phrases that can be tightened.";
+                'Writing clearly takes practice and honest revision. When drafting an essay or guide, ' +
+                'short direct sentences can make a point punchy, while longer sentences explain context and nuance. ' +
+                'Reading your draft out loud often reveals awkward transitions or repeated phrases that can be tightened.';
             statusMsg.textContent = 'Sample text loaded.';
             updateCounts();
-        }
+        });
 
         function countRepeatedFourGrams(words) {
             if (words.length < 4) return 0;
@@ -407,6 +386,24 @@
                 if (count > 1) repeated++;
             }
             return repeated;
+        }
+
+        function findTopWord(words) {
+            if (!words.length) return '-';
+            const freq = new Map();
+            for (const w of words) {
+                if (w.length < 2) continue;
+                freq.set(w, (freq.get(w) || 0) + 1);
+            }
+            let bestWord = '-';
+            let bestCount = 0;
+            for (const [w, c] of freq.entries()) {
+                if (c > bestCount) {
+                    bestWord = w;
+                    bestCount = c;
+                }
+            }
+            return bestCount > 1 ? `${bestWord} (${bestCount}x)` : bestWord;
         }
 
         scanBtn.addEventListener('click', () => {
@@ -424,26 +421,25 @@
             const uniqueSet = new Set(words);
             const uniqueRatio = uniqueSet.size / words.length;
             const repeated4Grams = countRepeatedFourGrams(words);
+            const topWord = findTopWord(words);
 
             const lower = raw.toLowerCase();
             const stiffPhrases = [
                 'furthermore', 'moreover', 'in conclusion', 'it is important to note',
-                'delve', 'tapestry', 'testament', 'in today\'s fast-paced world', 'as an ai'
+                'delve', 'tapestry', 'testament', "in today's fast-paced world", 'as an ai'
             ];
-            let stiffHits = 0;
-            stiffPhrases.forEach(p => {
-                if (lower.includes(p)) stiffHits++;
-            });
+            const matchedPhrases = stiffPhrases.filter(p => lower.includes(p));
 
-            // Heuristic style signal (not a live web or authorship verdict)
-            let signal = 18;
-            signal += stiffHits * 11;
+            let signal = 18 + matchedPhrases.length * 11;
             if (uniqueRatio < 0.45) signal += 12;
             if (avgSentLen >= 16 && avgSentLen <= 26 && sentCount >= 3) signal += 8;
             if (repeated4Grams > 2) signal += 8;
             signal = Math.max(8, Math.min(88, signal));
 
-            const varietyScore = Math.max(12, Math.min(96, Math.round(uniqueRatio * 100 + (repeated4Grams === 0 ? 10 : -repeated4Grams * 4))));
+            const varietyScore = Math.max(
+                12,
+                Math.min(96, Math.round(uniqueRatio * 100 + (repeated4Grams === 0 ? 10 : -repeated4Grams * 4)))
+            );
 
             resultsPanel.style.display = 'block';
             aiScoreEl.textContent = `${signal}%`;
@@ -454,23 +450,45 @@
             uniqueRatioEl.textContent = `${(uniqueRatio * 100).toFixed(1)}%`;
             avgSentLenEl.textContent = avgSentLen.toFixed(1);
             repeatPhrasesEl.textContent = String(repeated4Grams);
+            topWordEl.textContent = topWord;
 
-            statusMsg.textContent = 'Local pattern analysis complete.';
-            scanDetails.textContent =
+            const phraseNote = matchedPhrases.length
+                ? ` Formulaic phrases spotted: ${matchedPhrases.join(', ')}.`
+                : ' No stiff formulaic phrases from the watchlist spotted.';
+
+            const detailMsg =
                 `Analyzed ${words.length} words across ${sentCount} sentence(s). ` +
                 `Unique word ratio is ${(uniqueRatio * 100).toFixed(1)}%, average sentence length is ${avgSentLen.toFixed(1)} words, ` +
-                `and ${repeated4Grams} repeated 4-word phrase(s) were detected. ` +
-                `This is a local heuristic style check only—it does not scan live web pages or verify external sources.`;
+                `and ${repeated4Grams} repeated 4-word phrase(s) were detected.${phraseNote} ` +
+                `Local heuristic check only—does not search live web pages or guarantee authorship.`;
+
+            scanDetails.textContent = detailMsg;
+            lastSummaryText =
+                `AI-Style Signal: ${signal}% | Vocabulary & Rhythm Variety: ${varietyScore}% | ` +
+                `Unique Words: ${(uniqueRatio * 100).toFixed(1)}% | Avg Words/Sentence: ${avgSentLen.toFixed(1)} | ` +
+                `Repeated 4-Word Phrases: ${repeated4Grams} | Top Word: ${topWord}`;
+            statusMsg.textContent = 'Local pattern analysis complete.';
         });
 
-        document.getElementById('clearBtn').addEventListener('click', () => {
+        $('copySummaryBtn').addEventListener('click', () => {
+            if (!lastSummaryText) {
+                statusMsg.textContent = 'Run text analysis first to copy a summary.';
+                return;
+            }
+            (navigator.clipboard ? navigator.clipboard.writeText(lastSummaryText) : Promise.reject())
+                .then(() => { statusMsg.textContent = 'Copied analysis summary to clipboard.'; })
+                .catch(() => { statusMsg.textContent = 'Could not copy summary automatically.'; });
+        });
+
+        $('clearBtn').addEventListener('click', () => {
             inputText.value = '';
+            lastSummaryText = '';
             resultsPanel.style.display = 'none';
             statusMsg.textContent = '';
             updateCounts();
         });
 
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        $('downloadPdfBtn').addEventListener('click', () => {
             if (resultsPanel.style.display === 'none') {
                 statusMsg.textContent = 'Run text analysis first to generate a PDF report.';
                 return;
@@ -480,17 +498,18 @@
                 return;
             }
             const opt = {
-                margin: 0.5,
+                margin: 0.45,
                 filename: 'OmniKitHub-Text-Analysis-Report.pdf',
                 html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(document.getElementById('reportArea')).save();
+            html2pdf().set(opt).from($('reportArea')).save();
+            statusMsg.textContent = 'Exporting OmniKitHub-Text-Analysis-Report.pdf...';
         });
 
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
+        $('printBtn').addEventListener('click', () => window.print());
 
-        document.getElementById('shareBtn').addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -498,14 +517,17 @@
                         text: 'Analyze text rhythm, word variety, and style patterns online.',
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 statusMsg.textContent = 'Tool link copied to clipboard.';
             }
         });
 
         updateCounts();
+    })();
     </script>
 </body>
 </html>
