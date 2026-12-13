@@ -73,11 +73,13 @@
         .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
         .crumbs a:hover { color: var(--accent-color); }
 
-        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
-        .container-box {
-            background: var(--bg-surface); border-radius: 18px; padding: 28px;
+        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 16px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .container-box, .visual-preview-card, .engagement-card, .seo-content-card {
+            background: var(--bg-surface); border-radius: 18px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+            overflow-wrap: break-word; word-wrap: break-word;
         }
+        .container-box { padding: 28px; }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
         .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
@@ -86,14 +88,14 @@
         .workspace { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
         @media (max-width: 940px) { .workspace { grid-template-columns: 1fr; } }
 
-        .controls-panel { display: flex; flex-direction: column; gap: 14px; }
+        .controls-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
         .form-group { display: flex; flex-direction: column; gap: 5px; }
         .form-group label { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
 
         textarea, select, input[type="text"] {
-            width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
+            width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
             border-radius: 9px; font-size: 13.5px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
+            color: var(--text-primary); outline: none; overflow-wrap: anywhere;
         }
         textarea:focus, select:focus, input[type="text"]:focus { border-color: var(--accent-color); }
         textarea { min-height: 180px; resize: vertical; line-height: 1.6; font-size: 14.5px; }
@@ -108,7 +110,7 @@
         }
         .checks-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
 
-        .preview-panel { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .preview-panel { display: flex; flex-direction: column; align-items: center; width: 100%; min-width: 0; }
 
         .paper-outer {
             width: 100%; max-width: 560px; min-height: 580px;
@@ -156,7 +158,7 @@
         }
 
         #handwritingOutput {
-            width: 100%; word-wrap: break-word; white-space: pre-wrap;
+            width: 100%; word-wrap: break-word; overflow-wrap: anywhere; white-space: pre-wrap;
             outline: none; text-shadow: 0.2px 0.2px 0.3px rgba(0, 0, 0, 0.18);
         }
 
@@ -164,11 +166,11 @@
 
         .paper-footer {
             margin-top: 22px; padding-top: 8px; font-size: 12px;
-            opacity: 0.7; display: flex; justify-content: space-between;
+            opacity: 0.7; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
         }
 
         .status-info { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; }
-        .status-msg { font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; margin-top: 8px; }
+        .status-msg { font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; margin-top: 8px; overflow-wrap: anywhere; }
 
         .action-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
         .btn {
@@ -183,7 +185,20 @@
         .btn-success { background: #059669; color: #fff; border: none; }
         .btn-success:hover { background: #047857; color: #fff; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
@@ -199,7 +214,7 @@
 
         @media print {
             body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            header, footer, nav.crumbs, .controls-panel, .action-bar, .status-msg, .seo-content-card { display: none !important; }
+            header, footer, nav.crumbs, .controls-panel, .action-bar, .status-msg, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
             .main-wrapper, .container-box, .preview-panel {
                 margin: 0 !important; padding: 0 !important; border: none !important;
                 box-shadow: none !important; background: transparent !important; max-width: 100% !important;
@@ -351,6 +366,30 @@
             <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
         </div>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="14" y="6" width="36" height="36" rx="4" stroke="#2563eb" stroke-width="2"/>
+                    <path d="M22 18H42M22 25H38M34 32L44 22L48 26L38 36H34V32Z" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>Handwritten Sheet Styling &amp; A4 Export</h2>
+                <p>Renders English and Bangla scripts with ink options, notebook/grid backgrounds, print layout, PNG, and PDF export.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <article class="seo-content-card">
             <h2>Guide to Converting Text into Handwritten A4 Notes &amp; Assignments (টাইপ করা লেখা হাতের লেখায় রূপান্তর গাইড)</h2>
             <p>
@@ -427,217 +466,283 @@
 
     <script src="../script.js"></script>
     <script>
-        const DRAFT_KEY = 'omnikithub_handwriting_draft_v1';
+        (function(){
+            const $ = id => document.getElementById(id);
 
-        const inputText = document.getElementById('inputText');
-        const studentName = document.getElementById('studentName');
-        const paperDate = document.getElementById('paperDate');
-        const handwritingOutput = document.getElementById('handwritingOutput');
-        const paperPreview = document.getElementById('paperPreview');
-        const paperHeader = document.getElementById('paperHeader');
-        const paperFooter = document.getElementById('paperFooter');
-        const prevMetaLeft = document.getElementById('prevMetaLeft');
-        const prevMetaRight = document.getElementById('prevMetaRight');
+            function todayIso() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            }
 
-        const fontStyle = document.getElementById('fontStyle');
-        const inkColor = document.getElementById('inkColor');
-        const paperType = document.getElementById('paperType');
-        const fontSize = document.getElementById('fontSize');
-        const a4SheetMode = document.getElementById('a4SheetMode');
-        const humanizationMode = document.getElementById('humanizationMode');
-        const showHeaderRow = document.getElementById('showHeaderRow');
-        const showPageFooter = document.getElementById('showPageFooter');
+            const TOOL_KEY = 'text_to_handwriting';
+            const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+            const totalKey = `omnikit_total_${TOOL_KEY}`;
+            const voteKey = `omnikit_vote_${TOOL_KEY}`;
+            const likesKey = `omnikit_likes_${TOOL_KEY}`;
+            const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+            const DRAFT_KEY = 'omnikithub_handwriting_draft_v1';
 
-        const wordCount = document.getElementById('wordCount');
-        const charCount = document.getElementById('charCount');
-        const statusMsg = document.getElementById('statusMsg');
+            function bumpUsage() {
+                const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+                const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+                localStorage.setItem(todayKey, String(todayVal));
+                localStorage.setItem(totalKey, String(totalVal));
+                if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+                if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+            }
 
-        function getJitterTransform(index) {
-            const rot = (((Math.sin(index * 12.9898) * 43758.5453) % 1 + 1) % 1) * 1.4 - 0.7;
-            const ty = (((Math.cos(index * 4.1414) * 23421.123) % 1 + 1) % 1) * 1.0 - 0.5;
-            return `rotate(${rot.toFixed(2)}deg) translateY(${ty.toFixed(2)}px)`;
-        }
+            function initFeedback() {
+                let likes = Number(localStorage.getItem(likesKey)) || 0;
+                let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+                let currentVote = localStorage.getItem(voteKey) || '';
 
-        function saveState() {
-            try {
-                localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                    text: inputText.value,
-                    metaLeft: studentName.value,
-                    metaRight: paperDate.value,
-                    font: fontStyle.value,
-                    ink: inkColor.value,
-                    paper: paperType.value,
-                    size: fontSize.value,
-                    a4: a4SheetMode.checked,
-                    jitter: humanizationMode.checked,
-                    header: showHeaderRow.checked,
-                    footer: showPageFooter.checked
-                }));
-            } catch (_) {}
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(DRAFT_KEY);
-                if (!raw) return;
-                const d = JSON.parse(raw);
-                if (typeof d.text === 'string') inputText.value = d.text;
-                if (typeof d.metaLeft === 'string') studentName.value = d.metaLeft;
-                if (typeof d.metaRight === 'string') paperDate.value = d.metaRight;
-                if (typeof d.font === 'string') fontStyle.value = d.font;
-                if (typeof d.ink === 'string') inkColor.value = d.ink;
-                if (typeof d.paper === 'string') paperType.value = d.paper;
-                if (typeof d.size === 'string') fontSize.value = d.size;
-                if (typeof d.a4 === 'boolean') a4SheetMode.checked = d.a4;
-                if (typeof d.jitter === 'boolean') humanizationMode.checked = d.jitter;
-                if (typeof d.header === 'boolean') showHeaderRow.checked = d.header;
-                if (typeof d.footer === 'boolean') showPageFooter.checked = d.footer;
-            } catch (_) {}
-        }
-
-        function updatePreview() {
-            const text = inputText.value;
-            const useJitter = humanizationMode.checked;
-
-            paperHeader.style.display = showHeaderRow.checked ? 'flex' : 'none';
-            paperFooter.style.display = showPageFooter.checked ? 'flex' : 'none';
-            prevMetaLeft.textContent = studentName.value.trim();
-            prevMetaRight.textContent = paperDate.value.trim();
-
-            handwritingOutput.innerHTML = '';
-            if (!text.trim()) {
-                handwritingOutput.textContent = 'Your handwritten page preview will appear here...';
-            } else if (!useJitter) {
-                handwritingOutput.textContent = text;
-            } else {
-                const frag = document.createDocumentFragment();
-                for (let i = 0; i < text.length; i++) {
-                    const ch = text[i];
-                    if (ch === '\n') {
-                        frag.appendChild(document.createElement('br'));
-                    } else if (ch === ' ') {
-                        frag.appendChild(document.createTextNode(' '));
-                    } else {
-                        const span = document.createElement('span');
-                        span.className = 'hw-char';
-                        span.style.transform = getJitterTransform(i);
-                        span.textContent = ch;
-                        frag.appendChild(span);
+                function syncUI() {
+                    if ($('like-count')) $('like-count').textContent = String(likes);
+                    if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                    if ($('like-btn')) {
+                        $('like-btn').classList.toggle('active', currentVote === 'like');
+                        $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
                     }
+                    if ($('dislike-btn')) {
+                        $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                        $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                    }
+                    localStorage.setItem(likesKey, String(likes));
+                    localStorage.setItem(dislikesKey, String(dislikes));
+                    localStorage.setItem(voteKey, currentVote);
                 }
-                handwritingOutput.appendChild(frag);
-            }
 
-            const px = parseInt(fontSize.value, 10) || 22;
-            const lineH = Math.round(px * 1.45);
-            handwritingOutput.style.fontFamily = fontStyle.value;
-            handwritingOutput.style.fontSize = `${px}px`;
-            handwritingOutput.style.lineHeight = `${lineH}px`;
-            paperPreview.style.color = inkColor.value;
-            handwritingOutput.style.color = inkColor.value;
-
-            paperPreview.className = `paper-outer ${paperType.value}${a4SheetMode.checked ? ' a4-mode' : ''}`;
-
-            const trimmed = text.trim();
-            wordCount.textContent = trimmed ? trimmed.split(/\s+/).length : 0;
-            charCount.textContent = text.length;
-            saveState();
-        }
-
-        [
-            inputText, studentName, paperDate, fontStyle, inkColor,
-            paperType, fontSize, a4SheetMode, humanizationMode, showHeaderRow, showPageFooter
-        ].forEach(el => {
-            el.addEventListener('input', updatePreview);
-            el.addEventListener('change', updatePreview);
-        });
-
-        document.getElementById('printBtn').addEventListener('click', () => {
-            statusMsg.textContent = 'Opening A4 print dialog... Enable Background graphics to print ruled or grid lines.';
-            window.print();
-        });
-
-        document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
-            if (!window.html2pdf) {
-                window.print();
-                return;
-            }
-            statusMsg.textContent = 'Generating A4 PDF... Please wait.';
-            const opt = {
-                margin: 0.25,
-                filename: 'omnikithub-handwritten-a4.pdf',
-                image: { type: 'jpeg', quality: 0.96 },
-                html2canvas: { scale: 2, useCORS: true },
-                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-            };
-            try {
-                await html2pdf().set(opt).from(paperPreview).save();
-                statusMsg.textContent = 'A4 PDF download started.';
-            } catch (_) {
-                window.print();
-            }
-        });
-
-        document.getElementById('downloadImgBtn').addEventListener('click', async () => {
-            if (!window.html2canvas) {
-                statusMsg.textContent = 'Image export library not available.';
-                return;
-            }
-            statusMsg.textContent = 'Rendering PNG image...';
-            try {
-                const canvas = await html2canvas(paperPreview, { scale: 2, useCORS: true });
-                const url = canvas.toDataURL('image/png');
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'omnikithub-handwritten-a4.png';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                statusMsg.textContent = 'PNG image downloaded.';
-            } catch (_) {
-                statusMsg.textContent = 'Could not export PNG image.';
-            }
-        });
-
-        document.getElementById('sampleBtn').addEventListener('click', () => {
-            inputText.value = 'Assignment Topic: Digital Logic & Everyday Utilities.\n\n1. A4 sheets keep printed notes neat and easy to file.\n2. Choosing clear ink and proper line spacing improves readability.';
-            updatePreview();
-            statusMsg.textContent = 'Loaded sample assignment text.';
-        });
-
-        document.getElementById('copyTextBtn').addEventListener('click', async () => {
-            if (!inputText.value.trim()) return;
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(inputText.value);
-                statusMsg.textContent = 'Copied input text to clipboard.';
-            }
-        });
-
-        document.getElementById('clearBtn').addEventListener('click', () => {
-            inputText.value = '';
-            updatePreview();
-            statusMsg.textContent = 'Cleared text.';
-        });
-
-        document.getElementById('shareBtn').addEventListener('click', async () => {
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Convert typed notes into handwritten-style A4 pages on OmniKitHub.',
-                        url: window.location.href
+                if ($('like-btn')) {
+                    $('like-btn').addEventListener('click', () => {
+                        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                        syncUI();
                     });
-                    return;
+                }
+
+                if ($('dislike-btn')) {
+                    $('dislike-btn').addEventListener('click', () => {
+                        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                        syncUI();
+                    });
+                }
+
+                syncUI();
+            }
+
+            const inputText = $('inputText');
+            const studentName = $('studentName');
+            const paperDate = $('paperDate');
+            const handwritingOutput = $('handwritingOutput');
+            const paperPreview = $('paperPreview');
+            const paperHeader = $('paperHeader');
+            const paperFooter = $('paperFooter');
+            const prevMetaLeft = $('prevMetaLeft');
+            const prevMetaRight = $('prevMetaRight');
+
+            const fontStyle = $('fontStyle');
+            const inkColor = $('inkColor');
+            const paperType = $('paperType');
+            const fontSize = $('fontSize');
+            const a4SheetMode = $('a4SheetMode');
+            const humanizationMode = $('humanizationMode');
+            const showHeaderRow = $('showHeaderRow');
+            const showPageFooter = $('showPageFooter');
+
+            const wordCount = $('wordCount');
+            const charCount = $('charCount');
+            const statusMsg = $('statusMsg');
+
+            function getJitterTransform(index) {
+                const rot = (((Math.sin(index * 12.9898) * 43758.5453) % 1 + 1) % 1) * 1.4 - 0.7;
+                const ty = (((Math.cos(index * 4.1414) * 23421.123) % 1 + 1) % 1) * 1.0 - 0.5;
+                return `rotate(${rot.toFixed(2)}deg) translateY(${ty.toFixed(2)}px)`;
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                        text: inputText.value,
+                        metaLeft: studentName.value,
+                        metaRight: paperDate.value,
+                        font: fontStyle.value,
+                        ink: inkColor.value,
+                        paper: paperType.value,
+                        size: fontSize.value,
+                        a4: a4SheetMode.checked,
+                        jitter: humanizationMode.checked,
+                        header: showHeaderRow.checked,
+                        footer: showPageFooter.checked
+                    }));
                 } catch (_) {}
             }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                statusMsg.textContent = 'Tool link copied to clipboard.';
-            }
-        });
 
-        loadState();
-        updatePreview();
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(DRAFT_KEY);
+                    if (!raw) return;
+                    const d = JSON.parse(raw);
+                    if (typeof d.text === 'string') inputText.value = d.text;
+                    if (typeof d.metaLeft === 'string') studentName.value = d.metaLeft;
+                    if (typeof d.metaRight === 'string') paperDate.value = d.metaRight;
+                    if (typeof d.font === 'string') fontStyle.value = d.font;
+                    if (typeof d.ink === 'string') inkColor.value = d.ink;
+                    if (typeof d.paper === 'string') paperType.value = d.paper;
+                    if (typeof d.size === 'string') fontSize.value = d.size;
+                    if (typeof d.a4 === 'boolean') a4SheetMode.checked = d.a4;
+                    if (typeof d.jitter === 'boolean') humanizationMode.checked = d.jitter;
+                    if (typeof d.header === 'boolean') showHeaderRow.checked = d.header;
+                    if (typeof d.footer === 'boolean') showPageFooter.checked = d.footer;
+                } catch (_) {}
+            }
+
+            function updatePreview() {
+                const text = inputText.value;
+                const useJitter = humanizationMode.checked;
+
+                paperHeader.style.display = showHeaderRow.checked ? 'flex' : 'none';
+                paperFooter.style.display = showPageFooter.checked ? 'flex' : 'none';
+                prevMetaLeft.textContent = studentName.value.trim();
+                prevMetaRight.textContent = paperDate.value.trim();
+
+                handwritingOutput.innerHTML = '';
+                if (!text.trim()) {
+                    handwritingOutput.textContent = 'Your handwritten page preview will appear here...';
+                } else if (!useJitter) {
+                    handwritingOutput.textContent = text;
+                } else {
+                    const frag = document.createDocumentFragment();
+                    for (let i = 0; i < text.length; i++) {
+                        const ch = text[i];
+                        if (ch === '\n') {
+                            frag.appendChild(document.createElement('br'));
+                        } else if (ch === ' ') {
+                            frag.appendChild(document.createTextNode(' '));
+                        } else {
+                            const span = document.createElement('span');
+                            span.className = 'hw-char';
+                            span.style.transform = getJitterTransform(i);
+                            span.textContent = ch;
+                            frag.appendChild(span);
+                        }
+                    }
+                    handwritingOutput.appendChild(frag);
+                }
+
+                const px = parseInt(fontSize.value, 10) || 22;
+                const lineH = Math.round(px * 1.45);
+                handwritingOutput.style.fontFamily = fontStyle.value;
+                handwritingOutput.style.fontSize = `${px}px`;
+                handwritingOutput.style.lineHeight = `${lineH}px`;
+                paperPreview.style.color = inkColor.value;
+                handwritingOutput.style.color = inkColor.value;
+
+                paperPreview.className = `paper-outer ${paperType.value}${a4SheetMode.checked ? ' a4-mode' : ''}`;
+
+                const trimmed = text.trim();
+                wordCount.textContent = trimmed ? trimmed.split(/\s+/).length : 0;
+                charCount.textContent = text.length;
+                saveState();
+            }
+
+            [
+                inputText, studentName, paperDate, fontStyle, inkColor,
+                paperType, fontSize, a4SheetMode, humanizationMode,
+                showHeaderRow, showPageFooter
+            ].forEach(el => el.addEventListener('input', updatePreview));
+
+            [fontStyle, inkColor, paperType, fontSize, a4SheetMode, humanizationMode, showHeaderRow, showPageFooter]
+                .forEach(el => el.addEventListener('change', updatePreview));
+
+            $('printBtn').addEventListener('click', () => {
+                window.print();
+                statusMsg.textContent = 'Opened print dialog. Select A4 and enable Background graphics for ruled/grid lines.';
+            });
+
+            $('downloadPdfBtn').addEventListener('click', () => {
+                if (!window.html2pdf) {
+                    window.print();
+                    return;
+                }
+                statusMsg.textContent = 'Generating PDF sheet...';
+                const opt = {
+                    margin: 0.35,
+                    filename: 'omnikithub-handwritten-page.pdf',
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(paperPreview).save().then(() => {
+                    statusMsg.textContent = 'Downloaded omnikithub-handwritten-page.pdf';
+                });
+            });
+
+            $('downloadImgBtn').addEventListener('click', async () => {
+                if (!window.html2canvas) {
+                    statusMsg.textContent = 'PNG renderer unavailable. Use Print A4 Sheet or Download PDF.';
+                    return;
+                }
+                statusMsg.textContent = 'Rendering PNG image...';
+                try {
+                    const canvas = await html2canvas(paperPreview, { scale: 2, useCORS: true });
+                    const link = document.createElement('a');
+                    link.download = 'omnikithub-handwritten-page.png';
+                    link.href = canvas.toDataURL('image/png');
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    statusMsg.textContent = 'Downloaded omnikithub-handwritten-page.png';
+                } catch (_) {
+                    statusMsg.textContent = 'Could not export PNG. Try Print A4 Sheet.';
+                }
+            });
+
+            $('sampleBtn').addEventListener('click', () => {
+                inputText.value = 'Assignment Title: Digital Logic & Web Utilities\n\nHandwritten-style sheets help organize study notes, assignments, and drafts cleanly before printing on A4 paper or exporting as PDF.';
+                studentName.value = 'CSE Note - Sample';
+                paperDate.value = '13 Dec 2026';
+                updatePreview();
+                statusMsg.textContent = 'Loaded sample assignment text.';
+            });
+
+            $('copyTextBtn').addEventListener('click', async () => {
+                if (!inputText.value) return;
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(inputText.value);
+                    statusMsg.textContent = 'Copied note text to clipboard.';
+                }
+            });
+
+            $('clearBtn').addEventListener('click', () => {
+                inputText.value = '';
+                try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+                updatePreview();
+                statusMsg.textContent = 'Cleared text and saved draft.';
+            });
+
+            $('shareBtn').addEventListener('click', async () => {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: document.title,
+                            text: 'Convert typed text into handwritten A4 pages online on OmniKitHub.',
+                            url: window.location.href
+                        });
+                        return;
+                    } catch (_) {}
+                }
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(window.location.href);
+                    statusMsg.textContent = 'Tool link copied to clipboard.';
+                }
+            });
+
+            bumpUsage();
+            initFeedback();
+            loadState();
+            updatePreview();
+        })();
     </script>
 </body>
 </html>
