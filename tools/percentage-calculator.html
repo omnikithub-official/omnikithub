@@ -21,6 +21,7 @@
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -62,17 +63,20 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 960px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .tool-container { background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: 18px; padding: 28px; box-shadow: var(--card-shadow); }
+        .crumbs { font-size: .85rem; color: var(--text-muted); margin-bottom: 10px; }
+        .crumbs a:hover { color: var(--accent-color); }
+        .main-wrapper { flex: 1; max-width: 960px; width: 100%; margin: 20px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .tool-container, .visual-preview-card, .engagement-card, .seo-content-card { background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: 18px; box-shadow: var(--card-shadow); overflow-wrap: break-word; word-wrap: break-word; }
+        .tool-container { padding: 28px; }
         .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; }
+        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .tool-badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; }
+        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; line-height: 1.65; }
 
         .calc-card {
             background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+            border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; break-inside: avoid;
         }
         .calc-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
         .calc-row {
@@ -101,12 +105,12 @@
         .result-badge {
             padding: 9px 16px; border-radius: 10px; background: var(--accent-color);
             color: #ffffff; font-weight: 800; font-size: 1.05rem;
-            display: inline-block; margin-left: auto;
+            display: inline-block; margin-left: auto; overflow-wrap: anywhere;
         }
 
         .formula-note {
             font-size: 12.5px; color: var(--text-secondary); margin-top: 10px;
-            padding-top: 8px; border-top: 1px dashed var(--card-border);
+            padding-top: 8px; border-top: 1px dashed var(--card-border); overflow-wrap: anywhere;
         }
 
         .action-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
@@ -118,7 +122,20 @@
         .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
         .status-msg { font-size: 0.86rem; font-weight: 700; color: var(--accent-color); }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--border-color); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
@@ -127,6 +144,7 @@
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
+        @page { size: A4; margin: 14mm; }
         @media (max-width: 640px) {
             .calc-row { flex-direction: column; align-items: stretch; }
             .form-control { width: 100%; }
@@ -134,7 +152,7 @@
         }
 
         @media print {
-            header, footer, .action-bar, .preset-row, .seo-content-card { display: none !important; }
+            header, footer, .action-bar, .preset-row, .seo-content-card, .visual-preview-card, .engagement-card, .crumbs { display: none !important; }
             .main-wrapper { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
             .tool-container { box-shadow: none !important; border: 0 !important; padding: 12px !important; }
         }
@@ -154,6 +172,8 @@
     </header>
 
     <div class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Percentage &amp; Discount Calculator</nav>
+
         <div class="tool-container">
             <div class="tool-header">
                 <h1><i class="fa-solid fa-percent"></i> Percentage &amp; Discount Calculator</h1>
@@ -263,6 +283,31 @@
             </div>
         </div>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="22" cy="18" r="4" stroke="#2563eb" stroke-width="2.2"/>
+                    <circle cx="42" cy="30" r="4" stroke="#2563eb" stroke-width="2.2"/>
+                    <line x1="44" y1="14" x2="20" y2="34" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>5 Percentage Modes, Formula Breakdown &amp; Discount Presets</h2>
+                <p>Calculates percentage of a value, ratio %, % increase/decrease, markup/tax/reduction, and final discounted price.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
             <h2>Complete Guide to Percentage, Change &amp; Discount Calculations (শতাংশ, পরিবর্তন ও ডিসকাউন্ট হিসাবের গাইড)</h2>
@@ -361,135 +406,202 @@
 
     <script src="../script.js"></script>
     <script>
-        function showStatus(msg) {
-            const el = document.getElementById('status-msg');
-            el.textContent = msg;
-            clearTimeout(window._stTimer);
-            window._stTimer = setTimeout(() => { el.textContent = ''; }, 2200);
-        }
+        (function(){
+            const $ = id => document.getElementById(id);
 
-        function fmt(num) {
-            if (!Number.isFinite(num)) return '0';
-            return Number.isInteger(num) ? String(num) : String(Number(num.toFixed(4)));
-        }
-
-        function calcMode1() {
-            const pct = parseFloat(document.getElementById('p1-val1').value) || 0;
-            const total = parseFloat(document.getElementById('p1-val2').value) || 0;
-            const res = (pct / 100) * total;
-            document.getElementById('p1-res').textContent = fmt(res);
-            document.getElementById('p1-note').textContent = `Formula: (${pct} ÷ 100) × ${total} = ${fmt(res)}`;
-        }
-
-        function calcMode2() {
-            const part = parseFloat(document.getElementById('p2-val1').value) || 0;
-            const whole = parseFloat(document.getElementById('p2-val2').value);
-            if (!whole) {
-                document.getElementById('p2-res').textContent = 'N/A';
-                document.getElementById('p2-note').textContent = 'Whole number cannot be 0.';
-                return;
+            function todayIso() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             }
-            const res = (part / whole) * 100;
-            document.getElementById('p2-res').textContent = `${fmt(res)}%`;
-            document.getElementById('p2-note').textContent = `Formula: (${part} ÷ ${whole}) × 100 = ${fmt(res)}%`;
-        }
 
-        function calcMode3() {
-            const oldVal = parseFloat(document.getElementById('p3-val1').value) || 0;
-            const newVal = parseFloat(document.getElementById('p3-val2').value) || 0;
-            if (oldVal === 0) {
-                document.getElementById('p3-res').textContent = 'N/A';
-                document.getElementById('p3-note').textContent = 'Initial value must be non-zero to compute percentage change.';
-                return;
+            const TOOL_KEY = 'percentage_discount_calculator';
+            const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+            const totalKey = `omnikit_total_${TOOL_KEY}`;
+            const voteKey = `omnikit_vote_${TOOL_KEY}`;
+            const likesKey = `omnikit_likes_${TOOL_KEY}`;
+            const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+            function bumpUsage() {
+                const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+                const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+                localStorage.setItem(todayKey, String(todayVal));
+                localStorage.setItem(totalKey, String(totalVal));
+                if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+                if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
             }
-            const pctChange = ((newVal - oldVal) / Math.abs(oldVal)) * 100;
-            const sign = pctChange > 0 ? '+' : '';
-            document.getElementById('p3-res').textContent = `${sign}${fmt(pctChange)}%`;
-            document.getElementById('p3-note').textContent = `Formula: ((${newVal} - ${oldVal}) ÷ ${oldVal}) × 100 = ${sign}${fmt(pctChange)}%`;
-        }
 
-        function calcMode4() {
-            const base = parseFloat(document.getElementById('p4-base').value) || 0;
-            const op = document.getElementById('p4-op').value;
-            const pct = parseFloat(document.getElementById('p4-pct').value) || 0;
-            const delta = base * (pct / 100);
-            const finalVal = op === 'add' ? base + delta : base - delta;
-            const sym = op === 'add' ? '+' : '-';
-            document.getElementById('p4-res').textContent = fmt(finalVal);
-            document.getElementById('p4-note').textContent = `${pct}% of ${base} is ${fmt(delta)} → ${base} ${sym} ${fmt(delta)} = ${fmt(finalVal)}`;
-        }
+            function initFeedback() {
+                let likes = Number(localStorage.getItem(likesKey)) || 0;
+                let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+                let currentVote = localStorage.getItem(voteKey) || '';
 
-        function calcMode5() {
-            const price = parseFloat(document.getElementById('p5-price').value) || 0;
-            const disc = parseFloat(document.getElementById('p5-disc').value) || 0;
-            const saved = price * (disc / 100);
-            const finalPrice = price - saved;
-            document.getElementById('p5-res').textContent = `Final: ${fmt(finalPrice)} (Save ${fmt(saved)})`;
-            document.getElementById('p5-note').textContent = `Discount amount: ${fmt(saved)} | Final price after ${disc}% off: ${fmt(finalPrice)}`;
-            document.querySelectorAll('.preset-btn').forEach(btn => {
-                btn.classList.toggle('active', parseFloat(btn.textContent) === disc);
-            });
-        }
+                function syncUI() {
+                    if ($('like-count')) $('like-count').textContent = String(likes);
+                    if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                    if ($('like-btn')) {
+                        $('like-btn').classList.toggle('active', currentVote === 'like');
+                        $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                    }
+                    if ($('dislike-btn')) {
+                        $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                        $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                    }
+                    localStorage.setItem(likesKey, String(likes));
+                    localStorage.setItem(dislikesKey, String(dislikes));
+                    localStorage.setItem(voteKey, currentVote);
+                }
 
-        function setDiscount(val) {
-            document.getElementById('p5-disc').value = val;
-            calcMode5();
-        }
-
-        function copyAllResults() {
-            const summary = [
-                '1. Percentage of a Number: ' + document.getElementById('p1-res').textContent + ' (' + document.getElementById('p1-note').textContent + ')',
-                '2. Ratio Percentage: ' + document.getElementById('p2-res').textContent + ' (' + document.getElementById('p2-note').textContent + ')',
-                '3. Percentage Change: ' + document.getElementById('p3-res').textContent + ' (' + document.getElementById('p3-note').textContent + ')',
-                '4. Add/Subtract %: ' + document.getElementById('p4-res').textContent + ' (' + document.getElementById('p4-note').textContent + ')',
-                '5. Discount: ' + document.getElementById('p5-res').textContent + ' (' + document.getElementById('p5-note').textContent + ')'
-            ].join('\n');
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(summary).then(() => showStatus('✓ Copied all results'));
-            }
-        }
-
-        function resetDefaults() {
-            document.getElementById('p1-val1').value = 15;
-            document.getElementById('p1-val2').value = 200;
-            document.getElementById('p2-val1').value = 25;
-            document.getElementById('p2-val2').value = 500;
-            document.getElementById('p3-val1').value = 100;
-            document.getElementById('p3-val2').value = 150;
-            document.getElementById('p4-base').value = 1000;
-            document.getElementById('p4-op').value = 'add';
-            document.getElementById('p4-pct').value = 10;
-            document.getElementById('p5-price').value = 2500;
-            document.getElementById('p5-disc').value = 20;
-            calcMode1();
-            calcMode2();
-            calcMode3();
-            calcMode4();
-            calcMode5();
-            showStatus('✓ Reset to defaults');
-        }
-
-        async function shareCalculator() {
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Calculate percentages, percentage changes, and discounts online!',
-                        url: window.location.href
+                if ($('like-btn')) {
+                    $('like-btn').addEventListener('click', () => {
+                        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                        syncUI();
                     });
-                    showStatus('✓ Shared');
-                } catch (_) {}
-            } else if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                showStatus('✓ Link copied');
-            }
-        }
+                }
 
-        calcMode1();
-        calcMode2();
-        calcMode3();
-        calcMode4();
-        calcMode5();
+                if ($('dislike-btn')) {
+                    $('dislike-btn').addEventListener('click', () => {
+                        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                        syncUI();
+                    });
+                }
+
+                syncUI();
+            }
+
+            window.showStatus = function(msg) {
+                const el = $('status-msg');
+                el.textContent = msg;
+                clearTimeout(window._stTimer);
+                window._stTimer = setTimeout(() => { el.textContent = ''; }, 2200);
+            };
+
+            function fmt(num) {
+                if (!Number.isFinite(num)) return '0';
+                return Number.isInteger(num) ? String(num) : String(Number(num.toFixed(4)));
+            }
+
+            window.calcMode1 = function() {
+                const pct = parseFloat($('p1-val1').value) || 0;
+                const total = parseFloat($('p1-val2').value) || 0;
+                const res = (pct / 100) * total;
+                $('p1-res').textContent = fmt(res);
+                $('p1-note').textContent = `Formula: (${pct} ÷ 100) × ${total} = ${fmt(res)}`;
+            };
+
+            window.calcMode2 = function() {
+                const part = parseFloat($('p2-val1').value) || 0;
+                const whole = parseFloat($('p2-val2').value);
+                if (!whole) {
+                    $('p2-res').textContent = 'N/A';
+                    $('p2-note').textContent = 'Whole number cannot be 0.';
+                    return;
+                }
+                const res = (part / whole) * 100;
+                $('p2-res').textContent = `${fmt(res)}%`;
+                $('p2-note').textContent = `Formula: (${part} ÷ ${whole}) × 100 = ${fmt(res)}%`;
+            };
+
+            window.calcMode3 = function() {
+                const oldVal = parseFloat($('p3-val1').value) || 0;
+                const newVal = parseFloat($('p3-val2').value) || 0;
+                if (oldVal === 0) {
+                    $('p3-res').textContent = 'N/A';
+                    $('p3-note').textContent = 'Initial value must be non-zero to compute percentage change.';
+                    return;
+                }
+                const pctChange = ((newVal - oldVal) / Math.abs(oldVal)) * 100;
+                const sign = pctChange > 0 ? '+' : '';
+                $('p3-res').textContent = `${sign}${fmt(pctChange)}%`;
+                $('p3-note').textContent = `Formula: ((${newVal} - ${oldVal}) ÷ ${oldVal}) × 100 = ${sign}${fmt(pctChange)}%`;
+            };
+
+            window.calcMode4 = function() {
+                const base = parseFloat($('p4-base').value) || 0;
+                const op = $('p4-op').value;
+                const pct = parseFloat($('p4-pct').value) || 0;
+                const delta = base * (pct / 100);
+                const finalVal = op === 'add' ? base + delta : base - delta;
+                const sym = op === 'add' ? '+' : '-';
+                $('p4-res').textContent = fmt(finalVal);
+                $('p4-note').textContent = `${pct}% of ${base} is ${fmt(delta)} → ${base} ${sym} ${fmt(delta)} = ${fmt(finalVal)}`;
+            };
+
+            window.calcMode5 = function() {
+                const price = parseFloat($('p5-price').value) || 0;
+                const disc = parseFloat($('p5-disc').value) || 0;
+                const saved = price * (disc / 100);
+                const finalPrice = price - saved;
+                $('p5-res').textContent = `Final: ${fmt(finalPrice)} (Save ${fmt(saved)})`;
+                $('p5-note').textContent = `Discount amount: ${fmt(saved)} | Final price after ${disc}% off: ${fmt(finalPrice)}`;
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.classList.toggle('active', parseFloat(btn.textContent) === disc);
+                });
+            };
+
+            window.setDiscount = function(val) {
+                $('p5-disc').value = val;
+                window.calcMode5();
+            };
+
+            window.copyAllResults = function() {
+                const summary = [
+                    '1. Percentage of a Number: ' + $('p1-res').textContent + ' (' + $('p1-note').textContent + ')',
+                    '2. Ratio Percentage: ' + $('p2-res').textContent + ' (' + $('p2-note').textContent + ')',
+                    '3. Percentage Change: ' + $('p3-res').textContent + ' (' + $('p3-note').textContent + ')',
+                    '4. Add/Subtract %: ' + $('p4-res').textContent + ' (' + $('p4-note').textContent + ')',
+                    '5. Discount: ' + $('p5-res').textContent + ' (' + $('p5-note').textContent + ')'
+                ].join('\n');
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(summary).then(() => window.showStatus('✓ Copied all results'));
+                }
+            };
+
+            window.resetDefaults = function() {
+                $('p1-val1').value = 15;
+                $('p1-val2').value = 200;
+                $('p2-val1').value = 25;
+                $('p2-val2').value = 500;
+                $('p3-val1').value = 100;
+                $('p3-val2').value = 150;
+                $('p4-base').value = 1000;
+                $('p4-op').value = 'add';
+                $('p4-pct').value = 10;
+                $('p5-price').value = 2500;
+                $('p5-disc').value = 20;
+                window.calcMode1();
+                window.calcMode2();
+                window.calcMode3();
+                window.calcMode4();
+                window.calcMode5();
+                window.showStatus('✓ Reset to defaults');
+            };
+
+            window.shareCalculator = async function() {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: document.title,
+                            text: 'Calculate percentages, percentage changes, and discounts online!',
+                            url: window.location.href
+                        });
+                        window.showStatus('✓ Shared');
+                    } catch (_) {}
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(window.location.href);
+                    window.showStatus('✓ Link copied');
+                }
+            };
+
+            bumpUsage();
+            initFeedback();
+            window.calcMode1();
+            window.calcMode2();
+            window.calcMode3();
+            window.calcMode4();
+            window.calcMode5();
+        })();
     </script>
 </body>
 </html>
