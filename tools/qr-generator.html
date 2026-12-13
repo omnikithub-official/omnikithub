@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code Generator Online with Logo & WiFi (কিউআর কোড জেনারেটর) | OmniKitHub</title>
-    <meta name="description" content="Create custom QR codes for URLs, Wi-Fi networks, vCard contacts, emails, and text with custom colors, center logo, and PNG download. কিউআর কোড তৈরি করুন সহজেই।">
-    <meta name="keywords" content="qr code generator, custom qr maker, wifi qr code generator, vcard qr code builder, logo qr code generator, free online qr tools, কিউআর কোড জেনারেটর, ওয়াইফাই কিউআর কোড, omnikithub">
+    <title>QR Code Generator Online with Logo &amp; WiFi | কিউআর কোড জেনারেটর | QR Code Bananor Niyom | OmniKitHub</title>
+    <meta name="description" content="Create custom QR codes for URLs, Wi-Fi networks, vCard contacts, emails, and text with custom colors, center logo, and PNG download. কিউআর কোড জেনারেটর ও ওয়াইফাই কিউআর কোড টুল।">
+    <meta name="keywords" content="qr code generator, custom qr maker, wifi qr code generator, vcard qr code builder, logo qr code generator, free online qr tools, qr code bananor niyom, কিউআর কোড জেনারেটর, ওয়াইফাই কিউআর কোড">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/qr-generator.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -15,13 +15,14 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="QR Code Generator Online with Logo & WiFi | OmniKitHub">
+    <meta property="og:title" content="QR Code Generator Online with Logo &amp; WiFi | OmniKitHub">
     <meta property="og:description" content="Generate custom QR codes for URLs, Wi-Fi, contacts, and emails with center logo and PNG export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/qr-generator.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -30,10 +31,10 @@
         {
           "@type": "WebApplication",
           "name": "QR Code Generator Online - OmniKitHub",
-          "alternateName": ["QR Code Studio", "কিউআর কোড জেনারেটর"],
+          "alternateName": ["QR Code Studio", "কিউআর কোড জেনারেটর", "ওয়াইফাই কিউআর কোড"],
           "url": "https://www.omnikithub.com/tools/qr-generator.html",
           "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -63,17 +64,20 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1120px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1120px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
         .app-container {
             background: var(--bg-surface); border-radius: 18px; padding: 28px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 22px; line-height: 1.65; }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
 
-        .workspace { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 26px; }
+        .workspace { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 26px; align-items: start; }
         @media (max-width: 880px) { .workspace { grid-template-columns: 1fr; } }
 
         .control-panel { display: flex; flex-direction: column; gap: 15px; }
@@ -81,7 +85,7 @@
         .tab-btn {
             padding: 8px 13px; border-radius: 9px; border: 1px solid var(--card-border);
             background: var(--bg-primary); color: var(--text-primary); font-size: 12.5px;
-            font-weight: 700; cursor: pointer; transition: all 0.15s ease;
+            font-weight: 700; cursor: pointer; transition: all .15s ease;
         }
         .tab-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
 
@@ -93,6 +97,8 @@
         }
         input:focus, textarea:focus, select:focus { border-color: var(--accent-color); }
 
+        .pass-wrap { display: flex; gap: 8px; align-items: center; }
+
         .color-grid, .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 520px) { .color-grid, .two-col { grid-template-columns: 1fr; } }
 
@@ -101,9 +107,17 @@
             border-radius: 9px; cursor: pointer; background: var(--bg-primary); padding: 3px;
         }
 
-        .logo-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+        .swatch-btn {
+            padding: 4px 9px; border-radius: 6px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-secondary); font-size: 11.5px;
+            font-weight: 700; cursor: pointer;
+        }
+        .swatch-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .logo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .small-btn {
-            padding: 8px 12px; border-radius: 8px; border: 1px solid var(--card-border);
+            padding: 8px 11px; border-radius: 8px; border: 1px solid var(--card-border);
             background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
             font-weight: 700; cursor: pointer;
         }
@@ -126,7 +140,7 @@
         .btn {
             width: 100%; padding: 12px 16px; border-radius: 10px; border: none;
             background: var(--accent-color); color: #fff; font-weight: 700; cursor: pointer;
-            font-size: 14px; transition: all 0.2s ease; display: inline-flex;
+            font-size: 14px; transition: all .2s ease; display: inline-flex;
             align-items: center; justify-content: center; gap: 8px;
         }
         .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
@@ -136,13 +150,16 @@
         }
         .btn-outline:hover { border-color: var(--accent-color); color: var(--accent-color); }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
+        .seo-content-card details p { margin: 8px 0 0; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
     </style>
 </head>
@@ -159,15 +176,17 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / QR Code Generator</nav>
+
         <div class="app-container">
             <div class="header">
-                <h1><i class="fa-solid fa-qrcode"></i> QR Code Generator Online</h1>
+                <h1><i class="fa-solid fa-qrcode"></i> QR Code Generator Online (কিউআর কোড জেনারেটর)</h1>
                 <span class="info-pill">URL • Wi-Fi • vCard • Logo</span>
             </div>
 
             <p class="description">
-                Create custom QR codes for websites, Wi-Fi networks, contacts (vCard), emails, and text with custom colors, optional center logo, and PNG download. Supports <strong>qr code generator</strong>, <strong>wifi qr code generator</strong>, and <strong>কিউআর কোড জেনারেটর</strong> searches.
+                Create custom QR codes for websites, Wi-Fi networks, contacts (vCard), emails, and text with custom colors, optional center logo, and PNG download. Supports <strong>qr code generator</strong>, <strong>wifi qr code generator</strong>, <strong>qr code bananor niyom</strong>, and <strong>কিউআর কোড জেনারেটর</strong>.
             </p>
 
             <div class="workspace">
@@ -186,6 +205,11 @@
                         <div class="input-group">
                             <label for="fgColor">Foreground Color:</label>
                             <input type="color" id="fgColor" value="#0f172a">
+                            <div class="swatch-row">
+                                <button type="button" class="swatch-btn" data-fg="#0f172a" data-bg="#ffffff">Classic</button>
+                                <button type="button" class="swatch-btn" data-fg="#1d4ed8" data-bg="#ffffff">Royal Blue</button>
+                                <button type="button" class="swatch-btn" data-fg="#047857" data-bg="#ffffff">Emerald</button>
+                            </div>
                         </div>
                         <div class="input-group">
                             <label for="bgColor">Background Color:</label>
@@ -203,11 +227,16 @@
                             </select>
                         </div>
                         <div class="input-group">
-                            <label>Center Logo (Optional):</label>
+                            <label for="logoScale">Center Logo &amp; Size:</label>
                             <div class="logo-row">
                                 <button type="button" class="small-btn" onclick="document.getElementById('logoInput').click()">Upload Logo</button>
                                 <button type="button" class="small-btn" onclick="clearLogo()">Remove</button>
-                                <input type="file" id="logoInput" accept="image/*" style="display: none;">
+                                <select id="logoScale" style="width:auto;padding:7px 9px;font-size:12px;">
+                                    <option value="0.14">Small (14%)</option>
+                                    <option value="0.18" selected>Medium (18%)</option>
+                                    <option value="0.22">Large (22%)</option>
+                                </select>
+                                <input type="file" id="logoInput" accept="image/*" style="display:none;">
                             </div>
                         </div>
                     </div>
@@ -223,75 +252,34 @@
             </div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
-            <h2>Complete Guide to Creating Scannable QR Codes for Links, Wi-Fi &amp; Business (কিউআর কোড তৈরি, ওয়াইফাই শেয়ারিং ও প্রিন্ট গাইড)</h2>
+            <h2>Guide to Creating Scannable QR Codes for Links, Wi-Fi &amp; Business (কিউআর কোড তৈরি ও ওয়াইফাই শেয়ারিং গাইড)</h2>
             <p>
-                QR codes make it effortless for people to open a link, connect to a Wi-Fi network, save contact details, or send an email without typing long addresses manually. People commonly search for <strong>qr code generator</strong>, <strong>custom qr maker</strong>, <strong>wifi qr code generator</strong>, <strong>vcard qr code builder</strong>, <strong>logo qr code generator</strong>, <strong>free online qr tools</strong>, or search in Bengali for <strong>কিউআর কোড জেনারেটর</strong>, <strong>ওয়াইফাই কিউআর কোড</strong>, and <strong>কিউআর কোড বানানোর নিয়ম</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>QR Code Generator</strong> builds QR codes directly in your browser using high error correction so you can customize colors, add an optional center logo, and download a crisp PNG image.
+                Whether you search for <strong>qr code generator</strong>, <strong>custom qr maker</strong>, <strong>wifi qr code generator</strong>, <strong>vcard qr code builder</strong>, <strong>logo qr code generator</strong>, <strong>qr code bananor niyom</strong>, or search in Bengali for <strong>কিউআর কোড জেনারেটর</strong>, <strong>ওয়াইফাই কিউআর কোড</strong>, and <strong>কিউআর কোড বানানোর নিয়ম</strong>, custom QR codes make sharing links, Wi-Fi access, contact details, and emails effortless.
             </p>
 
-            <h2>Supported QR Code Formats</h2>
-            <h3>1. Website URLs &amp; Landing Pages</h3>
-            <p>
-                Include the full address starting with <code>https://</code> so phone cameras recognize it immediately as a web link.
-            </p>
-
-            <h3>2. Wi-Fi Network Credentials</h3>
-            <p>
-                Wi-Fi QR codes format your network name (SSID), password, and security type (WPA/WPA2, WEP, or open) into a standard connection payload that supported smartphones can scan to join.
-            </p>
-
-            <h3>3. Contact Cards (vCard) &amp; Emails</h3>
-            <p>
-                Contact QR codes store name, phone number, email, and organization fields for business cards or flyers, while email QR codes pre-fill the recipient and subject line.
-            </p>
-
-            <h2>Tips for Reliable Scanning</h2>
-            <ul>
-                <li><strong>Keep Strong Contrast:</strong> Pair a dark foreground color with a light background color. Low-contrast combinations or inverted light-on-dark codes can be harder for some scanners to read.</li>
-                <li><strong>Keep Center Logos Compact:</strong> A small logo works best when paired with high error correction—if a logo covers too much of the pattern, camera recognition may fail.</li>
-                <li><strong>Always Test Scan Before Printing:</strong> Scan your downloaded PNG on more than one phone or camera app before printing posters, menus, or packaging.</li>
-            </ul>
-
-            <h2>How to Generate a QR Code</h2>
+            <h3>How to Generate &amp; Test a QR Code</h3>
             <ol>
-                <li><strong>Choose Data Type:</strong> Pick URL, Text, Wi-Fi, Email, or Contact.</li>
-                <li><strong>Enter Details &amp; Style:</strong> Fill in the required fields, choose colors and resolution, and optionally upload a small center logo.</li>
-                <li><strong>Test &amp; Download PNG:</strong> Verify the preview by scanning it, then click <strong>Download PNG</strong>.</li>
+                <li>Choose URL, Text, Wi-Fi, Email, or Contact and enter your information.</li>
+                <li>Pick foreground/background colors, resolution, and an optional small center logo.</li>
+                <li>Scan the preview with your phone camera to confirm readability, then download the PNG.</li>
             </ol>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Do QR codes generated here expire?</h3>
-            <p>
-                Static QR codes encode the data directly inside the pattern itself, so the QR pattern does not expire on its own—though a linked website URL must remain active to load.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>How do Wi-Fi QR codes work?</summary><p>They format your network security type, SSID, and password into a standard Wi-Fi QR payload so supported phones can join after scanning.</p></details>
+            <details><summary>Why keep center logos compact?</summary><p>High error correction recovers damaged or covered modules, but an overly large logo can prevent camera scanners from reading the code.</p></details>
+            <details><summary>Do static QR codes expire?</summary><p>The encoded data inside a static QR code does not expire, though any linked URL should remain active.</p></details>
 
-            <h3>2. Why is a dark pattern on a light background recommended?</h3>
-            <p>
-                Most QR readers expect dark modules on a bright background and rely on high contrast to locate the three corner finder squares quickly.
-            </p>
-
-            <h3>3. Is this QR code generator free?</h3>
-            <p>
-                Yes, it is free to use online on OmniKitHub.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">qr code generator</span>
-                <span class="keyword-tag">custom qr maker</span>
                 <span class="keyword-tag">wifi qr code generator</span>
                 <span class="keyword-tag">vcard qr code builder</span>
-                <span class="keyword-tag">logo qr code generator</span>
-                <span class="keyword-tag">free online qr tools</span>
+                <span class="keyword-tag">qr code bananor niyom</span>
                 <span class="keyword-tag">কিউআর কোড জেনারেটর</span>
-                <span class="keyword-tag">ওয়াইফাই কিউআর কোড</span>
+                <span class="keyword-tag">ওয়াইফাই কিউআর কোড</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -321,16 +309,20 @@
 
     <script src="../script.js"></script>
     <script>
-        const qrContainer = document.getElementById('qrcode');
-        const fgColorInput = document.getElementById('fgColor');
-        const bgColorInput = document.getElementById('bgColor');
-        const qrSizeInput = document.getElementById('qrSize');
-        const qrMeta = document.getElementById('qrMeta');
-        const logoInput = document.getElementById('logoInput');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const qrContainer = $('qrcode');
+        const fgColorInput = $('fgColor');
+        const bgColorInput = $('bgColor');
+        const qrSizeInput = $('qrSize');
+        const logoScaleInput = $('logoScale');
+        const qrMeta = $('qrMeta');
+        const logoInput = $('logoInput');
 
         let currentType = 'url';
         let logoImage = null;
         let finalCanvas = null;
+        let renderSeq = 0;
 
         function escapeWifi(val) {
             return String(val || '').replace(/([\\;,":])/g, '\\$1');
@@ -338,29 +330,29 @@
 
         function getQRContent() {
             if (currentType === 'url') {
-                const el = document.getElementById('qrInput');
+                const el = $('qrInput');
                 return (el && el.value.trim()) || 'https://www.omnikithub.com';
             }
             if (currentType === 'text') {
-                const el = document.getElementById('textInput');
+                const el = $('textInput');
                 return (el && el.value.trim()) || 'Welcome to OmniKitHub';
             }
             if (currentType === 'wifi') {
-                const ssid = escapeWifi(document.getElementById('wifiSsid')?.value || '');
-                const pass = escapeWifi(document.getElementById('wifiPass')?.value || '');
-                const sec = document.getElementById('wifiType')?.value || 'WPA';
+                const ssid = escapeWifi($('wifiSsid')?.value || '');
+                const pass = escapeWifi($('wifiPass')?.value || '');
+                const sec = $('wifiType')?.value || 'WPA';
                 return `WIFI:T:${sec};S:${ssid};P:${pass};;`;
             }
             if (currentType === 'email') {
-                const email = (document.getElementById('emailAddr')?.value || '').trim();
-                const sub = encodeURIComponent((document.getElementById('emailSub')?.value || '').trim());
+                const email = ($('emailAddr')?.value || '').trim();
+                const sub = encodeURIComponent(($('emailSub')?.value || '').trim());
                 return `mailto:${email}${sub ? `?subject=${sub}` : ''}`;
             }
             if (currentType === 'vcard') {
-                const fn = (document.getElementById('vcName')?.value || '').trim();
-                const tel = (document.getElementById('vcPhone')?.value || '').trim();
-                const email = (document.getElementById('vcEmail')?.value || '').trim();
-                const org = (document.getElementById('vcOrg')?.value || '').trim();
+                const fn = ($('vcName')?.value || '').trim();
+                const tel = ($('vcPhone')?.value || '').trim();
+                const email = ($('vcEmail')?.value || '').trim();
+                const org = ($('vcOrg')?.value || '').trim();
                 return [
                     'BEGIN:VCARD',
                     'VERSION:3.0',
@@ -384,7 +376,8 @@
             ctx.drawImage(sourceCanvas, 0, 0, size, size);
 
             if (logoImage) {
-                const logoSize = Math.round(size * 0.18);
+                const ratio = parseFloat(logoScaleInput.value) || 0.18;
+                const logoSize = Math.round(size * ratio);
                 const pad = Math.round(logoSize * 0.16);
                 const box = logoSize + pad * 2;
                 const x = Math.round((size - box) / 2);
@@ -394,12 +387,12 @@
                 ctx.fillRect(x, y, box, box);
                 ctx.drawImage(logoImage, x + pad, y + pad, logoSize, logoSize);
             }
-
             return out;
         }
 
         function generateQR() {
             if (!window.QRCode) return;
+            const seq = ++renderSeq;
             const size = parseInt(qrSizeInput.value, 10) || 320;
             const content = getQRContent();
 
@@ -414,14 +407,16 @@
             });
 
             setTimeout(() => {
+                if (seq !== renderSeq) return;
                 const rawCanvas = tempHolder.querySelector('canvas');
                 const rawImg = tempHolder.querySelector('img');
 
-                const finishWithCanvas = (srcCanvas) => {
+                const finishWithCanvas = srcCanvas => {
+                    if (seq !== renderSeq) return;
                     finalCanvas = renderStyledCanvas(srcCanvas, size);
                     qrContainer.innerHTML = '';
                     qrContainer.appendChild(finalCanvas);
-                    qrMeta.textContent = `${size} × ${size} px • ${logoImage ? 'Logo applied (test scan recommended)' : 'High error correction'}`;
+                    qrMeta.textContent = `${size} × ${size} px • ${logoImage ? `Logo (${Math.round((parseFloat(logoScaleInput.value) || 0.18) * 100)}%) applied` : 'High error correction'}`;
                 };
 
                 if (rawCanvas) {
@@ -440,12 +435,12 @@
             }, 20);
         }
 
-        function switchType(type, btn) {
+        window.switchType = function(type, btn) {
             currentType = type;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
 
-            const container = document.getElementById('dynamicInputs');
+            const container = $('dynamicInputs');
             if (type === 'url') {
                 container.innerHTML = `
                     <div class="input-group">
@@ -467,7 +462,10 @@
                     <div class="two-col" style="margin-top:10px;">
                         <div class="input-group">
                             <label for="wifiPass">Password:</label>
-                            <input type="password" id="wifiPass" value="12345678" placeholder="Wi-Fi password">
+                            <div class="pass-wrap">
+                                <input type="password" id="wifiPass" value="12345678" placeholder="Wi-Fi password">
+                                <button type="button" class="small-btn" id="toggleWifiPass" aria-label="Show or hide Wi-Fi password"><i class="fa-solid fa-eye"></i></button>
+                            </div>
                         </div>
                         <div class="input-group">
                             <label for="wifiType">Security Type:</label>
@@ -478,6 +476,15 @@
                             </select>
                         </div>
                     </div>`;
+                const tBtn = $('toggleWifiPass');
+                const pInp = $('wifiPass');
+                if (tBtn && pInp) {
+                    tBtn.addEventListener('click', () => {
+                        const isPass = pInp.type === 'password';
+                        pInp.type = isPass ? 'text' : 'password';
+                        tBtn.innerHTML = `<i class="fa-solid ${isPass ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+                    });
+                }
             } else if (type === 'email') {
                 container.innerHTML = `
                     <div class="input-group">
@@ -514,7 +521,7 @@
 
             attachInputListeners();
             generateQR();
-        }
+        };
 
         function attachInputListeners() {
             const inputs = document.querySelectorAll('#dynamicInputs input, #dynamicInputs textarea, #dynamicInputs select');
@@ -524,11 +531,19 @@
             });
         }
 
-        logoInput.addEventListener('change', (e) => {
+        document.querySelectorAll('.swatch-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                fgColorInput.value = btn.dataset.fg;
+                bgColorInput.value = btn.dataset.bg;
+                generateQR();
+            });
+        });
+
+        logoInput.addEventListener('change', e => {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = (ev) => {
+            reader.onload = ev => {
                 const img = new Image();
                 img.onload = () => {
                     logoImage = img;
@@ -540,16 +555,17 @@
             logoInput.value = '';
         });
 
-        function clearLogo() {
+        window.clearLogo = function() {
             logoImage = null;
             generateQR();
-        }
+        };
 
         fgColorInput.addEventListener('input', generateQR);
         bgColorInput.addEventListener('input', generateQR);
         qrSizeInput.addEventListener('change', generateQR);
+        logoScaleInput.addEventListener('change', generateQR);
 
-        document.getElementById('downloadBtn').addEventListener('click', () => {
+        $('downloadBtn').addEventListener('click', () => {
             if (!finalCanvas) return;
             const a = document.createElement('a');
             a.download = `OmniKitHub_QR_${qrSizeInput.value}px.png`;
@@ -559,7 +575,7 @@
             a.remove();
         });
 
-        document.getElementById('copyPayloadBtn').addEventListener('click', () => {
+        $('copyPayloadBtn').addEventListener('click', () => {
             const payload = getQRContent();
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(payload).then(() => {
@@ -568,7 +584,7 @@
             }
         });
 
-        document.getElementById('shareBtn').addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -576,14 +592,17 @@
                         text: 'Create custom QR codes for URLs, Wi-Fi, contacts, and emails online.',
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 qrMeta.textContent = 'Tool link copied to clipboard.';
             }
         });
 
         switchType('url', document.querySelector('.tab-btn'));
+    })();
     </script>
 </body>
 </html>
