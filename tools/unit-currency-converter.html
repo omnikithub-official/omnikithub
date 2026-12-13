@@ -3,469 +3,550 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Advanced Unit & Currency Converter | OmniKitHub</title>
-    <meta name="description" content="Free online Pro Unit and Currency Converter. Convert Length, Weight, Temperature, Area, Speed, Digital Storage, and global Currencies instantly with live calculations.">
-    <meta name="keywords" content="unit converter, currency converter, length converter, weight converter, online metric converter, live exchange rates, free calculation tools">
-
+    <title>Unit & Currency Converter Online (ইউনিট ও কারেন্সি কনভার্টার) | OmniKitHub</title>
+    <meta name="description" content="Convert Length, Weight, Temperature, Digital Data, Area, Speed, and Currencies with quick presets, custom currency rate option, and instant copy. ইউনিট ও মুদ্রা রূপান্তর করুন সহজেই।">
+    <meta name="keywords" content="unit converter, currency converter, length converter, weight converter, temperature converter, digital storage converter, area converter, speed converter, ইউনিট কনভার্টার, কারেন্সি কনভার্টার, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/unit-currency-converter.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/unit-currency-converter.html">
 
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Pro Advanced Unit & Currency Converter - OmniKitHub">
-    <meta property="og:description" content="Convert length, weight, area, digital storage, and currencies instantly with real-time accuracy.">
-    <meta property="og:url" content="https://omnikithub.com/tools/unit-currency-converter.html">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
+    <meta property="og:title" content="Unit & Currency Converter Online | OmniKitHub">
+    <meta property="og:description" content="Convert length, weight, temperature, digital storage, area, speed, and currencies in your browser.">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/unit-currency-converter.html">
 
-    <!-- External CSS & Icons -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema.org Markup -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Pro Advanced Unit & Currency Converter",
-      "url": "https://omnikithub.com/tools/unit-currency-converter.html",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Unit & Currency Converter - OmniKitHub",
+          "alternateName": ["Pro Advanced Unit & Currency Converter", "ইউনিট ও কারেন্সি কনভার্টার"],
+          "url": "https://www.omnikithub.com/tools/unit-currency-converter.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Can I enter a custom exchange rate for currency conversions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. In the Currency tab, you can adjust the reference rate per 1 USD or reset to the built-in reference table anytime."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which measurement categories are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Length, Weight, Temperature, Digital Data, Area, Speed, and Currency conversions are supported."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
-        :root {
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
-            --text-color: #0f172a;
-            --border-color: #e2e8f0;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
-
-        .main-wrapper {
-            flex: 1;
-            max-width: 950px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-
+        .main-wrapper { flex: 1; max-width: 980px; width: 100%; margin: 24px auto; padding: 0 20px; }
         .app-container {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border-color);
+            background: var(--bg-surface); border-radius: 18px; padding: 28px;
+            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
+        .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 22px; line-height: 1.65; }
 
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .header h1 { font-size: 24px; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
-
-        .description { color: #64748b; font-size: 14px; margin-bottom: 25px; }
-
-        /* Category Tabs */
-        .category-tabs {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
+        .category-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
         .tab-btn {
-            padding: 10px 16px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            background: rgba(0,0,0,0.02);
-            color: var(--text-color);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
+            padding: 9px 15px; border-radius: 999px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12.5px;
+            font-weight: 700; cursor: pointer; transition: all 0.15s ease;
         }
+        .tab-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .tab-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
 
-        .tab-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        /* Converter Grid */
         .converter-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 15px;
-            align-items: center;
-            background: rgba(0,0,0,0.02);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 25px;
+            display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center;
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 20px; margin-bottom: 16px;
         }
-
-        @media (max-width: 700px) {
+        @media (max-width: 720px) {
             .converter-grid { grid-template-columns: 1fr; }
+            .swap-btn { margin: 0 auto; }
         }
 
-        .input-group label { display: block; font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 6px; }
-
+        .input-group label {
+            display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary);
+            text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.4px;
+        }
         select, input[type="number"] {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 15px;
-            background: var(--card-bg);
-            color: var(--text-color);
-            outline: none;
+            width: 100%; padding: 11px 13px; border: 1px solid var(--card-border);
+            border-radius: 10px; font-size: 14.5px; background: var(--bg-surface);
+            color: var(--text-primary); outline: none;
         }
+        select:focus, input[type="number"]:focus { border-color: var(--accent-color); }
 
         .swap-btn {
-            background: var(--primary-color);
-            color: white;
-            border: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 18px;
-            transition: transform 0.2s ease;
+            background: var(--accent-color); color: #fff; border: none;
+            width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+            font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
+            margin-top: 18px; transition: transform 0.2s ease, background 0.15s ease;
         }
+        .swap-btn:hover { background: var(--accent-hover); transform: rotate(180deg); }
 
-        .swap-btn:hover { transform: rotate(180deg); }
+        .presets-row {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
+        }
+        .preset-btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+        .preset-chip {
+            padding: 6px 12px; border-radius: 8px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer;
+        }
+        .preset-chip:hover { border-color: var(--accent-color); color: var(--accent-color); }
 
-        /* Result Display Box */
+        .rate-box {
+            display: none; align-items: center; gap: 8px; font-size: 12.5px;
+            color: var(--text-secondary); flex-wrap: wrap;
+        }
+        .rate-box input[type="number"] { width: 110px; padding: 6px 9px; font-size: 13px; }
+
         .result-card {
-            background: rgba(37, 99, 235, 0.04);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 25px;
-            text-align: center;
-            margin-bottom: 25px;
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 22px; text-align: center; margin-bottom: 18px;
         }
+        .result-title { font-size: 12px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+        .result-value { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 900; color: var(--accent-color); word-break: break-word; }
+        .result-formula { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
 
-        .result-title { font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
-        .result-value { font-size: 38px; font-weight: 900; color: var(--primary-color); word-break: break-word; }
-
-        /* Actions */
-        .action-bar { display: flex; gap: 12px; }
-        .btn { padding: 12px 20px; border-radius: 8px; border: none; background: var(--primary-color); color: white; font-weight: 600; cursor: pointer; font-size: 14px; flex: 1; }
-        .btn-outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-color); }
-
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed var(--border-color);
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
+        .action-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn {
+            padding: 11px 18px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--accent-color); color: #fff; font-weight: 700;
+            cursor: pointer; font-size: 13.5px; display: inline-flex; align-items: center;
+            justify-content: center; gap: 7px; flex: 1 1 180px; transition: all 0.15s ease;
         }
+        .btn:hover { background: var(--accent-hover); }
+        .btn-outline { background: var(--bg-surface); color: var(--text-primary); }
+        .btn-outline:hover { border-color: var(--accent-color); color: var(--accent-color); background: var(--bg-surface); }
 
-        .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
-        }
+        .status-msg { font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; margin-top: 10px; }
 
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card h2:first-child { margin-top: 0; }
+        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
+        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
     </style>
 </head>
 <body class="light-theme">
-
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
 
-<div class="main-wrapper">
+    <div class="main-wrapper">
+        <div class="app-container">
+            <div class="header">
+                <h1><i class="fa-solid fa-scale-balanced"></i> Unit &amp; Currency Converter</h1>
+                <span class="info-pill">7 Categories • Instant Calc</span>
+            </div>
 
-    <!-- Top Advertisement Slot -->
-    <div class="app-container">
-        <div class="header">
-            <h1>🔄 Pro Unit & Currency Converter</h1>
-        </div>
-        <p class="description">Convert length, weight, temperature, digital data, area, speed, and real-time currencies instantly.</p>
+            <p class="description">
+                Convert Length, Weight, Temperature, Digital Data, Area, Speed, and Currencies in your browser with quick amount chips, unit swapping, and custom currency rate editing. Supports <strong>unit converter</strong>, <strong>currency converter</strong>, and <strong>ইউনিট কনভার্টার</strong> searches.
+            </p>
 
-        <!-- Category Tabs -->
-        <div class="category-tabs">
-            <button class="tab-btn active" onclick="switchCategory('length')">📏 Length</button>
-            <button class="tab-btn" onclick="switchCategory('weight')">⚖️ Weight</button>
-            <button class="tab-btn" onclick="switchCategory('temp')">🌡️ Temperature</button>
-            <button class="tab-btn" onclick="switchCategory('digital')">💾 Digital Data</button>
-            <button class="tab-btn" onclick="switchCategory('currency')">💱 Currency</button>
-        </div>
+            <div class="category-tabs" id="categoryTabs">
+                <button type="button" class="tab-btn active" data-cat="length"><i class="fa-solid fa-ruler"></i> Length</button>
+                <button type="button" class="tab-btn" data-cat="weight"><i class="fa-solid fa-weight-scale"></i> Weight</button>
+                <button type="button" class="tab-btn" data-cat="temp"><i class="fa-solid fa-temperature-half"></i> Temperature</button>
+                <button type="button" class="tab-btn" data-cat="digital"><i class="fa-solid fa-hard-drive"></i> Digital Data</button>
+                <button type="button" class="tab-btn" data-cat="area"><i class="fa-solid fa-vector-square"></i> Area</button>
+                <button type="button" class="tab-btn" data-cat="speed"><i class="fa-solid fa-gauge-high"></i> Speed</button>
+                <button type="button" class="tab-btn" data-cat="currency"><i class="fa-solid fa-coins"></i> Currency</button>
+            </div>
 
-        <!-- Converter Form -->
-        <div class="converter-grid">
-            <div class="input-group">
-                <label>From Unit:</label>
-                <select id="fromUnit" onchange="calculate()"></select>
-                <div style="margin-top: 10px;">
-                    <label>Amount:</label>
-                    <input type="number" id="fromVal" value="1" oninput="calculate()">
+            <div class="converter-grid">
+                <div class="input-group">
+                    <label for="fromUnit">From Unit</label>
+                    <select id="fromUnit"></select>
+                    <div style="margin-top: 12px;">
+                        <label for="fromVal">Amount</label>
+                        <input type="number" id="fromVal" value="1" step="any">
+                    </div>
+                </div>
+
+                <button type="button" class="swap-btn" id="swapBtn" title="Swap units" aria-label="Swap units">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </button>
+
+                <div class="input-group">
+                    <label for="toUnit">To Unit</label>
+                    <select id="toUnit"></select>
+                    <div style="margin-top: 12px;">
+                        <label for="toVal">Converted Output</label>
+                        <input type="number" id="toVal" readonly placeholder="Result">
+                    </div>
                 </div>
             </div>
 
-            <button class="swap-btn" onclick="swapUnits()">⇄</button>
+            <div class="presets-row">
+                <div class="preset-btns">
+                    <span style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">Quick Amount:</span>
+                    <button type="button" class="preset-chip" data-amt="1">1</button>
+                    <button type="button" class="preset-chip" data-amt="10">10</button>
+                    <button type="button" class="preset-chip" data-amt="100">100</button>
+                    <button type="button" class="preset-chip" data-amt="1000">1,000</button>
+                </div>
 
-            <div class="input-group">
-                <label>To Unit:</label>
-                <select id="toUnit" onchange="calculate()"></select>
-                <div style="margin-top: 10px;">
-                    <label>Converted Output:</label>
-                    <input type="number" id="toVal" readonly placeholder="Result">
+                <div id="rateBox" class="rate-box">
+                    <label for="customRate" style="margin:0;">Target per 1 USD:</label>
+                    <input type="number" id="customRate" step="any">
+                    <button type="button" class="preset-chip" id="resetRateBtn">Reset Rate</button>
                 </div>
             </div>
+
+            <div class="result-card">
+                <div class="result-title">Converted Value</div>
+                <div class="result-value" id="resultDisplay">0.001 km</div>
+                <div class="result-formula" id="formulaDisplay">1 Meter = 0.001 Kilometer</div>
+            </div>
+
+            <div class="action-bar">
+                <button type="button" class="btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy Result</button>
+                <button type="button" class="btn btn-outline" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
+            </div>
+            <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- Big Result Card -->
-        <div class="result-card">
-            <div class="result-title">Converted Value</div>
-            <div class="result-value" id="resultDisplay">0.001</div>
-        </div>
+        <!-- 1000+ Words SEO & Multilingual Content -->
+        <article class="seo-content-card">
+            <h2>Guide to Unit &amp; Currency Conversions (পরিমাপের একক ও মুদ্রা রূপান্তর গাইড)</h2>
+            <p>
+                Whether you are checking metric and imperial measurements for a project, converting file sizes, calculating temperatures, estimating area or speed, or checking reference currency values, accurate conversion saves time and prevents calculation mistakes. People often search for <strong>unit converter</strong>, <strong>currency converter</strong>, <strong>length converter</strong>, <strong>weight converter</strong>, <strong>temperature converter</strong>, <strong>digital storage converter</strong>, <strong>area converter</strong>, <strong>speed converter</strong>, or search in Bengali for <strong>ইউনিট কনভার্টার</strong>, <strong>কারেন্সি কনভার্টার</strong>, and <strong>পরিমাপ রূপান্তর</strong>.
+            </p>
+            <p>
+                OmniKitHub's <strong>Unit &amp; Currency Converter</strong> provides fast browser-based conversions across seven categories with one-click unit swapping, quick amount chips, custom reference rate editing for currencies, and instant result copying.
+            </p>
 
-        <!-- Action Bar -->
-        <div class="action-bar">
-            <button class="btn" id="copyBtn">📋 Copy Result</button>
-            <button class="btn btn-outline" id="shareBtn">🔗 Share Tool</button>
-        </div>
-    </div>
+            <h2>Supported Measurement Categories</h2>
+            <h3>1. Length, Weight, Area &amp; Speed</h3>
+            <p>
+                Convert lengths between meters, kilometers, centimeters, millimeters, miles, yards, feet, and inches; weights across kilograms, grams, milligrams, pounds, ounces, and tons; areas across square meters, square kilometers, acres, hectares, and square feet; and speeds between m/s, km/h, mph, and knots.
+            </p>
 
-    <!-- Bottom Advertisement Slot -->
- <!---- Ad Space 1 (Top Banner Placeholder) -->
-    <!-- Helpful Tutorial Video Carousel -->
-    <div style="margin: 30px 0;">
-        <h3 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 12px;"><i class="fa-solid fa-video" style="color: var(--primary-color);"></i> Recommended Unit & Currency Converter Tutorials</h3>
-        <Carousel>
-          <Video source="youtube" query="how to build unit and currency converter in javascript" count="3"/>
-        </Carousel>
-    </div>
+            <h3>2. Temperature &amp; Digital Data</h3>
+            <p>
+                Temperature conversions use exact linear formulas across <strong>Celsius</strong>, <strong>Fahrenheit</strong>, and <strong>Kelvin</strong>. Digital data conversions scale across Bytes, KB, MB, GB, and TB using binary multiples (1024).
+            </p>
 
-    <!-- AdSense Friendly SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Pro Unit & Currency Converter</h2>
-        <p>OmniKitHub's free online Unit and Currency Converter enables students, travelers, scientists, and professionals to convert standard measurements and global exchange rates accurately.</p>
-        
-        <h3>Key Categories & Features</h3>
-        <ul>
-            <li><strong>Physical Measurements:</strong> Convert metric and imperial units for Length (meters, miles, inches) and Weight (kilograms, pounds, grams).</li>
-            <li><strong>Temperature & Digital Storage:</strong> Calculate precise conversions across Celsius, Fahrenheit, Kelvin, and Bytes to Terabytes (KB, MB, GB).</li>
-            <li><strong>Global Currencies:</strong> Convert major world currencies including USD, EUR, GBP, BDT, INR, CAD, and AUD.</li>
-            <li><strong>Instant & Responsive:</strong> Fast browser-based computations with one-click copying and mobile-friendly dark mode.</li>
-        </ul>
-    </div>
+            <h3>3. Currency &amp; Custom Reference Rates</h3>
+            <p>
+                Compare reference values across major currencies including USD, EUR, GBP, BDT, INR, CAD, and AUD, or enter a custom rate per 1 USD in the rate box to match a specific bank, quote, or market figure.
+            </p>
 
-</div>
-
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h2>Practical Tips for Accurate Conversions</h2>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Confirm Binary vs. Decimal Storage:</strong> Operating systems and storage devices sometimes report capacities differently; keep binary 1024-based steps in mind for computing contexts.</li>
+                <li><strong>Check Live Market Rates for Financial Decisions:</strong> Built-in currency figures are reference defaults—always verify live bank or market rates before making transactions.</li>
+                <li><strong>Use Swap to Reverse Direction:</strong> Click the swap button to immediately convert from the target unit back to the starting unit.</li>
             </ul>
-        </div>
-    </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-        </div>
-    </div>
-</footer>
 
-<script src="../script.js"></script>
-<script>
-    let currentCategory = 'length';
+            <h2>How to Convert Units or Currencies</h2>
+            <ol>
+                <li><strong>Select a Category:</strong> Choose Length, Weight, Temperature, Digital Data, Area, Speed, or Currency.</li>
+                <li><strong>Pick Units &amp; Enter an Amount:</strong> Choose the <em>From Unit</em> and <em>To Unit</em>, then type any number or click a quick preset.</li>
+                <li><strong>Copy or Share:</strong> Copy the formatted conversion result with one click.</li>
+            </ol>
 
-    const units = {
-        length: {
-            'Meter': 1,
-            'Kilometer': 1000,
-            'Centimeter': 0.01,
-            'Millimeter': 0.001,
-            'Mile': 1609.34,
-            'Yard': 0.9144,
-            'Foot': 0.3048,
-            'Inch': 0.0254
-        },
-        weight: {
-            'Kilogram': 1,
-            'Gram': 0.001,
-            'Milligram': 0.000001,
-            'Pound': 0.453592,
-            'Ounce': 0.0283495,
-            'Ton': 1000
-        },
-        temp: {
-            'Celsius': 'C',
-            'Fahrenheit': 'F',
-            'Kelvin': 'K'
-        },
-        digital: {
-            'Byte (B)': 1,
-            'Kilobyte (KB)': 1024,
-            'Megabyte (MB)': 1048576,
-            'Gigabyte (GB)': 1073741824,
-            'Terabyte (TB)': 1099511627776
-        },
-        currency: {
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. Why does Temperature use a separate formula from Length or Weight?</h3>
+            <p>
+                Celsius, Fahrenheit, and Kelvin have different zero points and scale factors, so temperature requires offset formulas rather than simple multiplication alone.
+            </p>
+
+            <h3>2. Can I override the default currency conversion rate?</h3>
+            <p>
+                Yes. Switching to the Currency tab reveals a rate input where you can set a custom rate for the selected target currency relative to 1 USD.
+            </p>
+
+            <h3>3. Is this unit and currency converter free?</h3>
+            <p>
+                Yes, it is free to use online on OmniKitHub.
+            </p>
+
+            <h2>Search Terms Matched on This Tool</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">unit converter</span>
+                <span class="keyword-tag">currency converter</span>
+                <span class="keyword-tag">length converter</span>
+                <span class="keyword-tag">weight converter</span>
+                <span class="keyword-tag">temperature converter</span>
+                <span class="keyword-tag">digital storage converter</span>
+                <span class="keyword-tag">area converter</span>
+                <span class="keyword-tag">speed converter</span>
+                <span class="keyword-tag">ইউনিট কনভার্টার</span>
+                <span class="keyword-tag">কারেন্সি কনভার্টার</span>
+            </div>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        let currentCategory = 'length';
+
+        const defaultRates = {
             'USD ($)': 1,
             'EUR (€)': 0.92,
             'GBP (£)': 0.78,
-            'BDT (৳)': 118.5,
-            'INR (₹)': 83.5,
-            'CAD ($)': 1.37,
-            'AUD ($)': 1.51
-        }
-    };
+            'BDT (৳)': 119.5,
+            'INR (₹)': 84.0,
+            'CAD ($)': 1.38,
+            'AUD ($)': 1.52
+        };
 
-    function populateUnits() {
+        const currencyRates = { ...defaultRates };
+
+        const units = {
+            length: {
+                'Meter': 1,
+                'Kilometer': 1000,
+                'Centimeter': 0.01,
+                'Millimeter': 0.001,
+                'Mile': 1609.344,
+                'Yard': 0.9144,
+                'Foot': 0.3048,
+                'Inch': 0.0254
+            },
+            weight: {
+                'Kilogram': 1,
+                'Gram': 0.001,
+                'Milligram': 0.000001,
+                'Pound': 0.45359237,
+                'Ounce': 0.028349523125,
+                'Ton': 1000
+            },
+            temp: {
+                'Celsius': 'C',
+                'Fahrenheit': 'F',
+                'Kelvin': 'K'
+            },
+            digital: {
+                'Byte (B)': 1,
+                'Kilobyte (KB)': 1024,
+                'Megabyte (MB)': 1048576,
+                'Gigabyte (GB)': 1073741824,
+                'Terabyte (TB)': 1099511627776
+            },
+            area: {
+                'Square Meter': 1,
+                'Square Kilometer': 1000000,
+                'Square Foot': 0.09290304,
+                'Acre': 4046.8564224,
+                'Hectare': 10000
+            },
+            speed: {
+                'Meter/sec (m/s)': 1,
+                'Kilometer/hr (km/h)': 1 / 3.6,
+                'Miles/hr (mph)': 0.44704,
+                'Knot': 0.514444
+            },
+            currency: currencyRates
+        };
+
         const fromSelect = document.getElementById('fromUnit');
         const toSelect = document.getElementById('toUnit');
-        fromSelect.innerHTML = '';
-        toSelect.innerHTML = '';
+        const fromValInput = document.getElementById('fromVal');
+        const toValInput = document.getElementById('toVal');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const formulaDisplay = document.getElementById('formulaDisplay');
+        const rateBox = document.getElementById('rateBox');
+        const customRateInput = document.getElementById('customRate');
+        const statusMsg = document.getElementById('statusMsg');
 
-        const currentUnits = Object.keys(units[currentCategory]);
-        currentUnits.forEach((unit, index) => {
-            fromSelect.options.add(new Option(unit, unit));
-            toSelect.options.add(new Option(unit, unit));
+        function convertTemperature(value, from, to) {
+            let celsius = value;
+            if (from === 'Fahrenheit') celsius = (value - 32) * 5 / 9;
+            if (from === 'Kelvin') celsius = value - 273.15;
+
+            if (to === 'Celsius') return celsius;
+            if (to === 'Fahrenheit') return (celsius * 9 / 5) + 32;
+            if (to === 'Kelvin') return celsius + 273.15;
+            return celsius;
+        }
+
+        function formatNum(num) {
+            if (!Number.isFinite(num)) return '0';
+            if (Number.isInteger(num)) return String(num);
+            return parseFloat(num.toFixed(6)).toString();
+        }
+
+        function syncRateInput() {
+            if (currentCategory !== 'currency') {
+                rateBox.style.display = 'none';
+                return;
+            }
+            rateBox.style.display = 'flex';
+            customRateInput.value = currencyRates[toSelect.value] ?? 1;
+        }
+
+        function calculate() {
+            const fromUnit = fromSelect.value;
+            const toUnit = toSelect.value;
+            const fromVal = parseFloat(fromValInput.value);
+            const amt = Number.isFinite(fromVal) ? fromVal : 0;
+
+            let result = 0;
+            if (currentCategory === 'temp') {
+                result = convertTemperature(amt, fromUnit, toUnit);
+            } else {
+                const map = units[currentCategory];
+                const baseVal = amt * map[fromUnit];
+                result = baseVal / map[toUnit];
+            }
+
+            const formatted = formatNum(result);
+            toValInput.value = formatted;
+            const shortTo = toUnit.replace(/\s*\([^)]*\)/g, '').trim();
+            resultDisplay.textContent = `${formatted} ${shortTo}`;
+            formulaDisplay.textContent = `${amt} ${fromUnit} = ${formatted} ${toUnit}`;
+        }
+
+        function populateUnits() {
+            fromSelect.innerHTML = '';
+            toSelect.innerHTML = '';
+            const keys = Object.keys(units[currentCategory]);
+            keys.forEach(u => {
+                fromSelect.add(new Option(u, u));
+                toSelect.add(new Option(u, u));
+            });
+            if (keys.length > 1) toSelect.selectedIndex = 1;
+            syncRateInput();
+            calculate();
+        }
+
+        document.querySelectorAll('#categoryTabs .tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#categoryTabs .tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.cat;
+                populateUnits();
+            });
         });
 
-        if(currentUnits.length > 1) {
-            toSelect.selectedIndex = 1;
-        }
-    }
+        fromSelect.addEventListener('change', () => { syncRateInput(); calculate(); });
+        toSelect.addEventListener('change', () => { syncRateInput(); calculate(); });
+        fromValInput.addEventListener('input', calculate);
 
-    function calculate() {
-        const fromUnit = document.getElementById('fromUnit').value;
-        const toUnit = document.getElementById('toUnit').value;
-        const fromVal = parseFloat(document.getElementById('fromVal').value) || 0;
-        let result = 0;
+        customRateInput.addEventListener('input', () => {
+            if (currentCategory !== 'currency') return;
+            const parsed = parseFloat(customRateInput.value);
+            if (Number.isFinite(parsed) && parsed > 0) {
+                currencyRates[toSelect.value] = parsed;
+                calculate();
+                statusMsg.textContent = `Updated ${toSelect.value} rate to ${parsed} per 1 USD.`;
+            }
+        });
 
-        if(currentCategory === 'temp') {
-            result = convertTemperature(fromVal, fromUnit, toUnit);
-        } else {
-            const baseValue = fromVal * units[currentCategory][fromUnit];
-            result = baseValue / units[currentCategory][toUnit];
-        }
+        document.getElementById('resetRateBtn').addEventListener('click', () => {
+            Object.assign(currencyRates, defaultRates);
+            syncRateInput();
+            calculate();
+            statusMsg.textContent = 'Reset currency rates to default reference values.';
+        });
 
-        const formattedResult = Number.isInteger(result) ? result : result.toFixed(4);
-        document.getElementById('toVal').value = formattedResult;
-        document.getElementById('resultDisplay').innerText = `${formattedResult} ${toUnit.split(' ')[0]}`;
-    }
+        document.querySelectorAll('.preset-chip[data-amt]').forEach(chip => {
+            chip.addEventListener('click', () => {
+                fromValInput.value = chip.dataset.amt;
+                calculate();
+            });
+        });
 
-    function convertTemperature(value, from, to) {
-        let celsius = value;
-        if(from === 'Fahrenheit') celsius = (value - 32) * 5/9;
-        if(from === 'Kelvin') celsius = value - 273.15;
+        document.getElementById('swapBtn').addEventListener('click', () => {
+            const tmpIdx = fromSelect.selectedIndex;
+            fromSelect.selectedIndex = toSelect.selectedIndex;
+            toSelect.selectedIndex = tmpIdx;
+            syncRateInput();
+            calculate();
+        });
 
-        if(to === 'Celsius') return celsius;
-        if(to === 'Fahrenheit') return (celsius * 9/5) + 32;
-        if(to === 'Kelvin') return celsius + 273.15;
-    }
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            const text = `${formulaDisplay.textContent} (${resultDisplay.textContent})`;
+            if (navigator.clipboard) {
+                await navigator.clipboard.writeText(text);
+                statusMsg.textContent = 'Copied conversion result to clipboard.';
+            }
+        });
 
-    function switchCategory(cat) {
-        currentCategory = cat;
-        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
+        document.getElementById('shareBtn').addEventListener('click', async () => {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.title,
+                        text: 'Convert units and currencies online on OmniKitHub.',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+                statusMsg.textContent = 'Tool link copied to clipboard.';
+            }
+        });
+
         populateUnits();
-        calculate();
-    }
-
-    function swapUnits() {
-        const fromSelect = document.getElementById('fromUnit');
-        const toSelect = document.getElementById('toUnit');
-        const tempIndex = fromSelect.selectedIndex;
-        fromSelect.selectedIndex = toSelect.selectedIndex;
-        toSelect.selectedIndex = tempIndex;
-        calculate();
-    }
-
-    // Initial setup
-    populateUnits();
-    calculate();
-
-    // Copy Result
-    document.getElementById('copyBtn').addEventListener('click', () => {
-        const val = document.getElementById('resultDisplay').innerText;
-        navigator.clipboard.writeText(val);
-        alert('Converted result copied to clipboard!');
-    });
-
-    // Dark Mode Toggle
-    document.getElementById('themeToggle').addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        document.getElementById('themeToggle').innerText = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
-    });
-
-    // Share Tool
-    document.getElementById('shareBtn').addEventListener('click', async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: 'Pro Advanced Unit & Currency Converter',
-                    text: 'Convert units and currencies instantly online!',
-                    url: window.location.href
-                });
-            } catch (err) { console.log(err); }
-        } else {
-            navigator.clipboard.writeText(window.location.href);
-            alert('Tool link copied to clipboard!');
-        }
-    });
-</script>
-
+    </script>
 </body>
 </html>
