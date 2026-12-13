@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Tool Studio — Smart Text, Color Palette &amp; Quick Utility Workspace | OmniKitHub</title>
+    <meta name="description" content="Use Magic Tool Studio online for free to clean and format text, generate color palettes, inspect contrast, draft quick notes, and export results instantly.">
+    <meta name="keywords" content="magic tool studio, online text formatter, color palette generator, contrast checker, quick utility studio, omnikithub">
+    <meta name="author" content="OmniKitHub">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/magic-tool-studio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/magic-tool-studio.html">
+    <meta property="og:title" content="Magic Tool Studio — Smart Utility Workspace | OmniKitHub">
+    <meta property="og:description" content="Fast browser-based magic utilities for text formatting, color palettes, and instant productivity.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Magic Tool Studio - OmniKitHub",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://www.omnikithub.com/tools/magic-tool-studio.html"
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+    <style>
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
+        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+
+        .controls-panel, .canvas-panel, .studio-guide-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+        }
+        .controls-panel, .canvas-panel { padding: 24px; }
+
+        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+
+        .sec-label {
+            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
+            padding-bottom: 5px; margin: 18px 0 11px;
+        }
+
+        .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        @media (max-width: 600px) { .mode-tabs { grid-template-columns: 1fr; } }
+
+        .mode-tab {
+            padding: 10px 12px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12.5px;
+            font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+        }
+        .mode-tab.active, .mode-tab:hover {
+            background: var(--accent-color); color: #ffffff; border-color: var(--accent-color);
+        }
+
+        .magic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+        .magic-btn {
+            padding: 9px 11px; border-radius: 9px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
+        }
+        .magic-btn:hover { border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color); }
+
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text-primary); }
+        textarea, input[type="text"], input[type="color"] {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
+            border-radius: 10px; font-size: 13px; background: var(--bg-primary);
+            color: var(--text-primary); outline: none;
+        }
+        input[type="color"] { height: 42px; padding: 3px; cursor: pointer; }
+        textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+        textarea:focus, input[type="text"]:focus { border-color: var(--accent-color); }
+
+        .stats-bar {
+            display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px;
+            color: var(--text-secondary); background: var(--bg-primary);
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            margin-bottom: 12px;
+        }
+
+        .output-box {
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 16px; min-height: 220px;
+            white-space: pre-wrap; word-break: break-word; font-size: 13.5px;
+            line-height: 1.65; color: var(--text-primary);
+        }
+
+        .palette-swatches {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 12px; margin-bottom: 16px;
+        }
+        .swatch-card {
+            border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border);
+            background: var(--bg-primary); cursor: pointer; transition: transform .15s ease;
+        }
+        .swatch-card:hover { transform: translateY(-2px); }
+        .swatch-color { height: 74px; width: 100%; }
+        .swatch-info { padding: 8px 10px; font-size: 11.5px; font-weight: 700; }
+
+        .contrast-sample {
+            padding: 18px; border-radius: 12px; border: 1px solid var(--card-border);
+            transition: all .2s ease;
+        }
+
+        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        .btn {
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+
+        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
+        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
+        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
+        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
+        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
+        .guide-list li { margin-bottom: 6px; }
+    </style>
+</head>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Magic Tool Studio</nav>
+
+        <div class="studio-workspace">
+            <div class="controls-panel">
+                <div class="panel-top">
+                    <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Magic Tool Studio</h1>
+                    <span class="studio-badge">Studio #06 • Free</span>
+                </div>
+
+                <div class="sec-label">1. Select Magic Mode</div>
+                <div class="mode-tabs" id="modeTabs">
+                    <button type="button" class="mode-tab active" data-mode="text"><i class="fa-solid fa-font"></i> Text Magic</button>
+                    <button type="button" class="mode-tab" data-mode="color"><i class="fa-solid fa-palette"></i> Color Magic</button>
+                    <button type="button" class="mode-tab" data-mode="note"><i class="fa-solid fa-note-sticky"></i> Quick Notes</button>
+                </div>
+
+                <div id="panelTextMode">
+                    <div class="sec-label">2. Input Text</div>
+                    <div class="field">
+                        <textarea id="magicInput" placeholder="Paste or type raw text, messy lines, titles, or notes here...">  clean up   messy   text  for web &amp; design projects!  
+
+  extra blank lines   and   spaces   handled   instantly.  </textarea>
+                    </div>
+
+                    <div class="stats-bar">
+                        <span>Words: <strong id="statWords">0</strong></span>
+                        <span>Characters: <strong id="statChars">0</strong></span>
+                        <span>Lines: <strong id="statLines">0</strong></span>
+                    </div>
+
+                    <div class="sec-label">3. One-Click Magic Actions</div>
+                    <div class="magic-grid">
+                        <button type="button" class="magic-btn" data-act="clean"><i class="fa-solid fa-broom"></i> Smart Clean Spaces</button>
+                        <button type="button" class="magic-btn" data-act="title"><i class="fa-solid fa-heading"></i> Title Case</button>
+                        <button type="button" class="magic-btn" data-act="upper"><i class="fa-solid fa-arrow-up"></i> UPPERCASE</button>
+                        <button type="button" class="magic-btn" data-act="lower"><i class="fa-solid fa-arrow-down"></i> lowercase</button>
+                        <button type="button" class="magic-btn" data-act="slug"><i class="fa-solid fa-link"></i> URL Slug Maker</button>
+                        <button type="button" class="magic-btn" data-act="dedup"><i class="fa-solid fa-filter"></i> Remove Duplicate Lines</button>
+                    </div>
+                </div>
+
+                <div id="panelColorMode" style="display:none;">
+                    <div class="sec-label">2. Base Color &amp; Palette</div>
+                    <div class="field">
+                        <label for="baseColorPicker">Pick Base Color</label>
+                        <input type="color" id="baseColorPicker" value="#2563eb">
+                    </div>
+                    <div class="field">
+                        <label for="sampleHeadline">Contrast Preview Text</label>
+                        <input type="text" id="sampleHeadline" value="OmniKitHub Smart Design System">
+                    </div>
+                </div>
+
+                <div id="panelNoteMode" style="display:none;">
+                    <div class="sec-label">2. Instant Scratchpad</div>
+                    <div class="field">
+                        <label for="scratchNote">Draft Ideas, Checklists or Prompts (Auto-Saved)</label>
+                        <textarea id="scratchNote" placeholder="Write quick notes or drafts here...">Studio checklist:
+- Review typography & spacing
+- Check mobile responsiveness
+- Export final assets</textarea>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" id="copyOutBtn" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy Result</button>
+                    <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-download"></i> Download .TXT</button>
+                    <button type="button" id="clearMagicBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="canvas-panel">
+                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
+                    <i class="fa-solid fa-sparkles"></i> Live Studio Output
+                </h2>
+
+                <div id="outputTextView" class="output-box"></div>
+
+                <div id="outputColorView" style="display:none;">
+                    <div class="palette-swatches" id="paletteSwatches"></div>
+                    <div class="contrast-sample" id="contrastSample">
+                        <div style="font-size:18px;font-weight:800;margin-bottom:6px;" id="contrastTitle">OmniKitHub Smart Design System</div>
+                        <div style="font-size:13px;opacity:.9;">Click any color swatch above to copy its HEX code or set it as your primary highlight.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="studio-guide-card">
+            <h2>How Magic Tool Studio Speeds Up Everyday Digital Work</h2>
+            <p>Magic Tool Studio brings together essential micro-utilities inside a single distraction-free workspace so you do not have to jump across separate tabs for basic formatting, color exploration, or quick note drafting.</p>
+
+            <h3>What You Can Do Inside Magic Tool Studio</h3>
+            <ul class="guide-list">
+                <li><strong>Clean and restructure text:</strong> Remove extra spaces and blank lines, deduplicate line lists, convert text casing, or generate clean URL-friendly slugs in one click.</li>
+                <li><strong>Explore color harmonies:</strong> Select any base color to generate lighter tints, deeper shades, and complementary accents with live contrast preview.</li>
+                <li><strong>Capture quick drafts:</strong> Jot down ideas, checklists, or copy snippets that stay saved locally in your browser.</li>
+            </ul>
+
+            <h3>Practical Workflow Tips</h3>
+            <p>When preparing titles for articles, landing pages, or studio templates, run your raw text through <strong>Smart Clean Spaces</strong> first to strip stray line breaks, then apply <strong>Title Case</strong> or <strong>URL Slug Maker</strong> depending on whether you are formatting a visible heading or a clean web link. For interface and poster styling, test your chosen color against light and dark surfaces before finalizing your design.</p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+        const NOTE_KEY = 'omnikit_magic_note_v1';
+
+        const magicInput = $('magicInput');
+        const outputTextView = $('outputTextView');
+        const outputColorView = $('outputColorView');
+        const baseColorPicker = $('baseColorPicker');
+        const sampleHeadline = $('sampleHeadline');
+        const scratchNote = $('scratchNote');
+        const statusMsg = $('statusMsg');
+
+        let activeMode = 'text';
+
+        function setStatus(m) {
+            if (statusMsg) statusMsg.textContent = m || '';
+        }
+
+        function updateStats() {
+            const raw = magicInput.value || '';
+            const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+            const chars = raw.length;
+            const lines = raw ? raw.split(/\r?\n/).length : 0;
+            $('statWords').textContent = String(words);
+            $('statChars').textContent = String(chars);
+            $('statLines').textContent = String(lines);
+        }
+
+        function hexToRgb(hex) {
+            const c = String(hex || '#2563eb').replace('#', '');
+            if (c.length !== 6) return { r: 37, g: 99, b: 235 };
+            return {
+                r: parseInt(c.slice(0, 2), 16),
+                g: parseInt(c.slice(2, 4), 16),
+                b: parseInt(c.slice(4, 6), 16)
+            };
+        }
+
+        function rgbToHex(r, g, b) {
+            const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+            return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+        }
+
+        function mixHex(hex, targetHex, weight) {
+            const a = hexToRgb(hex);
+            const b = hexToRgb(targetHex);
+            return rgbToHex(
+                a.r + (b.r - a.r) * weight,
+                a.g + (b.g - a.g) * weight,
+                a.b + (b.b - a.b) * weight
+            );
+        }
+
+        function renderPalette() {
+            const base = baseColorPicker.value;
+            const swatches = [
+                { label: 'Soft Tint', hex: mixHex(base, '#ffffff', 0.72) },
+                { label: 'Base Tone', hex: base },
+                { label: 'Deep Shade', hex: mixHex(base, '#0f172a', 0.45) },
+                { label: 'Warm Accent', hex: mixHex(base, '#f59e0b', 0.55) },
+                { label: 'Crisp Accent', hex: mixHex(base, '#10b981', 0.55) }
+            ];
+
+            const wrap = $('paletteSwatches');
+            wrap.innerHTML = '';
+            swatches.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'swatch-card';
+                card.innerHTML = `
+                    <div class="swatch-color" style="background:${s.hex};"></div>
+                    <div class="swatch-info">
+                        <div>${s.label}</div>
+                        <div style="color:var(--accent-color);margin-top:2px;">${s.hex.toUpperCase()}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(s.hex.toUpperCase());
+                    }
+                    setStatus(`Copied ${s.hex.toUpperCase()} (${s.label}).`);
+                });
+                wrap.appendChild(card);
+            });
+
+            const sample = $('contrastSample');
+            const rgb = hexToRgb(base);
+            const lum = (rgb.r * 0.299 + rgb.g * 0.587 + rgb.b * 0.114);
+            sample.style.background = base;
+            sample.style.color = lum > 150 ? '#0f172a' : '#ffffff';
+            $('contrastTitle').textContent = sampleHeadline.value || 'Sample Headline';
+        }
+
+        function applyMagicAction(act) {
+            const txt = magicInput.value || '';
+            let res = txt;
+            if (act === 'clean') {
+                res = txt.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').split('\n').map(l => l.trim()).join('\n').trim();
+            } else if (act === 'title') {
+                res = txt.toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase());
+            } else if (act === 'upper') {
+                res = txt.toUpperCase();
+            } else if (act === 'lower') {
+                res = txt.toLowerCase();
+            } else if (act === 'slug') {
+                res = txt.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+            } else if (act === 'dedup') {
+                const seen = new Set();
+                res = txt.split(/\r?\n/).filter(line => {
+                    const key = line.trim();
+                    if (!key) return false;
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                }).join('\n');
+            }
+            outputTextView.textContent = res;
+            setStatus(`Applied "${act.toUpperCase()}" magic action.`);
+        }
+
+        function switchMode(mode) {
+            activeMode = mode;
+            document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+            $('panelTextMode').style.display = mode === 'text' ? 'block' : 'none';
+            $('panelColorMode').style.display = mode === 'color' ? 'block' : 'none';
+            $('panelNoteMode').style.display = mode === 'note' ? 'block' : 'none';
+
+            if (mode === 'color') {
+                outputTextView.style.display = 'none';
+                outputColorView.style.display = 'block';
+                renderPalette();
+            } else if (mode === 'note') {
+                outputColorView.style.display = 'none';
+                outputTextView.style.display = 'block';
+                outputTextView.textContent = scratchNote.value || '';
+            } else {
+                outputColorView.style.display = 'none';
+                outputTextView.style.display = 'block';
+                outputTextView.textContent = magicInput.value || '';
+            }
+        }
+
+        document.querySelectorAll('.mode-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+        });
+
+        document.querySelectorAll('.magic-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyMagicAction(btn.dataset.act));
+        });
+
+        magicInput.addEventListener('input', () => {
+            updateStats();
+            if (activeMode === 'text') outputTextView.textContent = magicInput.value;
+        });
+
+        scratchNote.addEventListener('input', () => {
+            try { localStorage.setItem(NOTE_KEY, scratchNote.value); } catch (_) {}
+            if (activeMode === 'note') outputTextView.textContent = scratchNote.value;
+        });
+
+        baseColorPicker.addEventListener('input', renderPalette);
+        sampleHeadline.addEventListener('input', renderPalette);
+
+        $('copyOutBtn').addEventListener('click', () => {
+            const payload = activeMode === 'color' ? baseColorPicker.value.toUpperCase() : outputTextView.textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload || '').then(() => setStatus('Copied output to clipboard!'));
+            }
+        });
+
+        $('downloadTxtBtn').addEventListener('click', () => {
+            const content = activeMode === 'color'
+                ? `Base Color: ${baseColorPicker.value.toUpperCase()}\nSample: ${sampleHeadline.value}`
+                : outputTextView.textContent;
+            const blob = new Blob([content || ''], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.download = `magic-tool-${activeMode}.txt`;
+            a.href = url;
+            a.click();
+            URL.revokeObjectURL(url);
+            setStatus('Downloaded .TXT file.');
+        });
+
+        $('clearMagicBtn').addEventListener('click', () => {
+            if (activeMode === 'text') {
+                magicInput.value = '';
+                outputTextView.textContent = '';
+                updateStats();
+            } else if (activeMode === 'color') {
+                baseColorPicker.value = '#2563eb';
+                renderPalette();
+            } else {
+                scratchNote.value = '';
+                localStorage.removeItem(NOTE_KEY);
+                outputTextView.textContent = '';
+            }
+            setStatus('Reset current workspace.');
+        });
+
+        try {
+            const saved = localStorage.getItem(NOTE_KEY);
+            if (saved) scratchNote.value = saved;
+        } catch (_) {}
+
+        updateStats();
+        outputTextView.textContent = magicInput.value;
+    })();
+    </script>
+</body>
+</html>
