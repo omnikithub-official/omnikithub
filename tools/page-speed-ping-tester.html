@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Speed, Meta SEO Inspector & SERP Preview (ওয়েবসাইট স্পিড ও এসইও চেকার) | OmniKitHub</title>
-    <meta name="description" content="Free online Website Speed, Meta Tag, Open Graph, Heading & Image Alt SEO Inspector. Preview Google search snippets, generate meta & schema tags, and download PDF audit reports. ওয়েবসাইট স্পিড ও মেটা এসইও চেক করুন সহজেই।">
-    <meta name="keywords" content="seo meta inspector, page speed test online, google search preview tool, open graph inspector, image alt checker, website audit report free, meta tag generator, schema generator, ওয়েবসাইট স্পিড চেক, এসইও অডিট টুল, মেটা ট্যাগ চেকার, omnikithub">
+    <title>Website Speed, Meta SEO Inspector & SERP Preview (ওয়েবসাইট স্পিড ও এসইও চেকার) | OmniKitHub</title>
+    <meta name="description" content="Free online Website Speed, Meta Tag, Open Graph, Heading & Image Alt SEO Inspector. Preview Google search snippets, generate meta & schema tags, and download PDF audit reports. ওয়েবসাইট স্পিড ও মেটা এসইও চেক করুন সহজেই।">
+    <meta name="keywords" content="seo meta inspector, page speed test online, google search preview tool, open graph inspector, image alt checker, website audit report free, meta tag generator, schema generator, ওয়েবসাইট স্পিড চেক, এসইও অডিট টুল, মেটা ট্যাগ চেকার, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.omnikithub.com/tools/page-speed-ping-tester.html">
@@ -21,6 +21,7 @@
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <script type="application/ld+json">
@@ -30,7 +31,7 @@
         {
           "@type": "WebApplication",
           "name": "Website Speed, Meta SEO Inspector & SERP Preview - OmniKitHub",
-          "alternateName": ["SEO Meta & Speed Inspector", "ওয়েবসাইট স্পিড ও এসইও চেকার"],
+          "alternateName": ["SEO Meta & Speed Inspector", "ওয়েবসাইট স্পিড ও এসইও চেকার"],
           "url": "https://www.omnikithub.com/tools/page-speed-ping-tester.html",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "All",
@@ -63,13 +64,16 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1220px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .app-container { background: var(--bg-surface); border-radius: 18px; padding: 28px; box-shadow: var(--card-shadow); border: 1px solid var(--card-border); }
+        .crumbs { font-size: .85rem; color: var(--text-muted); margin-bottom: 10px; }
+        .crumbs a:hover { color: var(--accent-color); }
+        .main-wrapper { flex: 1; max-width: 1220px; width: 100%; margin: 20px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .app-container, .visual-preview-card, .engagement-card, .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); border: 1px solid var(--card-border); overflow-wrap: break-word; word-wrap: break-word; }
+        .app-container { padding: 28px; }
         .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; }
+        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .tool-badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; }
+        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; line-height: 1.65; }
 
         .input-group { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
         .input-group input[type="url"],
@@ -93,23 +97,23 @@
 
         .audit-notice {
             background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 10px;
-            padding: 12px 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 22px;
+            padding: 12px 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 22px; line-height: 1.6;
         }
 
         .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
         @media (max-width: 900px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 500px) { .metrics-grid { grid-template-columns: 1fr; } }
 
-        .metric-card { background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; text-align: center; }
+        .metric-card { background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; text-align: center; min-width: 0; break-inside: avoid; }
         .metric-title { font-size: 11.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
-        .metric-value { font-size: 21px; font-weight: 800; color: var(--accent-color); }
-        .metric-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; }
+        .metric-value { font-size: 21px; font-weight: 800; color: var(--accent-color); overflow-wrap: anywhere; }
+        .metric-sub { font-size: 11.5px; color: var(--text-secondary); margin-top: 4px; overflow-wrap: anywhere; }
 
         .editor-panel {
             background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 14px;
-            padding: 18px; margin-bottom: 24px;
+            padding: 18px; margin-bottom: 24px; break-inside: avoid;
         }
-        .editor-panel h3 { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px; }
+        .editor-panel h3 { font-size: 15px; font-weight: 800; color: var(--text-primary); margin: 0 0 12px; }
         .live-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
         .field-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
         .field-group input, .field-group textarea {
@@ -123,10 +127,10 @@
 
         .preview-card {
             border: 1px solid var(--card-border); border-radius: 14px; padding: 20px;
-            background: var(--bg-primary); display: flex; flex-direction: column;
+            background: var(--bg-primary); display: flex; flex-direction: column; min-width: 0; break-inside: avoid;
         }
         .preview-card h3 {
-            font-size: 15px; font-weight: 800; margin-bottom: 14px; color: var(--accent-color);
+            font-size: 15px; font-weight: 800; margin: 0 0 14px; color: var(--accent-color);
             border-bottom: 1px solid var(--card-border); padding-bottom: 8px;
         }
 
@@ -147,29 +151,43 @@
         .og-img-holder img { max-height: 160px; max-width: 100%; object-fit: contain; border-radius: 6px; display: none; }
         .og-content { padding: 12px 14px; }
         .og-domain { font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 800; }
-        .og-title { font-size: 14.5px; font-weight: 700; margin: 4px 0; color: var(--text-primary); }
-        .og-desc { font-size: 12.5px; color: var(--text-secondary); }
+        .og-title { font-size: 14.5px; font-weight: 700; margin: 4px 0; color: var(--text-primary); overflow-wrap: anywhere; }
+        .og-desc { font-size: 12.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
 
-        .detail-list { list-style: none; font-size: 13px; line-height: 1.9; }
+        .detail-list { list-style: none; padding: 0; margin: 0; font-size: 13px; line-height: 1.9; }
         .detail-list li {
             border-bottom: 1px dashed var(--card-border); padding: 4px 0;
             display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
         }
+        .detail-list li span { overflow-wrap: anywhere; }
         .detail-list li:last-child { border-bottom: none; }
 
         .checklist-box { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--card-border); font-size: 12.5px; }
-        .check-item { margin-bottom: 6px; color: var(--text-secondary); }
+        .check-item { margin-bottom: 6px; color: var(--text-secondary); overflow-wrap: anywhere; }
 
         .code-box {
             background: #0b1329; color: #7dd3fc; padding: 16px; border-radius: 10px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 12px; height: 245px; overflow: auto; white-space: pre-wrap;
-            border: 1px solid var(--card-border); line-height: 1.5;
+            border: 1px solid var(--card-border); line-height: 1.5; overflow-wrap: anywhere;
         }
 
         .action-bar { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
@@ -177,6 +195,17 @@
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
+
+        @page { size: A4; margin: 14mm; }
+        @media (max-width: 650px) {
+            .main-wrapper { padding: 0 12px; margin: 12px auto 24px; }
+            .app-container, .seo-content-card { padding: 18px; }
+            .action-bar { flex-direction: column; }
+            .btn { width: 100%; }
+        }
+        @media print {
+            header, footer, .seo-content-card, .visual-preview-card, .engagement-card, .action-bar, .crumbs { display: none !important; }
+        }
     </style>
 </head>
 <body class="light-theme">
@@ -193,6 +222,8 @@
     </header>
 
     <div class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Website Speed &amp; Meta SEO Inspector</nav>
+
         <div class="app-container" id="auditReport">
             <div class="tool-header">
                 <h1><i class="fa-solid fa-magnifying-glass-chart"></i> Website Speed, Meta SEO &amp; SERP Inspector</h1>
@@ -203,7 +234,7 @@
             </div>
 
             <p class="description">
-                Inspect website response timing, meta tags, heading structure, image alt attributes, Google SERP &amp; Open Graph previews, and generate ready-to-use SEO &amp; Schema snippets. Supports <strong>seo meta inspector</strong>, <strong>page speed test online</strong>, and <strong>ওয়েবসাইট স্পিড ও এসইও চেকার</strong> searches.
+                Inspect website response timing, meta tags, heading structure, image alt attributes, Google SERP &amp; Open Graph previews, and generate ready-to-use SEO &amp; Schema snippets. Supports <strong>seo meta inspector</strong>, <strong>page speed test online</strong>, and <strong>ওয়েবসাইট স্পিড ও এসইও চেকার</strong> searches.
             </p>
 
             <div class="input-group">
@@ -324,11 +355,37 @@
             </div>
         </div>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="8" y="8" width="48" height="32" rx="6" stroke="#2563eb" stroke-width="2.2"/>
+                    <line x1="16" y1="17" x2="38" y2="17" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="16" y1="24" x2="48" y2="24" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
+                    <line x1="16" y1="31" x2="34" y2="31" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>SERP &amp; Open Graph Simulator, DOM SEO Check &amp; PDF Report</h2>
+                <p>Previews search snippets and social cards, checks headings/alt tags/HTTPS/timing, generates Meta + JSON-LD Schema code, and exports PDF reports.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
-            <h2>Complete Guide to Website Speed, Meta Tags &amp; SEO Auditing (ওয়েবসাইট স্পিড, মেটা ট্যাগ ও এসইও অডিট গাইড)</h2>
+            <h2>Complete Guide to Website Speed, Meta Tags &amp; SEO Auditing (ওয়েবসাইট স্পিড, মেটা ট্যাগ ও এসইও অডিট গাইড)</h2>
             <p>
-                Launching a website or publishing a new tool page is only half the work; making sure search engines understand the page, users click the search snippet, social shares display properly, and pages respond quickly is what drives steady organic traffic. Whether someone searches for <strong>seo meta inspector</strong>, <strong>page speed test online</strong>, <strong>google search preview tool</strong>, <strong>open graph inspector</strong>, <strong>image alt checker</strong>, <strong>meta tag generator</strong>, <strong>schema generator</strong>, or searches in Bengali for <strong>ওয়েবসাইট স্পিড চেক</strong>, <strong>এসইও অডিট টুল</strong>, or <strong>মেটা ট্যাগ চেকার</strong>, auditing core on-page and network signals helps spot easy wins early.
+                Launching a website or publishing a new tool page is only half the work; making sure search engines understand the page, users click the search snippet, social shares display properly, and pages respond quickly is what drives steady organic traffic. Whether someone searches for <strong>seo meta inspector</strong>, <strong>page speed test online</strong>, <strong>google search preview tool</strong>, <strong>open graph inspector</strong>, <strong>image alt checker</strong>, <strong>meta tag generator</strong>, <strong>schema generator</strong>, or searches in Bengali for <strong>ওয়েবসাইট স্পিড চেক</strong>, <strong>এসইও অডিট টুল</strong>, or <strong>মেটা ট্যাগ চেকার</strong>, auditing core on-page and network signals helps spot easy wins early.
             </p>
             <p>
                 OmniKitHub's <strong>Website Speed, Meta SEO &amp; SERP Inspector</strong> combines real browser timing, live DOM/HTML inspection (when allowed by cross-origin headers), an interactive title and meta description simulator, Open Graph card previewing, and instant Meta + JSON-LD Schema code generation.
@@ -395,7 +452,7 @@
                 <span class="keyword-tag">website audit report free</span>
                 <span class="keyword-tag">meta tag generator</span>
                 <span class="keyword-tag">schema generator</span>
-                <span class="keyword-tag">ওয়েবসাইট স্পিড চেক</span>
+                <span class="keyword-tag">ওয়েবসাইট স্পিড চেক</span>
                 <span class="keyword-tag">এসইও অডিট টুল</span>
                 <span class="keyword-tag">মেটা ট্যাগ চেকার</span>
             </div>
@@ -430,325 +487,435 @@
 
     <script src="../script.js"></script>
     <script>
-        const urlInput = document.getElementById('urlInput');
-        const inspectBtn = document.getElementById('inspectBtn');
-        const selfAuditBtn = document.getElementById('selfAuditBtn');
-        const auditNotice = document.getElementById('auditNotice');
+        (function(){
+            const $ = id => document.getElementById(id);
 
-        const seoScoreEl = document.getElementById('seoScore');
-        const scoreBasisEl = document.getElementById('scoreBasis');
-        const pingValEl = document.getElementById('pingVal');
-        const pingBasisEl = document.getElementById('pingBasis');
-        const sslValEl = document.getElementById('sslVal');
-        const urlPathSubEl = document.getElementById('urlPathSub');
-        const altTagValEl = document.getElementById('altTagVal');
-        const altSubEl = document.getElementById('altSub');
-
-        const editTitle = document.getElementById('editTitle');
-        const editDesc = document.getElementById('editDesc');
-        const editOgImage = document.getElementById('editOgImage');
-        const titleLenBadge = document.getElementById('titleLenBadge');
-        const descLenBadge = document.getElementById('descLenBadge');
-
-        const serpUrl = document.getElementById('serpUrl');
-        const serpTitle = document.getElementById('serpTitle');
-        const serpDesc = document.getElementById('serpDesc');
-        const snippetAdvice = document.getElementById('snippetAdvice');
-
-        const ogDomain = document.getElementById('ogDomain');
-        const ogTitle = document.getElementById('ogTitle');
-        const ogDesc = document.getElementById('ogDesc');
-        const ogImgPreview = document.getElementById('ogImgPreview');
-        const ogPlaceholderLabel = document.getElementById('ogPlaceholderLabel');
-
-        const inspectModeText = document.getElementById('inspectModeText');
-        const metaRobotsEl = document.getElementById('metaRobots');
-        const metaCanonicalEl = document.getElementById('metaCanonical');
-        const headingCountEl = document.getElementById('headingCount');
-        const wordCountValEl = document.getElementById('wordCountVal');
-        const auditChecklist = document.getElementById('auditChecklist');
-        const codeViewer = document.getElementById('codeViewer');
-
-        const downloadReportBtn = document.getElementById('downloadReportBtn');
-        const copyCodeBtn = document.getElementById('copyCodeBtn');
-        const shareBtn = document.getElementById('shareBtn');
-
-        function normalizeUrl(raw) {
-            let val = (raw || '').trim();
-            if (!val) return '';
-            if (!/^https?:\/\//i.test(val)) {
-                val = 'https://' + val;
-            }
-            try {
-                const parsed = new URL(val);
-                return parsed.href;
-            } catch (_) {
-                return '';
-            }
-        }
-
-        function escapeHtmlAttr(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/"/g, '&quot;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        function updateSnippetAndCode() {
-            const normalized = normalizeUrl(urlInput.value) || 'https://www.omnikithub.com';
-            let parsed;
-            try {
-                parsed = new URL(normalized);
-            } catch (_) {
-                parsed = new URL('https://www.omnikithub.com');
+            function todayIso() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
             }
 
-            const t = editTitle.value.trim() || 'Untitled Page';
-            const d = editDesc.value.trim() || 'No meta description provided.';
-            const ogImg = editOgImage.value.trim();
+            const TOOL_KEY = 'page_speed_meta_seo_inspector';
+            const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+            const totalKey = `omnikit_total_${TOOL_KEY}`;
+            const voteKey = `omnikit_vote_${TOOL_KEY}`;
+            const likesKey = `omnikit_likes_${TOOL_KEY}`;
+            const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
 
-            serpUrl.textContent = normalized;
-            serpTitle.textContent = t;
-            serpDesc.textContent = d;
+            function bumpUsage() {
+                const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+                const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+                localStorage.setItem(todayKey, String(todayVal));
+                localStorage.setItem(totalKey, String(totalVal));
+                if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+                if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+            }
 
-            ogDomain.textContent = parsed.hostname.toUpperCase();
-            ogTitle.textContent = t;
-            ogDesc.textContent = d;
+            function initFeedback() {
+                let likes = Number(localStorage.getItem(likesKey)) || 0;
+                let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+                let currentVote = localStorage.getItem(voteKey) || '';
 
-            titleLenBadge.textContent = `${t.length} chars`;
-            descLenBadge.textContent = `${d.length} chars`;
+                function syncUI() {
+                    if ($('like-count')) $('like-count').textContent = String(likes);
+                    if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                    if ($('like-btn')) {
+                        $('like-btn').classList.toggle('active', currentVote === 'like');
+                        $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                    }
+                    if ($('dislike-btn')) {
+                        $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                        $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                    }
+                    localStorage.setItem(likesKey, String(likes));
+                    localStorage.setItem(dislikesKey, String(dislikes));
+                    localStorage.setItem(voteKey, currentVote);
+                }
 
-            const tOk = t.length >= 30 && t.length <= 65;
-            const dOk = d.length >= 70 && d.length <= 165;
-            snippetAdvice.textContent =
-                `Title: ${t.length} chars (${tOk ? 'Good range' : 'Aim for ~30-65 chars'})  |  ` +
-                `Description: ${d.length} chars (${dOk ? 'Good range' : 'Aim for ~70-165 chars'})`;
+                if ($('like-btn')) {
+                    $('like-btn').addEventListener('click', () => {
+                        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                        syncUI();
+                    });
+                }
 
-            if (ogImg) {
-                ogImgPreview.src = ogImg;
-                ogImgPreview.style.display = 'block';
-                ogPlaceholderLabel.style.display = 'none';
+                if ($('dislike-btn')) {
+                    $('dislike-btn').addEventListener('click', () => {
+                        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                        syncUI();
+                    });
+                }
+
+                syncUI();
+            }
+
+            const urlInput = $('urlInput');
+            const inspectBtn = $('inspectBtn');
+            const selfAuditBtn = $('selfAuditBtn');
+            const auditNotice = $('auditNotice');
+
+            const seoScoreEl = $('seoScore');
+            const scoreBasisEl = $('scoreBasis');
+            const pingValEl = $('pingVal');
+            const pingBasisEl = $('pingBasis');
+            const sslValEl = $('sslVal');
+            const urlPathSubEl = $('urlPathSub');
+            const altTagValEl = $('altTagVal');
+            const altSubEl = $('altSub');
+
+            const editTitle = $('editTitle');
+            const editDesc = $('editDesc');
+            const editOgImage = $('editOgImage');
+            const titleLenBadge = $('titleLenBadge');
+            const descLenBadge = $('descLenBadge');
+
+            const serpUrl = $('serpUrl');
+            const serpTitle = $('serpTitle');
+            const serpDesc = $('serpDesc');
+            const snippetAdvice = $('snippetAdvice');
+
+            const ogDomain = $('ogDomain');
+            const ogTitle = $('ogTitle');
+            const ogDesc = $('ogDesc');
+            const ogImgPreview = $('ogImgPreview');
+            const ogPlaceholderLabel = $('ogPlaceholderLabel');
+
+            const inspectModeText = $('inspectModeText');
+            const metaRobotsEl = $('metaRobots');
+            const metaCanonicalEl = $('metaCanonical');
+            const headingCountEl = $('headingCount');
+            const wordCountValEl = $('wordCountVal');
+            const auditChecklist = $('auditChecklist');
+            const codeViewer = $('codeViewer');
+
+            const downloadReportBtn = $('downloadReportBtn');
+            const copyCodeBtn = $('copyCodeBtn');
+            const shareBtn = $('shareBtn');
+
+            function normalizeUrl(raw) {
+                let val = (raw || '').trim();
+                if (!val) return '';
+                if (!/^https?:\/\//i.test(val)) {
+                    val = 'https://' + val;
+                }
+                try {
+                    const parsed = new URL(val);
+                    return parsed.href;
+                } catch (_) {
+                    return '';
+                }
+            }
+
+            function escapeHtmlAttr(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function syncOgImage(imgUrl) {
+                const clean = (imgUrl || '').trim();
+                if (!clean || !/^https?:\/\//i.test(clean)) {
+                    ogImgPreview.style.display = 'none';
+                    ogImgPreview.removeAttribute('src');
+                    ogPlaceholderLabel.style.display = 'inline';
+                    return;
+                }
+                ogImgPreview.onload = () => {
+                    ogImgPreview.style.display = 'block';
+                    ogPlaceholderLabel.style.display = 'none';
+                };
                 ogImgPreview.onerror = () => {
                     ogImgPreview.style.display = 'none';
-                    ogPlaceholderLabel.style.display = 'block';
-                    ogPlaceholderLabel.textContent = 'Could not load OG image preview (check URL or CORS)';
+                    ogPlaceholderLabel.style.display = 'inline';
                 };
-            } else {
-                ogImgPreview.style.display = 'none';
-                ogPlaceholderLabel.style.display = 'block';
-                ogPlaceholderLabel.textContent = 'Open Graph Image Preview (Enter an image URL above or inspect a page)';
+                ogImgPreview.src = clean;
             }
 
-            const safeTitle = escapeHtmlAttr(t);
-            const safeDesc = escapeHtmlAttr(d);
-            const safeUrl = escapeHtmlAttr(normalized);
-            const safeOgImg = escapeHtmlAttr(ogImg || `${parsed.origin}/og-image.png`);
+            function updateSnippetAndCode() {
+                const normalized = normalizeUrl(urlInput.value) || 'https://www.omnikithub.com';
+                let parsed;
+                try {
+                    parsed = new URL(normalized);
+                } catch (_) {
+                    parsed = new URL('https://www.omnikithub.com');
+                }
 
-            codeViewer.textContent =
-`<!-- Meta & Open Graph Tags -->
-<title>${safeTitle}</title>
-<meta name="description" content="${safeDesc}">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="${safeUrl}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${safeUrl}">
-<meta property="og:title" content="${safeTitle}">
-<meta property="og:description" content="${safeDesc}">
-<meta property="og:image" content="${safeOgImg}">
+                const t = editTitle.value.trim() || 'Untitled Page';
+                const d = editDesc.value.trim() || 'No meta description provided.';
+                const ogImg = editOgImage.value.trim();
 
-<!-- JSON-LD Structured Data -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": ${JSON.stringify(t)},
-  "description": ${JSON.stringify(d)},
-  "url": ${JSON.stringify(normalized)}
-}
-<\/script>`;
-        }
+                titleLenBadge.textContent = `${t.length} chars`;
+                descLenBadge.textContent = `${d.length} chars`;
 
-        function applyParsedDocument(doc, sourceUrl, elapsedMs, modeLabel, isFullDom) {
-            const parsed = new URL(sourceUrl);
-            const isHttps = parsed.protocol === 'https:';
+                serpUrl.textContent = normalized;
+                serpTitle.textContent = t.length > 65 ? `${t.slice(0, 62)}...` : t;
+                serpDesc.textContent = d.length > 160 ? `${d.slice(0, 157)}...` : d;
 
-            sslValEl.textContent = isHttps ? 'HTTPS Active' : 'HTTP (No TLS)';
-            sslValEl.style.color = isHttps ? '#059669' : '#d97706';
-            urlPathSubEl.textContent = `${parsed.hostname}${parsed.pathname}`;
+                const titleStatus = t.length >= 30 && t.length <= 65 ? 'Good title length' : (t.length < 30 ? 'Title is short' : 'Title may truncate');
+                const descStatus = d.length >= 120 && d.length <= 165 ? 'Good description length' : (d.length < 120 ? 'Description is short' : 'Description may truncate');
+                snippetAdvice.textContent = `${titleStatus} (${t.length} chars) • ${descStatus} (${d.length} chars).`;
 
-            pingValEl.textContent = `${Math.round(elapsedMs)} ms`;
-            pingBasisEl.textContent = isFullDom ? 'Full HTML fetched' : 'Network attempt elapsed';
+                ogDomain.textContent = parsed.hostname.toUpperCase();
+                ogTitle.textContent = t;
+                ogDesc.textContent = d;
+                syncOgImage(ogImg);
 
-            inspectModeText.textContent = modeLabel;
+                const schemaObj = {
+                    '@context': 'https://schema.org',
+                    '@type': 'WebApplication',
+                    name: t,
+                    description: d,
+                    url: normalized
+                };
 
-            const checks = [];
-            let score = 40;
-            if (isHttps) { score += 15; checks.push('✓ Uses HTTPS protocol.'); }
-            else { checks.push('! Page is not using HTTPS.'); }
+                const snippet = [
+                    `<title>${escapeHtmlAttr(t)}</title>`,
+                    `<meta name="description" content="${escapeHtmlAttr(d)}">`,
+                    `<link rel="canonical" href="${escapeHtmlAttr(normalized)}">`,
+                    `<meta property="og:type" content="website">`,
+                    `<meta property="og:title" content="${escapeHtmlAttr(t)}">`,
+                    `<meta property="og:description" content="${escapeHtmlAttr(d)}">`,
+                    `<meta property="og:url" content="${escapeHtmlAttr(normalized)}">`,
+                    ogImg ? `<meta property="og:image" content="${escapeHtmlAttr(ogImg)}">` : '',
+                    `<script type="application/ld+json">`,
+                    JSON.stringify(schemaObj, null, 2),
+                    `<\/script>`
+                ].filter(Boolean).join('\n');
 
-            if (doc) {
-                const foundTitle = (doc.querySelector('title')?.textContent || '').trim();
-                const foundDesc = (doc.querySelector('meta[name="description"]')?.getAttribute('content') || '').trim();
-                const foundRobots = (doc.querySelector('meta[name="robots"]')?.getAttribute('content') || '').trim() || 'Not specified (default index)';
-                const foundCanonical = (doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || '').trim() || 'Not specified';
-                const foundOgTitle = (doc.querySelector('meta[property="og:title"]')?.getAttribute('content') || '').trim();
-                const foundOgDesc = (doc.querySelector('meta[property="og:description"]')?.getAttribute('content') || '').trim();
-                const foundOgImg = (doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').trim();
+                codeViewer.textContent = snippet;
+            }
 
-                if (foundTitle) editTitle.value = foundTitle;
-                if (foundDesc) editDesc.value = foundDesc;
-                if (foundOgImg) editOgImage.value = foundOgImg;
+            function renderChecklist(items) {
+                auditChecklist.innerHTML = '';
+                for (const text of items) {
+                    const div = document.createElement('div');
+                    div.className = 'check-item';
+                    div.textContent = text;
+                    auditChecklist.appendChild(div);
+                }
+            }
 
-                metaRobotsEl.textContent = foundRobots;
-                metaCanonicalEl.textContent = foundCanonical;
+            function evaluateDocument(doc, targetUrl, elapsedMs, modeLabel, noteText) {
+                const parsed = new URL(targetUrl);
+                const isHttps = parsed.protocol === 'https:';
+                const pathLen = parsed.pathname.length;
+
+                const titleText = (doc.querySelector('title')?.textContent || '').trim();
+                const descEl = doc.querySelector('meta[name="description"]');
+                const descText = (descEl?.getAttribute('content') || '').trim();
+                const robotsText = (doc.querySelector('meta[name="robots"]')?.getAttribute('content') || 'Not specified').trim();
+                const canonicalText = (doc.querySelector('link[rel="canonical"]')?.getAttribute('href') || 'Not specified').trim();
+                const ogImgText = (doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '').trim();
 
                 const h1Count = doc.querySelectorAll('h1').length;
                 const h2Count = doc.querySelectorAll('h2').length;
                 const h3Count = doc.querySelectorAll('h3').length;
-                headingCountEl.textContent = `H1: ${h1Count} | H2: ${h2Count} | H3: ${h3Count}`;
 
                 const imgs = Array.from(doc.querySelectorAll('img'));
-                if (imgs.length === 0) {
+                const totalImgs = imgs.length;
+                const missingAlt = imgs.filter(img => !(img.getAttribute('alt') || '').trim()).length;
+
+                const bodyText = (doc.body?.innerText || doc.body?.textContent || '').trim();
+                const words = bodyText ? bodyText.split(/\s+/).filter(Boolean).length : 0;
+
+                if (titleText) editTitle.value = titleText;
+                if (descText) editDesc.value = descText;
+                if (ogImgText) editOgImage.value = ogImgText;
+
+                let score = 0;
+                const checks = [];
+
+                if (isHttps) { score += 20; checks.push('✓ Uses HTTPS protocol.'); }
+                else { checks.push('• Consider moving from HTTP to HTTPS.'); }
+
+                if (titleText.length >= 25 && titleText.length <= 70) { score += 20; checks.push(`✓ Title tag present (${titleText.length} chars).`); }
+                else if (titleText) { score += 12; checks.push(`• Title tag length is ${titleText.length} chars; tune for clarity.`); }
+                else { checks.push('• Missing <title> tag.'); }
+
+                if (descText.length >= 70 && descText.length <= 170) { score += 20; checks.push(`✓ Meta description well-sized (${descText.length} chars).`); }
+                else if (descText) { score += 12; checks.push(`• Meta description length is ${descText.length} chars.`); }
+                else { checks.push('• Missing meta description.'); }
+
+                if (h1Count === 1) { score += 15; checks.push('✓ Single H1 heading found.'); }
+                else { checks.push(`• Found ${h1Count} H1 heading(s); one clear H1 is recommended.`); }
+
+                if (canonicalText !== 'Not specified') { score += 10; checks.push('✓ Canonical link tag detected.'); }
+                else { checks.push('• Add a canonical <link> tag to clarify preferred URL.'); }
+
+                if (totalImgs === 0) {
+                    score += 15;
                     altTagValEl.textContent = 'No <img>';
-                    altTagValEl.style.color = 'var(--text-secondary)';
-                    altSubEl.textContent = '0 images found in DOM';
+                    altSubEl.textContent = '0 images on page';
+                    checks.push('✓ No <img> elements requiring alt text.');
                 } else {
-                    const withAlt = imgs.filter(img => (img.getAttribute('alt') || '').trim().length > 0).length;
-                    const pct = Math.round((withAlt / imgs.length) * 100);
-                    altTagValEl.textContent = `${pct}% (${withAlt}/${imgs.length})`;
-                    altTagValEl.style.color = pct === 100 ? '#059669' : '#d97706';
-                    altSubEl.textContent = `${imgs.length - withAlt} image(s) missing alt text`;
-                    if (pct === 100) score += 10;
+                    const covered = totalImgs - missingAlt;
+                    const pct = Math.round((covered / totalImgs) * 100);
+                    score += Math.round((pct / 100) * 15);
+                    altTagValEl.textContent = `${pct}% (${covered}/${totalImgs})`;
+                    altSubEl.textContent = missingAlt ? `${missingAlt} missing alt` : 'All images have alt text';
+                    checks.push(missingAlt ? `• ${missingAlt} of ${totalImgs} images have empty/missing alt text.` : `✓ All ${totalImgs} images include alt text.`);
                 }
 
-                const bodyText = (doc.body?.innerText || '').trim();
-                const words = bodyText ? bodyText.split(/\s+/).length : 0;
-                wordCountValEl.textContent = `${words.toLocaleString()} words`;
-
-                if (foundTitle) { score += 10; checks.push('✓ Title tag found.'); } else { checks.push('! Missing <title> tag.'); }
-                if (foundDesc) { score += 10; checks.push('✓ Meta description found.'); } else { checks.push('! Missing meta description.'); }
-                if (h1Count === 1) { score += 10; checks.push('✓ Single H1 heading present.'); } else { checks.push(`! H1 count is ${h1Count} (1 H1 is typically recommended).`); }
-                if (foundOgTitle || foundOgDesc) { score += 5; checks.push('✓ Open Graph metadata detected.'); }
-
                 seoScoreEl.textContent = `${Math.min(100, score)} / 100`;
-                scoreBasisEl.textContent = 'Based on live HTML & URL checks';
-            } else {
-                metaRobotsEl.textContent = 'Blocked by CORS / External host';
-                metaCanonicalEl.textContent = 'Not readable cross-origin';
-                headingCountEl.textContent = 'N/A (Cross-origin)';
-                wordCountValEl.textContent = 'N/A (Cross-origin)';
-                altTagValEl.textContent = 'N/A';
-                altTagValEl.style.color = 'var(--text-secondary)';
-                altSubEl.textContent = 'Cross-origin HTML restricted';
+                scoreBasisEl.textContent = modeLabel;
+                pingValEl.textContent = `${Math.round(elapsedMs)} ms`;
+                pingBasisEl.textContent = elapsedMs < 500 ? 'Fast browser timing' : 'Moderate network timing';
+                sslValEl.textContent = isHttps ? 'HTTPS Secure' : 'HTTP Plain';
+                urlPathSubEl.textContent = `Host: ${parsed.hostname} • Path len: ${pathLen}`;
 
-                const cleanHost = parsed.hostname.replace(/^www\./i, '');
-                const brandName = cleanHost.split('.')[0] || cleanHost;
-                editTitle.value = `${brandName.charAt(0).toUpperCase() + brandName.slice(1)} (${parsed.hostname})`;
-                editDesc.value = `Explore ${parsed.hostname} — inspect meta tags, headings, performance, and search snippet appearance.`;
+                inspectModeText.textContent = modeLabel;
+                metaRobotsEl.textContent = robotsText;
+                metaCanonicalEl.textContent = canonicalText;
+                headingCountEl.textContent = `${h1Count} / ${h2Count} / ${h3Count}`;
+                wordCountValEl.textContent = words ? `${words.toLocaleString()} words` : '—';
 
-                seoScoreEl.textContent = isHttps ? '60 / 100' : '40 / 100';
-                scoreBasisEl.textContent = 'URL & protocol score (HTML restricted)';
-                checks.push('! Target site did not allow cross-origin HTML reading; use Live Simulator above to preview meta tags.');
+                auditNotice.textContent = noteText;
+                renderChecklist(checks);
+                updateSnippetAndCode();
             }
 
-            auditChecklist.innerHTML = checks.map(c => `<div class="check-item">${c}</div>`).join('');
-            updateSnippetAndCode();
-        }
+            async function inspectUrl() {
+                const normalized = normalizeUrl(urlInput.value);
+                if (!normalized) {
+                    auditNotice.textContent = 'Please enter a valid URL (e.g., https://www.omnikithub.com).';
+                    return;
+                }
+                urlInput.value = normalized;
+                inspectBtn.disabled = true;
+                inspectBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Inspecting...';
 
-        async function runUrlAudit() {
-            const normalized = normalizeUrl(urlInput.value);
-            if (!normalized) {
-                auditNotice.textContent = 'Please enter a valid website URL (for example, https://www.omnikithub.com).';
-                return;
-            }
-            urlInput.value = normalized;
-            inspectBtn.disabled = true;
-            inspectBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Auditing...';
-            auditNotice.textContent = `Checking ${normalized}...`;
+                const t0 = performance.now();
+                let htmlText = null;
 
-            const t0 = performance.now();
-            try {
-                const resp = await fetch(normalized, { mode: 'cors', cache: 'no-store' });
-                const elapsed = performance.now() - t0;
-                const htmlText = await resp.text();
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(htmlText, 'text/html');
-                auditNotice.textContent = `Fetched live HTML from ${normalized} (HTTP ${resp.status}) in ${Math.round(elapsed)} ms.`;
-                applyParsedDocument(doc, normalized, elapsed, 'Live HTML Fetch', true);
-            } catch (err) {
-                const elapsed = performance.now() - t0;
-                auditNotice.textContent =
-                    `Direct browser fetch of ${normalized} was restricted (likely CORS or network policy). Measured ${Math.round(elapsed)} ms elapsed time and evaluated URL/protocol signals.`;
-                applyParsedDocument(null, normalized, elapsed, 'URL + Timing Check', false);
-            } finally {
-                inspectBtn.disabled = false;
-                inspectBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> Inspect &amp; Audit';
-            }
-        }
-
-        function runSelfDomAudit() {
-            const t0 = performance.now();
-            urlInput.value = window.location.href;
-            const elapsed = Math.max(1, performance.now() - t0);
-            auditNotice.textContent = 'Audited current browser DOM directly.';
-            applyParsedDocument(document, window.location.href, elapsed, 'Current Page DOM', true);
-        }
-
-        inspectBtn.addEventListener('click', runUrlAudit);
-        selfAuditBtn.addEventListener('click', runSelfDomAudit);
-        urlInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') runUrlAudit();
-        });
-
-        [editTitle, editDesc, editOgImage].forEach(el => {
-            el.addEventListener('input', updateSnippetAndCode);
-        });
-
-        copyCodeBtn.addEventListener('click', async () => {
-            const text = codeViewer.textContent || '';
-            if (!text.trim()) return;
-            try {
-                await navigator.clipboard.writeText(text);
-                auditNotice.textContent = 'Copied generated Meta & JSON-LD Schema code to clipboard.';
-            } catch (_) {
-                auditNotice.textContent = 'Could not copy automatically; select text inside the code box to copy.';
-            }
-        });
-
-        downloadReportBtn.addEventListener('click', async () => {
-            const element = document.getElementById('auditReport');
-            const opt = {
-                margin: 0.25,
-                filename: `SEO_Audit_Report_${Date.now()}.pdf`,
-                image: { type: 'jpeg', quality: 0.96 },
-                html2canvas: { scale: 2, useCORS: true },
-                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-            };
-            try {
-                await html2pdf().set(opt).from(element).save();
-                auditNotice.textContent = 'PDF audit report downloaded.';
-            } catch (e) {
-                auditNotice.textContent = 'Could not generate PDF report in this browser.';
-            }
-        });
-
-        shareBtn.addEventListener('click', async () => {
-            if (navigator.share) {
                 try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Inspect website meta tags, Google SERP previews, and page signals online!',
-                        url: window.location.href
-                    });
-                } catch (_) {}
-            } else if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                auditNotice.textContent = 'Tool link copied to clipboard.';
-            }
-        });
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 7000);
+                    const res = await fetch(normalized, { mode: 'cors', signal: controller.signal });
+                    clearTimeout(timer);
+                    if (res.ok) {
+                        const ct = res.headers.get('content-type') || '';
+                        if (ct.includes('text/html') || !ct) {
+                            htmlText = await res.text();
+                        }
+                    }
+                } catch (_) {
+                    htmlText = null;
+                }
 
-        updateSnippetAndCode();
+                const elapsed = Math.max(1, performance.now() - t0);
+
+                if (htmlText) {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(htmlText, 'text/html');
+                    evaluateDocument(
+                        doc,
+                        normalized,
+                        elapsed,
+                        'Live HTML Fetch',
+                        `Fetched and parsed HTML from ${normalized} in ${Math.round(elapsed)} ms.`
+                    );
+                } else {
+                    const parsed = new URL(normalized);
+                    const isHttps = parsed.protocol === 'https:';
+                    const score = (isHttps ? 40 : 15) + (parsed.pathname.length < 80 ? 15 : 5);
+
+                    seoScoreEl.textContent = `${score} / 100 (URL)`;
+                    scoreBasisEl.textContent = 'CORS restricted HTML';
+                    pingValEl.textContent = `${Math.round(elapsed)} ms`;
+                    pingBasisEl.textContent = 'Client fetch round-trip';
+                    sslValEl.textContent = isHttps ? 'HTTPS Secure' : 'HTTP Plain';
+                    urlPathSubEl.textContent = `Host: ${parsed.hostname} • Path len: ${parsed.pathname.length}`;
+                    altTagValEl.textContent = 'N/A (CORS)';
+                    altSubEl.textContent = 'Target blocked cross-origin HTML read';
+
+                    inspectModeText.textContent = 'URL & Timing Only (Cross-Origin Blocked)';
+                    metaRobotsEl.textContent = 'Blocked by CORS';
+                    metaCanonicalEl.textContent = 'Blocked by CORS';
+                    headingCountEl.textContent = 'Blocked by CORS';
+                    wordCountValEl.textContent = 'Blocked by CORS';
+
+                    auditNotice.textContent = `Cross-origin policy prevented reading raw HTML from ${normalized}. Measured request time (${Math.round(elapsed)} ms) and URL signals; use the simulator below to preview meta tags.`;
+                    renderChecklist([
+                        isHttps ? '✓ URL uses HTTPS.' : '• URL does not use HTTPS.',
+                        '• External server blocked cross-origin HTML inspection; test titles and descriptions in the simulator above.'
+                    ]);
+                    updateSnippetAndCode();
+                }
+
+                inspectBtn.disabled = false;
+                inspectBtn.innerHTML = '<i class="fa-solid fa-bolt"></i> Inspect & Audit';
+            }
+
+            function auditCurrentPageDom() {
+                const t0 = performance.now();
+                const currentHref = window.location.href;
+                urlInput.value = currentHref;
+                const elapsed = Math.max(1, performance.now() - t0);
+                evaluateDocument(
+                    document,
+                    currentHref,
+                    elapsed,
+                    'Current Page DOM',
+                    'Audited the active browser DOM of this page directly.'
+                );
+            }
+
+            [editTitle, editDesc, editOgImage, urlInput].forEach(el => {
+                el.addEventListener('input', updateSnippetAndCode);
+            });
+
+            inspectBtn.addEventListener('click', inspectUrl);
+            selfAuditBtn.addEventListener('click', auditCurrentPageDom);
+            urlInput.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    inspectUrl();
+                }
+            });
+
+            copyCodeBtn.addEventListener('click', async () => {
+                const text = codeViewer.textContent || '';
+                if (!text) return;
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(text);
+                    auditNotice.textContent = 'Generated Meta & JSON-LD Schema code copied to clipboard.';
+                }
+            });
+
+            shareBtn.addEventListener('click', async () => {
+                if (navigator.share) {
+                    try { await navigator.share({ title: document.title, url: location.href }); return; } catch (_) {}
+                }
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(location.href);
+                    auditNotice.textContent = 'Tool link copied to clipboard.';
+                }
+            });
+
+            downloadReportBtn.addEventListener('click', () => {
+                if (typeof html2pdf === 'undefined') {
+                    window.print();
+                    return;
+                }
+                const host = (normalizeUrl(urlInput.value) ? new URL(normalizeUrl(urlInput.value)).hostname : 'website').replace(/[^a-z0-9.-]/gi, '_');
+                const opt = {
+                    margin: 10,
+                    filename: `SEO_Audit_${host}_OmniKitHub.pdf`,
+                    image: { type: 'jpeg', quality: 0.95 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from($('auditReport')).save();
+            });
+
+            bumpUsage();
+            initFeedback();
+            updateSnippetAndCode();
+        })();
     </script>
 </body>
 </html>
