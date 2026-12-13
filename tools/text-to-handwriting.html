@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Text to Handwriting Converter Online (হাতের লেখায় রূপান্তর টুল) | OmniKitHub</title>
-    <meta name="description" content="Convert typed notes and assignments into realistic handwritten A4 pages with custom fonts, ink colors, notebook or graph paper, print support, and PNG or PDF export. হাতের লেখায় অ্যাসাইনমেন্ট তৈরি করুন।">
+    <meta name="description" content="Convert typed notes and assignments into realistic handwritten A4 pages with custom fonts, ink colors, notebook or graph paper, print support, Print Text Only fallback, and PDF export. হাতের লেখায় অ্যাসাইনমেন্ট তৈরি করুন।">
     <meta name="keywords" content="text to handwriting, handwriting generator, online assignment maker, text to handwriting converter, realistic handwriting generator, text into handwritten pdf, print handwritten notes, a4 assignment sheet, হাতের লেখা জেনারেটর, অ্যাসাইনমেন্ট মেকার, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:title" content="Text to Handwriting Converter Online | OmniKitHub">
-    <meta property="og:description" content="Turn typed text into handwritten-style A4 pages with custom fonts, paper backgrounds, print support, and PDF or PNG export.">
+    <meta property="og:description" content="Turn typed text into handwritten-style A4 pages with custom fonts, paper backgrounds, print support, and PDF export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/text-to-handwriting.html">
 
     <link rel="stylesheet" href="../style.css">
@@ -28,7 +28,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC:wght@700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Galada&family=Gloria+Hallelujah&family=Gochi+Hand&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Indie+Flower&family=Kalam:wght@400;700&family=Noto+Sans+Bengali:wght@400;600&family=Pacifico&family=Patrick+Hand&family=Reenie+Beanie&family=Rock+Salt&family=Sacramento&family=Shadows+Into+Light&family=Tiro+Bangla&display=swap" rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <script type="application/ld+json">
     {
@@ -52,15 +51,15 @@
               "name": "How can I print the handwritten page on A4 paper?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Select A4 Sheet layout if needed, click the Print button, and choose A4 paper size in your browser print dialog with background graphics enabled so ruled or grid lines print clearly."
+                "text": "Select A4 Sheet layout if needed, click Print A4 Sheet, and choose A4 paper size in your browser print dialog with background graphics enabled so ruled or grid lines print clearly."
               }
             },
             {
               "@type": "Question",
-              "name": "Can I export the handwritten page as both PNG and PDF?",
+              "name": "What if I want to print only the plain text without paper styling?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. You can download a PNG image, print directly to A4 paper, or generate a PDF file from the preview sheet."
+                "text": "Click the Print Text Only button to open a clean text-only A4 print view with proper margins and page breaks."
               }
             }
           ]
@@ -118,11 +117,11 @@
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
             border-radius: 8px; padding: 34px 28px 34px 48px;
             position: relative; overflow: hidden; transition: max-width 0.2s ease;
+            break-inside: avoid; page-break-inside: avoid;
         }
         .paper-outer.a4-mode {
             max-width: 620px;
-            aspect-ratio: 210 / 297;
-            min-height: auto;
+            min-height: 780px;
             padding: 38px 32px 34px 54px;
         }
 
@@ -155,6 +154,7 @@
             display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
             font-size: 13px; font-weight: 700; padding-bottom: 10px;
             margin-bottom: 12px; border-bottom: 1px dashed rgba(15, 23, 42, 0.2);
+            break-inside: avoid; page-break-inside: avoid;
         }
 
         #handwritingOutput {
@@ -167,6 +167,7 @@
         .paper-footer {
             margin-top: 22px; padding-top: 8px; font-size: 12px;
             opacity: 0.7; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            break-inside: avoid; page-break-inside: avoid;
         }
 
         .status-info { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-top: 4px; }
@@ -209,20 +210,46 @@
 
         @page {
             size: A4 portrait;
-            margin: 10mm;
+            margin: 12mm;
         }
 
         @media print {
-            body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            header, footer, nav.crumbs, .controls-panel, .action-bar, .status-msg, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
+            body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            header, footer, nav.crumbs, .controls-panel, .action-bar, .status-msg, .seo-content-card, .visual-preview-card, .engagement-card, #omnikit-related-tools, .omnikit-auto-buttons {
+                display: none !important;
+            }
             .main-wrapper, .container-box, .preview-panel {
-                margin: 0 !important; padding: 0 !important; border: none !important;
-                box-shadow: none !important; background: transparent !important; max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+                max-width: 100% !important;
+                width: 100% !important;
             }
             .paper-outer, .paper-outer.a4-mode {
-                max-width: 100% !important; width: 100% !important; aspect-ratio: auto !important;
-                box-shadow: none !important; border: 1px solid #cbd5e1 !important;
-                border-radius: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+                max-width: 100% !important;
+                width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 14mm 12mm 12mm 18mm !important;
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 0 !important;
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .paper-header, .paper-footer {
+                break-inside: avoid;
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -246,11 +273,11 @@
         <div class="container-box">
             <div class="header">
                 <h1><i class="fa-solid fa-pen-fancy"></i> Text to Handwriting Converter</h1>
-                <span class="info-pill">19 Fonts • A4 Print &amp; PDF • PNG</span>
+                <span class="info-pill">19 Fonts • A4 Print &amp; Text Print • PDF</span>
             </div>
 
             <p class="description">
-                Turn typed notes, essays, and study drafts into realistic handwritten-style A4 pages with custom fonts, ink colors, notebook or graph paper, assignment header fields, print support, and PNG or PDF export. Supports <strong>text to handwriting</strong>, <strong>online assignment maker</strong>, and <strong>হাতের লেখা জেনারেটর</strong> searches.
+                Turn typed notes, essays, and study drafts into realistic handwritten-style A4 pages with custom fonts, ink colors, notebook or graph paper, assignment header fields, A4 print support, clean text-only printing, and PDF export. Supports <strong>text to handwriting</strong>, <strong>online assignment maker</strong>, and <strong>হাতের লেখা জেনারেটর</strong> searches.
             </p>
 
             <div class="workspace">
@@ -335,7 +362,7 @@
                     </div>
 
                     <div class="status-info">
-                        Words: <span id="wordCount">0</span> | Characters: <span id="charCount">0</span>
+                        Words: <span id="wordCount">0</span> | Characters: <span id="charCount">0</span> | Lines: <span id="lineCount">0</span> | Read: <span id="readTime">0 min</span>
                     </div>
                 </div>
 
@@ -354,10 +381,11 @@
                 </div>
             </div>
 
-            <div class="action-bar">
+            <div class="action-bar" id="mainActionBar">
                 <button type="button" id="printBtn" class="btn btn-primary"><i class="fa-solid fa-print"></i> Print A4 Sheet</button>
+                <button type="button" id="printTextOnlyBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Print Text Only</button>
                 <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
-                <button type="button" id="downloadImgBtn" class="btn"><i class="fa-solid fa-image"></i> Save Image (PNG)</button>
+                <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-arrow-down"></i> Save TXT</button>
                 <button type="button" id="sampleBtn" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
                 <button type="button" id="copyTextBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
                 <button type="button" id="clearBtn" class="btn"><i class="fa-solid fa-trash"></i> Clear</button>
@@ -374,8 +402,8 @@
                 </svg>
             </div>
             <div class="meta">
-                <h2>Handwritten Sheet Styling &amp; A4 Export</h2>
-                <p>Renders English and Bangla scripts with ink options, notebook/grid backgrounds, print layout, PNG, and PDF export.</p>
+                <h2>Handwritten Sheet Styling, Text Print &amp; A4 PDF Export</h2>
+                <p>Renders English and Bangla scripts with ink options, notebook/grid backgrounds, clean A4 page margins, Print Text Only fallback, and PDF/TXT export.</p>
             </div>
         </div>
 
@@ -396,24 +424,24 @@
                 Students, educators, and note-takers sometimes need to turn typed drafts, study summaries, or assignment text into a clean handwritten-style A4 sheet for printing, PDF export, or quick visual review. People commonly search for <strong>text to handwriting</strong>, <strong>handwriting generator</strong>, <strong>online assignment maker</strong>, <strong>text to handwriting converter</strong>, <strong>realistic handwriting generator</strong>, <strong>text into handwritten pdf</strong>, <strong>student assignment generator</strong>, or search in Bengali for <strong>হাতের লেখা জেনারেটর</strong>, <strong>অ্যাসাইনমেন্ট মেকার</strong>, and <strong>টেক্সট টু হ্যান্ডরাইটিং</strong>.
             </p>
 
-            <h2>Printing on A4 Paper &amp; Recommended Improvements</h2>
-            <h3>1. Printing Cleanly on A4 Paper</h3>
+            <h2>Printing on A4 Paper &amp; Helpful Additions</h2>
+            <h3>1. Printing Cleanly on A4 Paper with Proper Margins</h3>
             <p>
-                Click <strong>Print A4 Sheet</strong> to open your browser's print dialog. Select <strong>A4</strong> paper size, keep portrait orientation, and enable <strong>Background graphics</strong> if you want ruled notebook lines, graph squares, or cream paper shading to print clearly.
+                Click <strong>Print A4 Sheet</strong> to open your browser's print dialog. Select <strong>A4</strong> paper size, keep portrait orientation, set margins to default or normal, and enable <strong>Background graphics</strong> if you want ruled notebook lines, graph squares, or cream paper shading to print clearly.
             </p>
 
-            <h3>2. Valuable Additions for Assignment &amp; Note Workflows</h3>
+            <h3>2. Using "Print Text Only" &amp; Extra Utility Features</h3>
             <ul>
-                <li><strong>A4 Aspect Ratio Toggle:</strong> Helps frame notes closer to an A4 sheet before printing or exporting to PDF.</li>
-                <li><strong>Bangla Font Choices:</strong> Includes <em>Hind Siliguri</em>, <em>Galada</em>, <em>Tiro Bangla</em>, and <em>Noto Sans Bengali</em> for clear Bangla text rendering.</li>
-                <li><strong>One-Click Sample &amp; Copy Text:</strong> Lets you quickly test formatting or copy your draft without retyping.</li>
+                <li><strong>Print Text Only Fallback:</strong> Ideal when you want a clean, plain-text A4 printout with clean margins and page breaks without paper background graphics.</li>
+                <li><strong>Word, Character, Line &amp; Read Time Stats:</strong> Automatically calculates word count, character count, line count, and estimated reading time.</li>
+                <li><strong>Save TXT &amp; Download PDF:</strong> Export your assignment sheet as a PDF document or save a plain-text backup file.</li>
             </ul>
 
             <h2>How to Generate &amp; Print a Handwritten Page</h2>
             <ol>
                 <li><strong>Enter Your Text &amp; Header:</strong> Paste or type your assignment text and optionally set the title/course and date.</li>
                 <li><strong>Customize Font, Ink &amp; Paper:</strong> Pick a font style, ink color, paper background, and font size.</li>
-                <li><strong>Print or Export:</strong> Click <strong>Print A4 Sheet</strong>, <strong>Download PDF</strong>, or <strong>Save Image (PNG)</strong>.</li>
+                <li><strong>Print or Export:</strong> Click <strong>Print A4 Sheet</strong>, <strong>Print Text Only</strong>, <strong>Download PDF</strong>, or <strong>Save TXT</strong>.</li>
             </ol>
 
             <h2>Frequently Asked Questions (FAQ)</h2>
@@ -480,7 +508,19 @@
             const voteKey = `omnikit_vote_${TOOL_KEY}`;
             const likesKey = `omnikit_likes_${TOOL_KEY}`;
             const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
-            const DRAFT_KEY = 'omnikithub_handwriting_draft_v1';
+            const DRAFT_KEY = 'omnikithub_handwriting_draft_v2';
+
+            function setStatus(msg) {
+                if ($('statusMsg')) $('statusMsg').textContent = msg || '';
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
 
             function bumpUsage() {
                 const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
@@ -507,23 +547,38 @@
                         $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
                         $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
                     }
-                    localStorage.setItem(likesKey, String(likes));
-                    localStorage.setItem(dislikesKey, String(dislikes));
-                    localStorage.setItem(voteKey, currentVote);
                 }
 
                 if ($('like-btn')) {
                     $('like-btn').addEventListener('click', () => {
-                        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
-                        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                        if (currentVote === 'like') {
+                            currentVote = '';
+                            likes = Math.max(0, likes - 1);
+                        } else {
+                            if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1);
+                            currentVote = 'like';
+                            likes += 1;
+                        }
+                        localStorage.setItem(voteKey, currentVote);
+                        localStorage.setItem(likesKey, String(likes));
+                        localStorage.setItem(dislikesKey, String(dislikes));
                         syncUI();
                     });
                 }
 
                 if ($('dislike-btn')) {
                     $('dislike-btn').addEventListener('click', () => {
-                        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
-                        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                        if (currentVote === 'dislike') {
+                            currentVote = '';
+                            dislikes = Math.max(0, dislikes - 1);
+                        } else {
+                            if (currentVote === 'like') likes = Math.max(0, likes - 1);
+                            currentVote = 'dislike';
+                            dislikes += 1;
+                        }
+                        localStorage.setItem(voteKey, currentVote);
+                        localStorage.setItem(likesKey, String(likes));
+                        localStorage.setItem(dislikesKey, String(dislikes));
                         syncUI();
                     });
                 }
@@ -531,86 +586,90 @@
                 syncUI();
             }
 
-            const inputText = $('inputText');
-            const studentName = $('studentName');
-            const paperDate = $('paperDate');
-            const handwritingOutput = $('handwritingOutput');
-            const paperPreview = $('paperPreview');
-            const paperHeader = $('paperHeader');
-            const paperFooter = $('paperFooter');
-            const prevMetaLeft = $('prevMetaLeft');
-            const prevMetaRight = $('prevMetaRight');
+            function updateStats(text) {
+                const trimmed = text.trim();
+                const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
+                const chars = text.length;
+                const lines = text.length ? text.split(/\r?\n/).length : 0;
+                const minutes = words === 0 ? '0 min' : `${Math.max(1, Math.ceil(words / 180))} min`;
 
-            const fontStyle = $('fontStyle');
-            const inkColor = $('inkColor');
-            const paperType = $('paperType');
-            const fontSize = $('fontSize');
-            const a4SheetMode = $('a4SheetMode');
-            const humanizationMode = $('humanizationMode');
-            const showHeaderRow = $('showHeaderRow');
-            const showPageFooter = $('showPageFooter');
-
-            const wordCount = $('wordCount');
-            const charCount = $('charCount');
-            const statusMsg = $('statusMsg');
-
-            function getJitterTransform(index) {
-                const rot = (((Math.sin(index * 12.9898) * 43758.5453) % 1 + 1) % 1) * 1.4 - 0.7;
-                const ty = (((Math.cos(index * 4.1414) * 23421.123) % 1 + 1) % 1) * 1.0 - 0.5;
-                return `rotate(${rot.toFixed(2)}deg) translateY(${ty.toFixed(2)}px)`;
+                if ($('wordCount')) $('wordCount').textContent = String(words);
+                if ($('charCount')) $('charCount').textContent = String(chars);
+                if ($('lineCount')) $('lineCount').textContent = String(lines);
+                if ($('readTime')) $('readTime').textContent = minutes;
             }
 
-            function saveState() {
+            function saveDraft() {
                 try {
-                    localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                        text: inputText.value,
-                        metaLeft: studentName.value,
-                        metaRight: paperDate.value,
-                        font: fontStyle.value,
-                        ink: inkColor.value,
-                        paper: paperType.value,
-                        size: fontSize.value,
-                        a4: a4SheetMode.checked,
-                        jitter: humanizationMode.checked,
-                        header: showHeaderRow.checked,
-                        footer: showPageFooter.checked
-                    }));
+                    const payload = {
+                        text: $('inputText') ? $('inputText').value : '',
+                        studentName: $('studentName') ? $('studentName').value : '',
+                        paperDate: $('paperDate') ? $('paperDate').value : '',
+                        fontStyle: $('fontStyle') ? $('fontStyle').value : '',
+                        inkColor: $('inkColor') ? $('inkColor').value : '',
+                        paperType: $('paperType') ? $('paperType').value : '',
+                        fontSize: $('fontSize') ? $('fontSize').value : '',
+                        a4Mode: $('a4SheetMode') ? $('a4SheetMode').checked : true,
+                        jitter: $('humanizationMode') ? $('humanizationMode').checked : true,
+                        showHeader: $('showHeaderRow') ? $('showHeaderRow').checked : true,
+                        showFooter: $('showPageFooter') ? $('showPageFooter').checked : true
+                    };
+                    localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
                 } catch (_) {}
             }
 
-            function loadState() {
+            function loadDraft() {
                 try {
                     const raw = localStorage.getItem(DRAFT_KEY);
                     if (!raw) return;
                     const d = JSON.parse(raw);
-                    if (typeof d.text === 'string') inputText.value = d.text;
-                    if (typeof d.metaLeft === 'string') studentName.value = d.metaLeft;
-                    if (typeof d.metaRight === 'string') paperDate.value = d.metaRight;
-                    if (typeof d.font === 'string') fontStyle.value = d.font;
-                    if (typeof d.ink === 'string') inkColor.value = d.ink;
-                    if (typeof d.paper === 'string') paperType.value = d.paper;
-                    if (typeof d.size === 'string') fontSize.value = d.size;
-                    if (typeof d.a4 === 'boolean') a4SheetMode.checked = d.a4;
-                    if (typeof d.jitter === 'boolean') humanizationMode.checked = d.jitter;
-                    if (typeof d.header === 'boolean') showHeaderRow.checked = d.header;
-                    if (typeof d.footer === 'boolean') showPageFooter.checked = d.footer;
+                    if (typeof d.text === 'string' && $('inputText')) $('inputText').value = d.text;
+                    if (typeof d.studentName === 'string' && $('studentName')) $('studentName').value = d.studentName;
+                    if (typeof d.paperDate === 'string' && $('paperDate')) $('paperDate').value = d.paperDate;
+                    if (d.fontStyle && $('fontStyle')) $('fontStyle').value = d.fontStyle;
+                    if (d.inkColor && $('inkColor')) $('inkColor').value = d.inkColor;
+                    if (d.paperType && $('paperType')) $('paperType').value = d.paperType;
+                    if (d.fontSize && $('fontSize')) $('fontSize').value = d.fontSize;
+                    if (typeof d.a4Mode === 'boolean' && $('a4SheetMode')) $('a4SheetMode').checked = d.a4Mode;
+                    if (typeof d.jitter === 'boolean' && $('humanizationMode')) $('humanizationMode').checked = d.jitter;
+                    if (typeof d.showHeader === 'boolean' && $('showHeaderRow')) $('showHeaderRow').checked = d.showHeader;
+                    if (typeof d.showFooter === 'boolean' && $('showPageFooter')) $('showPageFooter').checked = d.showFooter;
                 } catch (_) {}
             }
 
-            function updatePreview() {
-                const text = inputText.value;
-                const useJitter = humanizationMode.checked;
+            function renderPreview() {
+                const text = $('inputText') ? $('inputText').value : '';
+                const fontVal = $('fontStyle') ? $('fontStyle').value : "'Kalam', cursive";
+                const inkVal = $('inkColor') ? $('inkColor').value : '#000080';
+                const paperVal = $('paperType') ? $('paperType').value : 'paper-ruled';
+                const sizeVal = $('fontSize') ? $('fontSize').value : '22px';
+                const isA4 = $('a4SheetMode') ? $('a4SheetMode').checked : true;
+                const jitter = $('humanizationMode') ? $('humanizationMode').checked : true;
+                const showHeader = $('showHeaderRow') ? $('showHeaderRow').checked : true;
+                const showFooter = $('showPageFooter') ? $('showPageFooter').checked : true;
 
-                paperHeader.style.display = showHeaderRow.checked ? 'flex' : 'none';
-                paperFooter.style.display = showPageFooter.checked ? 'flex' : 'none';
-                prevMetaLeft.textContent = studentName.value.trim();
-                prevMetaRight.textContent = paperDate.value.trim();
+                const paperEl = $('paperPreview');
+                const outEl = $('handwritingOutput');
+                if (!paperEl || !outEl) return;
 
-                handwritingOutput.innerHTML = '';
-                if (!text.trim()) {
-                    handwritingOutput.textContent = 'Your handwritten page preview will appear here...';
-                } else if (!useJitter) {
-                    handwritingOutput.textContent = text;
+                paperEl.className = `paper-outer ${paperVal}${isA4 ? ' a4-mode' : ''}`;
+                paperEl.style.color = inkVal;
+                outEl.style.fontFamily = fontVal;
+                outEl.style.fontSize = sizeVal;
+                outEl.style.lineHeight = paperVal === 'paper-ruled' || paperVal === 'paper-vintage' ? '28px' : '1.65';
+
+                if ($('paperHeader')) {
+                    $('paperHeader').style.display = showHeader ? 'flex' : 'none';
+                    if ($('prevMetaLeft')) $('prevMetaLeft').textContent = ($('studentName') && $('studentName').value.trim()) || 'Assignment Note';
+                    if ($('prevMetaRight')) $('prevMetaRight').textContent = ($('paperDate') && $('paperDate').value.trim()) || '';
+                }
+
+                if ($('paperFooter')) {
+                    $('paperFooter').style.display = showFooter ? 'flex' : 'none';
+                }
+
+                if (!jitter) {
+                    outEl.textContent = text;
                 } else {
                     const frag = document.createDocumentFragment();
                     for (let i = 0; i < text.length; i++) {
@@ -622,126 +681,238 @@
                         } else {
                             const span = document.createElement('span');
                             span.className = 'hw-char';
-                            span.style.transform = getJitterTransform(i);
+                            const dy = (((i * 17) % 5) - 2) * 0.25;
+                            const rot = (((i * 13) % 7) - 3) * 0.35;
+                            span.style.transform = `translateY(${dy}px) rotate(${rot}deg)`;
                             span.textContent = ch;
                             frag.appendChild(span);
                         }
                     }
-                    handwritingOutput.appendChild(frag);
+                    outEl.innerHTML = '';
+                    outEl.appendChild(frag);
                 }
 
-                const px = parseInt(fontSize.value, 10) || 22;
-                const lineH = Math.round(px * 1.45);
-                handwritingOutput.style.fontFamily = fontStyle.value;
-                handwritingOutput.style.fontSize = `${px}px`;
-                handwritingOutput.style.lineHeight = `${lineH}px`;
-                paperPreview.style.color = inkColor.value;
-                handwritingOutput.style.color = inkColor.value;
-
-                paperPreview.className = `paper-outer ${paperType.value}${a4SheetMode.checked ? ' a4-mode' : ''}`;
-
-                const trimmed = text.trim();
-                wordCount.textContent = trimmed ? trimmed.split(/\s+/).length : 0;
-                charCount.textContent = text.length;
-                saveState();
+                updateStats(text);
+                saveDraft();
             }
 
-            [
-                inputText, studentName, paperDate, fontStyle, inkColor,
-                paperType, fontSize, a4SheetMode, humanizationMode,
-                showHeaderRow, showPageFooter
-            ].forEach(el => el.addEventListener('input', updatePreview));
+            function handlePrintA4() {
+                setStatus('Opening A4 print preview... Select A4 & enable Background graphics for lines.');
+                setTimeout(() => {
+                    window.print();
+                }, 120);
+            }
 
-            [fontStyle, inkColor, paperType, fontSize, a4SheetMode, humanizationMode, showHeaderRow, showPageFooter]
-                .forEach(el => el.addEventListener('change', updatePreview));
+            function handlePrintTextOnly() {
+                const rawText = $('inputText') ? $('inputText').value.trim() : '';
+                if (!rawText) {
+                    setStatus('Please enter or load text before printing text only.');
+                    return;
+                }
 
-            $('printBtn').addEventListener('click', () => {
-                window.print();
-                statusMsg.textContent = 'Opened print dialog. Select A4 and enable Background graphics for ruled/grid lines.';
-            });
+                const title = ($('studentName') && $('studentName').value.trim()) || 'Handwritten Notes (Text Only)';
+                const metaRight = ($('paperDate') && $('paperDate').value.trim()) || '';
+                const paragraphs = rawText
+                    .split(/\r?\n\r?\n/)
+                    .map(block => `<p>${escapeHtml(block).replace(/\r?\n/g, '<br>')}</p>`)
+                    .join('');
 
-            $('downloadPdfBtn').addEventListener('click', () => {
-                if (!window.html2pdf) {
+                const win = window.open('', '_blank', 'width=850,height=650');
+                if (!win) {
+                    setStatus('Popup blocked. Using standard print view.');
                     window.print();
                     return;
                 }
-                statusMsg.textContent = 'Generating PDF sheet...';
-                const opt = {
-                    margin: 0.35,
-                    filename: 'omnikithub-handwritten-page.pdf',
-                    image: { type: 'jpeg', quality: 0.96 },
-                    html2canvas: { scale: 2, useCORS: true },
-                    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-                };
-                html2pdf().set(opt).from(paperPreview).save().then(() => {
-                    statusMsg.textContent = 'Downloaded omnikithub-handwritten-page.pdf';
-                });
-            });
 
-            $('downloadImgBtn').addEventListener('click', async () => {
-                if (!window.html2canvas) {
-                    statusMsg.textContent = 'PNG renderer unavailable. Use Print A4 Sheet or Download PDF.';
+                win.document.open();
+                win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${escapeHtml(title)}</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 16mm;
+  }
+  body {
+    font-family: 'Hind Siliguri', Arial, Helvetica, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 12pt;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
+  }
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-header h1 {
+    font-size: 14pt;
+    margin: 0;
+    color: #0f172a;
+  }
+  .print-header span {
+    font-size: 10pt;
+    color: #475569;
+  }
+  p {
+    margin: 0 0 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+  <div class="print-header">
+    <h1>${escapeHtml(title)}</h1>
+    <span>${escapeHtml(metaRight)}</span>
+  </div>
+  <main>${paragraphs}</main>
+</body>
+</html>`);
+                win.document.close();
+                setStatus('Opened clean Text Only print dialog with A4 margins.');
+
+                setTimeout(() => {
+                    try {
+                        win.focus();
+                        win.print();
+                    } finally {
+                        setTimeout(() => {
+                            try { win.close(); } catch (_) {}
+                        }, 300);
+                    }
+                }, 250);
+            }
+
+            function handleDownloadPdf() {
+                const paperEl = $('paperPreview');
+                if (!paperEl || typeof html2pdf === 'undefined') {
+                    setStatus('PDF exporter unavailable. Use Print A4 Sheet -> Save as PDF.');
                     return;
                 }
-                statusMsg.textContent = 'Rendering PNG image...';
+                setStatus('Generating A4 PDF...');
+                const opt = {
+                    margin: 10,
+                    filename: 'omnikithub-handwritten-sheet.pdf',
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: null },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(paperEl).save().then(() => {
+                    setStatus('Downloaded omnikithub-handwritten-sheet.pdf');
+                }).catch(() => {
+                    setStatus('Could not export PDF automatically. Use Print A4 Sheet.');
+                });
+            }
+
+            function handleDownloadTxt() {
+                const rawText = $('inputText') ? $('inputText').value : '';
+                if (!rawText.trim()) {
+                    setStatus('Nothing to save as TXT.');
+                    return;
+                }
+                const blob = new Blob([rawText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'omnikithub-notes.txt';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                setStatus('Saved omnikithub-notes.txt');
+            }
+
+            function handleLoadSample() {
+                if ($('inputText')) {
+                    $('inputText').value =
+                        "Assignment Topic: Clean Notes & Formatting\n\n" +
+                        "Writing neat study notes and assignments helps organize key concepts clearly. " +
+                        "You can adjust paper style, ink color, font size, or switch to Print Text Only whenever you need plain text with clean page margins.\n\n" +
+                        "বাংলা নোট উদাহরণ: নিয়মিত অনুশীলন এবং পরিষ্কার নোট তৈরি করলে পড়াশোনা আরও সহজ ও গোছানো হয়।";
+                }
+                if ($('studentName') && !$('studentName').value.trim()) $('studentName').value = 'Study Assignment';
+                if ($('paperDate') && !$('paperDate').value.trim()) $('paperDate').value = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+                renderPreview();
+                setStatus('Loaded sample assignment text.');
+            }
+
+            function handleCopyText() {
+                const text = $('inputText') ? $('inputText').value : '';
+                if (!text) {
+                    setStatus('No text to copy.');
+                    return;
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => setStatus('Text copied to clipboard.')).catch(() => fallbackCopy(text));
+                } else {
+                    fallbackCopy(text);
+                }
+            }
+
+            function fallbackCopy(text) {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
                 try {
-                    const canvas = await html2canvas(paperPreview, { scale: 2, useCORS: true });
-                    const link = document.createElement('a');
-                    link.download = 'omnikithub-handwritten-page.png';
-                    link.href = canvas.toDataURL('image/png');
-                    document.body.appendChild(link);
-                    link.click();
-                    link.remove();
-                    statusMsg.textContent = 'Downloaded omnikithub-handwritten-page.png';
+                    document.execCommand('copy');
+                    setStatus('Text copied to clipboard.');
                 } catch (_) {
-                    statusMsg.textContent = 'Could not export PNG. Try Print A4 Sheet.';
+                    setStatus('Copy failed.');
                 }
-            });
+                ta.remove();
+            }
 
-            $('sampleBtn').addEventListener('click', () => {
-                inputText.value = 'Assignment Title: Digital Logic & Web Utilities\n\nHandwritten-style sheets help organize study notes, assignments, and drafts cleanly before printing on A4 paper or exporting as PDF.';
-                studentName.value = 'CSE Note - Sample';
-                paperDate.value = '13 Dec 2026';
-                updatePreview();
-                statusMsg.textContent = 'Loaded sample assignment text.';
-            });
+            function handleClear() {
+                if ($('inputText')) $('inputText').value = '';
+                localStorage.removeItem(DRAFT_KEY);
+                renderPreview();
+                setStatus('Cleared text.');
+            }
 
-            $('copyTextBtn').addEventListener('click', async () => {
-                if (!inputText.value) return;
-                if (navigator.clipboard) {
-                    await navigator.clipboard.writeText(inputText.value);
-                    statusMsg.textContent = 'Copied note text to clipboard.';
-                }
-            });
-
-            $('clearBtn').addEventListener('click', () => {
-                inputText.value = '';
-                try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-                updatePreview();
-                statusMsg.textContent = 'Cleared text and saved draft.';
-            });
-
-            $('shareBtn').addEventListener('click', async () => {
+            function handleShare() {
+                const url = window.location.href;
                 if (navigator.share) {
-                    try {
-                        await navigator.share({
-                            title: document.title,
-                            text: 'Convert typed text into handwritten A4 pages online on OmniKitHub.',
-                            url: window.location.href
-                        });
-                        return;
-                    } catch (_) {}
+                    navigator.share({ title: document.title, url }).catch(() => {});
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => setStatus('Tool link copied to clipboard.')).catch(() => setStatus(url));
+                } else {
+                    setStatus(url);
                 }
-                if (navigator.clipboard) {
-                    await navigator.clipboard.writeText(window.location.href);
-                    statusMsg.textContent = 'Tool link copied to clipboard.';
-                }
-            });
+            }
 
+            ['inputText', 'studentName', 'paperDate', 'fontStyle', 'inkColor', 'paperType', 'fontSize', 'a4SheetMode', 'humanizationMode', 'showHeaderRow', 'showPageFooter']
+                .forEach(id => {
+                    const el = $(id);
+                    if (el) {
+                        el.addEventListener('input', renderPreview);
+                        el.addEventListener('change', renderPreview);
+                    }
+                });
+
+            if ($('printBtn')) $('printBtn').addEventListener('click', handlePrintA4);
+            if ($('printTextOnlyBtn')) $('printTextOnlyBtn').addEventListener('click', handlePrintTextOnly);
+            if ($('downloadPdfBtn')) $('downloadPdfBtn').addEventListener('click', handleDownloadPdf);
+            if ($('downloadTxtBtn')) $('downloadTxtBtn').addEventListener('click', handleDownloadTxt);
+            if ($('sampleBtn')) $('sampleBtn').addEventListener('click', handleLoadSample);
+            if ($('copyTextBtn')) $('copyTextBtn').addEventListener('click', handleCopyText);
+            if ($('clearBtn')) $('clearBtn').addEventListener('click', handleClear);
+            if ($('shareBtn')) $('shareBtn').addEventListener('click', handleShare);
+
+            loadDraft();
+            renderPreview();
             bumpUsage();
             initFeedback();
-            loadState();
-            updatePreview();
         })();
     </script>
 </body>
