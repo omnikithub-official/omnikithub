@@ -1,11 +1,13 @@
 /* ==========================================================================
    OmniKitHub.com - Main Global JavaScript
    Features: Dark/Light Mode, Instant Live Search, Dynamic Category Filter,
-             Clean Print Support & Auto Related Tools Section
+             Clean Print & Print Text Only Fallback, Smart Related Tools
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initSearchAndCategory();
+    removeLegacyDuplicateBars();
+    initTextToolPrintFallback();
     initRelatedTools();
 });
 
@@ -130,7 +132,14 @@ function initSearchAndCategory() {
 }
 
 /* --------------------------------------------------------------------------
-4. Clean Element Print Helper
+4. Remove Legacy Duplicate Button Bars (If any exist in DOM)
+   -------------------------------------------------------------------------- */
+function removeLegacyDuplicateBars() {
+    document.querySelectorAll(".omnikit-auto-buttons").forEach(el => el.remove());
+}
+
+/* --------------------------------------------------------------------------
+5. Clean Element Print & "Print Text Only" Fallback Helper
    -------------------------------------------------------------------------- */
 function printElementClean(selectorOrEl, docTitle = "") {
     const target = typeof selectorOrEl === "string"
@@ -188,8 +197,121 @@ function printElementClean(selectorOrEl, docTitle = "") {
     }, 250);
 }
 
+function escapeHtmlSafe(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function printTextOnlyContent(customText = "") {
+    let text = customText;
+
+    if (!text) {
+        const outputEl = document.querySelector("#outputText, #output, #resultText, #result, .tool-output, [data-print-output]");
+        const inputEl = document.querySelector("#noteInput, #user-input, #textInput, textarea");
+
+        if (outputEl) {
+            text = outputEl.value !== undefined ? outputEl.value : outputEl.innerText;
+        }
+        if ((!text || !text.trim()) && inputEl) {
+            text = inputEl.value !== undefined ? inputEl.value : inputEl.innerText;
+        }
+    }
+
+    if (!text || !text.trim()) {
+        alert("প্রিন্ট করার জন্য কোনো টেক্সট পাওয়া যায়নি!");
+        return;
+    }
+
+    const paragraphs = text
+        .trim()
+        .split(/\r?\n\r?\n/)
+        .map(p => `<p>${escapeHtmlSafe(p).replace(/\r?\n/g, "<br>")}</p>`)
+        .join("");
+
+    const cleanTitle = (document.title || "OmniKitHub Text Print").split("|")[0].trim();
+    const win = window.open("", "_blank", "width=850,height=650");
+
+    if (!win) {
+        window.print();
+        return;
+    }
+
+    win.document.open();
+    win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${escapeHtmlSafe(cleanTitle)}</title>
+<style>
+  @page { size: A4; margin: 18mm; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #111827;
+    background: #ffffff;
+    line-height: 1.7;
+    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-head {
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .doc-head h1 { font-size: 13pt; margin: 0; color: #0f172a; }
+  .doc-head span { font-size: 9pt; color: #64748b; }
+  p { margin: 0 0 12px; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+  <div class="doc-head">
+    <h1>${escapeHtmlSafe(cleanTitle)}</h1>
+    <span>OmniKitHub.com</span>
+  </div>
+  <div>${paragraphs}</div>
+</body>
+</html>`);
+    win.document.close();
+
+    setTimeout(() => {
+        try {
+            win.focus();
+            win.print();
+        } finally {
+            setTimeout(() => {
+                try { win.close(); } catch (_) {}
+            }, 250);
+        }
+    }, 250);
+}
+
+function initTextToolPrintFallback() {
+    const hasTextArea = document.querySelector("textarea, #outputText, #resultText, .tool-output");
+    if (!hasTextArea) return;
+
+    const actionBar = document.querySelector(".actions, .btn-group, .button-group, .tool-actions");
+    if (!actionBar) return;
+    if (actionBar.querySelector(".omnikit-text-print-btn")) return;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "omnikit-text-print-btn";
+    btn.style.cssText = "padding:9px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;";
+    btn.innerHTML = '<i class="fa-solid fa-file-lines"></i> Print Text Only';
+    btn.addEventListener("click", () => printTextOnlyContent());
+
+    actionBar.appendChild(btn);
+}
+
 /* --------------------------------------------------------------------------
-5. Related Tools Auto-Renderer for Tool Pages
+6. Smart Related Tools Auto-Renderer for Tool Pages
    -------------------------------------------------------------------------- */
 function initRelatedTools() {
     const pathname = window.location.pathname || "";
@@ -210,6 +332,7 @@ function initRelatedTools() {
             title: "Word & Character Counter",
             desc: "Count words, characters, reading time, and keyword density.",
             cat: "text",
+            tags: ["text", "writing", "seo", "words", "count"],
             icon: "fa-chart-simple"
         },
         {
@@ -217,6 +340,7 @@ function initRelatedTools() {
             title: "Text to Handwriting",
             desc: "Convert notes into handwritten A4 sheets, PNG, or PDF.",
             cat: "text",
+            tags: ["text", "writing", "notes", "pdf", "print", "convert"],
             icon: "fa-pen-fancy"
         },
         {
@@ -224,6 +348,7 @@ function initRelatedTools() {
             title: "Unit & Currency Converter",
             desc: "Convert length, weight, temperature, storage, and currency.",
             cat: "converter",
+            tags: ["convert", "units", "currency", "math", "calculation"],
             icon: "fa-scale-balanced"
         },
         {
@@ -231,6 +356,7 @@ function initRelatedTools() {
             title: "Video to MP3 Extractor",
             desc: "Extract and trim MP3 or WAV audio locally in your browser.",
             cat: "media",
+            tags: ["media", "video", "audio", "mp3", "convert"],
             icon: "fa-file-audio"
         },
         {
@@ -238,6 +364,7 @@ function initRelatedTools() {
             title: "Image Converter & Resizer",
             desc: "Convert and resize JPG, PNG, and WebP images easily.",
             cat: "media",
+            tags: ["media", "image", "png", "jpg", "convert"],
             icon: "fa-image"
         },
         {
@@ -245,6 +372,7 @@ function initRelatedTools() {
             title: "PDF Tools Suite",
             desc: "Merge, split, and organize PDF documents online.",
             cat: "pdf",
+            tags: ["pdf", "document", "print", "export", "files"],
             icon: "fa-file-pdf"
         }
     ];
@@ -252,14 +380,19 @@ function initRelatedTools() {
     const currentItem = catalog.find(item => item.slug === currentSlug);
     const others = catalog.filter(item => item.slug !== currentSlug);
 
-    if (currentItem) {
-        others.sort((a, b) => {
-            const aMatch = a.cat === currentItem.cat ? -1 : 0;
-            const bMatch = b.cat === currentItem.cat ? -1 : 0;
-            return aMatch - bMatch;
-        });
+    function scoreRelation(candidate) {
+        if (!currentItem) return 0;
+        let score = 0;
+        if (candidate.cat === currentItem.cat) score += 10;
+
+        const currentTags = new Set(currentItem.tags || []);
+        for (const tag of (candidate.tags || [])) {
+            if (currentTags.has(tag)) score += 3;
+        }
+        return score;
     }
 
+    others.sort((a, b) => scoreRelation(b) - scoreRelation(a));
     const picked = others.slice(0, 4);
     if (!picked.length) return;
 
@@ -320,7 +453,7 @@ function initRelatedTools() {
                 color: var(--text-secondary, #475569);
             }
             @media print {
-                #omnikit-related-tools { display: none !important; }
+                #omnikit-related-tools, .omnikit-text-print-btn { display: none !important; }
             }
         `;
         document.head.appendChild(style);
@@ -366,7 +499,7 @@ function initRelatedTools() {
 }
 
 /* --------------------------------------------------------------------------
-6. Theme Sync
+7. Theme Sync
    -------------------------------------------------------------------------- */
 (function () {
     const sync = () => document.body.classList.toggle("dark-mode", document.body.classList.contains("dark-theme"));
