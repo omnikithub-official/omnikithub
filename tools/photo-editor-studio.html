@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Editor Studio — Free Online Photo Editing Workspace | OmniKitHub</title>
+    <meta name="description" content="Edit photos online in a full split-screen studio with live filters, brightness, contrast, saturation, rotation, aspect framing, and instant PNG/JPG export.">
+    <meta name="keywords" content="photo editor studio, online image editor, photo filters, brightness contrast editor, free photo studio, omnikithub">
+    <meta name="author" content="OmniKitHub">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/photo-editor-studio.html">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+    <style>
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
+        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+
+        .controls-panel, .canvas-panel, .studio-info-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+        }
+        .controls-panel, .canvas-panel { padding: 24px; }
+
+        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+
+        .sec-label {
+            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
+            padding-bottom: 5px; margin: 18px 0 11px;
+        }
+
+        .upload-box {
+            border: 2px dashed var(--card-border); border-radius: 12px; padding: 14px;
+            text-align: center; background: var(--bg-primary); cursor: pointer;
+            transition: border-color .15s ease, background .15s ease;
+        }
+        .upload-box:hover { border-color: var(--accent-color); background: var(--accent-light); }
+        .upload-box input[type="file"] { display: none; }
+
+        .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        @media (max-width: 520px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .preset-btn {
+            padding: 8px 10px; border-radius: 9px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer; text-align: center;
+        }
+        .preset-btn.active, .preset-btn:hover {
+            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
+        }
+
+        .slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .slider-grid { grid-template-columns: 1fr; } }
+
+        .slider-item { background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; }
+        .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .slider-val { color: var(--accent-color); font-variant-numeric: tabular-nums; }
+        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
+
+        .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .toggle-chip {
+            padding: 7px 11px; border-radius: 8px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .toggle-chip.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .field { margin-bottom: 10px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
+        select, input[type="color"] {
+            width: 100%; padding: 8px 10px; border: 1px solid var(--card-border);
+            border-radius: 9px; font-size: 13px; background: var(--bg-primary); color: var(--text-primary);
+        }
+        input[type="color"] { height: 36px; padding: 2px; cursor: pointer; }
+
+        .canvas-stage {
+            background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
+            border: 1px solid var(--card-border); border-radius: 14px;
+            padding: 18px; min-height: 440px; display: flex;
+            align-items: center; justify-content: center; overflow: hidden;
+        }
+        [data-theme="dark"] .canvas-stage {
+            background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+        }
+
+        .canvas-frame-box {
+            max-width: 100%; max-height: 520px; display: flex;
+            align-items: center; justify-content: center; transition: all .2s ease;
+        }
+        #editorCanvas {
+            max-width: 100%; max-height: 490px; width: auto; height: auto;
+            display: block; border-radius: 6px; box-shadow: 0 12px 28px rgba(15, 23, 42, .18);
+        }
+
+        .meta-strip {
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            margin-top: 12px; font-size: 12px; color: var(--text-secondary);
+            background: var(--bg-primary); padding: 10px 14px; border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .btn {
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+
+        .studio-info-card { margin-top: 22px; padding: 24px; line-height: 1.75; }
+        .studio-info-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent-color); }
+        .studio-info-card p { margin: 0 0 10px; color: var(--text-secondary); font-size: 14.5px; }
+    </style>
+</head>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Photo Editor Studio</nav>
+
+        <div class="studio-workspace">
+            <div class="controls-panel">
+                <div class="panel-top">
+                    <h1><i class="fa-solid fa-sliders"></i> Photo Editor Studio</h1>
+                    <span class="studio-badge">Studio #02 • Free</span>
+                </div>
+
+                <div class="sec-label">1. Load Photo</div>
+                <label class="upload-box" for="photoInput">
+                    <input type="file" id="photoInput" accept="image/*">
+                    <div style="font-size:22px;color:var(--accent-color);margin-bottom:4px;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div style="font-size:13px;font-weight:700;">Click to upload photo (PNG, JPG, WEBP)</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Or edit the default studio sample right now</div>
+                </label>
+
+                <div class="sec-label">2. Studio Filter Presets</div>
+                <div class="preset-grid" id="presetGrid">
+                    <button type="button" class="preset-btn active" data-preset="original">Original</button>
+                    <button type="button" class="preset-btn" data-preset="vibrant">Vibrant Pop</button>
+                    <button type="button" class="preset-btn" data-preset="cinematic">Cinematic</button>
+                    <button type="button" class="preset-btn" data-preset="warm">Warm Sunset</button>
+                    <button type="button" class="preset-btn" data-preset="bw">Crisp B&amp;W</button>
+                    <button type="button" class="preset-btn" data-preset="vintage">Vintage Film</button>
+                </div>
+
+                <div class="sec-label">3. Fine Adjustments</div>
+                <div class="slider-grid">
+                    <div class="slider-item">
+                        <div class="slider-head"><span>Brightness</span><span class="slider-val" id="valBrightness">100%</span></div>
+                        <input type="range" id="brightness" min="20" max="200" value="100">
+                    </div>
+                    <div class="slider-item">
+                        <div class="slider-head"><span>Contrast</span><span class="slider-val" id="valContrast">100%</span></div>
+                        <input type="range" id="contrast" min="20" max="220" value="100">
+                    </div>
+                    <div class="slider-item">
+                        <div class="slider-head"><span>Saturation</span><span class="slider-val" id="valSaturation">100%</span></div>
+                        <input type="range" id="saturation" min="0" max="240" value="100">
+                    </div>
+                    <div class="slider-item">
+                        <div class="slider-head"><span>Hue Rotate</span><span class="slider-val" id="valHue">0°</span></div>
+                        <input type="range" id="hue" min="0" max="360" value="0">
+                    </div>
+                    <div class="slider-item">
+                        <div class="slider-head"><span>Blur</span><span class="slider-val" id="valBlur">0px</span></div>
+                        <input type="range" id="blur" min="0" max="15" step="0.5" value="0">
+                    </div>
+                    <div class="slider-item">
+                        <div class="slider-head"><span>Opacity</span><span class="slider-val" id="valOpacity">100%</span></div>
+                        <input type="range" id="opacity" min="10" max="100" value="100">
+                    </div>
+                </div>
+
+                <div class="toggle-row">
+                    <button type="button" class="toggle-chip" id="toggleGrayscale"><i class="fa-solid fa-circle-half-stroke"></i> Grayscale</button>
+                    <button type="button" class="toggle-chip" id="toggleSepia"><i class="fa-solid fa-sun"></i> Sepia</button>
+                    <button type="button" class="toggle-chip" id="toggleInvert"><i class="fa-solid fa-wand-magic"></i> Invert</button>
+                </div>
+
+                <div class="sec-label">4. Transform, Ratio &amp; Border</div>
+                <div class="toggle-row" style="margin-bottom:10px;">
+                    <button type="button" class="toggle-chip" id="rotLeftBtn"><i class="fa-solid fa-rotate-left"></i> Rotate -90°</button>
+                    <button type="button" class="toggle-chip" id="rotRightBtn"><i class="fa-solid fa-rotate-right"></i> Rotate +90°</button>
+                    <button type="button" class="toggle-chip" id="flipHBtn"><i class="fa-solid fa-arrows-left-right"></i> Flip H</button>
+                    <button type="button" class="toggle-chip" id="flipVBtn"><i class="fa-solid fa-arrows-up-down"></i> Flip V</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="aspectRatio">Aspect Frame</label>
+                        <select id="aspectRatio">
+                            <option value="original" selected>Original Size</option>
+                            <option value="1:1">Square (1:1)</option>
+                            <option value="4:5">Portrait (4:5)</option>
+                            <option value="16:9">Landscape (16:9)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="borderWidth">Frame Border (px)</label>
+                        <select id="borderWidth">
+                            <option value="0" selected>No Border</option>
+                            <option value="8">Thin Frame (8px)</option>
+                            <option value="16">Studio Frame (16px)</option>
+                            <option value="28">Poster Frame (28px)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="borderColor">Border Color</label>
+                        <input type="color" id="borderColor" value="#ffffff">
+                    </div>
+                    <div class="field">
+                        <label for="cornerRadius">Corner Radius</label>
+                        <select id="cornerRadius">
+                            <option value="0">Sharp (0px)</option>
+                            <option value="12" selected>Soft (12px)</option>
+                            <option value="28">Rounded (28px)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" id="dlPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export PNG</button>
+                    <button type="button" id="dlJpgBtn" class="btn"><i class="fa-solid fa-image"></i> Export JPG</button>
+                    <button type="button" id="resetEditsBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset Edits</button>
+                </div>
+                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="canvas-panel">
+                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
+                    <i class="fa-solid fa-eye"></i> Live Studio Canvas
+                </h2>
+                <div class="canvas-stage">
+                    <div class="canvas-frame-box">
+                        <canvas id="editorCanvas" width="800" height="520"></canvas>
+                    </div>
+                </div>
+                <div class="meta-strip">
+                    <span>Dimensions: <strong id="metaDims">800 × 520 px</strong></span>
+                    <span>Preset: <strong id="metaPreset">Original</strong></span>
+                    <span>Rotation: <strong id="metaRot">0°</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <article class="studio-info-card">
+            <h2>About Photo Editor Studio</h2>
+            <p>Edit photos directly in your browser with zero uploads to external servers. Apply studio color presets, adjust brightness, contrast, saturation, blur, and hue, rotate or flip orientation, frame aspect ratios, and export crisp PNG or JPG images.</p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+        const canvas = $('editorCanvas');
+        const ctx = canvas.getContext('2d');
+        const photoInput = $('photoInput');
+        const statusMsg = $('statusMsg');
+
+        let sourceImg = null;
+        let currentPreset = 'original';
+        let rotation = 0;
+        let flipH = false;
+        let flipV = false;
+        let grayscale = false;
+        let sepia = false;
+        let invert = false;
+
+        const controls = {
+            brightness: $('brightness'),
+            contrast: $('contrast'),
+            saturation: $('saturation'),
+            hue: $('hue'),
+            blur: $('blur'),
+            opacity: $('opacity'),
+            aspectRatio: $('aspectRatio'),
+            borderWidth: $('borderWidth'),
+            borderColor: $('borderColor'),
+            cornerRadius: $('cornerRadius')
+        };
+
+        function setStatus(msg) {
+            if (statusMsg) statusMsg.textContent = msg || '';
+        }
+
+        function createDefaultArtwork() {
+            const off = document.createElement('canvas');
+            off.width = 960;
+            off.height = 600;
+            const octx = off.getContext('2d');
+
+            const grad = octx.createLinearGradient(0, 0, 960, 600);
+            grad.addColorStop(0, '#0f172a');
+            grad.addColorStop(0.5, '#1d4ed8');
+            grad.addColorStop(1, '#7c3aed');
+            octx.fillStyle = grad;
+            octx.fillRect(0, 0, 960, 600);
+
+            octx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+            octx.beginPath();
+            octx.arc(240, 220, 150, 0, Math.PI * 2);
+            octx.fill();
+
+            octx.fillStyle = 'rgba(244, 114, 182, 0.22)';
+            octx.beginPath();
+            octx.arc(730, 380, 180, 0, Math.PI * 2);
+            octx.fill();
+
+            octx.fillStyle = '#ffffff';
+            octx.font = 'bold 46px Arial, sans-serif';
+            octx.textAlign = 'center';
+            octx.fillText('OMNIKITHUB PHOTO STUDIO', 480, 275);
+
+            octx.fillStyle = '#bae6fd';
+            octx.font = '600 22px Arial, sans-serif';
+            octx.fillText('Upload any image to start live studio editing', 480, 325);
+
+            const img = new Image();
+            img.onload = () => {
+                sourceImg = img;
+                renderCanvas();
+            };
+            img.src = off.toDataURL('image/png');
+        }
+
+        function updateSliderLabels() {
+            $('valBrightness').textContent = `${controls.brightness.value}%`;
+            $('valContrast').textContent = `${controls.contrast.value}%`;
+            $('valSaturation').textContent = `${controls.saturation.value}%`;
+            $('valHue').textContent = `${controls.hue.value}°`;
+            $('valBlur').textContent = `${controls.blur.value}px`;
+            $('valOpacity').textContent = `${controls.opacity.value}%`;
+            $('metaPreset').textContent = currentPreset.toUpperCase();
+            $('metaRot').textContent = `${((rotation % 360) + 360) % 360}°`;
+        }
+
+        function applyPresetValues(name) {
+            currentPreset = name;
+            document.querySelectorAll('.preset-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.preset === name);
+            });
+
+            grayscale = false;
+            sepia = false;
+            invert = false;
+            controls.brightness.value = 100;
+            controls.contrast.value = 100;
+            controls.saturation.value = 100;
+            controls.hue.value = 0;
+            controls.blur.value = 0;
+            controls.opacity.value = 100;
+
+            if (name === 'vibrant') {
+                controls.saturation.value = 145;
+                controls.contrast.value = 112;
+                controls.brightness.value = 104;
+            } else if (name === 'cinematic') {
+                controls.contrast.value = 122;
+                controls.saturation.value = 85;
+                controls.brightness.value = 95;
+            } else if (name === 'warm') {
+                sepia = true;
+                controls.saturation.value = 125;
+                controls.brightness.value = 103;
+            } else if (name === 'bw') {
+                grayscale = true;
+                controls.contrast.value = 120;
+            } else if (name === 'vintage') {
+                sepia = true;
+                controls.contrast.value = 92;
+                controls.brightness.value = 96;
+            }
+
+            syncToggles();
+            renderCanvas();
+        }
+
+        function syncToggles() {
+            $('toggleGrayscale').classList.toggle('active', grayscale);
+            $('toggleSepia').classList.toggle('active', sepia);
+            $('toggleInvert').classList.toggle('active', invert);
+        }
+
+        function computeCroppedSourceRect(imgW, imgH, ratioStr) {
+            if (ratioStr === 'original') return { sx: 0, sy: 0, sw: imgW, sh: imgH };
+            const parts = ratioStr.split(':').map(Number);
+            const targetRatio = parts[0] / parts[1];
+            const currentRatio = imgW / imgH;
+            if (currentRatio > targetRatio) {
+                const sw = Math.round(imgH * targetRatio);
+                return { sx: Math.round((imgW - sw) / 2), sy: 0, sw, sh: imgH };
+            } else {
+                const sh = Math.round(imgW / targetRatio);
+                return { sx: 0, sy: Math.round((imgH - sh) / 2), sw: imgW, sh };
+            }
+        }
+
+        function drawRoundedRectPath(c, x, y, w, h, r) {
+            const rad = Math.min(r, w / 2, h / 2);
+            c.beginPath();
+            c.moveTo(x + rad, y);
+            c.arcTo(x + w, y, x + w, y + h, rad);
+            c.arcTo(x + w, y + h, x, y + h, rad);
+            c.arcTo(x, y + h, x, y, rad);
+            c.arcTo(x, y, x + w, y, rad);
+            c.closePath();
+        }
+
+        function renderCanvas(exportMode = false) {
+            updateSliderLabels();
+            if (!sourceImg) return;
+
+            const crop = computeCroppedSourceRect(sourceImg.naturalWidth, sourceImg.naturalHeight, controls.aspectRatio.value);
+            const normRot = ((rotation % 360) + 360) % 360;
+            const swapped = normRot === 90 || normRot === 270;
+
+            let baseW = swapped ? crop.sh : crop.sw;
+            let baseH = swapped ? crop.sw : crop.sh;
+
+            if (!exportMode) {
+                const maxSide = 820;
+                const scale = Math.min(1, maxSide / Math.max(baseW, baseH));
+                baseW = Math.max(120, Math.round(baseW * scale));
+                baseH = Math.max(120, Math.round(baseH * scale));
+            }
+
+            const borderPx = Number(controls.borderWidth.value) || 0;
+            const radiusPx = Number(controls.cornerRadius.value) || 0;
+
+            canvas.width = baseW + borderPx * 2;
+            canvas.height = baseH + borderPx * 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (borderPx > 0) {
+                ctx.fillStyle = controls.borderColor.value;
+                drawRoundedRectPath(ctx, 0, 0, canvas.width, canvas.height, radiusPx + 4);
+                ctx.fill();
+            }
+
+            ctx.save();
+            if (radiusPx > 0) {
+                drawRoundedRectPath(ctx, borderPx, borderPx, baseW, baseH, radiusPx);
+                ctx.clip();
+            }
+
+            const filterParts = [
+                `brightness(${controls.brightness.value}%)`,
+                `contrast(${controls.contrast.value}%)`,
+                `saturate(${controls.saturation.value}%)`,
+                `hue-rotate(${controls.hue.value}deg)`,
+                `blur(${controls.blur.value}px)`,
+                `opacity(${Number(controls.opacity.value) / 100})`
+            ];
+            if (grayscale) filterParts.push('grayscale(100%)');
+            if (sepia) filterParts.push('sepia(80%)');
+            if (invert) filterParts.push('invert(100%)');
+            ctx.filter = filterParts.join(' ');
+
+            ctx.translate(borderPx + baseW / 2, borderPx + baseH / 2);
+            ctx.rotate((normRot * Math.PI) / 180);
+            ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
+
+            const drawW = swapped ? baseH : baseW;
+            const drawH = swapped ? baseW : baseH;
+            ctx.drawImage(sourceImg, crop.sx, crop.sy, crop.sw, crop.sh, -drawW / 2, -drawH / 2, drawW, drawH);
+            ctx.restore();
+
+            $('metaDims').textContent = `${canvas.width} × ${canvas.height} px`;
+        }
+
+        function exportImage(mime, ext) {
+            if (!sourceImg) return;
+            renderCanvas(true);
+            const link = document.createElement('a');
+            link.download = `omnikit-photo-studio.${ext}`;
+            link.href = canvas.toDataURL(mime, 0.94);
+            link.click();
+            renderCanvas(false);
+            setStatus(`Exported ${ext.toUpperCase()} (${canvas.width} × ${canvas.height} px).`);
+        }
+
+        photoInput.addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    sourceImg = img;
+                    renderCanvas();
+                    setStatus(`Loaded "${file.name}" (${img.naturalWidth} × ${img.naturalHeight} px).`);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyPresetValues(btn.dataset.preset));
+        });
+
+        Object.values(controls).forEach(inp => {
+            inp.addEventListener('input', () => renderCanvas());
+            inp.addEventListener('change', () => renderCanvas());
+        });
+
+        $('toggleGrayscale').addEventListener('click', () => { grayscale = !grayscale; syncToggles(); renderCanvas(); });
+        $('toggleSepia').addEventListener('click', () => { sepia = !sepia; syncToggles(); renderCanvas(); });
+        $('toggleInvert').addEventListener('click', () => { invert = !invert; syncToggles(); renderCanvas(); });
+
+        $('rotLeftBtn').addEventListener('click', () => { rotation -= 90; renderCanvas(); });
+        $('rotRightBtn').addEventListener('click', () => { rotation += 90; renderCanvas(); });
+        $('flipHBtn').addEventListener('click', () => { flipH = !flipH; renderCanvas(); });
+        $('flipVBtn').addEventListener('click', () => { flipV = !flipV; renderCanvas(); });
+
+        $('dlPngBtn').addEventListener('click', () => exportImage('image/png', 'png'));
+        $('dlJpgBtn').addEventListener('click', () => exportImage('image/jpeg', 'jpg'));
+
+        $('resetEditsBtn').addEventListener('click', () => {
+            rotation = 0;
+            flipH = false;
+            flipV = false;
+            controls.aspectRatio.value = 'original';
+            controls.borderWidth.value = '0';
+            controls.borderColor.value = '#ffffff';
+            controls.cornerRadius.value = '12';
+            applyPresetValues('original');
+            setStatus('All studio adjustments reset.');
+        });
+
+        createDefaultArtwork();
+    })();
+    </script>
+</body>
+</html>
