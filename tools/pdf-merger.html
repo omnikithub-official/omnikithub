@@ -3,25 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF Merger & Splitter Online (পিডিএফ মার্জ ও স্প্লিট টুল) | OmniKitHub</title>
+    <title>PDF Merger &amp; Splitter Online | পিডিএফ মার্জ ও স্প্লিট টুল | PDF Merge Korar Niyom | OmniKitHub</title>
     <meta name="description" content="Merge multiple PDF files into one document or split and extract specific PDF pages online for free. একাধিক PDF একসাথে যুক্ত করুন বা নির্দিষ্ট পেজ আলাদা করুন সহজেই।">
-    <meta name="keywords" content="pdf merger online, split pdf pages, combine pdf files, pdf splitter utility, free pdf tools, merge pdf documents, extract pdf pages, পিডিএফ মার্জ করার নিয়ম, পিডিএফ স্প্লিট টুল, pdf একসাথে করার টুল, omnikithub">
+    <meta name="keywords" content="pdf merger online, split pdf pages, combine pdf files, pdf splitter utility, free pdf tools, merge pdf documents, extract pdf pages, pdf merge korar niyom, পিডিএফ মার্জ করার নিয়ম, পিডিএফ স্প্লিট টুল, pdf একসাথে করার টুল">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/pdf-merger.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:url" content="https://www.omnikithub.com/tools/pdf-merger.html">
-    <meta property="og:title" content="PDF Merger & Splitter Online (পিডিএফ মার্জ ও স্প্লিট) | OmniKitHub">
+    <meta property="og:title" content="PDF Merger &amp; Splitter Online (পিডিএফ মার্জ ও স্প্লিট) | OmniKitHub">
     <meta property="og:description" content="Combine multiple PDF files into one PDF or extract selected pages directly in your browser.">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
-    <!-- pdf-lib for real client-side PDF merging & page extraction -->
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
     <script type="application/ld+json">
@@ -31,10 +32,10 @@
         {
           "@type": "WebApplication",
           "name": "PDF Merger & Splitter Online - OmniKitHub",
-          "alternateName": ["PDF Merge & Extract Tool", "পিডিএফ মার্জ ও স্প্লিট টুল"],
+          "alternateName": ["PDF Merge & Extract Tool", "পিডিএফ মার্জ ও স্প্লিট টুল", "পিডিএফ মার্জ করার নিয়ম"],
           "url": "https://www.omnikithub.com/tools/pdf-merger.html",
           "applicationCategory": "UtilityApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -54,7 +55,7 @@
               "name": "How do I extract specific pages from a PDF file?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Switch to Split / Extract PDF mode, upload your PDF, enter page numbers or ranges such as 1-3, 5, and click Extract Selected Pages."
+                "text": "Switch to Split / Extract PDF Pages mode, upload your PDF, enter page numbers or ranges such as 1-3, 5, and click Extract Selected Pages."
               }
             }
           ]
@@ -64,96 +65,70 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1120px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .app-container { background: var(--bg-surface); border-radius: 18px; padding: 28px; box-shadow: var(--card-shadow); border: 1px solid var(--card-border); }
-        .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; }
-        .tool-badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 20px; }
+        .crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+        .crumbs a:hover{color:var(--accent-color)}
+        .main-wrapper{flex:1;max-width:1120px;width:100%;margin:16px auto 32px;padding:0 20px}
+        .app-container{background:var(--bg-surface);border-radius:18px;padding:28px;box-shadow:var(--card-shadow);border:1px solid var(--card-border)}
+        .tool-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+        .tool-header h1{font-size:clamp(1.35rem,3vw,2rem);color:var(--accent-color);font-weight:800;margin:0}
+        .tool-badge-group{display:flex;gap:8px;flex-wrap:wrap}
+        .info-pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
+        .description{color:var(--text-secondary);font-size:15px;margin-bottom:18px;line-height:1.65}
 
-        .mode-switcher {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px;
-            background: var(--bg-primary); padding: 6px; border-radius: 12px; border: 1px solid var(--card-border);
-        }
-        .mode-btn {
-            background: transparent; border: none; padding: 11px 14px; font-weight: 700;
-            font-size: 13.5px; color: var(--text-primary); cursor: pointer; border-radius: 8px;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
-        }
-        .mode-btn.active { background: var(--accent-color); color: #fff; }
+        .mode-switcher{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;background:var(--bg-primary);padding:6px;border-radius:12px;border:1px solid var(--card-border)}
+        .mode-btn{background:transparent;border:none;padding:11px 14px;font-weight:700;font-size:13.5px;color:var(--text-primary);cursor:pointer;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+        .mode-btn.active{background:var(--accent-color);color:#fff}
 
-        .dropzone {
-            border: 2px dashed var(--accent-color); padding: 32px 20px; text-align: center;
-            border-radius: 14px; background: rgba(37, 99, 235, 0.03); cursor: pointer;
-            margin-bottom: 20px; transition: all 0.25s ease;
-        }
-        .dropzone:hover, .dropzone.drag-over { background: rgba(37, 99, 235, 0.09); transform: translateY(-2px); }
-        .dropzone-icon { font-size: 34px; color: var(--accent-color); margin-bottom: 8px; }
-        .dropzone p { font-size: 14px; color: var(--text-secondary); margin-top: 6px; }
+        .dropzone{border:2px dashed var(--accent-color);padding:30px 20px;text-align:center;border-radius:14px;background:var(--accent-light);cursor:pointer;margin-bottom:18px;transition:all .2s}
+        .dropzone:hover,.dropzone.drag-over{background:var(--card-border);transform:translateY(-1px)}
+        .dropzone-icon{font-size:34px;color:var(--accent-color);margin-bottom:8px}
+        .dropzone p{font-size:13.5px;color:var(--text-secondary);margin-top:6px}
 
-        .options-box {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
-            background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 12px;
-            padding: 16px; margin-bottom: 20px;
-        }
-        .option-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
-        .option-group input {
-            width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-size: 13.5px; outline: none;
-        }
-        .option-group input:focus { border-color: var(--accent-color); }
-        .option-hint { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+        .options-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:16px;margin-bottom:18px}
+        .option-group label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--text-primary)}
+        .option-group input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary);font-size:13.5px;outline:none}
+        .option-group input:focus{border-color:var(--accent-color)}
+        .option-hint{font-size:11.5px;color:var(--text-muted);margin-top:4px}
+        .range-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+        .rchip{padding:4px 9px;border-radius:7px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary);font-size:11.5px;font-weight:700;cursor:pointer}
+        .rchip:hover{border-color:var(--accent-color);color:var(--accent-color)}
 
-        .file-list {
-            background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 12px;
-            padding: 16px; margin-bottom: 20px; min-height: 125px; max-height: 310px; overflow-y: auto;
-        }
-        .empty-msg { text-align: center; color: var(--text-muted); padding: 34px 12px; font-size: 13.5px; }
+        .file-list{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:16px;margin-bottom:16px;min-height:120px;max-height:310px;overflow-y:auto}
+        .empty-msg{text-align:center;color:var(--text-muted);padding:32px 12px;font-size:13.5px}
 
-        .file-item {
-            background: var(--bg-surface); border: 1px solid var(--card-border); padding: 10px 14px;
-            border-radius: 10px; font-size: 13px; margin-bottom: 10px;
-            display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-        }
-        .file-item:last-child { margin-bottom: 0; }
-        .file-meta { display: flex; flex-direction: column; gap: 2px; min-width: 180px; flex: 1; }
-        .file-name { font-weight: 700; color: var(--text-primary); word-break: break-word; }
-        .file-sub { font-size: 11.5px; color: var(--text-secondary); }
+        .file-item{background:var(--bg-surface);border:1px solid var(--card-border);padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+        .file-item:last-child{margin-bottom:0}
+        .file-meta{display:flex;flex-direction:column;gap:2px;min-width:180px;flex:1}
+        .file-name{font-weight:700;color:var(--text-primary);word-break:break-word}
+        .file-sub{font-size:11.5px;color:var(--text-secondary)}
 
-        .file-actions { display: flex; gap: 6px; align-items: center; }
-        .mini-btn {
-            padding: 6px 9px; border-radius: 7px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer;
-        }
-        .mini-btn:hover:not(:disabled) { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
-        .mini-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .mini-btn.del:hover:not(:disabled) { background: #dc2626; border-color: #dc2626; }
+        .file-actions{display:flex;gap:6px;align-items:center}
+        .mini-btn{padding:6px 9px;border-radius:7px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:12px;font-weight:700;cursor:pointer}
+        .mini-btn:hover:not(:disabled){background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+        .mini-btn:disabled{opacity:.4;cursor:not-allowed}
+        .mini-btn.del:hover:not(:disabled){background:#dc2626;border-color:#dc2626}
 
-        .status-msg { font-size: 13.5px; font-weight: 700; color: var(--accent-color); margin-bottom: 14px; min-height: 20px; }
+        .status-msg{font-size:13.5px;font-weight:700;color:var(--accent-color);margin-bottom:14px;min-height:20px}
 
-        .action-bar { display: flex; gap: 12px; flex-wrap: wrap; }
-        .btn {
-            padding: 12px 20px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: all 0.2s ease;
-        }
-        .btn:hover:not(:disabled) { transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; flex: 1; min-width: 210px; }
-        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-        .btn-share { background: #059669; color: #fff; border: none; }
+        .action-bar{display:flex;gap:12px;flex-wrap:wrap}
+        .btn{padding:12px 20px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary);font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+        .btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--accent-color)}
+        .btn:disabled{opacity:.5;cursor:not-allowed}
+        .btn-primary{background:var(--accent-color);color:#fff;border:none;flex:1;min-width:210px}
+        .btn-primary:hover:not(:disabled){background:var(--accent-hover)}
+        .btn-share{background:#059669;color:#fff;border:none}
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
-        .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
-        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
-        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
+        .seo-content-card{background:var(--bg-surface);border-radius:18px;box-shadow:var(--card-shadow);padding:32px;margin-top:26px;border:1px solid var(--card-border);line-height:1.8}
+        .seo-content-card h2{font-size:1.42rem;color:var(--accent-color);margin:22px 0 10px;font-weight:800}
+        .seo-content-card h2:first-child{margin-top:0}
+        .seo-content-card h3{font-size:1.1rem;color:var(--text-primary);margin:16px 0 8px;font-weight:700}
+        .seo-content-card p,.seo-content-card li{font-size:15px;margin-bottom:10px;color:var(--text-secondary)}
+        .seo-content-card ul,.seo-content-card ol{padding-left:22px;margin-bottom:14px}
+        .seo-content-card details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-primary)}
+        .seo-content-card summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+        .seo-content-card details p{margin:8px 0 0}
+        .keyword-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+        .keyword-tag{font-size:12px;padding:5px 11px;border-radius:8px;background:var(--bg-primary);border:1px solid var(--card-border);color:var(--text-secondary)}
     </style>
 </head>
 <body class="light-theme">
@@ -169,7 +144,9 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / PDF Merger &amp; Splitter</nav>
+
         <div class="app-container">
             <div class="tool-header">
                 <h1><i class="fa-solid fa-file-circle-plus"></i> PDF Merger &amp; Page Splitter (পিডিএফ মার্জ ও স্প্লিট)</h1>
@@ -180,7 +157,7 @@
             </div>
 
             <p class="description">
-                Combine multiple PDF files into a single document or extract specific page ranges directly in your browser. Supports <strong>pdf merger online</strong>, <strong>split pdf pages</strong>, and <strong>পিডিএফ মার্জ ও স্প্লিট</strong> workflows.
+                Combine multiple PDF files into a single document or extract specific page ranges directly in your browser. Supports <strong>pdf merger online</strong>, <strong>split pdf pages</strong>, <strong>pdf merge korar niyom</strong>, and <strong>পিডিএফ মার্জ ও স্প্লিট</strong>.
             </p>
 
             <div class="mode-switcher">
@@ -192,24 +169,29 @@
                 </button>
             </div>
 
-            <div class="dropzone" id="dropzone">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload PDF files">
                 <div class="dropzone-icon" id="dropIcon"><i class="fa-solid fa-file-pdf"></i></div>
                 <div id="dropTitle"><strong>Click or Drag &amp; Drop PDF Files to Merge</strong></div>
                 <p id="dropSub">Multiple PDF files supported • একাধিক PDF ফাইল যুক্ত করুন সহজেই</p>
-                <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple style="display: none;">
+                <input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple hidden>
             </div>
 
             <div class="options-box">
-                <div class="option-group" id="pageRangeGroup" style="display: none;">
-                    <label for="pageRangeInput">Pages to Extract (e.g., 1-3, 5, 7):</label>
+                <div class="option-group" id="pageRangeGroup" style="display:none;">
+                    <label for="pageRangeInput">Pages to Extract (e.g., 1-3, 5, 7)</label>
                     <input type="text" id="pageRangeInput" placeholder="e.g., 1-2, 4">
                     <div class="option-hint" id="pageRangeHint">Enter 1-based page numbers or ranges.</div>
+                    <div class="range-chips">
+                        <button type="button" class="rchip" data-preset="1">Page 1</button>
+                        <button type="button" class="rchip" data-preset="1-2">Pages 1–2</button>
+                        <button type="button" class="rchip" data-preset="all">All Pages</button>
+                    </div>
                 </div>
 
                 <div class="option-group">
-                    <label for="outputNameInput">Output PDF File Name:</label>
+                    <label for="outputNameInput">Output PDF File Name</label>
                     <input type="text" id="outputNameInput" value="OmniKitHub_Merged_PDF">
-                    <div class="option-hint">.pdf extension will be added automatically.</div>
+                    <div class="option-hint">.pdf extension is added automatically.</div>
                 </div>
             </div>
 
@@ -217,10 +199,10 @@
                 <div class="empty-msg" id="emptyMsg">No PDF files uploaded yet.</div>
             </div>
 
-            <div class="status-msg" id="statusMsg"></div>
+            <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
 
             <div class="action-bar">
-                <button type="button" id="processBtn" class="btn btn-primary" style="display: none;">
+                <button type="button" id="processBtn" class="btn btn-primary" disabled>
                     <i class="fa-solid fa-gears"></i> Process PDF File(s)
                 </button>
                 <button type="button" id="shareBtn" class="btn btn-share">
@@ -232,81 +214,35 @@
             </div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
             <h2>Complete Guide to Merging &amp; Splitting PDF Files (পিডিএফ মার্জ করা ও নির্দিষ্ট পেজ আলাদা করার গাইড)</h2>
             <p>
-                Working with PDF documents often requires either joining several separate files into one clean packet or pulling out only a few relevant pages from a long report, syllabus, or scanned booklet. Whether someone searches for <strong>pdf merger online</strong>, <strong>split pdf pages</strong>, <strong>combine pdf files</strong>, <strong>pdf splitter utility</strong>, <strong>merge pdf documents</strong>, <strong>extract pdf pages</strong>, or searches in Bengali for <strong>পিডিএফ মার্জ করার নিয়ম</strong>, <strong>পিডিএফ স্প্লিট টুল</strong>, or <strong>pdf একসাথে করার টুল</strong>, having both capabilities in one clean interface saves time.
-            </p>
-            <p>
-                OmniKitHub's <strong>PDF Merger &amp; Page Splitter</strong> uses client-side PDF assembly in your browser so you can reorder multiple PDFs and export a merged file, or select specific pages and ranges to extract into a new PDF document.
+                Whether you search for <strong>pdf merger online</strong>, <strong>split pdf pages</strong>, <strong>combine pdf files</strong>, <strong>pdf splitter utility</strong>, <strong>merge pdf documents</strong>, <strong>extract pdf pages</strong>, <strong>pdf merge korar niyom</strong>, or search in Bengali for <strong>পিডিএফ মার্জ করার নিয়ম</strong>, <strong>পিডিএফ স্প্লিট টুল</strong>, and <strong>pdf একসাথে করার টুল</strong>, combining separate PDFs or extracting specific page ranges helps organize reports, assignments, receipts, and forms.
             </p>
 
-            <h2>When to Merge vs. Split a PDF</h2>
-            <h3>1. Merging Multiple PDFs Into One Document</h3>
-            <p>
-                Merging is ideal when you have separate files—such as a cover page, certificates, invoices, or multi-part assignments—and want them combined in a specific order into a single PDF file for easier sending or archiving.
-            </p>
-
-            <h3>2. Splitting / Extracting Specific Pages</h3>
-            <p>
-                Splitting or page extraction is helpful when a large PDF contains dozens of pages, but you only need pages 1 to 3, a single form page, or specific sections (such as <code>1-2, 5, 8-10</code>) to share or print without sending unrelated pages.
-            </p>
-
-            <h2>Step-by-Step Instructions</h2>
-            <h3>How to Merge PDF Files</h3>
+            <h3>How to Merge or Extract PDF Pages</h3>
             <ol>
-                <li>Select <strong>Merge PDF Files</strong> mode at the top.</li>
-                <li>Click or drag two or more PDF files into the upload dropzone.</li>
-                <li>Use the Up and Down buttons on each file row to set the exact sequence, or remove any unwanted file.</li>
-                <li>Set your desired output file name and click <strong>Merge PDF File(s)</strong> to download the combined PDF.</li>
+                <li>Choose <strong>Merge PDF Files</strong> to combine multiple PDFs in order, or <strong>Split / Extract PDF Pages</strong> to pull selected pages from one PDF.</li>
+                <li>Upload your PDF file(s) and arrange file order using the Up/Down buttons in Merge mode.</li>
+                <li>In Split mode, enter page numbers or ranges such as <code>1-3, 5</code> (or use a quick preset chip).</li>
+                <li>Enter an output name and click the main button to download your new PDF.</li>
             </ol>
 
-            <h3>How to Extract Specific Pages From a PDF</h3>
-            <ol>
-                <li>Switch to <strong>Split / Extract PDF Pages</strong> mode.</li>
-                <li>Upload a PDF file to view its total page count.</li>
-                <li>Enter page numbers or ranges (for example, <code>1-3, 6</code>) in the <strong>Pages to Extract</strong> field.</li>
-                <li>Click <strong>Extract Selected Pages</strong> to download a new PDF containing only those pages in your requested order.</li>
-            </ol>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>Can I change the order of PDFs before merging?</summary><p>Yes. Use the Up and Down arrow buttons on each PDF row to set the exact order before merging.</p></details>
+            <details><summary>How do I extract multiple pages or ranges?</summary><p>Separate single pages and ranges with commas, such as <code>1, 3-5, 8</code>.</p></details>
+            <details><summary>What if a PDF is password-protected?</summary><p>Encrypted or locked PDFs cannot be opened without removing password protection first.</p></details>
 
-            <h2>Tips for Smooth PDF Processing</h2>
-            <ul>
-                <li><strong>Check Page Order Before Merging:</strong> Verify file #1, #2, #3 in the list so pages appear in the exact sequence you expect.</li>
-                <li><strong>Verify Page Numbers Within Total Pages:</strong> If a PDF has 10 pages, page numbers must fall between 1 and 10.</li>
-                <li><strong>Password-Protected or Corrupted PDFs:</strong> Encrypted/locked PDFs may fail to load or copy pages unless unlocked first.</li>
-            </ul>
-
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Can I reorder the PDFs before merging them?</h3>
-            <p>
-                Yes. Each uploaded file has Up and Down controls in the list so you can adjust its order before generating the merged PDF.
-            </p>
-
-            <h3>2. How do page ranges work when extracting pages?</h3>
-            <p>
-                You can enter individual numbers like <code>2, 5</code>, ranges like <code>1-4</code>, or combinations like <code>1-2, 5, 7-8</code>.
-            </p>
-
-            <h3>3. Is this PDF tool free?</h3>
-            <p>
-                Yes, you can merge and extract PDF pages on OmniKitHub free of charge in your browser.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">pdf merger online</span>
                 <span class="keyword-tag">split pdf pages</span>
                 <span class="keyword-tag">combine pdf files</span>
-                <span class="keyword-tag">pdf splitter utility</span>
-                <span class="keyword-tag">merge pdf documents</span>
-                <span class="keyword-tag">extract pdf pages</span>
-                <span class="keyword-tag">পিডিএফ মার্জ করার নিয়ম</span>
+                <span class="keyword-tag">pdf merge korar niyom</span>
+                <span class="keyword-tag">পিডিএফ মার্জ করার নিয়ম</span>
                 <span class="keyword-tag">পিডিএফ স্প্লিট টুল</span>
-                <span class="keyword-tag">pdf একসাথে করার টুল</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -336,33 +272,42 @@
 
     <script src="../script.js"></script>
     <script>
-        const dropzone = document.getElementById('dropzone');
-        const pdfInput = document.getElementById('pdfInput');
-        const fileList = document.getElementById('fileList');
-        const processBtn = document.getElementById('processBtn');
-        const dropTitle = document.getElementById('dropTitle');
-        const dropSub = document.getElementById('dropSub');
-        const dropIcon = document.getElementById('dropIcon');
-        const pageRangeGroup = document.getElementById('pageRangeGroup');
-        const pageRangeInput = document.getElementById('pageRangeInput');
-        const pageRangeHint = document.getElementById('pageRangeHint');
-        const outputNameInput = document.getElementById('outputNameInput');
-        const statusMsg = document.getElementById('statusMsg');
-        const clearBtn = document.getElementById('clearBtn');
-        const shareBtn = document.getElementById('shareBtn');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const dropzone = $('dropzone');
+        const pdfInput = $('pdfInput');
+        const fileList = $('fileList');
+        const processBtn = $('processBtn');
+        const dropTitle = $('dropTitle');
+        const dropSub = $('dropSub');
+        const dropIcon = $('dropIcon');
+        const pageRangeGroup = $('pageRangeGroup');
+        const pageRangeInput = $('pageRangeInput');
+        const pageRangeHint = $('pageRangeHint');
+        const outputNameInput = $('outputNameInput');
+        const statusMsg = $('statusMsg');
 
         let currentMode = 'merge';
-        // Each item: { file, name, sizeKB, pageCount }
-        let uploadedPdfs = [];
+        let uploadedPdfs = []; // { file, name, sizeKB, pageCount }
+        let busy = false;
 
         function getPdfLib() {
             return window.PDFLib || null;
         }
 
-        function switchMode(mode) {
+        function resetAll() {
+            uploadedPdfs = [];
+            pageRangeInput.value = '';
+            pageRangeHint.textContent = 'Enter 1-based page numbers or ranges.';
+            statusMsg.textContent = '';
+            renderFileList();
+        }
+
+        window.switchMode = function(mode) {
+            if (busy) return;
             currentMode = mode;
-            document.getElementById('mergeModeBtn').classList.toggle('active', mode === 'merge');
-            document.getElementById('splitModeBtn').classList.toggle('active', mode === 'split');
+            $('mergeModeBtn').classList.toggle('active', mode === 'merge');
+            $('splitModeBtn').classList.toggle('active', mode === 'split');
 
             if (mode === 'merge') {
                 dropTitle.innerHTML = '<strong>Click or Drag &amp; Drop PDF Files to Merge</strong>';
@@ -380,7 +325,7 @@
                 outputNameInput.value = 'OmniKitHub_Extracted_Pages';
             }
             resetAll();
-        }
+        };
 
         async function inspectPdfFile(file) {
             const PDFLib = getPdfLib();
@@ -388,8 +333,8 @@
             if (PDFLib) {
                 try {
                     const bytes = await file.arrayBuffer();
-                    const pdfDoc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: false });
-                    pageCount = pdfDoc.getPageCount();
+                    const doc = await PDFLib.PDFDocument.load(bytes);
+                    pageCount = doc.getPageCount();
                 } catch (_) {
                     pageCount = null;
                 }
@@ -416,38 +361,20 @@
                 const info = await inspectPdfFile(pdfFiles[0]);
                 uploadedPdfs = [info];
                 if (info.pageCount) {
-                    pageRangeHint.textContent = `Total pages in PDF: ${info.pageCount}. Example: 1-${Math.min(2, info.pageCount)}`;
+                    pageRangeHint.textContent = `Total pages: ${info.pageCount}. Example: 1-${Math.min(2, info.pageCount)}`;
                 }
             } else {
                 for (const f of pdfFiles) {
-                    const info = await inspectPdfFile(f);
-                    uploadedPdfs.push(info);
+                    uploadedPdfs.push(await inspectPdfFile(f));
                 }
             }
 
             renderFileList();
-            statusMsg.textContent = `${uploadedPdfs.length} PDF file(s) ready.`;
+            const totalPages = uploadedPdfs.reduce((acc, p) => acc + (p.pageCount || 0), 0);
+            statusMsg.textContent = totalPages
+                ? `${uploadedPdfs.length} PDF file(s) ready (${totalPages} total pages).`
+                : `${uploadedPdfs.length} PDF file(s) ready.`;
         }
-
-        dropzone.addEventListener('click', () => pdfInput.click());
-        pdfInput.addEventListener('change', (e) => {
-            if (e.target.files && e.target.files.length) {
-                handleFiles(e.target.files);
-                pdfInput.value = '';
-            }
-        });
-
-        ['dragenter', 'dragover'].forEach(evt => {
-            dropzone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag-over'); });
-        });
-        ['dragleave', 'drop'].forEach(evt => {
-            dropzone.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag-over'); });
-        });
-        dropzone.addEventListener('drop', (e) => {
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-                handleFiles(e.dataTransfer.files);
-            }
-        });
 
         function movePdf(idx, delta) {
             const target = idx + delta;
@@ -466,8 +393,9 @@
 
         function renderFileList() {
             if (!uploadedPdfs.length) {
-                fileList.innerHTML = `<div class="empty-msg" id="emptyMsg">No PDF files uploaded yet.</div>`;
-                processBtn.style.display = 'none';
+                fileList.innerHTML = '<div class="empty-msg" id="emptyMsg">No PDF files uploaded yet.</div>';
+                processBtn.disabled = true;
+                processBtn.innerHTML = '<i class="fa-solid fa-gears"></i> Process PDF File(s)';
                 return;
             }
 
@@ -485,9 +413,8 @@
 
                 const sub = document.createElement('div');
                 sub.className = 'file-sub';
-                const pageStr = item.pageCount ? `${item.pageCount} page(s)` : 'Page count checked on process';
-                sub.textContent = `${item.sizeKB} KB  •  ${pageStr}`;
-
+                const pStr = item.pageCount ? `${item.pageCount} page(s)` : 'Page count checked on process';
+                sub.textContent = `${item.sizeKB} KB  •  ${pStr}`;
                 meta.append(title, sub);
 
                 const actions = document.createElement('div');
@@ -525,51 +452,47 @@
                 fileList.appendChild(row);
             });
 
-            processBtn.style.display = 'inline-flex';
+            processBtn.disabled = false;
             processBtn.innerHTML = currentMode === 'merge'
                 ? `<i class="fa-solid fa-layer-group"></i> Merge ${uploadedPdfs.length} PDF File(s)`
                 : '<i class="fa-solid fa-scissors"></i> Extract Selected Pages';
         }
 
-        // Parse 1-based page list like "1-3, 5, 7-8" into 0-based indices
         function parsePageSelection(inputStr, totalPages) {
             const parts = (inputStr || '').split(',').map(s => s.trim()).filter(Boolean);
-            if (!parts.length) return { error: 'Please enter page numbers or ranges (for example: 1-2, 4).' };
+            if (!parts.length) return { error: 'Enter page numbers or ranges (for example: 1-2, 4).' };
 
             const indices = [];
             for (const part of parts) {
-                const rangeMatch = part.match(/^(\d+)\s*-\s*(\d+)$/);
-                if (rangeMatch) {
-                    const start = parseInt(rangeMatch[1], 10);
-                    const end = parseInt(rangeMatch[2], 10);
+                const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+                if (m) {
+                    const start = parseInt(m[1], 10);
+                    const end = parseInt(m[2], 10);
                     if (start < 1 || end < 1 || start > totalPages || end > totalPages) {
-                        return { error: `Page range "${part}" is outside valid range 1 to ${totalPages}.` };
+                        return { error: `Page range "${part}" is outside 1 to ${totalPages}.` };
                     }
                     const step = start <= end ? 1 : -1;
-                    for (let p = start; step > 0 ? p <= end : p >= end; p += step) {
-                        indices.push(p - 1);
-                    }
+                    for (let p = start; step > 0 ? p <= end : p >= end; p += step) indices.push(p - 1);
                 } else if (/^\d+$/.test(part)) {
-                    const pageNum = parseInt(part, 10);
-                    if (pageNum < 1 || pageNum > totalPages) {
-                        return { error: `Page ${pageNum} is outside valid range 1 to ${totalPages}.` };
+                    const num = parseInt(part, 10);
+                    if (num < 1 || num > totalPages) {
+                        return { error: `Page ${num} is outside 1 to ${totalPages}.` };
                     }
-                    indices.push(pageNum - 1);
+                    indices.push(num - 1);
                 } else {
-                    return { error: `Invalid page token "${part}". Use numbers or ranges like 1-3, 5.` };
+                    return { error: `Invalid entry "${part}". Use numbers or ranges like 1-3, 5.` };
                 }
             }
-
-            if (!indices.length) return { error: 'No pages selected to extract.' };
+            if (!indices.length) return { error: 'No pages selected.' };
             return { indices };
         }
 
         function triggerPdfDownload(uint8Bytes, rawName) {
             const cleaned = (rawName || 'OmniKitHub_PDF')
                 .replace(/\.pdf$/i, '')
-                .replace(/[^a-zA-Z0-9_\-\s\u0980-\u09FF]/g, '_')
+                .replace(/[^a-zA-Z0-9_\-\s\u0980-\u09FF]+/g, '_')
                 .trim();
-            const finalName = (cleaned || 'OmniKitHub_PDF') + '.pdf';
+            const finalName = `${cleaned || 'OmniKitHub_PDF'}.pdf`;
             const blob = new Blob([uint8Bytes], { type: 'application/pdf' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -579,7 +502,7 @@
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1500);
-            return finalName;
+            return { finalName, sizeKB: Math.max(1, Math.round(blob.size / 1024)) };
         }
 
         processBtn.addEventListener('click', async () => {
@@ -588,86 +511,85 @@
                 statusMsg.textContent = 'PDF library failed to load. Check internet connection and reload.';
                 return;
             }
-            if (!uploadedPdfs.length) return;
+            if (!uploadedPdfs.length || busy) return;
 
+            busy = true;
             processBtn.disabled = true;
             statusMsg.textContent = 'Processing PDF... Please wait.';
 
             try {
                 if (currentMode === 'merge') {
                     if (uploadedPdfs.length < 2) {
-                        statusMsg.textContent = 'Please upload at least 2 PDF files to merge.';
-                        processBtn.disabled = false;
+                        statusMsg.textContent = 'Upload at least 2 PDF files to merge.';
                         return;
                     }
-
                     const mergedPdf = await PDFLib.PDFDocument.create();
                     for (const item of uploadedPdfs) {
                         const bytes = await item.file.arrayBuffer();
                         const srcDoc = await PDFLib.PDFDocument.load(bytes);
-                        const pageIndices = srcDoc.getPageIndices();
-                        const copiedPages = await mergedPdf.copyPages(srcDoc, pageIndices);
-                        copiedPages.forEach(p => mergedPdf.addPage(p));
+                        const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
+                        for (const page of copiedPages) mergedPdf.addPage(page);
                     }
-
-                    const savedBytes = await mergedPdf.save();
-                    const fileName = triggerPdfDownload(savedBytes, outputNameInput.value);
-                    statusMsg.textContent = `Merged ${uploadedPdfs.length} PDFs (${mergedPdf.getPageCount()} total pages) into ${fileName}.`;
+                    const outBytes = await mergedPdf.save();
+                    const info = triggerPdfDownload(outBytes, outputNameInput.value);
+                    statusMsg.textContent = `Merged ${mergedPdf.getPageCount()} pages into ${info.finalName} (${info.sizeKB} KB).`;
                 } else {
-                    const target = uploadedPdfs[0];
-                    const bytes = await target.file.arrayBuffer();
+                    const item = uploadedPdfs[0];
+                    const bytes = await item.file.arrayBuffer();
                     const srcDoc = await PDFLib.PDFDocument.load(bytes);
                     const totalPages = srcDoc.getPageCount();
-                    target.pageCount = totalPages;
-
                     const parsed = parsePageSelection(pageRangeInput.value, totalPages);
                     if (parsed.error) {
                         statusMsg.textContent = parsed.error;
-                        processBtn.disabled = false;
                         return;
                     }
 
                     const outDoc = await PDFLib.PDFDocument.create();
                     const copied = await outDoc.copyPages(srcDoc, parsed.indices);
-                    copied.forEach(p => outDoc.addPage(p));
-
-                    const savedBytes = await outDoc.save();
-                    const fileName = triggerPdfDownload(savedBytes, outputNameInput.value);
-                    statusMsg.textContent = `Extracted ${parsed.indices.length} page(s) from ${target.name} into ${fileName}.`;
+                    for (const page of copied) outDoc.addPage(page);
+                    const outBytes = await outDoc.save();
+                    const info = triggerPdfDownload(outBytes, outputNameInput.value);
+                    statusMsg.textContent = `Extracted ${copied.length} page(s) into ${info.finalName} (${info.sizeKB} KB).`;
                 }
             } catch (err) {
                 console.error(err);
                 statusMsg.textContent = 'Could not process PDF. It may be encrypted or damaged.';
             } finally {
-                processBtn.disabled = false;
+                busy = false;
+                processBtn.disabled = !uploadedPdfs.length;
             }
         });
 
-        function resetAll() {
-            uploadedPdfs = [];
-            pdfInput.value = '';
-            pageRangeInput.value = '';
-            pageRangeHint.textContent = 'Enter 1-based page numbers or ranges.';
-            statusMsg.textContent = '';
-            renderFileList();
-        }
+        document.querySelectorAll('.rchip').forEach(ch => {
+            ch.addEventListener('click', () => {
+                const total = uploadedPdfs[0] && uploadedPdfs[0].pageCount ? uploadedPdfs[0].pageCount : 1;
+                const p = ch.dataset.preset;
+                if (p === '1') pageRangeInput.value = '1';
+                else if (p === '1-2') pageRangeInput.value = total >= 2 ? '1-2' : '1';
+                else if (p === 'all') pageRangeInput.value = total > 1 ? `1-${total}` : '1';
+            });
+        });
 
-        clearBtn.addEventListener('click', resetAll);
+        $('clearBtn').addEventListener('click', resetAll);
 
-        shareBtn.addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: 'PDF Merger & Splitter Online (পিডিএফ মার্জ ও স্প্লিট) | OmniKitHub',
-                        text: 'Merge multiple PDF files or extract specific pages online for free!',
-                        url: window.location.href
-                    });
-                } catch (_) {}
-            } else if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
+                try { await navigator.share({ title: document.title, url: location.href }); return; } catch (_) {}
+            }
+            if (navigator.clipboard) {
+                await navigator.clipboard.writeText(location.href);
                 statusMsg.textContent = 'Tool link copied to clipboard.';
             }
         });
+
+        dropzone.addEventListener('click', () => pdfInput.click());
+        dropzone.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pdfInput.click(); } });
+        pdfInput.addEventListener('change', e => { if (e.target.files.length) { handleFiles(e.target.files); pdfInput.value = ''; } });
+
+        ['dragenter', 'dragover'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.add('drag-over'); }));
+        ['dragleave', 'drop'].forEach(ev => dropzone.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('drag-over'); }));
+        dropzone.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files); });
+    })();
     </script>
 </body>
 </html>
