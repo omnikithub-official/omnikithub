@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Page Source Code & Meta Tag Inspector (মেটা ট্যাগ ও সোর্স কোড পরীক্ষক) | OmniKitHub</title>
-    <meta name="description" content="Inspect real HTML source code, SEO meta tags, title and description length, Open Graph tags, headings, and image alt attributes from a URL or pasted HTML. মেটা ট্যাগ ও সোর্স কোড যাচাই করুন।">
-    <meta name="keywords" content="meta tag inspector, website source code viewer, seo meta analyzer, view open graph tags, html source inspector, website heading analyzer, free seo tools, মেটা ট্যাগ চেকার, সোর্স কোড ভিউয়ার, omnikithub">
+    <title>Web Page Source Code &amp; Meta Tag Inspector | মেটা ট্যাগ ও সোর্স কোড পরীক্ষক | Meta Tag Check Korar Niyom | OmniKitHub</title>
+    <meta name="description" content="Inspect real HTML source code, SEO meta tags, title and description length, Open Graph tags, headings, and image alt attributes from a URL or pasted HTML. মেটা ট্যাগ ও সোর্স কোড যাচাই করুন ফ্রি।">
+    <meta name="keywords" content="meta tag inspector, website source code viewer, seo meta analyzer, view open graph tags, html source inspector, website heading analyzer, free seo tools, meta tag check korar niyom, মেটা ট্যাগ চেকার, সোর্স কোড ভিউয়ার">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/speed-test.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -15,12 +15,13 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="Web Page Source Code & Meta Tag Inspector | OmniKitHub">
+    <meta property="og:title" content="Web Page Source Code &amp; Meta Tag Inspector | OmniKitHub">
     <meta property="og:description" content="Inspect SEO meta tags, Open Graph tags, headings, and HTML source code from a URL or pasted markup.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/speed-test.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -29,10 +30,10 @@
         {
           "@type": "WebApplication",
           "name": "Web Page Source Code & Meta Tag Inspector - OmniKitHub",
-          "alternateName": ["Pro Web Page Source Code & Meta Inspector", "মেটা ট্যাগ ও সোর্স কোড পরীক্ষক"],
+          "alternateName": ["Pro Web Page Source Code & Meta Inspector", "মেটা ট্যাগ ও সোর্স কোড পরীক্ষক", "সোর্স কোড ভিউয়ার"],
           "url": "https://www.omnikithub.com/tools/speed-test.html",
           "applicationCategory": "DeveloperApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -44,7 +45,7 @@
               "name": "Why might a URL fail to load in a browser-based source inspector?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Some websites block cross-origin browser requests (CORS), require authentication, or use bot protection. In those cases, you can paste the page HTML directly into the Paste HTML tab to inspect all meta tags and structure locally."
+                "text": "Some websites block cross-origin browser requests (CORS), require authentication, or use bot protection. In those cases, you can paste the page HTML directly into the Paste HTML Source tab to inspect all meta tags and structure locally."
               }
             },
             {
@@ -62,101 +63,70 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1180px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .app-container {
-            background: var(--bg-surface); border-radius: 18px; padding: 28px;
-            box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
-        }
-        .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .header h1 { font-size: clamp(1.3rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
-        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
+        .crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+        .crumbs a:hover{color:var(--accent-color)}
+        .main-wrapper{flex:1;max-width:1180px;width:100%;margin:16px auto 32px;padding:0 20px}
+        .app-container{background:var(--bg-surface);border-radius:18px;padding:28px;box-shadow:var(--card-shadow);border:1px solid var(--card-border)}
+        .header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+        .header h1{font-size:clamp(1.3rem,2.8vw,1.85rem);color:var(--accent-color);font-weight:800;margin:0}
+        .info-pill{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
+        .description{color:var(--text-secondary);font-size:14.5px;margin-bottom:18px;line-height:1.65}
 
-        .mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-        .tab-btn {
-            padding: 8px 14px; border-radius: 9px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12.5px;
-            font-weight: 700; cursor: pointer;
-        }
-        .tab-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+        .mode-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+        .tab-btn{padding:8px 14px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:12.5px;font-weight:700;cursor:pointer}
+        .tab-btn.active{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
 
-        .input-group { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-        input[type="text"], textarea {
-            flex: 1; min-width: 240px; padding: 11px 14px; border: 1px solid var(--card-border);
-            border-radius: 10px; font-size: 13.5px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        input[type="text"]:focus, textarea:focus { border-color: var(--accent-color); }
-        textarea { width: 100%; min-height: 140px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+        .input-group{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+        input[type="text"],input[type="search"],textarea{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--card-border);border-radius:10px;font-size:13.5px;background:var(--bg-primary);color:var(--text-primary);outline:none}
+        input[type="text"]:focus,input[type="search"]:focus,textarea:focus{border-color:var(--accent-color)}
+        textarea{width:100%;min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12.5px;line-height:1.5}
 
-        .btn {
-            padding: 11px 18px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center;
-            gap: 7px; transition: all 0.15s ease;
-        }
-        .btn:hover:not(:disabled) { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
-        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover:not(:disabled) { background: var(--accent-hover); color: #fff; }
-        .btn-share { background: #059669; color: #fff; border: none; }
-        .btn-share:hover:not(:disabled) { background: #047857; color: #fff; }
+        .btn{padding:10px 16px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary);font-weight:700;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:7px;transition:all .15s}
+        .btn:hover:not(:disabled){border-color:var(--accent-color);color:var(--accent-color);transform:translateY(-1px)}
+        .btn:disabled{opacity:.55;cursor:not-allowed}
+        .btn-primary{background:var(--accent-color);color:#fff;border:none}
+        .btn-primary:hover:not(:disabled){background:var(--accent-hover);color:#fff}
+        .btn-share{background:#059669;color:#fff;border:none}
+        .btn-share:hover:not(:disabled){background:#047857;color:#fff}
 
-        .status-banner {
-            padding: 12px 16px; border-radius: 10px; background: var(--bg-primary);
-            border: 1px solid var(--card-border); margin-bottom: 20px; font-size: 13px;
-            color: var(--text-secondary); line-height: 1.5;
-        }
-        .status-banner.warn { border-color: #d97706; color: #b45309; }
-        body.dark-mode .status-banner.warn { color: #fbbf24; }
+        .status-banner{padding:12px 16px;border-radius:10px;background:var(--bg-primary);border:1px solid var(--card-border);margin-bottom:18px;font-size:13px;color:var(--text-secondary);line-height:1.5}
+        .status-banner.warn{border-color:#d97706;color:#b45309}
+        [data-theme="dark"] .status-banner.warn, body.dark-mode .status-banner.warn{color:#fbbf24}
 
-        .results-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px; }
-        @media (max-width: 840px) { .results-grid { grid-template-columns: 1fr; } }
+        .results-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:20px}
+        @media (max-width:840px){.results-grid{grid-template-columns:1fr}}
 
-        .result-card {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 12px; padding: 18px;
-        }
-        .result-card h2 {
-            font-size: 15px; color: var(--accent-color); font-weight: 800;
-            margin-bottom: 12px; border-bottom: 1px solid var(--card-border); padding-bottom: 7px;
-        }
-        .meta-list { list-style: none; font-size: 13px; line-height: 1.75; }
-        .meta-list li { margin-bottom: 6px; word-break: break-word; color: var(--text-secondary); }
-        .meta-list li strong { color: var(--text-primary); }
+        .result-card{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:18px}
+        .result-card h2{font-size:15px;color:var(--accent-color);font-weight:800;margin:0 0 12px;border-bottom:1px solid var(--card-border);padding-bottom:7px}
+        .meta-list{list-style:none;font-size:13px;line-height:1.75;padding:0;margin:0}
+        .meta-list li{margin-bottom:6px;word-break:break-word;color:var(--text-secondary)}
+        .meta-list li strong{color:var(--text-primary)}
 
-        .serp-preview {
-            background: var(--bg-surface); border: 1px solid var(--card-border);
-            border-radius: 10px; padding: 14px; margin-top: 8px;
-        }
-        .serp-url { font-size: 12px; color: #059669; margin-bottom: 3px; word-break: break-all; }
-        .serp-title { font-size: 16px; font-weight: 700; color: var(--accent-color); margin-bottom: 4px; }
-        .serp-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+        .serp-preview{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:10px;padding:14px;margin-top:8px}
+        .serp-url{font-size:12px;color:#059669;margin-bottom:3px;word-break:break-all}
+        .serp-title{font-size:16px;font-weight:700;color:var(--accent-color);margin-bottom:4px}
+        .serp-desc{font-size:13px;color:var(--text-secondary);line-height:1.5}
 
-        .code-header {
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 10px; flex-wrap: wrap; margin-bottom: 10px;
-        }
-        .code-header h2 { font-size: 15px; color: var(--accent-color); font-weight: 800; }
+        .code-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+        .code-header h2{font-size:15px;color:var(--accent-color);font-weight:800;margin:0}
+        .code-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-        .code-box {
-            background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 12.5px; line-height: 1.55; height: 320px; overflow: auto;
-            white-space: pre; border: 1px solid var(--card-border);
-        }
-        .code-box.wrap { white-space: pre-wrap; word-break: break-word; }
+        .code-box{background:#0f172a;color:#e2e8f0;padding:16px;border-radius:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12.5px;line-height:1.55;height:320px;overflow:auto;white-space:pre;border:1px solid var(--card-border)}
+        .code-box.wrap{white-space:pre-wrap;word-break:break-word}
 
-        .action-bar { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+        .action-bar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
-        .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
-        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
-        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
+        .seo-content-card{background:var(--bg-surface);border-radius:18px;box-shadow:var(--card-shadow);padding:32px;margin-top:26px;border:1px solid var(--card-border);line-height:1.8}
+        .seo-content-card h2{font-size:1.42rem;color:var(--accent-color);margin:22px 0 10px;font-weight:800}
+        .seo-content-card h2:first-child{margin-top:0}
+        .seo-content-card h3{font-size:1.1rem;color:var(--text-primary);margin:16px 0 8px;font-weight:700}
+        .seo-content-card p,.seo-content-card li{font-size:15px;margin-bottom:10px;color:var(--text-secondary)}
+        .seo-content-card ul,.seo-content-card ol{padding-left:22px;margin-bottom:14px}
+        .seo-content-card details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-primary)}
+        .seo-content-card summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+        .seo-content-card details p{margin:8px 0 0}
+        .keyword-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+        .keyword-tag{font-size:12px;padding:5px 11px;border-radius:8px;background:var(--bg-primary);border:1px solid var(--card-border);color:var(--text-secondary)}
     </style>
 </head>
 <body class="light-theme">
@@ -172,20 +142,23 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Source &amp; Meta Inspector</nav>
+
         <div class="app-container">
             <div class="header">
-                <h1><i class="fa-solid fa-code"></i> Web Page Source &amp; Meta Inspector</h1>
+                <h1><i class="fa-solid fa-code"></i> Web Page Source &amp; Meta Inspector (মেটা ট্যাগ ও সোর্স কোড পরীক্ষক)</h1>
                 <span class="info-pill">HTML • SEO Meta • Open Graph</span>
             </div>
 
             <p class="description">
-                Inspect real HTML source code, title and meta description lengths, canonical and robots tags, Open Graph tags, headings, and image alt attributes from a URL or pasted HTML. Supports <strong>meta tag inspector</strong>, <strong>website source code viewer</strong>, and <strong>মেটা ট্যাগ চেকার</strong> searches.
+                Inspect real HTML source code, title and meta description lengths, canonical and robots tags, Open Graph tags, headings, and image alt attributes from a URL or pasted HTML. Supports <strong>meta tag inspector</strong>, <strong>website source code viewer</strong>, <strong>meta tag check korar niyom</strong>, and <strong>মেটা ট্যাগ চেকার</strong>.
             </p>
 
             <div class="mode-tabs">
                 <button type="button" class="tab-btn active" onclick="switchInputMode('url', this)"><i class="fa-solid fa-globe"></i> Inspect by URL</button>
                 <button type="button" class="tab-btn" onclick="switchInputMode('html', this)"><i class="fa-solid fa-file-code"></i> Paste HTML Source</button>
+                <button type="button" class="btn" id="loadSampleBtn"><i class="fa-solid fa-flask"></i> Load Sample HTML</button>
             </div>
 
             <div id="urlSection" class="input-group">
@@ -193,9 +166,9 @@
                 <button type="button" id="inspectUrlBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Fetch &amp; Inspect</button>
             </div>
 
-            <div id="htmlSection" style="display: none; margin-bottom: 14px;">
+            <div id="htmlSection" style="display:none;margin-bottom:14px;">
                 <textarea id="rawHtmlInput" placeholder="Paste full or partial HTML markup here..."></textarea>
-                <div style="margin-top: 10px;">
+                <div style="margin-top:10px;">
                     <button type="button" id="inspectHtmlBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Inspect Pasted HTML</button>
                 </div>
             </div>
@@ -227,12 +200,12 @@
                         <li><strong>og:image:</strong> <span id="outOgImage">—</span></li>
                         <li><strong>Headings (H1–H3):</strong> <span id="outHeadings">—</span></li>
                         <li><strong>Images (Total / Missing Alt):</strong> <span id="outImages">—</span></li>
-                        <li><strong>Links / Source Size:</strong> <span id="outStats">—</span></li>
+                        <li><strong>Links / JSON-LD / Size:</strong> <span id="outStats">—</span></li>
                     </ul>
                 </div>
             </div>
 
-            <div class="result-card" style="margin-bottom: 22px;">
+            <div class="result-card" style="margin-bottom:20px;">
                 <h2><i class="fa-solid fa-eye"></i> Search Snippet Preview</h2>
                 <div class="serp-preview">
                     <div class="serp-url" id="serpUrl">https://www.omnikithub.com</div>
@@ -242,8 +215,9 @@
             </div>
 
             <div class="code-header">
-                <h2><i class="fa-solid fa-terminal"></i> HTML Source Code</h2>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <h2><i class="fa-solid fa-terminal"></i> HTML Source Code <span id="sourceMeta" style="font-size:12px;color:var(--text-muted);font-weight:600;"></span></h2>
+                <div class="code-tools">
+                    <input type="search" id="codeFilter" placeholder="Filter lines containing..." style="min-width:170px;padding:7px 11px;font-size:12.5px;" aria-label="Filter HTML lines">
                     <button type="button" id="toggleWrapBtn" class="btn"><i class="fa-solid fa-text-width"></i> Toggle Line Wrap</button>
                 </div>
             </div>
@@ -256,76 +230,34 @@
             </div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
             <h2>Guide to Inspecting HTML Source Code &amp; SEO Meta Tags (এইচটিএমএল সোর্স কোড ও মেটা ট্যাগ বিশ্লেষণ গাইড)</h2>
             <p>
-                Checking how a web page structures its metadata, titles, descriptions, headings, social preview tags, and HTML elements is an everyday task for web developers, bloggers, and site owners. People commonly search for <strong>meta tag inspector</strong>, <strong>website source code viewer</strong>, <strong>seo meta analyzer</strong>, <strong>view open graph tags</strong>, <strong>html source inspector</strong>, <strong>website heading analyzer</strong>, <strong>free seo tools</strong>, or search in Bengali for <strong>মেটা ট্যাগ চেকার</strong>, <strong>সোর্স কোড ভিউয়ার</strong>, and <strong>ওয়েবসাইট এসইও চেক</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>Web Page Source &amp; Meta Inspector</strong> parses real HTML markup (either fetched from a URL or pasted directly) in the browser to extract title and description lengths, canonical and robots directives, Open Graph tags, heading counts, image <code>alt</code> attributes, and raw HTML source.
+                Whether you search for <strong>meta tag inspector</strong>, <strong>website source code viewer</strong>, <strong>seo meta analyzer</strong>, <strong>view open graph tags</strong>, <strong>html source inspector</strong>, <strong>website heading analyzer</strong>, <strong>meta tag check korar niyom</strong>, or search in Bengali for <strong>মেটা ট্যাগ চেকার</strong>, <strong>সোর্স কোড ভিউয়ার</strong>, and <strong>ওয়েবসাইট এসইও চেক</strong>, reviewing titles, descriptions, canonical links, Open Graph tags, headings, and image alt attributes helps verify page markup quickly.
             </p>
 
-            <h2>Key HTML &amp; SEO Tags Explained</h2>
-            <h3>1. Title Tag &amp; Meta Description</h3>
-            <p>
-                The <code>&lt;title&gt;</code> element names the page in browser tabs and search listings, while <code>&lt;meta name="description"&gt;</code> provides a summary snippet. Keeping both clear, accurate, and reasonably concise helps searchers decide whether to click.
-            </p>
-
-            <h3>2. Canonical &amp; Robots Meta Directives</h3>
-            <p>
-                A <code>&lt;link rel="canonical"&gt;</code> tag indicates the preferred URL when similar or parameterized URLs exist, and <code>&lt;meta name="robots"&gt;</code> communicates indexing and link-following instructions.
-            </p>
-
-            <h3>3. Open Graph Tags, Headings &amp; Image Alt Text</h3>
-            <p>
-                Open Graph tags (<code>og:title</code>, <code>og:description</code>, <code>og:image</code>) guide link previews on social platforms. Reviewing heading hierarchy (<code>H1</code>–<code>H3</code>) and checking for missing image <code>alt</code> attributes supports both structure and accessibility.
-            </p>
-
-            <h2>Why URL Fetching Can Be Restricted</h2>
-            <ul>
-                <li><strong>CORS &amp; Server Security Policies:</strong> Many websites block cross-origin requests made from third-party browser pages or use anti-bot rules.</li>
-                <li><strong>Use Paste HTML Source When Blocked:</strong> If a live URL cannot be fetched directly in the browser, view the page source in your browser or editor and paste the HTML into the <strong>Paste HTML Source</strong> tab to analyze it locally.</li>
-                <li><strong>Client-Side Rendering Note:</strong> Some single-page apps render meta tags or content dynamically via JavaScript, so inspecting raw server HTML shows what was present in the initial HTML response.</li>
-            </ul>
-
-            <h2>How to Inspect a Page</h2>
+            <h3>How to Inspect a URL or HTML Markup</h3>
             <ol>
-                <li><strong>Choose Input Method:</strong> Enter a full URL in <strong>Inspect by URL</strong> or switch to <strong>Paste HTML Source</strong>.</li>
-                <li><strong>Run Inspection:</strong> Click <strong>Fetch &amp; Inspect</strong> or <strong>Inspect Pasted HTML</strong>.</li>
-                <li><strong>Review &amp; Export:</strong> Check the meta fields, snippet preview, and HTML source, or copy/download the source.</li>
+                <li>Enter a URL in <strong>Inspect by URL</strong>, switch to <strong>Paste HTML Source</strong>, or click <strong>Load Sample HTML</strong> to test immediately.</li>
+                <li>Click <strong>Fetch &amp; Inspect</strong> or <strong>Inspect Pasted HTML</strong> to view meta tags, headings, image alt counts, and the snippet preview.</li>
+                <li>Filter lines in the HTML source viewer, toggle line wrap, copy the source, or download it as <code>.html</code>.</li>
             </ol>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Does this tool invent an SEO score?</h3>
-            <p>
-                No. Real search rankings depend on many off-page, content, and technical factors, so this tool focuses on factual HTML and meta tag extraction rather than a synthetic ranking score.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>Why might a URL fail to load in the browser?</summary><p>Some servers block cross-origin requests (CORS) or bot traffic. In that case, paste the page HTML into the <strong>Paste HTML Source</strong> tab to inspect it locally.</p></details>
+            <details><summary>Does this tool calculate a synthetic SEO score?</summary><p>No. It reports factual HTML tags, character counts, element counts, and source code so you can inspect real markup accurately.</p></details>
+            <details><summary>Can I filter lines inside the HTML viewer?</summary><p>Yes. Type any tag or keyword in the line filter box above the code viewer to show matching lines.</p></details>
 
-            <h3>2. Can I download the inspected HTML source?</h3>
-            <p>
-                Yes. Once HTML source is loaded into the viewer, you can copy it or click <strong>Download .HTML</strong>.
-            </p>
-
-            <h3>3. Is this inspector free to use?</h3>
-            <p>
-                Yes, it is free to use online on OmniKitHub.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">meta tag inspector</span>
                 <span class="keyword-tag">website source code viewer</span>
                 <span class="keyword-tag">seo meta analyzer</span>
-                <span class="keyword-tag">view open graph tags</span>
-                <span class="keyword-tag">html source inspector</span>
-                <span class="keyword-tag">website heading analyzer</span>
-                <span class="keyword-tag">free seo tools</span>
+                <span class="keyword-tag">meta tag check korar niyom</span>
                 <span class="keyword-tag">মেটা ট্যাগ চেকার</span>
-                <span class="keyword-tag">সোর্স কোড ভিউয়ার</span>
+                <span class="keyword-tag">সোর্স কোড ভিউয়ার</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -355,12 +287,15 @@
 
     <script src="../script.js"></script>
     <script>
-        const urlInput = document.getElementById('urlInput');
-        const rawHtmlInput = document.getElementById('rawHtmlInput');
-        const inspectUrlBtn = document.getElementById('inspectUrlBtn');
-        const inspectHtmlBtn = document.getElementById('inspectHtmlBtn');
-        const statusBanner = document.getElementById('statusBanner');
-        const codeViewer = document.getElementById('codeViewer');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const urlInput = $('urlInput');
+        const rawHtmlInput = $('rawHtmlInput');
+        const inspectUrlBtn = $('inspectUrlBtn');
+        const inspectHtmlBtn = $('inspectHtmlBtn');
+        const statusBanner = $('statusBanner');
+        const codeViewer = $('codeViewer');
+        const codeFilter = $('codeFilter');
 
         let currentHtml = '';
 
@@ -369,21 +304,39 @@
             statusBanner.classList.toggle('warn', !!isWarn);
         }
 
-        function switchInputMode(mode, btn) {
+        window.switchInputMode = function(mode, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
-            document.getElementById('urlSection').style.display = mode === 'url' ? 'flex' : 'none';
-            document.getElementById('htmlSection').style.display = mode === 'html' ? 'block' : 'none';
-        }
+            $('urlSection').style.display = mode === 'url' ? 'flex' : 'none';
+            $('htmlSection').style.display = mode === 'html' ? 'block' : 'none';
+        };
 
         function getMetaContent(doc, selector) {
             const el = doc.querySelector(selector);
             return el ? (el.getAttribute('content') || '').trim() : '';
         }
 
+        function renderCodeViewer() {
+            if (!currentHtml) {
+                codeViewer.textContent = 'No HTML source loaded yet.';
+                $('sourceMeta').textContent = '';
+                return;
+            }
+            const lines = currentHtml.split(/\r?\n/);
+            const q = (codeFilter.value || '').trim().toLowerCase();
+            if (!q) {
+                codeViewer.textContent = currentHtml;
+                $('sourceMeta').textContent = `(${lines.length} lines)`;
+            } else {
+                const matched = lines.filter(ln => ln.toLowerCase().includes(q));
+                codeViewer.textContent = matched.length ? matched.join('\n') : `No lines match "${codeFilter.value}".`;
+                $('sourceMeta').textContent = `(${matched.length} of ${lines.length} lines)`;
+            }
+        }
+
         function analyzeHtml(htmlText, sourceLabel) {
             currentHtml = htmlText;
-            codeViewer.textContent = htmlText;
+            renderCodeViewer();
 
             const parser = new DOMParser();
             const doc = parser.parseFromString(htmlText, 'text/html');
@@ -407,34 +360,31 @@
             const imgs = Array.from(doc.querySelectorAll('img'));
             const missingAlt = imgs.filter(img => !(img.getAttribute('alt') || '').trim()).length;
             const linkCount = doc.querySelectorAll('a[href]').length;
+            const schemaCount = doc.querySelectorAll('script[type="application/ld+json"]').length;
             const byteSize = new Blob([htmlText]).size;
 
-            document.getElementById('outTitle').textContent = title || 'Not found';
-            document.getElementById('outTitleLen').textContent = title
-                ? `${title.length} chars (typical target: ~50–60)`
-                : '0 chars';
+            $('outTitle').textContent = title || 'Not found';
+            $('outTitleLen').textContent = title ? `${title.length} chars (typical target: ~50–60)` : '0 chars';
 
-            document.getElementById('outDesc').textContent = desc || 'Not found';
-            document.getElementById('outDescLen').textContent = desc
-                ? `${desc.length} chars (typical target: ~120–160)`
-                : '0 chars';
+            $('outDesc').textContent = desc || 'Not found';
+            $('outDescLen').textContent = desc ? `${desc.length} chars (typical target: ~120–160)` : '0 chars';
 
-            document.getElementById('outRobots').textContent = robots || 'Not specified';
-            document.getElementById('outCanonical').textContent = canonical || 'Not specified';
-            document.getElementById('outKeywords').textContent = keywords || 'Not specified';
+            $('outRobots').textContent = robots || 'Not specified';
+            $('outCanonical').textContent = canonical || 'Not specified';
+            $('outKeywords').textContent = keywords || 'Not specified';
 
-            document.getElementById('outOgTitle').textContent = ogTitle || 'Not specified';
-            document.getElementById('outOgDesc').textContent = ogDesc || 'Not specified';
-            document.getElementById('outOgMeta').textContent = `${ogType || '—'} / ${ogUrl || '—'}`;
-            document.getElementById('outOgImage').textContent = ogImage || 'Not specified';
+            $('outOgTitle').textContent = ogTitle || 'Not specified';
+            $('outOgDesc').textContent = ogDesc || 'Not specified';
+            $('outOgMeta').textContent = `${ogType || '—'} / ${ogUrl || '—'}`;
+            $('outOgImage').textContent = ogImage || 'Not specified';
 
-            document.getElementById('outHeadings').textContent = `H1: ${h1Count} | H2: ${h2Count} | H3: ${h3Count}`;
-            document.getElementById('outImages').textContent = `${imgs.length} total / ${missingAlt} missing alt`;
-            document.getElementById('outStats').textContent = `${linkCount} links / ${(byteSize / 1024).toFixed(1)} KB`;
+            $('outHeadings').textContent = `H1: ${h1Count} | H2: ${h2Count} | H3: ${h3Count}`;
+            $('outImages').textContent = `${imgs.length} total / ${missingAlt} missing alt`;
+            $('outStats').textContent = `${linkCount} links / ${schemaCount} JSON-LD / ${(byteSize / 1024).toFixed(1)} KB`;
 
-            document.getElementById('serpUrl').textContent = canonical || sourceLabel;
-            document.getElementById('serpTitle').textContent = title || ogTitle || '(No title tag found)';
-            document.getElementById('serpDesc').textContent = desc || ogDesc || '(No meta description found)';
+            $('serpUrl').textContent = canonical || sourceLabel;
+            $('serpTitle').textContent = title || ogTitle || '(No title tag found)';
+            $('serpDesc').textContent = desc || ogDesc || '(No meta description found)';
         }
 
         async function fetchHtmlWithFallback(targetUrl) {
@@ -448,13 +398,9 @@
 
             const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`;
             const pRes = await fetch(proxyUrl);
-            if (!pRes.ok) {
-                throw new Error(`HTTP ${pRes.status}`);
-            }
+            if (!pRes.ok) throw new Error(`HTTP ${pRes.status}`);
             const pTxt = await pRes.text();
-            if (!pTxt || !pTxt.trim()) {
-                throw new Error('Empty HTML response');
-            }
+            if (!pTxt || !pTxt.trim()) throw new Error('Empty HTML response');
             return { html: pTxt, via: 'proxy fallback' };
         }
 
@@ -496,11 +442,21 @@
             setBanner('Inspected pasted HTML source.');
         });
 
-        document.getElementById('toggleWrapBtn').addEventListener('click', () => {
+        $('loadSampleBtn').addEventListener('click', () => {
+            const sample = `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>Sample Utility Tool | OmniKitHub</title>\n  <meta name="description" content="Free online utility tool for fast browser-based tasks with clean SEO metadata.">\n  <meta name="robots" content="index, follow">\n  <link rel="canonical" href="https://www.omnikithub.com/tools/sample.html">\n  <meta property="og:title" content="Sample Utility Tool | OmniKitHub">\n  <meta property="og:description" content="Inspect tags, headings, and markup cleanly.">\n</head>\n<body>\n  <h1>Sample Heading</h1>\n  <h2>Overview</h2>\n  <img src="logo.png" alt="OmniKitHub Logo">\n  <a href="https://www.omnikithub.com/">Home</a>\n</body>\n</html>`;
+            rawHtmlInput.value = sample;
+            switchInputMode('html', document.querySelectorAll('.tab-btn')[1]);
+            analyzeHtml(sample, 'https://www.omnikithub.com/tools/sample.html');
+            setBanner('Loaded and inspected sample HTML markup.');
+        });
+
+        codeFilter.addEventListener('input', renderCodeViewer);
+
+        $('toggleWrapBtn').addEventListener('click', () => {
             codeViewer.classList.toggle('wrap');
         });
 
-        document.getElementById('copyCodeBtn').addEventListener('click', async () => {
+        $('copyCodeBtn').addEventListener('click', async () => {
             if (!currentHtml) return;
             if (navigator.clipboard) {
                 await navigator.clipboard.writeText(currentHtml);
@@ -508,18 +464,20 @@
             }
         });
 
-        document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        $('downloadHtmlBtn').addEventListener('click', () => {
             if (!currentHtml) return;
             const blob = new Blob([currentHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
+            a.href = url;
             a.download = 'inspected-page.html';
             document.body.appendChild(a);
             a.click();
             a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         });
 
-        document.getElementById('shareBtn').addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -527,12 +485,15 @@
                         text: 'Inspect HTML source code and SEO meta tags online on OmniKitHub.',
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 setBanner('Tool link copied to clipboard.');
             }
         });
+    })();
     </script>
 </body>
 </html>
