@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Word Counter &amp; Keyword Density Checker (শব্দ গণনা ও কিওয়ার্ড টুল) | OmniKitHub</title>
-    <meta name="description" content="Count words, characters, sentences, paragraphs, reading and speaking time, social media and meta limits, and SEO keyword density in real time. শব্দ গণনা ও কিওয়ার্ড ডেনসিটি যাচাই করুন।">
-    <meta name="keywords" content="word counter, character counter, online word counter, keyword density checker, paragraph counter, reading time calculator, text analyzer, letter counter, word counter for essay, শব্দ গণনা, কিওয়ার্ড ডেনসিটি, omnikithub">
+    <title>Word Counter &amp; Keyword Density Checker | শব্দ গণনা ও কিওয়ার্ড টুল | Shobdo Gona Niyom | OmniKitHub</title>
+    <meta name="description" content="Count words, characters, sentences, paragraphs, reading and speaking time, social media and meta limits, and SEO keyword density in real time. শব্দ গণনা ও কিওয়ার্ড ডেনসিটি যাচাই টুল।">
+    <meta name="keywords" content="word counter, character counter, online word counter, keyword density checker, paragraph counter, reading time calculator, text analyzer, letter counter, word counter for essay, shobdo gona niyom, শব্দ গণনা, কিওয়ার্ড ডেনসিটি">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/word-counter.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -30,10 +31,10 @@
         {
           "@type": "WebApplication",
           "name": "Word Counter & Keyword Density Checker - OmniKitHub",
-          "alternateName": ["Word & Character Counter Tool", "শব্দ গণনা ও কিওয়ার্ড টুল"],
+          "alternateName": ["Word & Character Counter Tool", "শব্দ গণনা ও কিওয়ার্ড টুল", "কিওয়ার্ড ডেনসিটি"],
           "url": "https://www.omnikithub.com/tools/word-counter.html",
           "applicationCategory": "UtilityApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -63,40 +64,43 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1120px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1120px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
         .container-card {
             background: var(--bg-surface); border-radius: 18px; padding: 28px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 22px; line-height: 1.65; }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
 
         .stats-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-            gap: 12px; margin-bottom: 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 12px; margin-bottom: 18px;
         }
         .stat-card {
             background: var(--bg-primary); border: 1px solid var(--card-border);
-            padding: 15px 12px; border-radius: 12px; text-align: center;
+            padding: 14px 10px; border-radius: 12px; text-align: center;
         }
-        .stat-card strong { font-size: 24px; font-weight: 900; color: var(--accent-color); display: block; margin-bottom: 3px; }
-        .stat-card span { font-size: 11.5px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+        .stat-card strong { font-size: 22px; font-weight: 900; color: var(--accent-color); display: block; margin-bottom: 3px; }
+        .stat-card span { font-size: 11px; color: var(--text-secondary); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
 
         textarea {
-            width: 100%; min-height: 230px; padding: 14px 16px;
+            width: 100%; min-height: 220px; padding: 14px 16px;
             border: 1px solid var(--card-border); border-radius: 12px; font-size: 15px;
             line-height: 1.65; background: var(--bg-primary); color: var(--text-primary);
             outline: none; resize: vertical; margin-bottom: 14px;
         }
         textarea:focus { border-color: var(--accent-color); }
 
-        .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+        .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
         .btn {
             padding: 8px 14px; border-radius: 9px; border: 1px solid var(--card-border);
             background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; transition: all 0.15s ease; font-size: 12.5px;
+            cursor: pointer; transition: all .15s ease; font-size: 12.5px;
             display: inline-flex; align-items: center; gap: 6px;
         }
         .btn:hover { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
@@ -112,13 +116,26 @@
             border: 1px solid var(--card-border); padding: 20px;
             border-radius: 14px; background: var(--bg-primary);
         }
-        .section-box h2 { font-size: 15.5px; font-weight: 800; margin-bottom: 14px; color: var(--accent-color); }
+        .section-box h2 { font-size: 15.5px; font-weight: 800; margin: 0 0 14px; color: var(--accent-color); }
+
+        .target-row { display: flex; gap: 8px; margin-bottom: 12px; }
+        .target-row input {
+            flex: 1; padding: 8px 12px; border: 1px solid var(--card-border);
+            border-radius: 9px; font-size: 13px; background: var(--bg-surface);
+            color: var(--text-primary); outline: none;
+        }
+        .target-row input:focus { border-color: var(--accent-color); }
+        .target-result {
+            font-size: 12.5px; font-weight: 700; color: var(--text-primary);
+            background: var(--bg-surface); border: 1px solid var(--card-border);
+            border-radius: 9px; padding: 8px 12px; margin-bottom: 12px;
+        }
 
         .limit-item { margin-bottom: 12px; }
         .limit-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; color: var(--text-primary); font-weight: 600; }
         .limit-over { color: #dc2626 !important; font-weight: 800; }
         .progress-bar { height: 7px; background: var(--card-border); border-radius: 999px; overflow: hidden; }
-        .progress-fill { height: 100%; background: var(--accent-color); width: 0%; transition: width 0.2s ease; }
+        .progress-fill { height: 100%; background: var(--accent-color); width: 0%; transition: width .2s ease; }
         .progress-fill.over { background: #dc2626; }
 
         table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -127,17 +144,20 @@
 
         .status-msg { font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; margin-top: 8px; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
+        .seo-content-card details p { margin: 8px 0 0; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            header, footer, .toolbar, .status-msg, .seo-content-card { display: none !important; }
+            header, footer, nav.crumbs, .toolbar, .status-msg, .seo-content-card { display: none !important; }
             .container-card { box-shadow: none; border: none; padding: 0; }
         }
     </style>
@@ -155,7 +175,9 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Word Counter</nav>
+
         <div class="container-card" id="reportArea">
             <div class="header">
                 <h1><i class="fa-solid fa-chart-simple"></i> Word Counter &amp; Keyword Density Checker</h1>
@@ -163,11 +185,12 @@
             </div>
 
             <p class="description">
-                Count words, characters, sentences, and paragraphs, estimate reading and speaking time, check social and SEO character limits, and inspect top keyword density in real time. Supports <strong>word counter</strong>, <strong>keyword density checker</strong>, and <strong>শব্দ গণনা</strong> searches.
+                Count words, characters, sentences, and paragraphs, estimate reading and speaking time, check social and SEO character limits, and inspect top keyword density in real time. Supports <strong>word counter</strong>, <strong>keyword density checker</strong>, <strong>shobdo gona niyom</strong>, and <strong>শব্দ গণনা</strong>.
             </p>
 
             <div class="stats-grid">
                 <div class="stat-card"><strong id="wordCount">0</strong><span>Words</span></div>
+                <div class="stat-card"><strong id="uniqueCount">0</strong><span>Unique</span></div>
                 <div class="stat-card"><strong id="charCount">0</strong><span>Characters</span></div>
                 <div class="stat-card"><strong id="charNoSpace">0</strong><span>No Spaces</span></div>
                 <div class="stat-card"><strong id="sentenceCount">0</strong><span>Sentences</span></div>
@@ -179,11 +202,12 @@
             <textarea id="inputText" placeholder="Type or paste your text here to count words, check character limits, and analyze keyword frequency..."></textarea>
 
             <div class="toolbar">
-                <button type="button" class="btn" onclick="convertCase('upper')">UPPERCASE</button>
-                <button type="button" class="btn" onclick="convertCase('lower')">lowercase</button>
-                <button type="button" class="btn" onclick="convertCase('title')">Title Case</button>
-                <button type="button" class="btn" onclick="cleanExtraSpaces()"><i class="fa-solid fa-broom"></i> Clean Spaces</button>
-                <button type="button" class="btn" onclick="clearText()"><i class="fa-solid fa-trash"></i> Clear</button>
+                <button type="button" class="btn" data-case="upper">UPPERCASE</button>
+                <button type="button" class="btn" data-case="lower">lowercase</button>
+                <button type="button" class="btn" data-case="title">Title Case</button>
+                <button type="button" class="btn" id="cleanSpacesBtn"><i class="fa-solid fa-broom"></i> Clean Spaces</button>
+                <button type="button" class="btn" id="sampleBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
+                <button type="button" class="btn" id="clearBtn"><i class="fa-solid fa-trash"></i> Clear</button>
             </div>
 
             <div class="details-grid">
@@ -217,7 +241,13 @@
                 </div>
 
                 <div class="section-box">
-                    <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Top Keyword Density</h2>
+                    <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Keyword Density &amp; Target Check</h2>
+                    <div class="target-row">
+                        <input type="text" id="targetKwInput" placeholder="Check specific keyword or phrase (e.g., word counter)">
+                        <button type="button" class="btn" id="checkKwBtn">Check</button>
+                    </div>
+                    <div class="target-result" id="targetKwResult">Enter a keyword above to check its count and density.</div>
+
                     <table>
                         <thead>
                             <tr>
@@ -227,13 +257,13 @@
                             </tr>
                         </thead>
                         <tbody id="densityTable">
-                            <tr><td colspan="3" style="text-align:center; color:var(--text-secondary);">Type text to see keyword frequency.</td></tr>
+                            <tr><td colspan="3" style="text-align:center;color:var(--text-secondary);">Type text to see keyword frequency.</td></tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="toolbar" style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--card-border);">
+            <div class="toolbar" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--card-border);">
                 <button type="button" id="copyBtn" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy Text</button>
                 <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Download .TXT</button>
                 <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Save PDF Report</button>
@@ -243,77 +273,35 @@
             <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
-            <h2>Guide to Word Counting, Readability Timing &amp; Keyword Density (শব্দ গণনা, পাঠের সময় ও কিওয়ার্ড ডেনসিটি গাইড)</h2>
+            <h2>Guide to Word Counting, Readability Timing &amp; Keyword Density (শব্দ গণনা ও কিওয়ার্ড ডেনসিটি গাইড)</h2>
             <p>
-                Tracking word and character counts helps writers meet essay or assignment targets, fit social captions and meta tags inside character guidelines, and check whether key terms repeat too often in a draft. People often search for <strong>word counter</strong>, <strong>character counter</strong>, <strong>online word counter</strong>, <strong>keyword density checker</strong>, <strong>paragraph counter</strong>, <strong>reading time calculator</strong>, <strong>text analyzer</strong>, <strong>letter counter</strong>, <strong>word counter for essay</strong>, or search in Bengali for <strong>শব্দ গণনা</strong>, <strong>অক্ষর গণনা</strong>, and <strong>কিওয়ার্ড ডেনসিটি</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>Word Counter &amp; Keyword Density Checker</strong> analyzes text live in your browser to show words, characters with and without spaces, sentences, paragraphs, estimated reading and speaking duration, character limit bars, and top keyword frequency.
+                Whether you search for <strong>word counter</strong>, <strong>character counter</strong>, <strong>online word counter</strong>, <strong>keyword density checker</strong>, <strong>paragraph counter</strong>, <strong>reading time calculator</strong>, <strong>shobdo gona niyom</strong>, or search in Bengali for <strong>শব্দ গণনা</strong>, <strong>অক্ষর গণনা</strong>, and <strong>কিওয়ার্ড ডেনসিটি</strong>, real-time word, character, reading/speaking time, and keyword density tracking helps refine articles, essays, meta tags, and social posts.
             </p>
 
-            <h2>Key Metrics &amp; Character Trackers</h2>
-            <h3>1. Words, Characters, Sentences &amp; Paragraphs</h3>
-            <p>
-                Whitespace-separated word counts help gauge article or assignment length, while character counts (with and without spaces) matter for strict forms, code/text fields, and social snippets.
-            </p>
-
-            <h3>2. Reading Time &amp; Speaking Time</h3>
-            <p>
-                Reading duration is calculated at ~200 words per minute and speaking duration at ~130 words per minute, giving a quick baseline for blog intros, talks, and presentations.
-            </p>
-
-            <h3>3. Character Limits &amp; Keyword Density</h3>
-            <p>
-                Progress bars track typical length targets for Twitter/X posts, Instagram bios, Google meta titles and meta descriptions, and Facebook posts, turning red when a limit is exceeded. The keyword table lists frequent words and their percentage share of total words.
-            </p>
-
-            <h2>Practical Writing &amp; SEO Tips</h2>
-            <ul>
-                <li><strong>Write Naturally First:</strong> Focus on clear explanations and helpful headings rather than forcing a rigid keyword percentage.</li>
-                <li><strong>Keep Titles &amp; Descriptions Concise:</strong> Place primary keywords early in meta titles and descriptions so key terms remain visible before truncation.</li>
-                <li><strong>Clean Extra Spaces Before Final Count:</strong> Collapsing double spaces and blank lines gives a cleaner view of your finished draft.</li>
-            </ul>
-
-            <h2>How to Analyze Your Text</h2>
+            <h3>How to Count Words &amp; Check Keyword Density</h3>
             <ol>
-                <li><strong>Paste or Type Content:</strong> Enter your text into the editor to update all counters and charts automatically.</li>
-                <li><strong>Format or Clean If Needed:</strong> Use case buttons or <strong>Clean Spaces</strong> to tidy up formatting.</li>
-                <li><strong>Copy or Export:</strong> Copy the text or save a <strong>.TXT</strong> or PDF summary.</li>
+                <li>Type or paste content into the editor (or click <strong>Load Sample</strong>) to see live word, unique-word, character, sentence, and paragraph counts.</li>
+                <li>Check platform character limit bars and enter a target keyword to see its exact occurrence count and density percentage.</li>
+                <li>Copy your text or export a <strong>.TXT</strong> or PDF report.</li>
             </ol>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Why do bars turn red when I go past a limit?</h3>
-            <p>
-                A red bar indicates your character count is above that platform or snippet benchmark so you can trim it if needed.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>How are reading time and speaking time estimated?</summary><p>Reading time is estimated at roughly 200 words per minute and speaking time at roughly 130 words per minute based on total words.</p></details>
+            <details><summary>How is keyword density calculated?</summary><p>Density is calculated as <code>(keyword count / total words) × 100</code>, while the top keyword table filters out common stop words and short tokens.</p></details>
+            <details><summary>Why do character bars turn red?</summary><p>A red bar indicates the current character count exceeds that platform or meta tag benchmark.</p></details>
 
-            <h3>2. Are common words excluded from the keyword table?</h3>
-            <p>
-                Yes, basic stop words and single/two-character tokens are filtered out so content keywords stand out more clearly.
-            </p>
-
-            <h3>3. Is this word counter free to use?</h3>
-            <p>
-                Yes, it is free to use online on OmniKitHub.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">word counter</span>
                 <span class="keyword-tag">character counter</span>
-                <span class="keyword-tag">online word counter</span>
                 <span class="keyword-tag">keyword density checker</span>
-                <span class="keyword-tag">paragraph counter</span>
                 <span class="keyword-tag">reading time calculator</span>
-                <span class="keyword-tag">text analyzer</span>
-                <span class="keyword-tag">letter counter</span>
-                <span class="keyword-tag">word counter for essay</span>
+                <span class="keyword-tag">shobdo gona niyom</span>
                 <span class="keyword-tag">শব্দ গণনা</span>
+                <span class="keyword-tag">কিওয়ার্ড ডেনসিটি</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -343,16 +331,21 @@
 
     <script src="../script.js"></script>
     <script>
-        const inputText = document.getElementById('inputText');
-        const wordCountEl = document.getElementById('wordCount');
-        const charCountEl = document.getElementById('charCount');
-        const charNoSpaceEl = document.getElementById('charNoSpace');
-        const sentenceCountEl = document.getElementById('sentenceCount');
-        const paragraphCountEl = document.getElementById('paragraphCount');
-        const readingTimeEl = document.getElementById('readingTime');
-        const speakingTimeEl = document.getElementById('speakingTime');
-        const densityTable = document.getElementById('densityTable');
-        const statusMsg = document.getElementById('statusMsg');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const inputText = $('inputText');
+        const wordCountEl = $('wordCount');
+        const uniqueCountEl = $('uniqueCount');
+        const charCountEl = $('charCount');
+        const charNoSpaceEl = $('charNoSpace');
+        const sentenceCountEl = $('sentenceCount');
+        const paragraphCountEl = $('paragraphCount');
+        const readingTimeEl = $('readingTime');
+        const speakingTimeEl = $('speakingTime');
+        const densityTable = $('densityTable');
+        const targetKwInput = $('targetKwInput');
+        const targetKwResult = $('targetKwResult');
+        const statusMsg = $('statusMsg');
 
         const stopWords = new Set([
             'the','is','at','which','on','and','a','an','in','to','for','of','or','as','with',
@@ -362,11 +355,14 @@
             'ami','amr','apni','tomar','ebong','ba','je','ei','oi','na','ki','kore','kora'
         ]);
 
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
         function formatDuration(seconds) {
             if (seconds <= 0) return '0s';
             if (seconds < 60) return `${seconds}s`;
-            const mins = Math.ceil(seconds / 60);
-            return `${mins}m`;
+            return `${Math.ceil(seconds / 60)}m`;
         }
 
         function setBarLimit(labelEl, barEl, current, max, isPercentOnly = false) {
@@ -375,16 +371,33 @@
             barEl.style.width = `${pct}%`;
             barEl.classList.toggle('over', over);
             labelEl.classList.toggle('limit-over', over);
-            if (isPercentOnly) {
-                labelEl.textContent = `${((current / max) * 100).toFixed(1)}%`;
-            } else {
-                labelEl.textContent = `${current} / ${max}`;
+            labelEl.textContent = isPercentOnly
+                ? `${((current / max) * 100).toFixed(1)}%`
+                : `${current} / ${max}`;
+        }
+
+        function updateTargetKeyword(text, totalWords) {
+            const kw = targetKwInput.value.trim();
+            if (!kw) {
+                targetKwResult.textContent = 'Enter a keyword above to check its count and density.';
+                return;
             }
+            if (!text) {
+                targetKwResult.textContent = `0 occurrences for "${kw}" (0.0% density).`;
+                return;
+            }
+            const re = new RegExp(escapeRegExp(kw), 'gi');
+            const hits = text.match(re);
+            const count = hits ? hits.length : 0;
+            const kwWords = kw.trim().split(/\s+/).length;
+            const denom = Math.max(1, totalWords - (kwWords - 1));
+            const density = totalWords > 0 ? ((count / denom) * 100).toFixed(2) : '0.00';
+            targetKwResult.textContent = `"${kw}" appears ${count} time(s) • Density: ${density}%`;
         }
 
         function updateKeywordDensity(text, totalWords) {
             if (!text) {
-                densityTable.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-secondary);">Type text to see keyword frequency.</td></tr>';
+                densityTable.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-secondary);">Type text to see keyword frequency.</td></tr>';
                 return;
             }
 
@@ -407,11 +420,12 @@
                 .slice(0, 8);
 
             if (!sorted.length) {
-                densityTable.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-secondary);">No non-stop keywords found yet.</td></tr>';
+                densityTable.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-secondary);">No non-stop keywords found yet.</td></tr>';
                 return;
             }
 
-            densityTable.innerHTML = sorted.map(item => {
+            densityTable.innerHTML = '';
+            for (const item of sorted) {
                 const tr = document.createElement('tr');
                 const tdWord = document.createElement('td');
                 const strong = document.createElement('strong');
@@ -425,8 +439,8 @@
                 tdDens.textContent = `${item.density}%`;
 
                 tr.append(tdWord, tdCount, tdDens);
-                return tr.outerHTML;
-            }).join('');
+                densityTable.appendChild(tr);
+            }
         }
 
         function analyzeText() {
@@ -435,12 +449,14 @@
 
             const wordsArr = trimmed ? trimmed.split(/\s+/) : [];
             const words = wordsArr.length;
+            const uniqueWords = new Set(wordsArr.map(w => w.toLowerCase())).size;
             const chars = text.length;
             const charsNoSp = text.replace(/\s/g, '').length;
             const sentences = trimmed ? (text.match(/[^.!?।]+[.!?।]+/g) || [trimmed]).length : 0;
             const paragraphs = trimmed ? trimmed.split(/\n\s*\n|\r?\n/).filter(p => p.trim() !== '').length : 0;
 
             wordCountEl.textContent = words;
+            uniqueCountEl.textContent = uniqueWords;
             charCountEl.textContent = chars;
             charNoSpaceEl.textContent = charsNoSp;
             sentenceCountEl.textContent = sentences;
@@ -451,38 +467,53 @@
             readingTimeEl.textContent = formatDuration(readSecs);
             speakingTimeEl.textContent = formatDuration(speakSecs);
 
-            setBarLimit(document.getElementById('twLimit'), document.getElementById('twBar'), chars, 280);
-            setBarLimit(document.getElementById('igLimit'), document.getElementById('igBar'), chars, 150);
-            setBarLimit(document.getElementById('metaTitleLimit'), document.getElementById('metaTitleBar'), chars, 60);
-            setBarLimit(document.getElementById('metaDescLimit'), document.getElementById('metaDescBar'), chars, 160);
-            setBarLimit(document.getElementById('fbLimit'), document.getElementById('fbBar'), chars, 63206, true);
+            setBarLimit($('twLimit'), $('twBar'), chars, 280);
+            setBarLimit($('igLimit'), $('igBar'), chars, 150);
+            setBarLimit($('metaTitleLimit'), $('metaTitleBar'), chars, 60);
+            setBarLimit($('metaDescLimit'), $('metaDescBar'), chars, 160);
+            setBarLimit($('fbLimit'), $('fbBar'), chars, 63206, true);
 
             updateKeywordDensity(trimmed, words);
+            updateTargetKeyword(trimmed, words);
         }
 
-        function convertCase(type) {
-            const text = inputText.value;
-            if (!text) return;
-            if (type === 'upper') inputText.value = text.toUpperCase();
-            else if (type === 'lower') inputText.value = text.toLowerCase();
-            else if (type === 'title') {
-                inputText.value = text.toLowerCase().replace(/(^|\s)\S/g, s => s.toUpperCase());
-            }
-            analyzeText();
-        }
+        document.querySelectorAll('[data-case]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const text = inputText.value;
+                if (!text) return;
+                const mode = btn.dataset.case;
+                if (mode === 'upper') inputText.value = text.toUpperCase();
+                else if (mode === 'lower') inputText.value = text.toLowerCase();
+                else if (mode === 'title') {
+                    inputText.value = text.toLowerCase().replace(/(^|\s)\S/g, s => s.toUpperCase());
+                }
+                analyzeText();
+            });
+        });
 
-        function cleanExtraSpaces() {
+        $('cleanSpacesBtn').addEventListener('click', () => {
             inputText.value = inputText.value.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
             analyzeText();
-        }
+        });
 
-        function clearText() {
+        $('sampleBtn').addEventListener('click', () => {
+            inputText.value =
+                'A fast word counter helps writers track essay length, character limits, and keyword density. ' +
+                'When drafting articles or meta tags, keeping sentences clear and checking keyword density avoids repetition while staying natural.';
+            statusMsg.textContent = 'Loaded sample text.';
+            analyzeText();
+        });
+
+        $('clearBtn').addEventListener('click', () => {
             inputText.value = '';
             analyzeText();
             statusMsg.textContent = 'Cleared text.';
-        }
+        });
 
-        document.getElementById('copyBtn').addEventListener('click', async () => {
+        $('checkKwBtn').addEventListener('click', analyzeText);
+        targetKwInput.addEventListener('input', analyzeText);
+
+        $('copyBtn').addEventListener('click', async () => {
             if (!inputText.value) return;
             if (navigator.clipboard) {
                 await navigator.clipboard.writeText(inputText.value);
@@ -490,33 +521,35 @@
             }
         });
 
-        document.getElementById('downloadTxtBtn').addEventListener('click', () => {
-            const blob = new Blob([inputText.value], { type: 'text/plain;charset=utf-8' });
+        $('downloadTxtBtn').addEventListener('click', () => {
+            const blob = new Blob(['\ufeff' + inputText.value], { type: 'text/plain;charset=utf-8' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = 'omnikithub-word-count.txt';
             document.body.appendChild(a);
             a.click();
             a.remove();
+            statusMsg.textContent = 'Downloaded omnikithub-word-count.txt';
         });
 
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        $('downloadPdfBtn').addEventListener('click', () => {
             if (!window.html2pdf) {
                 window.print();
                 return;
             }
             const opt = {
-                margin: 0.5,
+                margin: 0.45,
                 filename: 'omnikithub-word-counter-report.pdf',
                 html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(document.getElementById('reportArea')).save();
+            html2pdf().set(opt).from($('reportArea')).save();
+            statusMsg.textContent = 'Exporting omnikithub-word-counter-report.pdf...';
         });
 
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
+        $('printBtn').addEventListener('click', () => window.print());
 
-        document.getElementById('shareBtn').addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             const summary = `Words: ${wordCountEl.textContent} | Characters: ${charCountEl.textContent}`;
             if (navigator.share) {
                 try {
@@ -525,8 +558,10 @@
                         text: summary,
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 statusMsg.textContent = 'Tool link copied to clipboard.';
             }
@@ -534,6 +569,7 @@
 
         inputText.addEventListener('input', analyzeText);
         analyzeText();
+    })();
     </script>
 </body>
 </html>
