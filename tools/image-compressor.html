@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pro Online Image Compressor &amp; KB Reducer | ছবি ছোট করার নিয়ম | Image Compress Korar Niyom | OmniKitHub</title>
-    <meta name="description" content="Free online image compressor. Compress JPG, PNG, and WebP images, reduce image size in KB, resize photos, and download optimized images in your browser. ছবি ছোট করার নিয়ম ও ইমেজ কম্প্রেসর টুল।">
-    <meta name="keywords" content="image compressor, compress jpg online, reduce image size in kb, png compressor, webp optimizer, image resizer, image compress korar niyom, ছবি ছোট করার নিয়ম, ইমেজ কম্প্রেসর">
+    <title>Pro Online Image Compressor &amp; KB Reducer | ছবি ছোট করার নিয়ম | Image Compress Korar Niyom | OmniKitHub</title>
+    <meta name="description" content="Free online image compressor. Compress JPG, PNG, and WebP images, reduce image size in KB, resize photos, and download optimized images in your browser. ছবি ছোট করার নিয়ম ও ইমেজ কম্প্রেসর টুল।">
+    <meta name="keywords" content="image compressor, compress jpg online, reduce image size in kb, png compressor, webp optimizer, image resizer, image compress korar niyom, ছবি ছোট করার নিয়ম, ইমেজ কম্প্রেসর">
 
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/image-compressor.html">
@@ -30,7 +30,7 @@
             {
                 "@type": "WebApplication",
                 "name": "Pro Online Image Compressor - OmniKitHub",
-                "alternateName": ["Pro Online Image Compressor", "ছবি ছোট করার নিয়ম", "ইমেজ কম্প্রেসর"],
+                "alternateName": ["Pro Online Image Compressor", "ছবি ছোট করার নিয়ম", "ইমেজ কম্প্রেসর"],
                 "url": "https://www.omnikithub.com/tools/image-compressor.html",
                 "description": "Free online image compressor and resizer for JPG, PNG, and WebP images.",
                 "applicationCategory": "MultimediaApplication",
@@ -105,15 +105,20 @@
             margin: 16px auto 32px;
             padding: 0 20px;
             color: var(--ic-text);
+            overflow-wrap: break-word;
+            word-wrap: break-word;
         }
 
-        .ic-card {
+        .ic-card, .visual-preview-card, .engagement-card, .ic-seo {
             background: var(--ic-card);
             border: 1px solid var(--ic-border);
             border-radius: 14px;
-            padding: 28px;
             box-shadow: var(--ic-shadow);
+            overflow-wrap: break-word;
+            word-wrap: break-word;
         }
+
+        .ic-card { padding: 28px; }
 
         .ic-header { margin-bottom: 10px; }
         .ic-header h1 {
@@ -189,6 +194,7 @@
             border-radius: 10px;
             text-align: center;
             min-width: 0;
+            break-inside: avoid;
         }
         .ic-stat h3 {
             font-size: 22px;
@@ -278,12 +284,14 @@
             border-radius: 10px;
             background: var(--ic-soft);
             text-align: center;
+            break-inside: avoid;
         }
         .ic-preview h3 { font-size: 16px; margin: 0 0 14px; }
         .ic-preview img {
             display: block;
             max-width: 100%;
             max-height: 350px;
+            height: auto;
             object-fit: contain;
             margin: 0 auto;
             border-radius: 7px;
@@ -295,6 +303,7 @@
             font-size: 12.5px;
             margin-top: 12px;
             line-height: 1.6;
+            overflow-wrap: anywhere;
         }
 
         .ic-status {
@@ -324,7 +333,7 @@
             border: 1px solid var(--ic-border);
         }
 
-        .ic-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .ic-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
         .ic-btn {
             display: inline-flex;
             align-items: center;
@@ -346,16 +355,66 @@
         .ic-btn-primary { background: var(--ic-primary); border-color: var(--ic-primary); color: #fff; }
         .ic-btn-share { background: #10b981; border-color: #10b981; color: #fff; }
         .ic-download { display: none; flex: 1; }
-
-        .ic-seo {
-            background: var(--ic-card);
+        .ic-mini-select {
+            min-height: 44px;
+            padding: 0 12px;
             border: 1px solid var(--ic-border);
-            border-radius: 14px;
-            box-shadow: var(--ic-shadow);
-            padding: 30px;
-            margin-top: 25px;
-            line-height: 1.8;
+            border-radius: 8px;
+            background: var(--ic-card);
+            color: var(--ic-text);
+            font-size: 13px;
+            font-weight: 700;
         }
+
+        .visual-preview-card, .engagement-card {
+            margin-top: 20px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .visual-preview-card .thumb {
+            flex: 0 0 110px;
+            height: 76px;
+            border-radius: 12px;
+            background: var(--ic-soft);
+            border: 1px solid var(--ic-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--ic-text); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--ic-muted); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--ic-muted); }
+        .usage-pill {
+            background: var(--ic-soft);
+            border: 1px solid var(--ic-border);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            color: var(--ic-text);
+        }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn {
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--ic-border);
+            background: var(--ic-card);
+            color: var(--ic-text);
+            font-size: .85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--ic-primary); color: var(--ic-primary); }
+
+        .ic-seo { padding: 30px; margin-top: 22px; line-height: 1.8; }
         .ic-seo h2 { color: var(--ic-primary); font-size: 21px; margin: 20px 0 10px; font-weight: 800; }
         .ic-seo h2:first-child { margin-top: 0; }
         .ic-seo h3 { font-size: 16px; margin: 16px 0 8px; color: var(--ic-text); font-weight: 700; }
@@ -368,16 +427,18 @@
             padding: 12px 15px;
             margin-bottom: 10px;
             background: var(--ic-soft);
+            break-inside: avoid;
         }
         .ic-seo summary { cursor: pointer; font-weight: 700; color: var(--ic-text); }
         .ic-seo details p { margin: 8px 0 0; }
 
+        @page { size: A4; margin: 14mm; }
         @media (max-width: 650px) {
             .ic-wrapper { padding: 0 12px; margin: 12px auto 24px; }
             .ic-card, .ic-seo { padding: 18px; }
             .ic-stats { grid-template-columns: 1fr; gap: 10px; }
-            .ic-actions { flex-direction: column; }
-            .ic-btn { width: 100%; }
+            .ic-actions { flex-direction: column; align-items: stretch; }
+            .ic-btn, .ic-mini-select { width: 100%; }
         }
     </style>
 </head>
@@ -402,11 +463,11 @@
 
         <section class="ic-card">
             <div class="ic-header">
-                <h1><i class="fa-solid fa-compress"></i> Pro Image Compressor (ছবি ছোট করার নিয়ম ও ইমেজ কম্প্রেসর)</h1>
+                <h1><i class="fa-solid fa-compress"></i> Pro Image Compressor (ছবি ছোট করার নিয়ম ও ইমেজ কম্প্রেসর)</h1>
             </div>
 
             <p class="ic-description">
-                Compress JPG, PNG, and WebP images online for free. Reduce image file size in KB, resize photos, and optimize images locally in your browser. Supports <strong>image compressor</strong>, <strong>compress jpg online</strong>, <strong>image compress korar niyom</strong>, and <strong>ছবি ছোট করার নিয়ম</strong>.
+                Compress JPG, PNG, and WebP images online for free. Reduce image file size in KB, resize photos, and optimize images locally in your browser. Supports <strong>image compressor</strong>, <strong>compress jpg online</strong>, <strong>image compress korar niyom</strong>, and <strong>ছবি ছোট করার নিয়ম</strong>.
             </p>
 
             <div
@@ -445,7 +506,7 @@
                 </div>
             </div>
 
-            <div class="ic-stats">
+            <div class="ic-stats" id="printable-ic-stats">
                 <div class="ic-stat">
                     <h3 id="origSize">0 KB</h3>
                     <p>Original Size</p>
@@ -515,19 +576,56 @@
                 <button id="downloadBtn" class="ic-btn ic-btn-primary ic-download" disabled>
                     <i class="fa-solid fa-download"></i> Download Compressed Image
                 </button>
-                <button id="shareBtn" class="ic-btn ic-btn-share">
+                <select id="print-margin" class="ic-mini-select" aria-label="Print Margin">
+                    <option value="14mm" selected>Margin: Normal</option>
+                    <option value="8mm">Margin: Narrow</option>
+                    <option value="20mm">Margin: Wide</option>
+                </select>
+                <select id="print-color-mode" class="ic-mini-select" aria-label="Print Color Mode">
+                    <option value="color" selected>Color Print</option>
+                    <option value="bw">Black &amp; White</option>
+                </select>
+                <button id="printSummaryBtn" class="ic-btn" type="button">
+                    <i class="fa-solid fa-print"></i> Print Summary
+                </button>
+                <button id="shareBtn" class="ic-btn ic-btn-share" type="button">
                     <i class="fa-solid fa-share-nodes"></i> Share Tool
                 </button>
-                <button id="clearBtn" class="ic-btn">
+                <button id="clearBtn" class="ic-btn" type="button">
                     <i class="fa-solid fa-rotate-left"></i> Reset
                 </button>
             </div>
         </section>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="9" y="7" width="46" height="34" rx="6" stroke="#2563eb" stroke-width="2.4"/>
+                    <circle cx="22" cy="18" r="3.5" fill="#2563eb"/>
+                    <path d="M15 35L26 24L35 32L42 25L49 35H15Z" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>Local KB Reduction &amp; Proportional Resize</h2>
+                <p>Compresses JPG, PNG, and WebP files with quality presets, dimension caps, and instant before/after size comparison.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <section class="ic-seo">
-            <h2>Guide to Compressing &amp; Resizing Images Online (ছবি ছোট করার নিয়ম ও ফাইল সাইজ কমানোর গাইড)</h2>
+            <h2>Guide to Compressing &amp; Resizing Images Online (ছবি ছোট করার নিয়ম ও ফাইল সাইজ কমানোর গাইড)</h2>
             <p>
-                Whether you search for <strong>image compressor</strong>, <strong>compress jpg online</strong>, <strong>reduce image size in kb</strong>, <strong>png compressor</strong>, <strong>webp optimizer</strong>, <strong>image compress korar niyom</strong>, or search in Bengali for <strong>ছবি ছোট করার নিয়ম</strong>, <strong>ইমেজ কম্প্রেসর</strong>, and <strong>ছবির সাইজ কমানোর উপায়</strong>, optimizing images speeds up websites, email attachments, and online form uploads.
+                Whether you search for <strong>image compressor</strong>, <strong>compress jpg online</strong>, <strong>reduce image size in kb</strong>, <strong>png compressor</strong>, <strong>webp optimizer</strong>, <strong>image compress korar niyom</strong>, or search in Bengali for <strong>ছবি ছোট করার নিয়ম</strong>, <strong>ইমেজ কম্প্রেসর</strong>, and <strong>ছবির সাইজ কমানোর উপায়</strong>, optimizing images speeds up websites, email attachments, and online form uploads.
             </p>
 
             <h3>How to Compress an Image</h3>
@@ -595,9 +693,73 @@
         const previewMeta = document.getElementById("previewMeta");
 
         const downloadBtn = document.getElementById("downloadBtn");
+        const printSummaryBtn = document.getElementById("printSummaryBtn");
         const clearBtn = document.getElementById("clearBtn");
         const shareBtn = document.getElementById("shareBtn");
         const statusMessage = document.getElementById("statusMessage");
+
+        function todayIso() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        }
+
+        const TOOL_KEY = "pro_image_compressor";
+        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+        const totalKey = `omnikit_total_${TOOL_KEY}`;
+        const voteKey = `omnikit_vote_${TOOL_KEY}`;
+        const likesKey = `omnikit_likes_${TOOL_KEY}`;
+        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+        function bumpUsage() {
+            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+            localStorage.setItem(todayKey, String(todayVal));
+            localStorage.setItem(totalKey, String(totalVal));
+            if (document.getElementById("tool-today-count")) document.getElementById("tool-today-count").textContent = String(todayVal);
+            if (document.getElementById("tool-total-count")) document.getElementById("tool-total-count").textContent = String(totalVal);
+        }
+
+        function initFeedback() {
+            let likes = Number(localStorage.getItem(likesKey)) || 0;
+            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+            let currentVote = localStorage.getItem(voteKey) || "";
+            const likeBtn = document.getElementById("like-btn");
+            const dislikeBtn = document.getElementById("dislike-btn");
+
+            function syncUI() {
+                if (document.getElementById("like-count")) document.getElementById("like-count").textContent = String(likes);
+                if (document.getElementById("dislike-count")) document.getElementById("dislike-count").textContent = String(dislikes);
+                if (likeBtn) {
+                    likeBtn.classList.toggle("active", currentVote === "like");
+                    likeBtn.setAttribute("aria-pressed", String(currentVote === "like"));
+                }
+                if (dislikeBtn) {
+                    dislikeBtn.classList.toggle("active", currentVote === "dislike");
+                    dislikeBtn.setAttribute("aria-pressed", String(currentVote === "dislike"));
+                }
+                localStorage.setItem(likesKey, String(likes));
+                localStorage.setItem(dislikesKey, String(dislikes));
+                localStorage.setItem(voteKey, currentVote);
+            }
+
+            if (likeBtn) {
+                likeBtn.addEventListener("click", () => {
+                    if (currentVote === "like") { currentVote = ""; likes = Math.max(0, likes - 1); }
+                    else { if (currentVote === "dislike") dislikes = Math.max(0, dislikes - 1); currentVote = "like"; likes += 1; }
+                    syncUI();
+                });
+            }
+
+            if (dislikeBtn) {
+                dislikeBtn.addEventListener("click", () => {
+                    if (currentVote === "dislike") { currentVote = ""; dislikes = Math.max(0, dislikes - 1); }
+                    else { if (currentVote === "like") likes = Math.max(0, likes - 1); currentVote = "dislike"; dislikes += 1; }
+                    syncUI();
+                });
+            }
+
+            syncUI();
+        }
 
         let originalFile = null;
         let originalWidth = 0;
@@ -719,6 +881,10 @@
                 loaded = await loadImage(originalFile);
                 if (currentId !== processingId) return;
 
+                originalWidth = loaded.width;
+                originalHeight = loaded.height;
+                fileDetails.textContent = `Original Dimensions: ${originalWidth} × ${originalHeight} px • Size: ${formatBytes(originalFile.size)}`;
+
                 let targetW = loaded.width;
                 let targetH = loaded.height;
 
@@ -771,70 +937,35 @@
                 if (currentId !== processingId) return;
                 showStatus(err && err.message ? err.message : "Failed to compress image.", "error");
             } finally {
-                if (loaded && typeof loaded.cleanup === "function") loaded.cleanup();
+                if (loaded && typeof loaded.cleanup === "function") {
+                    loaded.cleanup();
+                }
             }
         }
 
-        function scheduleCompress() {
+        function scheduleCompress(delay = 120) {
             if (!originalFile) return;
             clearTimeout(processingTimer);
-            processingTimer = setTimeout(compressImage, 120);
+            processingTimer = setTimeout(compressImage, delay);
         }
 
-        async function handleSelectedFile(file) {
+        function handleFile(file) {
             if (!file) return;
-            const validType = supportedTypes.includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
-            if (!validType) {
+            const ext = (file.name.split(".").pop() || "").toLowerCase();
+            const isValid = supportedTypes.includes(file.type) || ["jpg", "jpeg", "png", "webp"].includes(ext);
+            if (!isValid) {
                 showStatus("Please select a valid JPG, PNG, or WebP image.", "error");
                 return;
             }
-
             originalFile = file;
-            fileInfo.style.display = "flex";
-            fileName.textContent = file.name;
             origSize.textContent = formatBytes(file.size);
             compSize.textContent = "0 KB";
             savedSize.textContent = "0%";
-
-            let loaded = null;
-            try {
-                loaded = await loadImage(file);
-                originalWidth = loaded.width;
-                originalHeight = loaded.height;
-                fileDetails.textContent = `Original Dimensions: ${originalWidth} × ${originalHeight} px • Size: ${formatBytes(file.size)}`;
-            } catch (_) {
-                originalWidth = 0;
-                originalHeight = 0;
-                fileDetails.textContent = `Size: ${formatBytes(file.size)}`;
-            } finally {
-                if (loaded && typeof loaded.cleanup === "function") loaded.cleanup();
-            }
-
+            fileName.textContent = file.name;
+            fileDetails.textContent = `Size: ${formatBytes(file.size)}`;
+            fileInfo.style.display = "flex";
             compressImage();
         }
-
-        qualityRange.addEventListener("input", () => {
-            qualityVal.textContent = qualityRange.value + "%";
-            scheduleCompress();
-        });
-
-        document.querySelectorAll(".qchip").forEach(btn => {
-            btn.addEventListener("click", () => {
-                qualityRange.value = btn.dataset.q;
-                qualityVal.textContent = btn.dataset.q + "%";
-                scheduleCompress();
-            });
-        });
-
-        document.querySelectorAll(".dchip").forEach(btn => {
-            btn.addEventListener("click", () => {
-                maxDimension.value = btn.dataset.d;
-                scheduleCompress();
-            });
-        });
-
-        formatSelect.addEventListener("change", scheduleCompress);
-        maxDimension.addEventListener("input", scheduleCompress);
 
         dropzone.addEventListener("click", () => imageInput.click());
         dropzone.addEventListener("keydown", e => {
@@ -843,77 +974,130 @@
                 imageInput.click();
             }
         });
-        imageInput.addEventListener("change", e => {
-            if (e.target.files && e.target.files[0]) handleSelectedFile(e.target.files[0]);
-            imageInput.value = "";
+
+        ["dragenter", "dragover"].forEach(evt => {
+            dropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropzone.classList.add("dragover");
+            });
         });
 
-        ["dragenter", "dragover"].forEach(ev => dropzone.addEventListener(ev, e => {
-            e.preventDefault();
-            e.stopPropagation();
-            dropzone.classList.add("dragover");
-        }));
-        ["dragleave", "drop"].forEach(ev => dropzone.addEventListener(ev, e => {
-            e.preventDefault();
-            e.stopPropagation();
-            dropzone.classList.remove("dragover");
-        }));
+        ["dragleave", "drop"].forEach(evt => {
+            dropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropzone.classList.remove("dragover");
+            });
+        });
+
         dropzone.addEventListener("drop", e => {
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-                handleSelectedFile(e.dataTransfer.files[0]);
+            const files = e.dataTransfer && e.dataTransfer.files;
+            if (files && files.length) handleFile(files[0]);
+        });
+
+        imageInput.addEventListener("change", () => {
+            if (imageInput.files && imageInput.files.length) {
+                handleFile(imageInput.files[0]);
             }
         });
 
+        qualityRange.addEventListener("input", () => {
+            qualityVal.textContent = qualityRange.value + "%";
+            scheduleCompress(120);
+        });
+
+        formatSelect.addEventListener("change", () => scheduleCompress(50));
+        maxDimension.addEventListener("input", () => scheduleCompress(180));
+
+        document.querySelectorAll(".qchip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                qualityRange.value = btn.dataset.q;
+                qualityVal.textContent = qualityRange.value + "%";
+                scheduleCompress(50);
+            });
+        });
+
+        document.querySelectorAll(".dchip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                maxDimension.value = btn.dataset.d;
+                scheduleCompress(50);
+            });
+        });
+
         downloadBtn.addEventListener("click", () => {
-            if (!outputBlob || !outputURL || !originalFile) return;
-            const baseName = originalFile.name.replace(/\.[^.]+$/, "") || "compressed-image";
+            if (!outputBlob || !outputURL) return;
+            const baseName = (originalFile && originalFile.name ? originalFile.name.replace(/\.[^/.]+$/, "") : "compressed-image");
             const a = document.createElement("a");
             a.href = outputURL;
-            a.download = `${baseName}-omnikithub.${outputExtension}`;
+            a.download = `${baseName}-compressed.${outputExtension}`;
             document.body.appendChild(a);
             a.click();
             a.remove();
-            showStatus("Download started.", "success");
+            showStatus("Downloaded compressed image.", "success");
+        });
+
+        printSummaryBtn.addEventListener("click", () => {
+            const margin = document.getElementById("print-margin") ? document.getElementById("print-margin").value : "14mm";
+            const isBW = document.getElementById("print-color-mode") ? document.getElementById("print-color-mode").value === "bw" : false;
+            const win = window.open("", "_blank", "width=850,height=650");
+            if (!win) {
+                if (typeof printElementClean === "function") printElementClean("#printable-ic-stats", "Image Compression Summary");
+                else window.print();
+                return;
+            }
+            const statsHtml = document.getElementById("printable-ic-stats") ? document.getElementById("printable-ic-stats").outerHTML : "";
+            const metaText = previewMeta.textContent || "No compressed image generated yet.";
+            win.document.open();
+            win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Image Compression Summary</title><style>@page{size:A4;margin:${margin};}body{font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;margin:0;padding:0;overflow-wrap:break-word;${isBW ? "filter:grayscale(100%);" : ""}}h1{font-size:20px;margin:0 0 12px}.meta{font-size:13px;color:#475569;margin-bottom:16px}.ic-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.ic-stat{border:1px solid #cbd5e1;border-radius:8px;padding:12px;text-align:center;break-inside:avoid}.ic-stat h3{margin:0;font-size:18px}.ic-stat p{margin:4px 0 0;font-size:11px;color:#475569}</style></head><body><h1>Image Compression Summary</h1><p class="meta">${fileName.textContent || "No file"} — ${metaText}</p>${statsHtml}</body></html>`);
+            win.document.close();
+            setTimeout(() => {
+                try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 200); }
+            }, 250);
+        });
+
+        shareBtn.addEventListener("click", async () => {
+            const shareUrl = window.location.href;
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: document.title, url: shareUrl });
+                    return;
+                } catch (_) {}
+            }
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                showStatus("Tool link copied to clipboard.", "success");
+            } catch (_) {
+                showStatus("Copy link from address bar: " + shareUrl, "info");
+            }
         });
 
         clearBtn.addEventListener("click", () => {
-            processingId++;
+            ++processingId;
             clearTimeout(processingTimer);
+            releaseOutputURL();
+            outputBlob = null;
             originalFile = null;
             originalWidth = 0;
             originalHeight = 0;
-            outputBlob = null;
-            releaseOutputURL();
-
-            fileInfo.style.display = "none";
-            fileName.textContent = "No image selected";
-            fileDetails.textContent = "";
+            imageInput.value = "";
+            qualityRange.value = "80";
+            qualityVal.textContent = "80%";
+            formatSelect.value = "image/webp";
+            maxDimension.value = "1920";
             origSize.textContent = "0 KB";
             compSize.textContent = "0 KB";
             savedSize.textContent = "0%";
-            previewArea.style.display = "none";
+            fileInfo.style.display = "none";
+            fileName.textContent = "No image selected";
+            fileDetails.textContent = "";
             outputImg.removeAttribute("src");
+            previewArea.style.display = "none";
             previewMeta.textContent = "";
             setDownloadReady(false);
             hideStatus();
         });
 
-        shareBtn.addEventListener("click", async () => {
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: document.title,
-                        text: "Compress JPG, PNG, and WebP images online for free on OmniKitHub.",
-                        url: window.location.href
-                    });
-                    return;
-                } catch (_) {}
-            }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                showStatus("Tool link copied to clipboard.", "success");
-            }
-        });
+        bumpUsage();
+        initFeedback();
     })();
     </script>
 </body>
