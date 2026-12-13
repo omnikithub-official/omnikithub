@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us &amp; Request a Tool | OmniKitHub</title>
-    <meta name="description" content="Contact OmniKitHub via email or phone, and submit a Request a Tool form to suggest new online utilities.">
+    <title>Contact Us &amp; Advertising | OmniKitHub</title>
+    <meta name="description" content="Contact OmniKitHub via email or phone for banner ads, sponsorships, partnerships, feedback, and inquiries.">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.omnikithub.com/pages/contact.html">
@@ -14,8 +14,8 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="Contact Us &amp; Request a Tool | OmniKitHub">
-    <meta property="og:description" content="Reach OmniKitHub or request a new tool idea.">
+    <meta property="og:title" content="Contact Us &amp; Advertising | OmniKitHub">
+    <meta property="og:description" content="Reach OmniKitHub for banner ads, sponsorships, collaborations, and support.">
     <meta property="og:url" content="https://www.omnikithub.com/pages/contact.html">
 
     <link rel="stylesheet" href="../style.css">
@@ -26,101 +26,82 @@
             background: var(--bg-surface);
             border: 1px solid var(--card-border);
             border-radius: 18px;
-            padding: 28px;
+            padding: 30px;
             box-shadow: var(--card-shadow);
-            line-height: 1.7;
+            line-height: 1.75;
         }
         .contact-card h1 {
-            font-size: clamp(1.5rem, 3vw, 1.95rem);
+            font-size: clamp(1.5rem, 3vw, 2rem);
             color: var(--accent-color);
             font-weight: 800;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
-        .contact-card p {
+        .contact-card h2 {
+            font-size: 1.25rem;
+            color: var(--text-primary);
+            font-weight: 800;
+            margin: 22px 0 10px;
+        }
+        .contact-card p, .contact-card li {
             color: var(--text-secondary);
-            font-size: 14.5px;
-            margin-bottom: 16px;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+        .contact-card ul {
+            padding-left: 22px;
+            margin-bottom: 14px;
         }
         .info-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 14px;
-            margin-bottom: 24px;
+            margin: 18px 0 22px;
         }
         .info-box {
             background: var(--bg-primary);
             border: 1px solid var(--card-border);
             border-radius: 12px;
-            padding: 14px 16px;
+            padding: 15px 16px;
         }
         .info-box strong {
             display: block;
             font-size: 12px;
             text-transform: uppercase;
             color: var(--text-secondary);
-            margin-bottom: 4px;
+            margin-bottom: 5px;
+            letter-spacing: 0.4px;
         }
         .info-box a, .info-box span {
             color: var(--text-primary);
             font-weight: 700;
-            font-size: 14.5px;
+            font-size: 15px;
             text-decoration: none;
+            word-break: break-word;
         }
         .info-box a:hover { color: var(--accent-color); }
 
-        .request-box {
+        .ad-notice {
             background: var(--bg-primary);
             border: 1px solid var(--card-border);
-            border-radius: 14px;
-            padding: 20px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 14px;
         }
-        .request-box h2 {
-            font-size: 1.2rem;
-            color: var(--accent-color);
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-        @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+        .ad-notice p { margin-bottom: 8px; }
+        .ad-notice p:last-child { margin-bottom: 0; }
 
-        .form-group { margin-bottom: 12px; }
-        .form-group label {
-            display: block;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 5px;
-        }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: 1px solid var(--card-border);
-            background: var(--bg-surface);
-            color: var(--text-primary);
-            font-size: 14px;
-            outline: none;
-        }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--accent-color);
-        }
-        .form-group textarea { min-height: 95px; resize: vertical; }
-
-        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
         .c-btn {
             padding: 10px 18px;
             border-radius: 10px;
             border: 1px solid var(--card-border);
-            background: var(--bg-surface);
+            background: var(--bg-primary);
             color: var(--text-primary);
             font-weight: 700;
             font-size: 13.5px;
             cursor: pointer;
+            text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 7px;
@@ -157,19 +138,19 @@
     </header>
 
     <main class="container tools-section" style="padding-top: 32px; padding-bottom: 40px;">
-        <section class="contact-card">
+        <article class="contact-card">
             <h1>Contact Us</h1>
             <p>
-                মতামত, বাগ রিপোর্ট বা নতুন কোনো টুলের আইডিয়া জানাতে নিচের ইমেইল ও ফোন নম্বরে যোগাযোগ করুন অথবা <strong>Request a Tool</strong> ফর্মটি পূরণ করুন।
+                বিজ্ঞাপন, স্পনসরশিপ, পার্টনারশিপ বা যেকোনো সরাসরি যোগাযোগের জন্য নিচের ইমেইল ও ফোন নম্বরে যোগাযোগ করুন। Advertisers, sponsors, and partners can reach us directly via email or phone.
             </p>
 
             <div class="info-grid">
                 <div class="info-box">
-                    <strong>Email</strong>
+                    <strong>Direct Email</strong>
                     <a href="mailto:omnikithub@gmail.com"><i class="fa-solid fa-envelope"></i> omnikithub@gmail.com</a>
                 </div>
                 <div class="info-box">
-                    <strong>Phone</strong>
+                    <strong>Phone / Call</strong>
                     <a href="tel:01357225916"><i class="fa-solid fa-phone"></i> 01357225916</a>
                 </div>
                 <div class="info-box">
@@ -178,47 +159,31 @@
                 </div>
             </div>
 
-            <div class="request-box">
-                <h2><i class="fa-solid fa-lightbulb"></i> Request a Tool</h2>
-                <p style="margin-bottom:14px;">আপনি কোন নতুন অনলাইন টুল চান তা জানান—আমরা নতুন টুল আইডিয়া ও ফিচার পরিকল্পনায় যুক্ত করি।</p>
-
-                <form id="toolRequestForm">
-                    <div class="form-row">
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="toolName">Requested Tool Name *</label>
-                            <input type="text" id="toolName" required placeholder="e.g., JSON Formatter or Image Compressor">
-                        </div>
-                        <div class="form-group" style="margin-bottom:0;">
-                            <label for="toolCategory">Category</label>
-                            <select id="toolCategory">
-                                <option value="Text & Writing">Text &amp; Writing</option>
-                                <option value="Converters & Calculators">Converters &amp; Calculators</option>
-                                <option value="Audio & Media">Audio &amp; Media</option>
-                                <option value="Developer & Web">Developer &amp; Web</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="userEmail">Your Email (Optional)</label>
-                        <input type="email" id="userEmail" placeholder="you@example.com">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="toolDetails">What should this tool do? *</label>
-                        <textarea id="toolDetails" required placeholder="Describe how you want this tool to work..."></textarea>
-                    </div>
-
-                    <div class="btn-row">
-                        <button type="submit" class="c-btn primary"><i class="fa-solid fa-paper-plane"></i> Submit Request</button>
-                        <button type="button" id="copyReqBtn" class="c-btn"><i class="fa-solid fa-copy"></i> Copy Request Text</button>
-                        <button type="reset" id="resetReqBtn" class="c-btn"><i class="fa-solid fa-rotate-left"></i> Clear</button>
-                    </div>
-                    <div id="formFeedback" class="feedback" role="status" aria-live="polite"></div>
-                </form>
+            <h2>Advertising, Banner Ads &amp; Sponsorships</h2>
+            <div class="ad-notice">
+                <p>
+                    <strong>বিজ্ঞাপনদাতাদের জন্য তথ্য:</strong> আমরা <strong>OmniKitHub.com</strong>-এ পেইডের বিনিময়ে (in exchange for payment) ব্যানার অ্যাড, স্পনসরড প্লেসমেন্ট ও প্রমোশনাল বিজ্ঞাপন গ্রহণ করি। আপনার ব্র্যান্ড, সফটওয়্যার, কোর্স, সার্ভিস বা প্রোডাক্ট প্রমোট করতে চাইলে সরাসরি <strong>omnikithub@gmail.com</strong>-এ ইমেইল পাঠান অথবা <strong>01357225916</strong> নম্বরে কল করে বিজ্ঞাপনের স্লট ও শর্ত নিয়ে আলোচনা করুন।
+                </p>
+                <p>
+                    <strong>For Advertisers:</strong> We welcome paid banner advertisements, sponsored placements, and promotional partnerships on OmniKitHub.com. Email <strong>omnikithub@gmail.com</strong> or call <strong>01357225916</strong> with your ad creatives, preferred placement, and campaign details.
+                </p>
             </div>
-        </section>
+
+            <h2>What You Can Reach Out For</h2>
+            <ul>
+                <li><strong>Paid Banner &amp; Display Ads:</strong> Discussing ad placements, duration, and commercial terms for your brand or product.</li>
+                <li><strong>Sponsored Slots &amp; Partnerships:</strong> Collaborations relevant to students, creators, developers, and everyday web tool users.</li>
+                <li><strong>General Inquiries &amp; Feedback:</strong> Questions about the website or pages—please also review our <a href="privacy-policy.html" style="color:var(--accent-color);font-weight:700;">Privacy Policy</a> and <a href="terms.html" style="color:var(--accent-color);font-weight:700;">Terms of Service</a>.</li>
+            </ul>
+
+            <div class="btn-row">
+                <a href="mailto:omnikithub@gmail.com?subject=Advertising%20%26%20Banner%20Inquiry%20-%20OmniKitHub" class="c-btn primary"><i class="fa-solid fa-envelope"></i> Email for Ads</a>
+                <a href="tel:01357225916" class="c-btn"><i class="fa-solid fa-phone"></i> Call 01357225916</a>
+                <button type="button" id="copyEmailBtn" class="c-btn"><i class="fa-solid fa-copy"></i> Copy Email</button>
+                <button type="button" id="copyPhoneBtn" class="c-btn"><i class="fa-solid fa-copy"></i> Copy Phone</button>
+            </div>
+            <div id="copyFeedback" class="feedback" role="status" aria-live="polite"></div>
+        </article>
     </main>
 
     <footer class="footer">
@@ -249,47 +214,25 @@
 
     <script src="../script.js"></script>
     <script>
-        const form = document.getElementById('toolRequestForm');
-        const feedback = document.getElementById('formFeedback');
+        const copyFeedback = document.getElementById('copyFeedback');
 
-        function buildRequestText() {
-            const name = document.getElementById('toolName').value.trim();
-            const cat = document.getElementById('toolCategory').value;
-            const email = document.getElementById('userEmail').value.trim();
-            const details = document.getElementById('toolDetails').value.trim();
-            return [
-                'OmniKitHub Tool Request',
-                `Tool Name: ${name || '(Not specified)'}`,
-                `Category: ${cat}`,
-                `Sender Email: ${email || '(Not provided)'}`,
-                `Details: ${details || '(Not specified)'}`
-            ].join('\n');
+        async function copyText(val, label) {
+            if (navigator.clipboard) {
+                try {
+                    await navigator.clipboard.writeText(val);
+                    copyFeedback.textContent = `${label} (${val}) copied to clipboard.`;
+                    return;
+                } catch (_) {}
+            }
+            copyFeedback.textContent = `${label}: ${val}`;
         }
 
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('toolName').value.trim();
-            const details = document.getElementById('toolDetails').value.trim();
-            if (!name || !details) {
-                feedback.textContent = 'Please enter a tool name and brief details.';
-                return;
-            }
-            const subject = encodeURIComponent(`Tool Request: ${name}`);
-            const body = encodeURIComponent(buildRequestText());
-            feedback.textContent = 'Request prepared! Opening your mail app to send to omnikithub@gmail.com...';
-            window.location.href = `mailto:omnikithub@gmail.com?subject=${subject}&body=${body}`;
+        document.getElementById('copyEmailBtn').addEventListener('click', () => {
+            copyText('omnikithub@gmail.com', 'Email');
         });
 
-        document.getElementById('copyReqBtn').addEventListener('click', async () => {
-            const txt = buildRequestText();
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(txt);
-                feedback.textContent = 'Request details copied to clipboard.';
-            }
-        });
-
-        document.getElementById('resetReqBtn').addEventListener('click', () => {
-            feedback.textContent = '';
+        document.getElementById('copyPhoneBtn').addEventListener('click', () => {
+            copyText('01357225916', 'Phone number');
         });
     </script>
 </body>
