@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
-    .finance-tool{max-width:1050px;margin:32px auto;padding:clamp(18px,3vw,32px);background:var(--bg-surface);border:1px solid var(--card-border);border-radius:20px;box-shadow:var(--card-shadow)}
+    .finance-tool{max-width:1050px;margin:32px auto;padding:clamp(18px,3vw,32px);background:var(--bg-surface);border:1px solid var(--card-border);border-radius:20px;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
     .finance-heading{margin-bottom:24px}.finance-heading h1{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;margin:0 0 9px;color:var(--text-primary)}.finance-heading p{margin:0;color:var(--text-secondary);line-height:1.65}
     .finance-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0;border-bottom:1px solid var(--card-border);padding-bottom:14px}
     .finance-tab{border:1px solid var(--card-border);border-radius:999px;padding:10px 17px;background:var(--bg-primary);color:var(--text-secondary);font-weight:700;cursor:pointer;transition:.2s}
     .finance-tab[aria-selected="true"]{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
-    .finance-tab:focus-visible,.finance-btn:focus-visible,.finance-input:focus-visible,.tenure-chip:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-color) 35%,transparent);outline-offset:2px}
+    .finance-tab:focus-visible,.finance-btn:focus-visible,.finance-input:focus-visible,.tenure-chip:focus-visible,.vote-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-color) 35%,transparent);outline-offset:2px}
     .finance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
     .finance-panel{min-width:0}.finance-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
     .finance-field{margin-bottom:17px}.finance-field.full{grid-column:1/-1}.finance-field label{display:block;font-size:.92rem;font-weight:650;color:var(--text-primary);margin-bottom:7px}
@@ -31,11 +31,11 @@
     .finance-btn.primary{background:var(--accent-color);color:#fff;flex:1}.finance-btn.secondary{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--card-border)}
     .finance-results{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-width:0}
     .finance-results h2{font-size:1.12rem;margin:0 0 15px;color:var(--text-primary)}
-    .finance-main-result{padding:16px;border-radius:12px;background:color-mix(in srgb,var(--accent-color) 9%,var(--bg-surface));margin-bottom:12px}
+    .finance-main-result{padding:16px;border-radius:12px;background:color-mix(in srgb,var(--accent-color) 9%,var(--bg-surface));margin-bottom:12px;break-inside:avoid}
     .finance-main-result span{display:block;color:var(--text-secondary);font-size:.86rem;margin-bottom:5px}.finance-main-result strong{font-size:clamp(1.45rem,3vw,1.9rem);color:var(--accent-color);overflow-wrap:anywhere}
-    .finance-result-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px dashed var(--card-border);color:var(--text-secondary);font-size:.92rem}
+    .finance-result-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px dashed var(--card-border);color:var(--text-secondary);font-size:.92rem;break-inside:avoid}
     .finance-result-row strong{text-align:right;color:var(--text-primary);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    .finance-result-row:last-of-type{border-bottom:0}.finance-note{font-size:.8rem;color:var(--text-secondary);line-height:1.55;margin:14px 0 0}
+    .finance-result-row:last-of-type{border-bottom:0}.finance-note{font-size:.8rem;color:var(--text-secondary);line-height:1.55;margin:14px 0 0;break-inside:avoid}
 
     .schedule-wrap{margin-top:24px;padding-top:20px;border-top:1px solid var(--card-border)}
     .schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -43,20 +43,38 @@
     .table-scroll{overflow-x:auto;border:1px solid var(--card-border);border-radius:12px;background:var(--bg-primary)}
     .schedule-table{width:100%;border-collapse:collapse;font-size:.88rem}
     .schedule-table th,.schedule-table td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--card-border);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .schedule-table tr{break-inside:avoid;page-break-inside:avoid}
     .schedule-table th:first-child,.schedule-table td:first-child{text-align:left}
     .schedule-table th{background:var(--bg-surface);color:var(--text-primary);font-weight:700}
     .schedule-table td{color:var(--text-secondary)}
     .schedule-table tr:last-child td{border-bottom:0}
 
+    .visual-preview-card,.engagement-card{max-width:1050px;margin:18px auto;padding:18px 22px;background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
+    .visual-preview-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .visual-preview-card .thumb{flex:0 0 110px;height:76px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center}
+    .visual-preview-card .meta{flex:1;min-width:220px}
+    .visual-preview-card h2{font-size:1.05rem;margin:0 0 4px;color:var(--text-primary)}
+    .visual-preview-card p{margin:0;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
+
+    .engagement-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .usage-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--text-secondary)}
+    .usage-pill{background:var(--bg-primary);border:1px solid var(--card-border);padding:6px 12px;border-radius:999px;font-weight:700;color:var(--text-primary)}
+    .feedback-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .vote-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .vote-btn.active,.vote-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+
     .finance-disclaimer{max-width:1050px;margin:0 auto 26px;padding:0 16px;color:var(--text-secondary);font-size:.83rem;line-height:1.6}
     .finance-seo{max-width:1050px;margin:28px auto;padding:clamp(18px,3vw,30px);background:var(--bg-surface);border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--card-shadow);line-height:1.75}
     .finance-seo h2{font-size:1.35rem;color:var(--accent-color);margin:0 0 10px}.finance-seo h3{font-size:1.05rem;color:var(--text-primary);margin:20px 0 7px}.finance-seo p,.finance-seo li{color:var(--text-secondary);font-size:.94rem}.finance-seo ul,.finance-seo ol{padding-left:22px}
-    .finance-faq details{border-top:1px solid var(--card-border);padding:12px 0}.finance-faq summary{cursor:pointer;font-weight:650;color:var(--text-primary)}.finance-faq details p{margin:8px 0 0}
+    .finance-faq details{border-top:1px solid var(--card-border);padding:12px 0;break-inside:avoid}.finance-faq summary{cursor:pointer;font-weight:650;color:var(--text-primary)}.finance-faq details p{margin:8px 0 0}
     @media(max-width:760px){.finance-grid{grid-template-columns:1fr}.finance-results{order:2}.finance-tabs{gap:7px}.finance-tab{flex:1 1 auto;padding:10px 12px;font-size:.88rem}}
     @media(max-width:430px){.finance-fields{grid-template-columns:1fr}.finance-field.full{grid-column:auto}.finance-actions .finance-btn{width:100%}.finance-result-row{font-size:.86rem}}
+    @page{size:A4;margin:14mm;}
     @media print{
-      header,footer,.finance-tabs,.finance-panel,.finance-actions,.finance-disclaimer,.finance-seo{display:none!important}
-      .finance-tool{box-shadow:none;border:0;margin:0;padding:0}
+      header,footer,.finance-tabs,.finance-panel,.finance-actions,.visual-preview-card,.engagement-card,.finance-disclaimer,.finance-seo{display:none!important}
+      .finance-tool{box-shadow:none;border:0;margin:0;padding:0;max-width:100%}
+      .finance-grid{display:block}
+      .table-scroll{overflow:visible;border:1px solid #cbd5e1}
     }
   </style>
 </head>
@@ -122,6 +140,21 @@
                   <option value="12">Monthly</option>
                 </select>
               </div>
+              <div class="finance-field">
+                <label for="print-margin">Print margin</label>
+                <select class="finance-input" id="print-margin">
+                  <option value="14mm" selected>Normal (14mm)</option>
+                  <option value="8mm">Narrow (8mm)</option>
+                  <option value="20mm">Wide (20mm)</option>
+                </select>
+              </div>
+              <div class="finance-field">
+                <label for="print-color-mode">Print color mode</label>
+                <select class="finance-input" id="print-color-mode">
+                  <option value="color" selected>Color Print</option>
+                  <option value="bw">Black &amp; White</option>
+                </select>
+              </div>
             </div>
             <p class="finance-error" id="input-error" role="alert"></p>
             <div class="finance-actions">
@@ -130,7 +163,7 @@
             </div>
           </section>
 
-          <section class="finance-results" aria-live="polite" aria-atomic="true">
+          <section class="finance-results" id="printable-finance-report" aria-live="polite" aria-atomic="true">
             <h2><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Calculation breakdown</h2>
             <div class="finance-main-result">
               <span id="main-result-label">Monthly EMI</span>
@@ -149,7 +182,7 @@
           </section>
         </div>
 
-        <div class="schedule-wrap">
+        <div class="schedule-wrap" id="printable-finance-schedule">
           <div class="schedule-head">
             <h2><i class="fa-solid fa-table" aria-hidden="true"></i> Year-by-Year Breakdown</h2>
             <span class="finance-help" id="schedule-caption">Showing annual progression</span>
@@ -170,6 +203,30 @@
         </div>
       </div>
     </section>
+
+    <div class="visual-preview-card" aria-label="Tool visual preview">
+      <div class="thumb">
+        <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="48" height="32" rx="6" stroke="#2563eb" stroke-width="2.4"/>
+          <path d="M18 31L27 22L34 27L46 16" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="meta">
+        <h2>EMI, FD &amp; SIP Growth Schedule</h2>
+        <p>Instant installment, compound maturity, and SIP wealth projections with year-by-year breakdown, CSV export, and clean print layout.</p>
+      </div>
+    </div>
+
+    <div class="engagement-card" aria-label="Tool usage and feedback">
+      <div class="usage-stats">
+        <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+        <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+      </div>
+      <div class="feedback-group">
+        <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+        <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+      </div>
+    </div>
 
     <p class="finance-disclaimer">Disclaimer: This calculator provides estimates, not financial, investment, tax, or lending advice. Actual results may vary due to fees, taxes, payment dates, rate changes, and institution-specific calculation methods.</p>
 
@@ -241,6 +298,59 @@
       currency: $('currency'),
       frequency: $('frequency')
     };
+
+    function todayIso() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    const TOOL_KEY = 'emi_fd_sip_financial_calculator';
+    const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+    const totalKey = `omnikit_total_${TOOL_KEY}`;
+    const voteKey = `omnikit_vote_${TOOL_KEY}`;
+    const likesKey = `omnikit_likes_${TOOL_KEY}`;
+    const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+    function bumpUsage() {
+      const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+      const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+      localStorage.setItem(todayKey, String(todayVal));
+      localStorage.setItem(totalKey, String(totalVal));
+      $('tool-today-count').textContent = String(todayVal);
+      $('tool-total-count').textContent = String(totalVal);
+    }
+
+    function initFeedback() {
+      let likes = Number(localStorage.getItem(likesKey)) || 0;
+      let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+      let currentVote = localStorage.getItem(voteKey) || '';
+
+      function syncUI() {
+        $('like-count').textContent = String(likes);
+        $('dislike-count').textContent = String(dislikes);
+        $('like-btn').classList.toggle('active', currentVote === 'like');
+        $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+        $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+        $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+        localStorage.setItem(likesKey, String(likes));
+        localStorage.setItem(dislikesKey, String(dislikes));
+        localStorage.setItem(voteKey, currentVote);
+      }
+
+      $('like-btn').addEventListener('click', () => {
+        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+        syncUI();
+      });
+
+      $('dislike-btn').addEventListener('click', () => {
+        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+        syncUI();
+      });
+
+      syncUI();
+    }
 
     const currencyConfig = {
       BDT: { locale: 'en-BD', currency: 'BDT' },
@@ -567,29 +677,42 @@
       URL.revokeObjectURL(url);
     }
 
+    function printReportClean() {
+      if (!state.result) return showError('Calculate a valid result before printing.');
+      const margin = $('print-margin') ? $('print-margin').value : '14mm';
+      const isBW = $('print-color-mode') ? $('print-color-mode').value === 'bw' : false;
+      const reportHtml = $('printable-finance-report') ? $('printable-finance-report').outerHTML : '';
+      const scheduleHtml = $('printable-finance-schedule') ? $('printable-finance-schedule').outerHTML : '';
+      const win = window.open('', '_blank', 'width=900,height=700');
+      if (!win) {
+        if (typeof printElementClean === 'function') printElementClean('#printable-finance-report', 'Financial Calculation');
+        else window.print();
+        return;
+      }
+      win.document.open();
+      win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Financial Calculation Report</title><style>@page{size:A4;margin:${margin};}body{font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;margin:0;padding:0;overflow-wrap:break-word;${isBW ? 'filter:grayscale(100%);' : ''}}.finance-results{border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin-bottom:18px}.finance-main-result{padding:12px;border-radius:8px;background:${isBW ? '#f1f5f9' : '#eff6ff'};margin-bottom:10px;break-inside:avoid}.finance-main-result span{display:block;font-size:12px;color:#475569}.finance-main-result strong{font-size:24px;color:${isBW ? '#111827' : '#2563eb'}}.finance-result-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #cbd5e1;font-size:13px;break-inside:avoid}.finance-note{font-size:11px;color:#475569;margin-top:10px}.finance-actions,.finance-help{display:none}.table-scroll{border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}.schedule-table{width:100%;border-collapse:collapse;font-size:12px}.schedule-table th,.schedule-table td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right}.schedule-table th:first-child,.schedule-table td:first-child{text-align:left}.schedule-table tr{break-inside:avoid}</style></head><body>${reportHtml}${scheduleHtml}</body></html>`);
+      win.document.close();
+      setTimeout(() => {
+        try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 200); }
+      }, 250);
+    }
+
     document.querySelectorAll('.finance-tab').forEach(tab => {
       tab.addEventListener('click', () => switchMode(tab.dataset.mode));
     });
-    [fields.amount, fields.rate, fields.tenure, fields.currency, fields.frequency].forEach(field => {
-      field.addEventListener('input', render);
-      field.addEventListener('change', render);
+    Object.values(fields).forEach(input => {
+      input.addEventListener('input', render);
+      input.addEventListener('change', render);
     });
     $('calculate-btn').addEventListener('click', render);
     $('reset-btn').addEventListener('click', resetCurrent);
     $('copy-btn').addEventListener('click', copyResult);
     $('download-btn').addEventListener('click', downloadCSV);
-    $('print-btn').addEventListener('click', () => window.print());
+    $('print-btn').addEventListener('click', printReportClean);
 
-    document.querySelector('.finance-tabs').addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      const tabs = [...document.querySelectorAll('.finance-tab')];
-      const current = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
-      const next = (current + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-      tabs[next].focus();
-      switchMode(tabs[next].dataset.mode);
-    });
-
-    switchMode('emi');
+    bumpUsage();
+    initFeedback();
+    render();
   })();
   </script>
 </body>
