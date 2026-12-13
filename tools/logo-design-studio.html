@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Design Studio — Free Online Logo Maker &amp; Brand Mark Creator | OmniKitHub</title>
+    <meta name="description" content="Create custom logos, brand marks, monograms, and badges online for free. Customize icons, fonts, colors, and shapes with live preview and instant PNG/SVG export.">
+    <meta name="keywords" content="logo design studio, free online logo maker, brand logo creator, monogram generator, svg logo maker, logo design tool, omnikithub">
+    <meta name="author" content="OmniKitHub">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/logo-design-studio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/logo-design-studio.html">
+    <meta property="og:title" content="Logo Design Studio — Free Online Logo Maker | OmniKitHub">
+    <meta property="og:description" content="Design clean brand logos, monograms, and emblems in your browser with instant PNG & SVG download.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Logo Design Studio - OmniKitHub",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://www.omnikithub.com/tools/logo-design-studio.html"
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+    <style>
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
+        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+
+        .controls-panel, .canvas-panel, .studio-info-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+        }
+        .controls-panel, .canvas-panel { padding: 24px; }
+
+        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+
+        .sec-label {
+            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
+            padding-bottom: 5px; margin: 18px 0 11px;
+        }
+
+        .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .tpl-btn {
+            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
+        }
+        .tpl-btn.active, .tpl-btn:hover {
+            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
+        }
+
+        .icon-picker { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .icon-opt {
+            width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 15px;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .icon-opt.active, .icon-opt:hover {
+            background: var(--accent-color); color: #fff; border-color: var(--accent-color);
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        .field { margin-bottom: 11px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
+        input[type="text"], input[type="color"], select {
+            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
+            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
+            color: var(--text-primary); outline: none;
+        }
+        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
+        input:focus, select:focus { border-color: var(--accent-color); }
+
+        .logo-stage {
+            background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
+            border: 1px solid var(--card-border); border-radius: 14px;
+            padding: 28px 18px; min-height: 430px; display: flex;
+            align-items: center; justify-content: center;
+        }
+        [data-theme="dark"] .logo-stage {
+            background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+        }
+
+        .logo-card-preview {
+            width: 360px; max-width: 100%; min-height: 320px;
+            border-radius: 18px; padding: 28px 24px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 12px; background: #ffffff;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, .16);
+            transition: all .2s ease;
+        }
+
+        .logo-mark-box {
+            width: 96px; height: 96px; display: flex; align-items: center; justify-content: center;
+            font-size: 40px; color: #ffffff; background: #2563eb;
+            border-radius: 24px; transition: all .2s ease;
+        }
+        .logo-mark-box.shape-circle { border-radius: 50%; }
+        .logo-mark-box.shape-square { border-radius: 12px; }
+        .logo-mark-box.shape-none { background: transparent !important; font-size: 48px; width: auto; height: auto; }
+
+        .logo-brand-name { margin: 0; font-size: 28px; font-weight: 900; line-height: 1.15; letter-spacing: -0.3px; }
+        .logo-brand-tag { margin: 0; font-size: 13px; font-weight: 600; opacity: .78; letter-spacing: .5px; }
+
+        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .btn {
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+
+        .studio-info-card { margin-top: 22px; padding: 24px; line-height: 1.75; }
+        .studio-info-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent-color); }
+        .studio-info-card h3 { margin: 14px 0 6px; font-size: 1.05rem; color: var(--text-primary); }
+        .studio-info-card p { margin: 0 0 10px; color: var(--text-secondary); font-size: 14.5px; }
+    </style>
+</head>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Logo Design Studio</nav>
+
+        <div class="studio-workspace">
+            <div class="controls-panel">
+                <div class="panel-top">
+                    <h1><i class="fa-solid fa-gem"></i> Logo Design Studio</h1>
+                    <span class="studio-badge">Studio #04 • Free</span>
+                </div>
+
+                <div class="sec-label">1. Brand Presets</div>
+                <div class="tpl-grid">
+                    <button type="button" class="tpl-btn active" data-preset="tech"><i class="fa-solid fa-bolt"></i> Tech Modern</button>
+                    <button type="button" class="tpl-btn" data-preset="editorial"><i class="fa-solid fa-feather"></i> Editorial Serif</button>
+                    <button type="button" class="tpl-btn" data-preset="darkneon"><i class="fa-solid fa-crown"></i> Dark Studio</button>
+                    <button type="button" class="tpl-btn" data-preset="fresh"><i class="fa-solid fa-leaf"></i> Fresh Eco</button>
+                </div>
+
+                <div class="sec-label">2. Brand Name &amp; Tagline</div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="lName">Brand Name</label>
+                        <input type="text" id="lName" value="OmniKit">
+                    </div>
+                    <div class="field">
+                        <label for="lTagline">Tagline / Subtitle</label>
+                        <input type="text" id="lTagline" value="SMART WEB UTILITIES">
+                    </div>
+                </div>
+
+                <div class="sec-label">3. Symbol Icon &amp; Badge Shape</div>
+                <div class="icon-picker" id="iconPicker">
+                    <button type="button" class="icon-opt active" data-icon="fa-bolt" title="Bolt"><i class="fa-solid fa-bolt"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-rocket" title="Rocket"><i class="fa-solid fa-rocket"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-cube" title="Cube"><i class="fa-solid fa-cube"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-gem" title="Gem"><i class="fa-solid fa-gem"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-shield-halved" title="Shield"><i class="fa-solid fa-shield-halved"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-compass" title="Compass"><i class="fa-solid fa-compass"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-crown" title="Crown"><i class="fa-solid fa-crown"></i></button>
+                    <button type="button" class="icon-opt" data-icon="fa-leaf" title="Leaf"><i class="fa-solid fa-leaf"></i></button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="lShape">Badge Shape</label>
+                        <select id="lShape">
+                            <option value="rounded" selected>Rounded Mark</option>
+                            <option value="circle">Circle Badge</option>
+                            <option value="square">Sharp Square</option>
+                            <option value="none">Minimal Icon Only</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="lFont">Brand Font</label>
+                        <select id="lFont">
+                            <option value="'Poppins', sans-serif" selected>Poppins Bold</option>
+                            <option value="'Montserrat', sans-serif">Montserrat Geometric</option>
+                            <option value="'Playfair Display', serif">Playfair Classic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="sec-label">4. Color Palette</div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label for="lIconBg">Icon / Accent</label>
+                        <input type="color" id="lIconBg" value="#2563eb">
+                    </div>
+                    <div class="field">
+                        <label for="lTextCol">Text Color</label>
+                        <input type="color" id="lTextCol" value="#0f172a">
+                    </div>
+                    <div class="field">
+                        <label for="lCardBg">Canvas BG</label>
+                        <input type="color" id="lCardBg" value="#ffffff">
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" id="dlLogoPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Download PNG</button>
+                    <button type="button" id="dlLogoSvgBtn" class="btn"><i class="fa-solid fa-code"></i> Download SVG</button>
+                    <button type="button" id="resetLogoBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="canvas-panel">
+                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
+                    <i class="fa-solid fa-eye"></i> Live Logo Canvas
+                </h2>
+                <div class="logo-stage">
+                    <div class="logo-card-preview" id="logoCard">
+                        <div class="logo-mark-box" id="logoMarkBox">
+                            <i class="fa-solid fa-bolt" id="logoIconEl"></i>
+                        </div>
+                        <h3 class="logo-brand-name" id="outLogoName">OmniKit</h3>
+                        <p class="logo-brand-tag" id="outLogoTag">SMART WEB UTILITIES</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="studio-info-card">
+            <h2>Free Online Logo Design Studio for Brands, Startups &amp; Creators</h2>
+            <p>Logo Design Studio helps you craft clean, memorable brand marks, wordmarks, and badges directly inside your browser with real-time preview and instant PNG or SVG export.</p>
+            <h3>Key Features</h3>
+            <p>Choose from curated presets, switch badge shapes and typography, customize brand colors, and download ready-to-use logos for websites, social profiles, and presentations.</p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+        const lName = $('lName'), lTagline = $('lTagline'), lShape = $('lShape');
+        const lFont = $('lFont'), lIconBg = $('lIconBg'), lTextCol = $('lTextCol'), lCardBg = $('lCardBg');
+        const statusMsg = $('statusMsg');
+
+        let activeIcon = 'fa-bolt';
+
+        const presets = {
+            tech: { name: 'OmniKit', tag: 'SMART WEB UTILITIES', icon: 'fa-bolt', shape: 'rounded', font: "'Poppins', sans-serif", iconBg: '#2563eb', textCol: '#0f172a', cardBg: '#ffffff' },
+            editorial: { name: 'Aurelia', tag: 'ATELIER & STUDIO', icon: 'fa-gem', shape: 'none', font: "'Playfair Display', serif", iconBg: '#b45309', textCol: '#1e293b', cardBg: '#fffbeb' },
+            darkneon: { name: 'VortexLab', tag: 'NEXT-GEN CREATORS', icon: 'fa-rocket', shape: 'circle', font: "'Montserrat', sans-serif", iconBg: '#7c3aed', textCol: '#f8fafc', cardBg: '#0f172a' },
+            fresh: { name: 'Verdant', tag: 'SUSTAINABLE LIVING', icon: 'fa-leaf', shape: 'circle', font: "'Poppins', sans-serif", iconBg: '#059669', textCol: '#064e3b', cardBg: '#ecfdf5' }
+        };
+
+        function setStatus(m) {
+            if (statusMsg) statusMsg.textContent = m || '';
+        }
+
+        function escapeXml(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function renderLogo() {
+            const nameVal = lName.value || 'Brand';
+            const tagVal = lTagline.value || '';
+
+            $('outLogoName').textContent = nameVal;
+            $('outLogoTag').textContent = tagVal;
+            $('outLogoTag').style.display = tagVal ? 'block' : 'none';
+
+            $('logoCard').style.background = lCardBg.value;
+            $('logoCard').style.fontFamily = lFont.value;
+            $('outLogoName').style.color = lTextCol.value;
+            $('outLogoTag').style.color = lTextCol.value;
+
+            const box = $('logoMarkBox');
+            box.className = 'logo-mark-box';
+            if (lShape.value === 'circle') box.classList.add('shape-circle');
+            if (lShape.value === 'square') box.classList.add('shape-square');
+            if (lShape.value === 'none') {
+                box.classList.add('shape-none');
+                box.style.color = lIconBg.value;
+            } else {
+                box.style.background = lIconBg.value;
+                box.style.color = '#ffffff';
+            }
+
+            $('logoIconEl').className = `fa-solid ${activeIcon}`;
+        }
+
+        function buildSvgString() {
+            const w = 800, h = 600;
+            const nameEsc = escapeXml(lName.value || 'Brand');
+            const tagEsc = escapeXml(lTagline.value || '');
+            const bg = lCardBg.value;
+            const fg = lTextCol.value;
+            const accent = lIconBg.value;
+            const fontFam = lFont.value.includes('Playfair') ? 'Georgia, serif' : 'Arial, sans-serif';
+
+            let markSvg = '';
+            if (lShape.value === 'circle') {
+                markSvg = `<circle cx="400" cy="200" r="64" fill="${accent}"/><text x="400" y="218" text-anchor="middle" font-family="${fontFam}" font-size="44" font-weight="800" fill="#ffffff">${escapeXml(nameEsc.slice(0,2).toUpperCase())}</text>`;
+            } else if (lShape.value === 'square') {
+                markSvg = `<rect x="336" y="136" width="128" height="128" rx="18" fill="${accent}"/><text x="400" y="218" text-anchor="middle" font-family="${fontFam}" font-size="44" font-weight="800" fill="#ffffff">${escapeXml(nameEsc.slice(0,2).toUpperCase())}</text>`;
+            } else if (lShape.value === 'rounded') {
+                markSvg = `<rect x="336" y="136" width="128" height="128" rx="36" fill="${accent}"/><text x="400" y="218" text-anchor="middle" font-family="${fontFam}" font-size="44" font-weight="800" fill="#ffffff">${escapeXml(nameEsc.slice(0,2).toUpperCase())}</text>`;
+            } else {
+                markSvg = `<text x="400" y="220" text-anchor="middle" font-family="${fontFam}" font-size="54" font-weight="800" fill="${accent}">${escapeXml(nameEsc.slice(0,2).toUpperCase())}</text>`;
+            }
+
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+  <rect width="${w}" height="${h}" rx="32" fill="${bg}"/>
+  ${markSvg}
+  <text x="400" y="345" text-anchor="middle" font-family="${fontFam}" font-size="54" font-weight="800" fill="${fg}">${nameEsc}</text>
+  <text x="400" y="392" text-anchor="middle" font-family="${fontFam}" font-size="20" font-weight="600" letter-spacing="3" fill="${fg}" opacity="0.78">${tagEsc}</text>
+</svg>`;
+        }
+
+        function exportLogoPng() {
+            const svgStr = buildSvgString();
+            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const c = document.createElement('canvas');
+                c.width = 1200;
+                c.height = 900;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.download = `${(lName.value || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-logo.png`;
+                a.href = c.toDataURL('image/png');
+                a.click();
+                setStatus('Downloaded high-resolution PNG logo.');
+            };
+            img.src = url;
+        }
+
+        function exportLogoSvg() {
+            const svgStr = buildSvgString();
+            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.download = `${(lName.value || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-logo.svg`;
+            a.href = url;
+            a.click();
+            URL.revokeObjectURL(url);
+            setStatus('Downloaded scalable SVG logo.');
+        }
+
+        document.querySelectorAll('.icon-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.icon-opt').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeIcon = btn.dataset.icon;
+                renderLogo();
+            });
+        });
+
+        document.querySelectorAll('.tpl-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const p = presets[btn.dataset.preset];
+                if (!p) return;
+                document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                lName.value = p.name;
+                lTagline.value = p.tag;
+                lShape.value = p.shape;
+                lFont.value = p.font;
+                lIconBg.value = p.iconBg;
+                lTextCol.value = p.textCol;
+                lCardBg.value = p.cardBg;
+                activeIcon = p.icon;
+                document.querySelectorAll('.icon-opt').forEach(ic => {
+                    ic.classList.toggle('active', ic.dataset.icon === activeIcon);
+                });
+                renderLogo();
+                setStatus(`Applied "${btn.textContent.trim()}" preset.`);
+            });
+        });
+
+        [lName, lTagline, lShape, lFont, lIconBg, lTextCol, lCardBg].forEach(el => {
+            el.addEventListener('input', renderLogo);
+            el.addEventListener('change', renderLogo);
+        });
+
+        $('dlLogoPngBtn').addEventListener('click', exportLogoPng);
+        $('dlLogoSvgBtn').addEventListener('click', exportLogoSvg);
+        $('resetLogoBtn').addEventListener('click', () => {
+            document.querySelector('.tpl-btn[data-preset="tech"]').click();
+            setStatus('Logo reset to default.');
+        });
+
+        renderLogo();
+    })();
+    </script>
+</body>
+</html>
