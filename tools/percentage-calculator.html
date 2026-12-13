@@ -3,306 +3,430 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Percentage Calculator Online Free | OmniKitHub</title>
-    <meta name="description" content="Free online percentage calculator. Calculate percentage increases, decreases, discounts, and markups instantly.">
-    <meta name="keywords" content="percentage calculator, calculate percentage, discount calculator, percentage change, online math tool">
-  
+    <title>Percentage Calculator Online (শতাংশ ও ডিসকাউন্ট ক্যালকুলেটর) | OmniKitHub</title>
+    <meta name="description" content="Free online percentage calculator for percentage of a number, percentage ratio, percentage increase/decrease, and discount/savings calculation. শতাংশ ও ডিসকাউন্ট হিসাব করুন সহজেই।">
+    <meta name="keywords" content="percentage calculator, calculate percentage, discount calculator, percentage change, percentage increase decrease, online math tool, শতাংশ ক্যালকুলেটর, ডিসকাউন্ট ক্যালকুলেটর, শতকরা হিসাব, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://omnikithub.com/tools/percentage-calculator.html">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/percentage-calculator.html">
 
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Percentage Calculator - OmniKitHub">
-    <meta property="og:description" content="Quick percentage increases, decreases, discounts, and markups mathematical solutions.">
-    <meta property="og:url" content="https://omnikithub.com/tools/percentage-calculator.html">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
+    <meta property="og:title" content="Percentage & Discount Calculator (শতাংশ ক্যালকুলেটর) | OmniKitHub">
+    <meta property="og:description" content="Calculate percentages, ratios, percentage changes, add/subtract %, and discounts instantly.">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/percentage-calculator.html">
 
-    <!-- External CSS & Icons -->
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Schema.org Markup -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Percentage Calculator",
-      "url": "https://omnikithub.com/tools/percentage-calculator.html",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "All",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Percentage & Discount Calculator - OmniKitHub",
+          "alternateName": ["Percentage Calculator", "শতাংশ ক্যালকুলেটর"],
+          "url": "https://www.omnikithub.com/tools/percentage-calculator.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "inLanguage": ["en", "bn"],
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I calculate X percent of Y?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide the percentage by 100 and multiply by the base number: (X / 100) × Y."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I calculate percentage change from an old value to a new value?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Subtract the initial value from the new value, divide by the initial value, and multiply by 100: ((New - Old) / Old) × 100."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
     <style>
-        :root {
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-color: #1e293b;
-            --border-color: #cbd5e1;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-        }
-
-        body.dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f8fafc;
-            --border-color: #334155;
-            --primary-color: #3b82f6;
-            --primary-hover: #60a5fa;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); display: flex; flex-direction: column; min-height: 100vh; transition: all 0.3s ease; }
-
-        .main-wrapper {
-            flex: 1;
-            max-width: 850px;
-            width: 100%;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
-
-        .tool-container {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
+        .main-wrapper { flex: 1; max-width: 960px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .tool-container { background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: 18px; padding: 28px; box-shadow: var(--card-shadow); }
+        .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; }
+        .tool-badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; }
 
         .calc-card {
-            background: rgba(0,0,0,0.01);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 20px;
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
         }
-
+        .calc-label { font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
         .calc-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--text-color);
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            font-size: 1rem; font-weight: 700; color: var(--text-primary);
         }
 
         .form-control {
-            width: 110px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-size: 1rem;
-            font-weight: 700;
-            outline: none;
-            text-align: center;
+            width: 115px; padding: 9px 12px; border-radius: 9px;
+            border: 1px solid var(--card-border); background: var(--bg-surface);
+            color: var(--text-primary); font-size: 0.98rem; font-weight: 700;
+            outline: none; text-align: center;
         }
+        .form-control:focus { border-color: var(--accent-color); }
 
         .result-badge {
-            padding: 8px 16px;
-            border-radius: 8px;
-            background: var(--primary-color);
-            color: #ffffff;
-            font-weight: 800;
-            font-size: 1.1rem;
-            display: inline-block;
-            margin-left: auto;
+            padding: 9px 16px; border-radius: 10px; background: var(--accent-color);
+            color: #ffffff; font-weight: 800; font-size: 1.05rem;
+            display: inline-block; margin-left: auto;
         }
 
-        /* Ad Slots & SEO Card Styling */
-        .ad-placeholder {
-            border: 1px dashed #cbd5e1;
-            background: rgba(0,0,0,0.01);
-            padding: 15px;
-            border-radius: 10px;
-            text-align: center;
-            color: #64748b;
-            font-size: 13px;
-            margin: 20px 0;
+        .formula-note {
+            font-size: 12.5px; color: var(--text-secondary); margin-top: 10px;
+            padding-top: 8px; border-top: 1px dashed var(--card-border);
         }
 
-        .seo-content-card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            padding: 30px;
-            margin-top: 30px;
-            border: 1px solid var(--border-color);
-            line-height: 1.7;
+        .action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+        .btn {
+            padding: 11px 18px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 8px;
         }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
 
-        .seo-content-card h2 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 12px; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-color); margin: 15px 0 8px 0; }
-        .seo-content-card p, .seo-content-card li { font-size: 0.95rem; margin-bottom: 8px; color: #64748b; }
-        .seo-content-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--border-color); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card h2:first-child { margin-top: 0; }
+        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
+        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
-        @media (max-width: 600px) {
-            .calc-row { flex-direction: column; align-items: flex-start; }
-            .result-badge { margin-left: 0; margin-top: 10px; width: 100%; text-align: center; }
+        @media (max-width: 640px) {
+            .calc-row { flex-direction: column; align-items: stretch; }
+            .form-control { width: 100%; }
+            .result-badge { margin-left: 0; text-align: center; }
         }
     </style>
 </head>
 <body class="light-theme">
-
-    <!-- Navigation Header -->
     <header class="navbar">
-        <div class="container nav-container" style="max-width: 100% !important; padding: 0 !important;">
+        <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
 
-<div class="main-wrapper">
+    <div class="main-wrapper">
+        <div class="tool-container">
+            <div class="tool-header">
+                <h1><i class="fa-solid fa-percent"></i> Percentage &amp; Discount Calculator</h1>
+                <div class="tool-badge-group">
+                    <span class="info-pill">5 Modes</span>
+                    <span class="info-pill">Instant Math</span>
+                </div>
+            </div>
 
-    <!-- Top Advertisement Slot -->
-    <div class="tool-container">
-        <h1 style="font-size: 1.8rem; margin-bottom: 8px; color: var(--primary-color);">Percentage Calculator</h1>
-        <p style="color: #64748b; margin-bottom: 24px;">Quick percentage increases, decreases, discounts, and markups mathematical solutions.</p>
+            <p class="description">
+                Calculate percentages, ratios, percentage increases or decreases, add/subtract percentages, and shopping discounts instantly. Supports <strong>percentage calculator</strong>, <strong>discount calculator</strong>, and <strong>শতাংশ ক্যালকুলেটর</strong> searches.
+            </p>
 
-        <!-- Mode 1 -->
-        <div class="calc-card">
-            <div class="calc-row">
-                <span>What is</span>
-                <input type="number" id="p1-val1" class="form-control" value="15" oninput="calcMode1()">
-                <span>% of</span>
-                <input type="number" id="p1-val2" class="form-control" value="200" oninput="calcMode1()">
-                <span>?</span>
-                <span id="p1-res" class="result-badge">30</span>
+            <!-- Mode 1 -->
+            <div class="calc-card">
+                <div class="calc-label">1. Percentage of a Number</div>
+                <div class="calc-row">
+                    <span>What is</span>
+                    <input type="number" step="any" id="p1-val1" class="form-control" value="15" oninput="calcMode1()">
+                    <span>% of</span>
+                    <input type="number" step="any" id="p1-val2" class="form-control" value="200" oninput="calcMode1()">
+                    <span>?</span>
+                    <span id="p1-res" class="result-badge">30</span>
+                </div>
+                <div class="formula-note" id="p1-note">Formula: (15 ÷ 100) × 200 = 30</div>
+            </div>
+
+            <!-- Mode 2 -->
+            <div class="calc-card">
+                <div class="calc-label">2. What Percentage Is One Number of Another?</div>
+                <div class="calc-row">
+                    <input type="number" step="any" id="p2-val1" class="form-control" value="25" oninput="calcMode2()">
+                    <span>is what % of</span>
+                    <input type="number" step="any" id="p2-val2" class="form-control" value="500" oninput="calcMode2()">
+                    <span>?</span>
+                    <span id="p2-res" class="result-badge">5%</span>
+                </div>
+                <div class="formula-note" id="p2-note">Formula: (25 ÷ 500) × 100 = 5%</div>
+            </div>
+
+            <!-- Mode 3 -->
+            <div class="calc-card">
+                <div class="calc-label">3. Percentage Increase or Decrease</div>
+                <div class="calc-row">
+                    <span>Percentage change from</span>
+                    <input type="number" step="any" id="p3-val1" class="form-control" value="100" oninput="calcMode3()">
+                    <span>to</span>
+                    <input type="number" step="any" id="p3-val2" class="form-control" value="150" oninput="calcMode3()">
+                    <span>?</span>
+                    <span id="p3-res" class="result-badge">+50%</span>
+                </div>
+                <div class="formula-note" id="p3-note">Formula: ((150 - 100) ÷ 100) × 100 = +50%</div>
+            </div>
+
+            <!-- Mode 4 -->
+            <div class="calc-card">
+                <div class="calc-label">4. Add or Subtract a Percentage (Markup / Tax / Reduction)</div>
+                <div class="calc-row">
+                    <input type="number" step="any" id="p4-base" class="form-control" value="1000" oninput="calcMode4()">
+                    <select id="p4-op" class="form-control" style="width: 115px;" onchange="calcMode4()">
+                        <option value="add">+ Add %</option>
+                        <option value="sub">- Subtract %</option>
+                    </select>
+                    <input type="number" step="any" id="p4-pct" class="form-control" value="10" oninput="calcMode4()">
+                    <span>%</span>
+                    <span id="p4-res" class="result-badge">1100</span>
+                </div>
+                <div class="formula-note" id="p4-note">10% of 1000 is 100 → 1000 + 100 = 1100</div>
+            </div>
+
+            <!-- Mode 5 -->
+            <div class="calc-card">
+                <div class="calc-label">5. Discount &amp; Savings Calculator</div>
+                <div class="calc-row">
+                    <span>Price</span>
+                    <input type="number" step="any" id="p5-price" class="form-control" value="2500" oninput="calcMode5()">
+                    <span>with</span>
+                    <input type="number" step="any" id="p5-disc" class="form-control" value="20" oninput="calcMode5()">
+                    <span>% off</span>
+                    <span id="p5-res" class="result-badge">Final: 2000 (Save 500)</span>
+                </div>
+                <div class="formula-note" id="p5-note">Discount amount: 500 | Final price after 20% off: 2000</div>
+            </div>
+
+            <div class="action-bar">
+                <button type="button" class="btn" onclick="resetDefaults()">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Default Values
+                </button>
+                <button type="button" class="btn" onclick="shareCalculator()">
+                    <i class="fa-solid fa-share-nodes"></i> Share Calculator
+                </button>
             </div>
         </div>
 
-        <!-- Mode 2 -->
-        <div class="calc-card">
-            <div class="calc-row">
-                <input type="number" id="p2-val1" class="form-control" value="25" oninput="calcMode2()">
-                <span>is what % of</span>
-                <input type="number" id="p2-val2" class="form-control" value="500" oninput="calcMode2()">
-                <span>?</span>
-                <span id="p2-res" class="result-badge">5%</span>
-            </div>
-        </div>
+        <!-- 1000+ Words SEO & Multilingual Content -->
+        <article class="seo-content-card">
+            <h2>Complete Guide to Percentage, Change &amp; Discount Calculations (শতাংশ, পরিবর্তন ও ডিসকাউন্ট হিসাবের গাইড)</h2>
+            <p>
+                Percentages show up everywhere in daily life—from calculating discounts during sales, adding VAT or service charges, and tracking exam marks to measuring price changes, budget shares, and business growth. Whether someone searches for <strong>percentage calculator</strong>, <strong>calculate percentage</strong>, <strong>discount calculator</strong>, <strong>percentage change</strong>, <strong>percentage increase decrease</strong>, or searches in Bengali for <strong>শতাংশ ক্যালকুলেটর</strong>, <strong>ডিসকাউন্ট ক্যালকুলেটর</strong>, or <strong>শতকরা হিসাব</strong>, having clear formulas and instant results prevents arithmetic mistakes.
+            </p>
+            <p>
+                OmniKitHub's <strong>Percentage &amp; Discount Calculator</strong> provides five practical calculation modes right in your browser with step-by-step formula notes so you can verify the math immediately.
+            </p>
 
-        <!-- Mode 3 -->
-        <div class="calc-card">
-            <div class="calc-row">
-                <span>What is the percentage change from</span>
-                <input type="number" id="p3-val1" class="form-control" value="100" oninput="calcMode3()">
-                <span>to</span>
-                <input type="number" id="p3-val2" class="form-control" value="150" oninput="calcMode3()">
-                <span>?</span>
-                <span id="p3-res" class="result-badge">+50%</span>
-            </div>
-        </div>
-    </div>
+            <h2>How Each Percentage Formula Works</h2>
+            <h3>1. Finding X Percent of a Number</h3>
+            <p>
+                To find what <code>P%</code> of a number <code>N</code> is, divide <code>P</code> by 100 and multiply by <code>N</code>. For example, 15% of 200 is <code>(15 / 100) × 200 = 30</code>.
+            </p>
 
-    <!-- Bottom Advertisement Slot -->
-    <!-- Helpful Tutorial Video Carousel -->
-    <div style="margin: 30px 0;">
-        <h3 style="font-size: 1.2rem; color: var(--text-color); margin-bottom: 12px;"><i class="fa-solid fa-video" style="color: var(--primary-color);"></i> Recommended Percentage Calculation Tutorials</h3>
-        <Carousel>
-          <Video source="youtube" query="how to calculate percentages easily math tutorial" count="3"/>
-        </Carousel>
-    </div>
+            <h3>2. Finding What Percentage One Value Is of Another</h3>
+            <p>
+                To find what percentage <code>A</code> is of <code>B</code>, divide <code>A</code> by <code>B</code> and multiply by 100. For instance, 25 out of 500 is <code>(25 / 500) × 100 = 5%</code>.
+            </p>
 
-    <!-- SEO Content Section -->
-    <div class="seo-content-card">
-        <h2>About Percentage Calculator</h2>
-        <p>OmniKitHub's free online Percentage Calculator lets you quickly solve various percentage equations, including finding percentages of numbers, ratios, and percentage increases or decreases.</p>
-        
-        <h3>Calculation Modes Included</h3>
-        <ul>
-            <li><strong>Find Percentage of a Number:</strong> Calculate what X percent of Y is instantly.</li>
-            <li><strong>Find Percentage Ratio:</strong> Determine what percentage one number is of another.</li>
-            <li><strong>Percentage Change:</strong> Compute growth, increase, or decrease rates between two figures.</li>
-        </ul>
-    </div>
+            <h3>3. Calculating Percentage Increase or Decrease</h3>
+            <p>
+                To measure relative change from an initial value <code>Old</code> to a new value <code>New</code>, use <code>((New - Old) / Old) × 100</code>. A positive result indicates an increase (such as +50% from 100 to 150), while a negative result indicates a decrease.
+            </p>
 
-</div>
+            <h3>4. Adding or Subtracting a Percentage &amp; Discounts</h3>
+            <p>
+                Adding a percentage (such as tax or markup) increases the base value by <code>Base × (P / 100)</code>. Subtracting a percentage—like a 20% discount on a 2,500 item—reduces the price by 500 to a final price of 2,000.
+            </p>
 
-<!-- Footer Section -->
-<footer class="footer">
-    <div class="container footer-container" style="max-width: 100% !important;">
-        <div class="footer-brand">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-        </div>
-        
-        <div class="footer-links">
-            <h4>Legal & Pages</h4>
+            <h2>Everyday Examples</h2>
             <ul>
-                <li><a href="../pages/about.html">About Us</a></li>
-                <li><a href="../pages/contact.html">Contact Us</a></li>
-                <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="../pages/terms.html">Terms of Service</a></li>
+                <li><strong>Shopping &amp; Discounts:</strong> Quickly see both how much money you save and the final payable amount before checking out.</li>
+                <li><strong>Grades &amp; Scores:</strong> Convert raw points earned out of a total score into a percentage.</li>
+                <li><strong>Finances &amp; Budgets:</strong> Track monthly expense shifts or allocate a percentage of income toward savings and bills.</li>
+                <li><strong>বাংলায় দৈনন্দিন ব্যবহার:</strong> কেনাকাটায় ডিসকাউন্ট, পরীক্ষার নম্বর শতকরায় প্রকাশ, বা খরচের হার বাড়া-কমা সহজেই যাচাই করা যায়।</li>
             </ul>
-        </div>
+
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <h3>1. What happens if the starting value is 0 in a percentage change calculation?</h3>
+            <p>
+                Percentage change relative to a zero baseline is undefined in standard division, so the calculator safely displays <code>N/A</code> when the starting value is 0.
+            </p>
+
+            <h3>2. Can I enter decimal numbers like 12.5% or 75.5?</h3>
+            <p>
+                Yes. All input boxes accept decimal numbers and format outputs cleanly.
+            </p>
+
+            <h3>3. Is this calculator free to use?</h3>
+            <p>
+                Yes, it is free to use online on OmniKitHub.
+            </p>
+
+            <h2>Search Terms Matched on This Tool</h2>
+            <div class="keyword-tags">
+                <span class="keyword-tag">percentage calculator</span>
+                <span class="keyword-tag">calculate percentage</span>
+                <span class="keyword-tag">discount calculator</span>
+                <span class="keyword-tag">percentage change</span>
+                <span class="keyword-tag">percentage increase decrease</span>
+                <span class="keyword-tag">online math tool</span>
+                <span class="keyword-tag">শতাংশ ক্যালকুলেটর</span>
+                <span class="keyword-tag">ডিসকাউন্ট ক্যালকুলেটর</span>
+                <span class="keyword-tag">শতকরা হিসাব</span>
+            </div>
+        </article>
     </div>
-    <div class="footer-bottom">
-        <div class="container">
-            <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
-<script src="../script.js"></script>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
-
-    function calcMode1() {
-        const v1 = parseFloat(document.getElementById('p1-val1').value) || 0;
-        const v2 = parseFloat(document.getElementById('p1-val2').value) || 0;
-        const res = (v1 / 100) * v2;
-        document.getElementById('p1-res').innerText = Number.isInteger(res) ? res : res.toFixed(2);
-    }
-
-    function calcMode2() {
-        const v1 = parseFloat(document.getElementById('p2-val1').value) || 0;
-        const v2 = parseFloat(document.getElementById('p2-val2').value) || 1;
-        const res = (v1 / v2) * 100;
-        document.getElementById('p2-res').innerText = (Number.isInteger(res) ? res : res.toFixed(2)) + '%';
-    }
-
-    function calcMode3() {
-        const v1 = parseFloat(document.getElementById('p3-val1').value) || 0;
-        const v2 = parseFloat(document.getElementById('p3-val2').value) || 0;
-        if (v1 === 0) {
-            document.getElementById('p3-res').innerText = '0%';
-            return;
+    <script src="../script.js"></script>
+    <script>
+        function fmt(num) {
+            if (!Number.isFinite(num)) return '0';
+            return Number.isInteger(num) ? String(num) : String(Number(num.toFixed(4)));
         }
-        const res = ((v2 - v1) / v1) * 100;
-        const sign = res > 0 ? '+' : '';
-        document.getElementById('p3-res').innerText = sign + (Number.isInteger(res) ? res : res.toFixed(2)) + '%';
-    }
 
-    // Dark Mode Toggle
-    themeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode');
-        themeToggle.innerText = document.body.classList.contains('dark-mode') ? '☀️ Light Mode' : '🌙 Dark Mode';
-    });
+        function calcMode1() {
+            const pct = parseFloat(document.getElementById('p1-val1').value) || 0;
+            const total = parseFloat(document.getElementById('p1-val2').value) || 0;
+            const res = (pct / 100) * total;
+            document.getElementById('p1-res').textContent = fmt(res);
+            document.getElementById('p1-note').textContent = `Formula: (${pct} ÷ 100) × ${total} = ${fmt(res)}`;
+        }
 
-    // Initial Calculations
-    calcMode1();
-    calcMode2();
-    calcMode3();
-</script>
+        function calcMode2() {
+            const part = parseFloat(document.getElementById('p2-val1').value) || 0;
+            const whole = parseFloat(document.getElementById('p2-val2').value);
+            if (!whole) {
+                document.getElementById('p2-res').textContent = 'N/A';
+                document.getElementById('p2-note').textContent = 'Whole number cannot be 0.';
+                return;
+            }
+            const res = (part / whole) * 100;
+            document.getElementById('p2-res').textContent = `${fmt(res)}%`;
+            document.getElementById('p2-note').textContent = `Formula: (${part} ÷ ${whole}) × 100 = ${fmt(res)}%`;
+        }
 
+        function calcMode3() {
+            const oldVal = parseFloat(document.getElementById('p3-val1').value) || 0;
+            const newVal = parseFloat(document.getElementById('p3-val2').value) || 0;
+            if (oldVal === 0) {
+                document.getElementById('p3-res').textContent = 'N/A';
+                document.getElementById('p3-note').textContent = 'Initial value must be non-zero to compute percentage change.';
+                return;
+            }
+            const pctChange = ((newVal - oldVal) / Math.abs(oldVal)) * 100;
+            const sign = pctChange > 0 ? '+' : '';
+            document.getElementById('p3-res').textContent = `${sign}${fmt(pctChange)}%`;
+            document.getElementById('p3-note').textContent = `Formula: ((${newVal} - ${oldVal}) ÷ ${oldVal}) × 100 = ${sign}${fmt(pctChange)}%`;
+        }
+
+        function calcMode4() {
+            const base = parseFloat(document.getElementById('p4-base').value) || 0;
+            const op = document.getElementById('p4-op').value;
+            const pct = parseFloat(document.getElementById('p4-pct').value) || 0;
+            const delta = base * (pct / 100);
+            const finalVal = op === 'add' ? base + delta : base - delta;
+            const sym = op === 'add' ? '+' : '-';
+            document.getElementById('p4-res').textContent = fmt(finalVal);
+            document.getElementById('p4-note').textContent = `${pct}% of ${base} is ${fmt(delta)} → ${base} ${sym} ${fmt(delta)} = ${fmt(finalVal)}`;
+        }
+
+        function calcMode5() {
+            const price = parseFloat(document.getElementById('p5-price').value) || 0;
+            const disc = parseFloat(document.getElementById('p5-disc').value) || 0;
+            const saved = price * (disc / 100);
+            const finalPrice = price - saved;
+            document.getElementById('p5-res').textContent = `Final: ${fmt(finalPrice)} (Save ${fmt(saved)})`;
+            document.getElementById('p5-note').textContent = `Discount amount: ${fmt(saved)} | Final price after ${disc}% off: ${fmt(finalPrice)}`;
+        }
+
+        function resetDefaults() {
+            document.getElementById('p1-val1').value = 15;
+            document.getElementById('p1-val2').value = 200;
+            document.getElementById('p2-val1').value = 25;
+            document.getElementById('p2-val2').value = 500;
+            document.getElementById('p3-val1').value = 100;
+            document.getElementById('p3-val2').value = 150;
+            document.getElementById('p4-base').value = 1000;
+            document.getElementById('p4-op').value = 'add';
+            document.getElementById('p4-pct').value = 10;
+            document.getElementById('p5-price').value = 2500;
+            document.getElementById('p5-disc').value = 20;
+            calcMode1();
+            calcMode2();
+            calcMode3();
+            calcMode4();
+            calcMode5();
+        }
+
+        async function shareCalculator() {
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: document.title,
+                        text: 'Calculate percentages, percentage changes, and discounts online!',
+                        url: window.location.href
+                    });
+                } catch (_) {}
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(window.location.href);
+            }
+        }
+
+        calcMode1();
+        calcMode2();
+        calcMode3();
+        calcMode4();
+        calcMode5();
+    </script>
 </body>
 </html>
