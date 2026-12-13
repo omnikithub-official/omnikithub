@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text to Handwriting Converter Online (হাতের লেখায় রূপান্তর টুল) | OmniKitHub</title>
-    <meta name="description" content="Convert typed notes and assignments into realistic handwritten pages with custom fonts, ink colors, notebook or graph paper, assignment header, and PNG or PDF export. হাতের লেখায় অ্যাসাইনমেন্ট তৈরি করুন।">
-    <meta name="keywords" content="text to handwriting, handwriting generator, online assignment maker, text to handwriting converter, realistic handwriting generator, text into handwritten pdf, student assignment generator, হাতের লেখা জেনারেটর, অ্যাসাইনমেন্ট মেকার, omnikithub">
+    <title>Text to Handwriting Converter Online (হাতের লেখায় রূপান্তর টুল) | OmniKitHub</title>
+    <meta name="description" content="Convert typed notes and assignments into realistic handwritten A4 pages with custom fonts, ink colors, notebook or graph paper, print support, and PNG or PDF export. হাতের লেখায় অ্যাসাইনমেন্ট তৈরি করুন।">
+    <meta name="keywords" content="text to handwriting, handwriting generator, online assignment maker, text to handwriting converter, realistic handwriting generator, text into handwritten pdf, print handwritten notes, a4 assignment sheet, হাতের লেখা জেনারেটর, অ্যাসাইনমেন্ট মেকার, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.omnikithub.com/tools/text-to-handwriting.html">
@@ -16,15 +16,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:title" content="Text to Handwriting Converter Online | OmniKitHub">
-    <meta property="og:description" content="Turn typed text into handwritten-style pages with custom fonts, paper backgrounds, and PDF or PNG export.">
+    <meta property="og:description" content="Turn typed text into handwritten-style A4 pages with custom fonts, paper backgrounds, print support, and PDF or PNG export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/text-to-handwriting.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC:wght@700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Galada&family=Gloria+Hallelujah&family=Gochi+Hand&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Indie+Flower&family=Kalam:wght@400;700&family=Pacifico&family=Patrick+Hand&family=Reenie+Beanie&family=Rock+Salt&family=Sacramento&family=Shadows+Into+Light&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC:wght@700&family=Caveat:wght@500;600&family=Dancing+Script:wght@500&family=Galada&family=Gloria+Hallelujah&family=Gochi+Hand&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600&family=Indie+Flower&family=Kalam:wght@400;700&family=Noto+Sans+Bengali:wght@400;600&family=Pacifico&family=Patrick+Hand&family=Reenie+Beanie&family=Rock+Salt&family=Sacramento&family=Shadows+Into+Light&family=Tiro+Bangla&display=swap" rel="stylesheet">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -36,7 +37,7 @@
         {
           "@type": "WebApplication",
           "name": "Text to Handwriting Converter - OmniKitHub",
-          "alternateName": ["Text to Handwriting Assignment Maker", "হাতের লেখায় রূপান্তর টুল"],
+          "alternateName": ["Text to Handwriting Assignment Maker", "হাতের লেখায় রূপান্তর টুল"],
           "url": "https://www.omnikithub.com/tools/text-to-handwriting.html",
           "applicationCategory": "EducationalApplication",
           "operatingSystem": "All",
@@ -48,10 +49,10 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How can I make the handwritten preview look more natural?",
+              "name": "How can I print the handwritten page on A4 paper?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Keep Natural Jitter enabled for subtle letter angle and baseline variation, choose a dark ink color like royal blue or charcoal ink over a matching paper style, and add a student header or date if needed."
+                "text": "Select A4 Sheet layout if needed, click the Print button, and choose A4 paper size in your browser print dialog with background graphics enabled so ruled or grid lines print clearly."
               }
             },
             {
@@ -59,7 +60,7 @@
               "name": "Can I export the handwritten page as both PNG and PDF?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. You can download a PNG image or generate a PDF file directly from the preview sheet."
+                "text": "Yes. You can download a PNG image, print directly to A4 paper, or generate a PDF file from the preview sheet."
               }
             }
           ]
@@ -69,15 +70,18 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 24px auto; padding: 0 20px; }
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
         .container-box {
             background: var(--bg-surface); border-radius: 18px; padding: 28px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 22px; line-height: 1.65; }
+        .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
 
         .workspace { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
         @media (max-width: 940px) { .workspace { grid-template-columns: 1fr; } }
@@ -92,7 +96,7 @@
             color: var(--text-primary); outline: none;
         }
         textarea:focus, select:focus, input[type="text"]:focus { border-color: var(--accent-color); }
-        textarea { min-height: 185px; resize: vertical; line-height: 1.6; font-size: 14.5px; }
+        textarea { min-height: 180px; resize: vertical; line-height: 1.6; font-size: 14.5px; }
 
         .grid-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         @media (max-width: 560px) { .grid-options { grid-template-columns: 1fr; } }
@@ -104,14 +108,20 @@
         }
         .checks-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; }
 
-        .preview-panel { display: flex; flex-direction: column; align-items: center; }
+        .preview-panel { display: flex; flex-direction: column; align-items: center; width: 100%; }
 
         .paper-outer {
             width: 100%; max-width: 560px; min-height: 580px;
             background-color: #ffffff; color: #000080;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
             border-radius: 8px; padding: 34px 28px 34px 48px;
-            position: relative; overflow: hidden;
+            position: relative; overflow: hidden; transition: max-width 0.2s ease;
+        }
+        .paper-outer.a4-mode {
+            max-width: 620px;
+            aspect-ratio: 210 / 297;
+            min-height: auto;
+            padding: 38px 32px 34px 54px;
         }
 
         .paper-ruled {
@@ -122,6 +132,7 @@
             content: ''; position: absolute; top: 0; bottom: 0; left: 36px;
             width: 2px; background-color: rgba(239, 68, 68, 0.45);
         }
+        .paper-outer.a4-mode.paper-ruled::before { left: 42px; }
 
         .paper-blank { background-color: #ffffff; }
 
@@ -172,18 +183,32 @@
         .btn-success { background: #059669; color: #fff; border: none; }
         .btn-success:hover { background: #047857; color: #fff; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+
         @media print {
-            header, footer, .controls-panel, .action-bar, .status-msg, .seo-content-card { display: none !important; }
-            .paper-outer { box-shadow: none; border: none; max-width: 100%; }
+            body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            header, footer, nav.crumbs, .controls-panel, .action-bar, .status-msg, .seo-content-card { display: none !important; }
+            .main-wrapper, .container-box, .preview-panel {
+                margin: 0 !important; padding: 0 !important; border: none !important;
+                box-shadow: none !important; background: transparent !important; max-width: 100% !important;
+            }
+            .paper-outer, .paper-outer.a4-mode {
+                max-width: 100% !important; width: 100% !important; aspect-ratio: auto !important;
+                box-shadow: none !important; border: 1px solid #cbd5e1 !important;
+                border-radius: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+            }
         }
     </style>
 </head>
@@ -200,22 +225,24 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Text to Handwriting</nav>
+
         <div class="container-box">
             <div class="header">
                 <h1><i class="fa-solid fa-pen-fancy"></i> Text to Handwriting Converter</h1>
-                <span class="info-pill">17 Fonts • 4 Papers • PDF &amp; PNG</span>
+                <span class="info-pill">19 Fonts • A4 Print &amp; PDF • PNG</span>
             </div>
 
             <p class="description">
-                Turn typed notes, essays, and study drafts into realistic handwritten-style pages with custom fonts, ink colors, notebook or graph paper, assignment header fields, and PNG or PDF export. Supports <strong>text to handwriting</strong>, <strong>online assignment maker</strong>, and <strong>হাতের লেখা জেনারেটর</strong> searches.
+                Turn typed notes, essays, and study drafts into realistic handwritten-style A4 pages with custom fonts, ink colors, notebook or graph paper, assignment header fields, print support, and PNG or PDF export. Supports <strong>text to handwriting</strong>, <strong>online assignment maker</strong>, and <strong>হাতের লেখা জেনারেটর</strong> searches.
             </p>
 
             <div class="workspace">
                 <div class="controls-panel">
                     <div class="form-group">
                         <label for="inputText">Assignment / Note Text:</label>
-                        <textarea id="inputText" placeholder="Type or paste your assignment text here...">Welcome to OmniKitHub! Turn typed notes and assignments into realistic handwritten-style pages with custom fonts, ink colors, and notebook or graph paper.</textarea>
+                        <textarea id="inputText" placeholder="Type or paste your assignment text here...">Welcome to OmniKitHub! Turn typed notes and assignments into realistic handwritten-style A4 pages with custom fonts, ink colors, print support, and notebook or graph paper.</textarea>
                     </div>
 
                     <div class="grid-options">
@@ -250,6 +277,8 @@
                                 <option value="'Alex Brush', cursive">Alex Brush (Brush Script)</option>
                                 <option value="'Hind Siliguri', sans-serif">Hind Siliguri (Bangla Clean)</option>
                                 <option value="'Galada', cursive">Galada (Bangla Decorative)</option>
+                                <option value="'Tiro Bangla', serif">Tiro Bangla (Bangla Classic)</option>
+                                <option value="'Noto Sans Bengali', sans-serif">Noto Sans Bengali (Bangla Crisp)</option>
                             </select>
                         </div>
 
@@ -284,6 +313,7 @@
                     </div>
 
                     <div class="checks-row">
+                        <label><input type="checkbox" id="a4SheetMode" checked> A4 Sheet Ratio</label>
                         <label><input type="checkbox" id="humanizationMode" checked> Natural Letter Jitter</label>
                         <label><input type="checkbox" id="showHeaderRow" checked> Show Header Line</label>
                         <label><input type="checkbox" id="showPageFooter" checked> Show Page Note</label>
@@ -295,14 +325,14 @@
                 </div>
 
                 <div class="preview-panel">
-                    <div id="paperPreview" class="paper-outer paper-ruled">
+                    <div id="paperPreview" class="paper-outer paper-ruled a4-mode">
                         <div id="paperHeader" class="paper-header">
                             <span id="prevMetaLeft">Assignment Note</span>
                             <span id="prevMetaRight">13 Dec 2026</span>
                         </div>
                         <div id="handwritingOutput"></div>
                         <div id="paperFooter" class="paper-footer">
-                            <span>OmniKitHub Handwritten Sheet</span>
+                            <span>OmniKitHub A4 Handwritten Sheet</span>
                             <span>Page 1</span>
                         </div>
                     </div>
@@ -310,86 +340,64 @@
             </div>
 
             <div class="action-bar">
-                <button type="button" id="downloadPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                <button type="button" id="printBtn" class="btn btn-primary"><i class="fa-solid fa-print"></i> Print A4 Sheet</button>
+                <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
                 <button type="button" id="downloadImgBtn" class="btn"><i class="fa-solid fa-image"></i> Save Image (PNG)</button>
-                <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
                 <button type="button" id="sampleBtn" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
+                <button type="button" id="copyTextBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
                 <button type="button" id="clearBtn" class="btn"><i class="fa-solid fa-trash"></i> Clear</button>
                 <button type="button" id="shareBtn" class="btn btn-success"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
             </div>
             <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
-            <h2>Guide to Converting Text into Handwritten-Style Notes &amp; Assignments (টাইপ করা লেখা হাতের লেখায় রূপান্তর গাইড)</h2>
+            <h2>Guide to Converting Text into Handwritten A4 Notes &amp; Assignments (টাইপ করা লেখা হাতের লেখায় রূপান্তর গাইড)</h2>
             <p>
-                Students, educators, and note-takers sometimes need to turn typed drafts, study summaries, or assignment text into a clean handwritten-style sheet for quick visual review or digital sharing. People commonly search for <strong>text to handwriting</strong>, <strong>handwriting generator</strong>, <strong>online assignment maker</strong>, <strong>text to handwriting converter</strong>, <strong>realistic handwriting generator</strong>, <strong>text into handwritten pdf</strong>, <strong>student assignment generator</strong>, or search in Bengali for <strong>হাতের লেখা জেনারেটর</strong>, <strong>অ্যাসাইনমেন্ট মেকার</strong>, and <strong>টেক্সট টু হ্যান্ডরাইটিং</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>Text to Handwriting Converter</strong> lets you type or paste text, add an optional assignment title and date header, choose from 17 font styles (including script fonts and Bangla fonts), pick an ink color and paper style, and download a PNG image or PDF.
+                Students, educators, and note-takers sometimes need to turn typed drafts, study summaries, or assignment text into a clean handwritten-style A4 sheet for printing, PDF export, or quick visual review. People commonly search for <strong>text to handwriting</strong>, <strong>handwriting generator</strong>, <strong>online assignment maker</strong>, <strong>text to handwriting converter</strong>, <strong>realistic handwriting generator</strong>, <strong>text into handwritten pdf</strong>, <strong>student assignment generator</strong>, or search in Bengali for <strong>হাতের লেখা জেনারেটর</strong>, <strong>অ্যাসাইনমেন্ট মেকার</strong>, and <strong>টেক্সট টু হ্যান্ডরাইটিং</strong>.
             </p>
 
-            <h2>Customization Controls &amp; Paper Styles</h2>
-            <h3>1. Handwriting Fonts &amp; Ink Colors</h3>
+            <h2>Printing on A4 Paper &amp; Recommended Improvements</h2>
+            <h3>1. Printing Cleanly on A4 Paper</h3>
             <p>
-                Choose between student-friendly script fonts like <em>Kalam</em>, <em>Caveat</em>, and <em>Patrick Hand</em>, decorative script styles, or Bangla fonts (<em>Hind Siliguri</em> and <em>Galada</em>). Pair your text with royal blue, charcoal black, red, or green ink.
+                Click <strong>Print A4 Sheet</strong> to open your browser's print dialog. Select <strong>A4</strong> paper size, keep portrait orientation, and enable <strong>Background graphics</strong> if you want ruled notebook lines, graph squares, or cream paper shading to print clearly.
             </p>
 
-            <h3>2. Ruled, Blank, Grid &amp; Warm Paper Backgrounds</h3>
-            <p>
-                Switch between ruled notebook lines with a left margin line, blank white paper, grid graph paper for diagrams or math notes, or a warm cream sheet.
-            </p>
-
-            <h3>3. Natural Letter Jitter &amp; Header Options</h3>
-            <p>
-                Enabling <strong>Natural Letter Jitter</strong> adds slight rotation and vertical variation across individual characters so the text feels less rigid than plain monospace or standard block type. You can also toggle the top header line and bottom footer label.
-            </p>
-
-            <h2>Tips for Clean Exports</h2>
+            <h3>2. Valuable Additions for Assignment &amp; Note Workflows</h3>
             <ul>
-                <li><strong>Check Line Length &amp; Font Size:</strong> Adjust font size and line spacing so longer paragraphs fit comfortably without crowding.</li>
-                <li><strong>Verify Institution Rules:</strong> Always follow your school, college, or university guidelines regarding handwritten vs. typed submissions.</li>
-                <li><strong>Preview Before Downloading PDF or PNG:</strong> Check the live sheet first to confirm that all lines and header details appear as intended.</li>
+                <li><strong>A4 Aspect Ratio Toggle:</strong> Helps frame notes closer to an A4 sheet before printing or exporting to PDF.</li>
+                <li><strong>Bangla Font Choices:</strong> Includes <em>Hind Siliguri</em>, <em>Galada</em>, <em>Tiro Bangla</em>, and <em>Noto Sans Bengali</em> for clear Bangla text rendering.</li>
+                <li><strong>One-Click Sample &amp; Copy Text:</strong> Lets you quickly test formatting or copy your draft without retyping.</li>
             </ul>
 
-            <h2>How to Generate a Handwritten Page</h2>
+            <h2>How to Generate &amp; Print a Handwritten Page</h2>
             <ol>
                 <li><strong>Enter Your Text &amp; Header:</strong> Paste or type your assignment text and optionally set the title/course and date.</li>
                 <li><strong>Customize Font, Ink &amp; Paper:</strong> Pick a font style, ink color, paper background, and font size.</li>
-                <li><strong>Export PNG or PDF:</strong> Click <strong>Download PDF</strong>, <strong>Save Image (PNG)</strong>, or <strong>Print</strong>.</li>
+                <li><strong>Print or Export:</strong> Click <strong>Print A4 Sheet</strong>, <strong>Download PDF</strong>, or <strong>Save Image (PNG)</strong>.</li>
             </ol>
 
             <h2>Frequently Asked Questions (FAQ)</h2>
             <h3>1. Does it support both English and Bangla text?</h3>
-            <p>
-                Yes. You can enter English or Bangla text and select a font suited to the script you are using.
-            </p>
+            <p>Yes. You can enter English or Bangla text and select a font suited to the script you are using.</p>
 
             <h3>2. Are my typed notes saved in the browser?</h3>
-            <p>
-                Your text and style settings are saved locally in your browser so you can return to them unless you click <strong>Clear</strong>.
-            </p>
+            <p>Your text and style settings are saved locally in your browser so you can return to them unless you click <strong>Clear</strong>.</p>
 
             <h3>3. Is this tool free to use?</h3>
-            <p>
-                Yes, it is free to use online on OmniKitHub.
-            </p>
+            <p>Yes, it is free to use online on OmniKitHub.</p>
 
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">text to handwriting</span>
                 <span class="keyword-tag">handwriting generator</span>
                 <span class="keyword-tag">online assignment maker</span>
-                <span class="keyword-tag">text to handwriting converter</span>
-                <span class="keyword-tag">realistic handwriting generator</span>
                 <span class="keyword-tag">text into handwritten pdf</span>
-                <span class="keyword-tag">student assignment generator</span>
+                <span class="keyword-tag">print a4 assignment</span>
                 <span class="keyword-tag">হাতের লেখা জেনারেটর</span>
                 <span class="keyword-tag">অ্যাসাইনমেন্ট মেকার</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -435,6 +443,7 @@
         const inkColor = document.getElementById('inkColor');
         const paperType = document.getElementById('paperType');
         const fontSize = document.getElementById('fontSize');
+        const a4SheetMode = document.getElementById('a4SheetMode');
         const humanizationMode = document.getElementById('humanizationMode');
         const showHeaderRow = document.getElementById('showHeaderRow');
         const showPageFooter = document.getElementById('showPageFooter');
@@ -459,6 +468,7 @@
                     ink: inkColor.value,
                     paper: paperType.value,
                     size: fontSize.value,
+                    a4: a4SheetMode.checked,
                     jitter: humanizationMode.checked,
                     header: showHeaderRow.checked,
                     footer: showPageFooter.checked
@@ -478,6 +488,7 @@
                 if (typeof d.ink === 'string') inkColor.value = d.ink;
                 if (typeof d.paper === 'string') paperType.value = d.paper;
                 if (typeof d.size === 'string') fontSize.value = d.size;
+                if (typeof d.a4 === 'boolean') a4SheetMode.checked = d.a4;
                 if (typeof d.jitter === 'boolean') humanizationMode.checked = d.jitter;
                 if (typeof d.header === 'boolean') showHeaderRow.checked = d.header;
                 if (typeof d.footer === 'boolean') showPageFooter.checked = d.footer;
@@ -525,7 +536,7 @@
             paperPreview.style.color = inkColor.value;
             handwritingOutput.style.color = inkColor.value;
 
-            paperPreview.className = 'paper-outer ' + paperType.value;
+            paperPreview.className = `paper-outer ${paperType.value}${a4SheetMode.checked ? ' a4-mode' : ''}`;
 
             const trimmed = text.trim();
             wordCount.textContent = trimmed ? trimmed.split(/\s+/).length : 0;
@@ -535,59 +546,77 @@
 
         [
             inputText, studentName, paperDate, fontStyle, inkColor,
-            paperType, fontSize, humanizationMode, showHeaderRow, showPageFooter
+            paperType, fontSize, a4SheetMode, humanizationMode, showHeaderRow, showPageFooter
         ].forEach(el => {
             el.addEventListener('input', updatePreview);
             el.addEventListener('change', updatePreview);
         });
 
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        document.getElementById('printBtn').addEventListener('click', () => {
+            statusMsg.textContent = 'Opening A4 print dialog... Enable Background graphics to print ruled or grid lines.';
+            window.print();
+        });
+
+        document.getElementById('downloadPdfBtn').addEventListener('click', async () => {
             if (!window.html2pdf) {
                 window.print();
                 return;
             }
+            statusMsg.textContent = 'Generating A4 PDF... Please wait.';
             const opt = {
                 margin: 0.25,
-                filename: 'omnikithub-handwritten-page.pdf',
+                filename: 'omnikithub-handwritten-a4.pdf',
                 image: { type: 'jpeg', quality: 0.96 },
                 html2canvas: { scale: 2, useCORS: true },
                 jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
-            html2pdf().set(opt).from(paperPreview).save();
-            statusMsg.textContent = 'Generating PDF...';
+            try {
+                await html2pdf().set(opt).from(paperPreview).save();
+                statusMsg.textContent = 'A4 PDF download started.';
+            } catch (_) {
+                window.print();
+            }
         });
 
-        document.getElementById('downloadImgBtn').addEventListener('click', () => {
+        document.getElementById('downloadImgBtn').addEventListener('click', async () => {
             if (!window.html2canvas) {
                 statusMsg.textContent = 'Image export library not available.';
                 return;
             }
-            html2canvas(paperPreview, { scale: 2, useCORS: true }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = 'omnikithub-handwritten-page.png';
-                link.href = canvas.toDataURL('image/png');
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                statusMsg.textContent = 'Downloaded PNG image.';
-            });
+            statusMsg.textContent = 'Rendering PNG image...';
+            try {
+                const canvas = await html2canvas(paperPreview, { scale: 2, useCORS: true });
+                const url = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'omnikithub-handwritten-a4.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                statusMsg.textContent = 'PNG image downloaded.';
+            } catch (_) {
+                statusMsg.textContent = 'Could not export PNG image.';
+            }
         });
 
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
-
         document.getElementById('sampleBtn').addEventListener('click', () => {
-            inputText.value = "Topic: Importance of Time Management\n\nEffective time management helps students balance classes, study sessions, and personal rest without last-minute rush. Breaking large tasks into small daily steps builds steady progress and confidence.";
+            inputText.value = 'Assignment Topic: Digital Logic & Everyday Utilities.\n\n1. A4 sheets keep printed notes neat and easy to file.\n2. Choosing clear ink and proper line spacing improves readability.';
             updatePreview();
             statusMsg.textContent = 'Loaded sample assignment text.';
         });
 
+        document.getElementById('copyTextBtn').addEventListener('click', async () => {
+            if (!inputText.value.trim()) return;
+            if (navigator.clipboard) {
+                await navigator.clipboard.writeText(inputText.value);
+                statusMsg.textContent = 'Copied input text to clipboard.';
+            }
+        });
+
         document.getElementById('clearBtn').addEventListener('click', () => {
             inputText.value = '';
-            studentName.value = '';
-            paperDate.value = '';
-            try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
             updatePreview();
-            statusMsg.textContent = 'Cleared sheet.';
+            statusMsg.textContent = 'Cleared text.';
         });
 
         document.getElementById('shareBtn').addEventListener('click', async () => {
@@ -595,11 +624,13 @@
                 try {
                     await navigator.share({
                         title: document.title,
-                        text: 'Convert typed text into handwritten-style pages online on OmniKitHub.',
+                        text: 'Convert typed notes into handwritten-style A4 pages on OmniKitHub.',
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 statusMsg.textContent = 'Tool link copied to clipboard.';
             }
