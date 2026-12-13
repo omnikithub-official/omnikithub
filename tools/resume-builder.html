@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ATS Resume &amp; CV Builder Online | সিভি ও রিজিউমি মেকার | CV Bananor Niyom | OmniKitHub</title>
-    <meta name="description" content="Build clean, ATS-friendly resumes and CVs online with custom colors, fonts, photo shape, separate addresses, experience, references, and PDF download. সিভি বানানোর নিয়ম ও রিজিউমি মেকার টুল।">
+    <meta name="description" content="Build clean, ATS-friendly resumes and CVs online with custom colors, fonts, photo shape, separate addresses, experience, references, Print CV, Print Text Only, and PDF download. সিভি বানানোর নিয়ম ও রিজিউমি মেকার টুল।">
     <meta name="keywords" content="resume builder, cv maker, free cv builder, ats resume generator, online resume maker, custom resume styles, download resume pdf, cv bananor niyom, সিভি বানানোর নিয়ম, রিজিউমি মেকার">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:title" content="ATS Resume &amp; CV Builder Online | OmniKitHub">
-    <meta property="og:description" content="Create customizable CVs with live style options, separate addresses, photo shapes, and instant PDF export.">
+    <meta property="og:description" content="Create customizable CVs with live style options, separate addresses, photo shapes, print layout, and instant PDF export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/resume-builder.html">
 
     <link rel="stylesheet" href="../style.css">
@@ -51,10 +51,10 @@
             },
             {
               "@type": "Question",
-              "name": "Can I download my resume as a PDF directly from this page?",
+              "name": "Can I download my resume as a PDF or print it cleanly from this page?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Fill in your details, preview the live CV sheet, and click Download Resume PDF or use Print CV to save as PDF."
+                "text": "Yes. Fill in your details, preview the live CV sheet, and click Download Resume PDF, Print CV, or Print Text Only."
               }
             }
           ]
@@ -107,6 +107,13 @@
         .customizer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         @media (max-width: 600px) { .customizer-grid { grid-template-columns: 1fr; } }
 
+        .ats-box {
+            margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            font-size: 12.5px; color: var(--text-secondary);
+        }
+        .ats-box strong { color: var(--text-primary); }
+
         .cv-paper {
             background: #ffffff; color: #0f172a; padding: 32px; border-radius: 10px;
             border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
@@ -116,6 +123,7 @@
         .cv-top {
             display: flex; align-items: center; justify-content: space-between; gap: 16px;
             border-bottom: 2px solid var(--cv-accent); padding-bottom: 14px; margin-bottom: 14px;
+            break-inside: avoid; page-break-inside: avoid;
         }
         .cv-photo {
             width: 92px; height: 92px; border-radius: var(--photo-radius);
@@ -128,11 +136,18 @@
         .cv-section-heading {
             font-size: 13px; font-weight: 800; color: #0f172a;
             border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;
-            margin: 15px 0 7px; text-transform: uppercase; letter-spacing: .5px; break-after: avoid;
+            margin: 15px 0 7px; text-transform: uppercase; letter-spacing: .5px;
+            break-after: avoid; page-break-after: avoid;
         }
-        .cv-text { font-size: 13px; line-height: 1.6; color: #334155; white-space: pre-line; break-inside: avoid; }
+        .cv-text {
+            font-size: 13px; line-height: 1.6; color: #334155; white-space: pre-line;
+            break-inside: avoid; page-break-inside: avoid;
+        }
 
-        .cv-signature-img { max-height: 44px; margin-top: 8px; display: none; break-inside: avoid; }
+        .cv-signature-img {
+            max-height: 44px; margin-top: 8px; display: none;
+            break-inside: avoid; page-break-inside: avoid;
+        }
         .status-note { font-size: 12.5px; font-weight: 600; color: var(--accent-color); min-height: 18px; margin-top: 10px; }
 
         .action-bar { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
@@ -173,12 +188,14 @@
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
-        @page { size: A4 portrait; margin: 10mm; }
+        @page { size: A4 portrait; margin: 12mm; }
 
         @media print {
-            header, footer, nav.crumbs, .editor-card, .action-bar, .seo-content-card, .status-note, .visual-preview-card, .engagement-card { display: none !important; }
-            .main-wrapper, .app-container, .preview-card { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; max-width: 100% !important; }
-            .cv-paper { box-shadow: none; border: none; padding: 0; min-height: auto; }
+            body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            header, footer, nav.crumbs, .editor-card, .action-bar, .seo-content-card, .status-note, .visual-preview-card, .engagement-card, #omnikit-related-tools, .omnikit-auto-buttons { display: none !important; }
+            .preview-card h2 { display: none !important; }
+            .main-wrapper, .app-container, .preview-card { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; max-width: 100% !important; width: 100% !important; }
+            .cv-paper { box-shadow: none !important; border: none !important; padding: 0 !important; min-height: auto !important; width: 100% !important; }
         }
     </style>
 </head>
@@ -294,9 +311,15 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
                     <input type="file" id="signInput" accept="image/*">
                 </div>
 
-                <div class="action-bar">
+                <div class="ats-box" id="atsBox">
+                    <strong>ATS Readiness: <span id="atsScore">0%</span></strong> — <span id="atsTip">Fill in contact details, summary, experience, and skills.</span>
+                </div>
+
+                <div class="action-bar" id="mainActionBar">
                     <button type="button" id="downloadPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download Resume PDF</button>
                     <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print CV</button>
+                    <button type="button" id="printTextOnlyBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Print Text Only</button>
+                    <button type="button" id="copyPlainBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy CV Text</button>
                     <button type="button" id="sampleBtn" class="btn"><i class="fa-solid fa-wand-magic-sparkles"></i> Load Sample</button>
                     <button type="button" id="shareBtn" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
                     <button type="button" id="clearBtn" class="btn"><i class="fa-solid fa-trash"></i> Clear Draft</button>
@@ -349,8 +372,8 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
                 </svg>
             </div>
             <div class="meta">
-                <h2>ATS-Friendly CV Layout with Custom Theme, Photo &amp; PDF Export</h2>
-                <p>Live resume sheet with accent color, font family, photo shape, address fields, signature preview, and auto-saved draft.</p>
+                <h2>ATS-Friendly CV Layout with Custom Theme, Photo, Print &amp; PDF Export</h2>
+                <p>Live resume sheet with accent color, font family, photo shape, address fields, ATS readiness check, Print Text Only, and PDF export.</p>
             </div>
         </div>
 
@@ -371,11 +394,11 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
                 Whether you search for <strong>resume builder</strong>, <strong>cv maker</strong>, <strong>free cv builder</strong>, <strong>ats resume generator</strong>, <strong>online resume maker</strong>, <strong>download resume pdf</strong>, <strong>cv bananor niyom</strong>, or search in Bengali for <strong>সিভি বানানোর নিয়ম</strong>, <strong>রিজিউমি মেকার</strong>, and <strong>চাকরির সিভি তৈরি</strong>, clear section headings and concise bullet points help recruiters and resume parsers read your profile easily.
             </p>
 
-            <h3>How to Create &amp; Export Your CV</h3>
+            <h3>How to Create, Print &amp; Export Your CV</h3>
             <ol>
                 <li>Pick an accent color, font family, and photo shape in the Design &amp; Style Customizer.</li>
                 <li>Enter your contact info, present/permanent address, summary, experience/projects, education/skills, references, and optional photo or signature.</li>
-                <li>Click <strong>Download Resume PDF</strong> or <strong>Print CV</strong> to save or print your resume.</li>
+                <li>Click <strong>Download Resume PDF</strong>, <strong>Print CV</strong>, or <strong>Print Text Only</strong> to save or print your resume cleanly.</li>
             </ol>
 
             <h3>Frequently Asked Questions</h3>
@@ -527,33 +550,94 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
         }
 
         function applyStyle() {
-            const accent = colorPicker.value;
+            const accent = colorPicker ? colorPicker.value : '#2563eb';
+            const font = fontPicker ? fontPicker.value : 'Arial, sans-serif';
+            const shape = shapePicker ? shapePicker.value : '50%';
+
             document.documentElement.style.setProperty('--cv-accent', accent);
-            document.documentElement.style.setProperty('--cv-font', fontPicker.value);
-            document.documentElement.style.setProperty('--photo-radius', shapePicker.value);
-            prevRole.style.color = accent;
-            prevPhoto.style.borderColor = accent;
-            $('cvTopBorder').style.borderColor = accent;
-            cvPaper.style.fontFamily = fontPicker.value;
-            prevPhoto.style.borderRadius = shapePicker.value;
+            document.documentElement.style.setProperty('--cv-font', font);
+            document.documentElement.style.setProperty('--photo-radius', shape);
+            if (prevRole) prevRole.style.color = accent;
+            if (prevPhoto) {
+                prevPhoto.style.borderColor = accent;
+                prevPhoto.style.borderRadius = shape;
+            }
+            if ($('cvTopBorder')) $('cvTopBorder').style.borderColor = accent;
+            if (cvPaper) cvPaper.style.fontFamily = font;
+        }
+
+        function updateAtsReadiness() {
+            let score = 0;
+            const tips = [];
+
+            if (nameInput && nameInput.value.trim().length > 1) score += 15; else tips.push('Add full name');
+            if (contactInput && (contactInput.value.includes('@') || /\d{6,}/.test(contactInput.value))) score += 20; else tips.push('Add email or phone');
+            if (summaryInput && summaryInput.value.trim().length >= 30) score += 20; else tips.push('Expand summary');
+            if (expInput && expInput.value.trim().length >= 35) score += 25; else tips.push('Add experience/projects');
+            if (eduInput && eduInput.value.trim().length >= 15) score += 20; else tips.push('Add education & skills');
+
+            if ($('atsScore')) $('atsScore').textContent = `${score}%`;
+            if ($('atsTip')) {
+                $('atsTip').textContent = tips.length
+                    ? `Suggestions: ${tips.join(', ')}.`
+                    : 'Strong structure with contact, summary, experience, and skills.';
+            }
+        }
+
+        function buildPlainCvText() {
+            const name = (nameInput && nameInput.value.trim()) || 'CANDIDATE NAME';
+            const role = (roleInput && roleInput.value.trim()) || '';
+            const contact = (contactInput && contactInput.value.trim()) || '';
+            const present = (presentAddressInput && presentAddressInput.value.trim()) || '';
+            const permanent = (permanentAddressInput && permanentAddressInput.value.trim()) || '';
+            const social = (socialInput && socialInput.value.trim()) || '';
+            const summary = (summaryInput && summaryInput.value.trim()) || '';
+            const exp = (expInput && expInput.value.trim()) || '';
+            const edu = (eduInput && eduInput.value.trim()) || '';
+            const ref = (refInput && refInput.value.trim()) || '';
+
+            const lines = [
+                name.toUpperCase(),
+                role,
+                contact ? `Contact: ${contact}` : '',
+                present ? `Present Address: ${present}` : '',
+                permanent ? `Permanent Address: ${permanent}` : '',
+                social ? `Links: ${social}` : '',
+                '',
+                'PROFESSIONAL SUMMARY',
+                summary,
+                '',
+                'EXPERIENCE & PROJECTS',
+                exp,
+                '',
+                'EDUCATION & SKILLS',
+                edu,
+                '',
+                'REFERENCES',
+                ref,
+                '',
+                `Signed: ${name}`
+            ];
+
+            return lines.filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== '')).join('\n').trim();
         }
 
         function saveDraft() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    name: nameInput.value,
-                    role: roleInput.value,
-                    contact: contactInput.value,
-                    present: presentAddressInput.value,
-                    permanent: permanentAddressInput.value,
-                    social: socialInput.value,
-                    summary: summaryInput.value,
-                    exp: expInput.value,
-                    edu: eduInput.value,
-                    ref: refInput.value,
-                    color: colorPicker.value,
-                    font: fontPicker.value,
-                    shape: shapePicker.value
+                    name: nameInput ? nameInput.value : '',
+                    role: roleInput ? roleInput.value : '',
+                    contact: contactInput ? contactInput.value : '',
+                    present: presentAddressInput ? presentAddressInput.value : '',
+                    permanent: permanentAddressInput ? permanentAddressInput.value : '',
+                    social: socialInput ? socialInput.value : '',
+                    summary: summaryInput ? summaryInput.value : '',
+                    exp: expInput ? expInput.value : '',
+                    edu: eduInput ? eduInput.value : '',
+                    ref: refInput ? refInput.value : '',
+                    color: colorPicker ? colorPicker.value : '#2563eb',
+                    font: fontPicker ? fontPicker.value : 'Arial, sans-serif',
+                    shape: shapePicker ? shapePicker.value : '50%'
                 }));
             } catch (_) {}
         }
@@ -563,140 +647,246 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return;
                 const d = JSON.parse(raw);
-                if (typeof d.name === 'string') nameInput.value = d.name;
-                if (typeof d.role === 'string') roleInput.value = d.role;
-                if (typeof d.contact === 'string') contactInput.value = d.contact;
-                if (typeof d.present === 'string') presentAddressInput.value = d.present;
-                if (typeof d.permanent === 'string') permanentAddressInput.value = d.permanent;
-                if (typeof d.social === 'string') socialInput.value = d.social;
-                if (typeof d.summary === 'string') summaryInput.value = d.summary;
-                if (typeof d.exp === 'string') expInput.value = d.exp;
-                if (typeof d.edu === 'string') eduInput.value = d.edu;
-                if (typeof d.ref === 'string') refInput.value = d.ref;
-                if (typeof d.color === 'string') colorPicker.value = d.color;
-                if (typeof d.font === 'string') fontPicker.value = d.font;
-                if (typeof d.shape === 'string') shapePicker.value = d.shape;
+                if (typeof d.name === 'string' && nameInput) nameInput.value = d.name;
+                if (typeof d.role === 'string' && roleInput) roleInput.value = d.role;
+                if (typeof d.contact === 'string' && contactInput) contactInput.value = d.contact;
+                if (typeof d.present === 'string' && presentAddressInput) presentAddressInput.value = d.present;
+                if (typeof d.permanent === 'string' && permanentAddressInput) permanentAddressInput.value = d.permanent;
+                if (typeof d.social === 'string' && socialInput) socialInput.value = d.social;
+                if (typeof d.summary === 'string' && summaryInput) summaryInput.value = d.summary;
+                if (typeof d.exp === 'string' && expInput) expInput.value = d.exp;
+                if (typeof d.edu === 'string' && eduInput) eduInput.value = d.edu;
+                if (typeof d.ref === 'string' && refInput) refInput.value = d.ref;
+                if (d.color && colorPicker) colorPicker.value = d.color;
+                if (d.font && fontPicker) fontPicker.value = d.font;
+                if (d.shape && shapePicker) shapePicker.value = d.shape;
             } catch (_) {}
         }
 
-        function updatePreview() {
+        function renderCv() {
             applyStyle();
-            prevName.textContent = nameInput.value.trim() || 'YOUR NAME';
-            prevRole.textContent = roleInput.value.trim() || 'TARGET ROLE';
 
-            const lines = [];
-            if (contactInput.value.trim()) lines.push(`📧 ${esc(contactInput.value.trim())}`);
-            if (presentAddressInput.value.trim()) lines.push(`🏠 <strong>Present:</strong> ${esc(presentAddressInput.value.trim())}`);
-            if (permanentAddressInput.value.trim()) lines.push(`🏡 <strong>Permanent:</strong> ${esc(permanentAddressInput.value.trim())}`);
-            if (socialInput.value.trim()) lines.push(`🌐 ${esc(socialInput.value.trim())}`);
-            prevContact.innerHTML = lines.join('<br>');
+            const fullName = (nameInput && nameInput.value.trim()) || 'YOUR NAME';
+            const role = (roleInput && roleInput.value.trim()) || 'Target Role';
+            const contact = (contactInput && contactInput.value.trim()) || '';
+            const present = (presentAddressInput && presentAddressInput.value.trim()) || '';
+            const permanent = (permanentAddressInput && permanentAddressInput.value.trim()) || '';
+            const social = (socialInput && socialInput.value.trim()) || '';
 
-            prevSummary.textContent = summaryInput.value;
-            prevExp.textContent = expInput.value;
-            prevEdu.textContent = eduInput.value;
-            prevRef.textContent = refInput.value;
-            signTextName.textContent = nameInput.value.trim();
+            if (prevName) prevName.textContent = fullName.toUpperCase();
+            if (prevRole) prevRole.textContent = role;
+
+            const contactParts = [];
+            if (contact) contactParts.push(`<div>${esc(contact)}</div>`);
+            if (present) contactParts.push(`<div><strong>Present:</strong> ${esc(present)}</div>`);
+            if (permanent) contactParts.push(`<div><strong>Permanent:</strong> ${esc(permanent)}</div>`);
+            if (social) contactParts.push(`<div><strong>Web:</strong> ${esc(social)}</div>`);
+            if (prevContact) prevContact.innerHTML = contactParts.join('');
+
+            if (prevSummary) prevSummary.textContent = (summaryInput && summaryInput.value.trim()) || '-';
+            if (prevExp) prevExp.textContent = (expInput && expInput.value.trim()) || '-';
+            if (prevEdu) prevEdu.textContent = (eduInput && eduInput.value.trim()) || '-';
+            if (prevRef) prevRef.textContent = (refInput && refInput.value.trim()) || 'Available upon request.';
+            if (signTextName) signTextName.textContent = fullName;
+
+            updateAtsReadiness();
             saveDraft();
         }
 
-        [colorPicker, fontPicker, shapePicker].forEach(el => el.addEventListener('change', updatePreview));
+        function readImageToElement(fileInputEl, imgEl, labelText) {
+            const file = fileInputEl && fileInputEl.files && fileInputEl.files[0];
+            if (!file || !imgEl) return;
+            const reader = new FileReader();
+            reader.onload = evt => {
+                imgEl.src = evt.target.result;
+                imgEl.style.display = 'block';
+                if (statusNote) statusNote.textContent = `${labelText} updated.`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        if (photoInput) {
+            photoInput.addEventListener('change', () => readImageToElement(photoInput, prevPhoto, 'Profile photo'));
+        }
+        if (signInput) {
+            signInput.addEventListener('change', () => readImageToElement(signInput, prevSign, 'Signature'));
+        }
+
         [
             nameInput, roleInput, contactInput, presentAddressInput, permanentAddressInput,
-            socialInput, summaryInput, expInput, eduInput, refInput
-        ].forEach(inp => inp.addEventListener('input', updatePreview));
-
-        photoInput.addEventListener('change', e => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = evt => {
-                prevPhoto.src = evt.target.result;
-                prevPhoto.style.display = 'block';
-            };
-            reader.readAsDataURL(file);
-        });
-
-        signInput.addEventListener('change', e => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = evt => {
-                prevSign.src = evt.target.result;
-                prevSign.style.display = 'block';
-            };
-            reader.readAsDataURL(file);
-        });
-
-        $('downloadPdfBtn').addEventListener('click', () => {
-            if (!window.html2pdf) {
-                statusNote.textContent = 'PDF library did not load. You can use Print CV to save as PDF.';
-                return;
+            socialInput, summaryInput, expInput, eduInput, refInput,
+            colorPicker, fontPicker, shapePicker
+        ].forEach(el => {
+            if (el) {
+                el.addEventListener('input', renderCv);
+                el.addEventListener('change', renderCv);
             }
-            const cleanName = (nameInput.value.trim() || 'Resume').replace(/[^a-zA-Z0-9_-]+/g, '_');
-            const opt = {
-                margin: 0.35,
-                filename: `${cleanName}_Resume.pdf`,
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
-            };
-            html2pdf().set(opt).from(cvPaper).save();
-            statusNote.textContent = `Exporting ${cleanName}_Resume.pdf...`;
         });
 
-        $('printBtn').addEventListener('click', () => window.print());
-
-        $('sampleBtn').addEventListener('click', () => {
-            nameInput.value = 'Alimul Hasan';
-            roleInput.value = 'Computer Science Student & Web Developer';
-            contactInput.value = 'contact@omnikithub.com | +880 1700 000000';
-            presentAddressInput.value = 'East Bashabo Bazar, Dhaka - 1214';
-            permanentAddressInput.value = 'Bangladesh';
-            socialInput.value = 'https://www.omnikithub.com';
-            summaryInput.value = 'Computer science undergraduate and web tool builder focused on clean interfaces, performance optimization, and practical browser utilities.';
-            expInput.value = '• Web Tools Builder — OmniKitHub (2025 - Present)\n- Built and maintained browser-based utility tools and SEO-structured pages\n- Digital Logic & Statistics Coursework Labs\n- Practiced circuit simulation, data analysis, and structured documentation.';
-            eduInput.value = 'B.Sc. in Computer Science & Engineering\nSkills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation';
-            refInput.value = 'Available upon request.';
-            updatePreview();
-            statusNote.textContent = 'Loaded sample CV template.';
-        });
-
-        $('shareBtn').addEventListener('click', async () => {
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Build clean, ATS-friendly resumes and CVs online on OmniKitHub.',
-                        url: window.location.href
-                    });
+        if ($('downloadPdfBtn')) {
+            $('downloadPdfBtn').addEventListener('click', () => {
+                if (!cvPaper || typeof html2pdf === 'undefined') {
+                    if (statusNote) statusNote.textContent = 'PDF generator unavailable. Use Print CV -> Save as PDF.';
                     return;
-                } catch (_) {}
-            }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                statusNote.textContent = 'Tool link copied to clipboard.';
-            }
-        });
+                }
+                if (statusNote) statusNote.textContent = 'Generating CV PDF...';
+                const safeName = ((nameInput && nameInput.value.trim()) || 'resume')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-|-$/g, '') || 'resume';
+                const opt = {
+                    margin: 10,
+                    filename: `${safeName}-cv.pdf`,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from(cvPaper).save()
+                    .then(() => { if (statusNote) statusNote.textContent = `Downloaded ${safeName}-cv.pdf`; })
+                    .catch(() => { if (statusNote) statusNote.textContent = 'PDF download failed. Try Print CV.'; });
+            });
+        }
 
-        $('clearBtn').addEventListener('click', () => {
-            [
-                nameInput, roleInput, contactInput, presentAddressInput, permanentAddressInput,
-                socialInput, summaryInput, expInput, eduInput, refInput
-            ].forEach(el => { el.value = ''; });
-            photoInput.value = '';
-            signInput.value = '';
-            prevPhoto.removeAttribute('src');
-            prevSign.removeAttribute('src');
-            prevPhoto.style.display = 'none';
-            prevSign.style.display = 'none';
-            try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-            updatePreview();
-            statusNote.textContent = 'Cleared saved CV draft.';
-        });
+        if ($('printBtn')) {
+            $('printBtn').addEventListener('click', () => {
+                if (statusNote) statusNote.textContent = 'Opening clean A4 print dialog...';
+                setTimeout(() => window.print(), 120);
+            });
+        }
 
+        if ($('printTextOnlyBtn')) {
+            $('printTextOnlyBtn').addEventListener('click', () => {
+                const plain = buildPlainCvText();
+                const title = (nameInput && nameInput.value.trim()) || 'Resume / CV';
+                const paragraphs = plain
+                    .split(/\r?\n\r?\n/)
+                    .map(block => `<p>${esc(block).replace(/\r?\n/g, '<br>')}</p>`)
+                    .join('');
+
+                const win = window.open('', '_blank', 'width=850,height=650');
+                if (!win) {
+                    if (statusNote) statusNote.textContent = 'Popup blocked. Opening standard print view.';
+                    window.print();
+                    return;
+                }
+
+                win.document.open();
+                win.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>${esc(title)} - CV (Text Only)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 16mm;
+  }
+  body {
+    font-family: 'Hind Siliguri', Arial, Helvetica, sans-serif;
+    color: #0f172a;
+    background: #ffffff;
+    font-size: 11.5pt;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-head {
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .doc-head h1 { font-size: 14pt; margin: 0; }
+  p {
+    margin: 0 0 11px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+  <div class="doc-head">
+    <h1>${esc(title)} (Text Only CV)</h1>
+  </div>
+  <main>${paragraphs}</main>
+</body>
+</html>`);
+                win.document.close();
+                if (statusNote) statusNote.textContent = 'Opened clean Text Only CV print dialog.';
+
+                setTimeout(() => {
+                    try {
+                        win.focus();
+                        win.print();
+                    } finally {
+                        setTimeout(() => {
+                            try { win.close(); } catch (_) {}
+                        }, 300);
+                    }
+                }, 250);
+            });
+        }
+
+        if ($('copyPlainBtn')) {
+            $('copyPlainBtn').addEventListener('click', () => {
+                const plain = buildPlainCvText();
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(plain)
+                        .then(() => { if (statusNote) statusNote.textContent = 'Plain-text CV copied to clipboard.'; })
+                        .catch(() => { if (statusNote) statusNote.textContent = 'Could not copy automatically.'; });
+                }
+            });
+        }
+
+        if ($('sampleBtn')) {
+            $('sampleBtn').addEventListener('click', () => {
+                if (nameInput) nameInput.value = 'Alimul Hasan';
+                if (roleInput) roleInput.value = 'Computer Science Student & Web Developer';
+                if (contactInput) contactInput.value = 'contact@omnikithub.com | +880 1700 000000';
+                if (presentAddressInput) presentAddressInput.value = 'East Bashabo Bazar, Dhaka - 1214';
+                if (permanentAddressInput) permanentAddressInput.value = 'Bangladesh';
+                if (socialInput) socialInput.value = 'https://www.omnikithub.com';
+                if (summaryInput) summaryInput.value = 'Computer science undergraduate and web tool builder focused on clean interfaces, performance optimization, and practical browser utilities.';
+                if (expInput) expInput.value = '• Web Tools Builder — OmniKitHub (2025 - Present)\n- Built and maintained browser-based utility tools and SEO-structured pages\n- Digital Logic & Statistics Coursework Labs\n- Practiced circuit simulation, data analysis, and structured documentation.';
+                if (eduInput) eduInput.value = 'B.Sc. in Computer Science & Engineering\nSkills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation';
+                if (refInput) refInput.value = 'Available upon request.';
+                renderCv();
+                if (statusNote) statusNote.textContent = 'Loaded sample CV template.';
+            });
+        }
+
+        if ($('shareBtn')) {
+            $('shareBtn').addEventListener('click', () => {
+                const url = window.location.href;
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url }).catch(() => {});
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url)
+                        .then(() => { if (statusNote) statusNote.textContent = 'Tool link copied to clipboard.'; })
+                        .catch(() => { if (statusNote) statusNote.textContent = url; });
+                }
+            });
+        }
+
+        if ($('clearBtn')) {
+            $('clearBtn').addEventListener('click', () => {
+                [nameInput, roleInput, contactInput, presentAddressInput, permanentAddressInput, socialInput, summaryInput, expInput, eduInput, refInput]
+                    .forEach(el => { if (el) el.value = ''; });
+                if (prevPhoto) { prevPhoto.src = ''; prevPhoto.style.display = 'none'; }
+                if (prevSign) { prevSign.src = ''; prevSign.style.display = 'none'; }
+                if (photoInput) photoInput.value = '';
+                if (signInput) signInput.value = '';
+                try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+                renderCv();
+                if (statusNote) statusNote.textContent = 'Cleared saved CV draft.';
+            });
+        }
+
+        loadDraft();
+        renderCv();
         bumpUsage();
         initFeedback();
-        loadDraft();
-        updatePreview();
     })();
     </script>
 </body>
