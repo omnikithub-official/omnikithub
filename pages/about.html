@@ -3,20 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | OmniKitHub - Free Browser-Based Web Utilities</title>
-    <meta name="description" content="Learn about OmniKitHub.com, our privacy-first browser-based approach, available utility categories, and commitment to fast, free online tools.">
-    <meta name="keywords" content="about omnikithub, online utility toolkit, free web tools, privacy first browser tools, omnikithub.com">
+    <title>About Us | OmniKitHub - Fast &amp; Free Online Web Utilities</title>
+    <meta name="description" content="Learn about OmniKitHub.com, our mission to provide fast, privacy-friendly browser tools for writing, conversions, media extraction, and everyday tasks.">
+    <meta name="keywords" content="about omnikithub, free online tools, browser utilities, privacy first web tools, omnikithub.com">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://www.omnikithub.com/pages/about.html">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:title" content="About Us | OmniKitHub">
-    <meta property="og:description" content="Fast, clean, privacy-first browser-based utilities for daily text, media, conversion, and web tasks.">
+    <meta property="og:description" content="Fast, clean, and free online utilities built for everyday productivity.">
     <meta property="og:url" content="https://www.omnikithub.com/pages/about.html">
 
     <link rel="stylesheet" href="../style.css">
@@ -25,105 +22,97 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "name": "OmniKitHub",
-          "url": "https://www.omnikithub.com",
-          "sameAs": ["https://omnikithub.com"]
-        },
-        {
-          "@type": "AboutPage",
-          "name": "About OmniKitHub",
-          "url": "https://www.omnikithub.com/pages/about.html",
-          "inLanguage": ["en", "bn"]
-        }
-      ]
+      "@type": "AboutPage",
+      "name": "About OmniKitHub",
+      "url": "https://www.omnikithub.com/pages/about.html",
+      "inLanguage": "en"
     }
     </script>
 
     <style>
-        .about-card {
+        .page-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 36px 20px 52px;
+        }
+        .surface-card {
             background: var(--bg-surface);
             border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 32px;
+            border-radius: 20px;
+            padding: 34px 32px;
             box-shadow: var(--card-shadow);
-            line-height: 1.8;
+            line-height: 1.75;
         }
-        .about-card h1 {
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            color: var(--accent-color);
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 14px;
+        }
+        .surface-card h1 {
+            font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+            color: var(--text-primary);
             font-weight: 800;
             margin-bottom: 12px;
         }
-        .about-card h2 {
-            font-size: 1.3rem;
+        .surface-card h1 span { color: var(--accent-color); }
+        .surface-card h2 {
+            font-size: 1.28rem;
             color: var(--text-primary);
             font-weight: 800;
-            margin: 24px 0 10px;
+            margin: 26px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
         }
-        .about-card p, .about-card li {
+        .surface-card h2 i { color: var(--accent-color); font-size: 1.1rem; }
+        .surface-card p, .surface-card li {
             color: var(--text-secondary);
             font-size: 15px;
             margin-bottom: 10px;
         }
-        .about-card ul {
-            padding-left: 22px;
-            margin-bottom: 14px;
-        }
-        .highlights-grid {
+        .surface-card ul { padding-left: 22px; margin-bottom: 14px; }
+
+        .pillar-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
-            margin: 18px 0 6px;
+            margin: 18px 0 8px;
         }
-        .highlight-box {
+        .pillar-box {
             background: var(--bg-primary);
             border: 1px solid var(--card-border);
             border-radius: 14px;
             padding: 18px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        .highlight-box i {
-            font-size: 1.3rem;
-            color: var(--accent-color);
-            margin-bottom: 8px;
-            display: inline-block;
+        .pillar-box:hover { transform: translateY(-2px); border-color: var(--accent-color); }
+        .pillar-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: var(--badge-bg); color: var(--accent-color);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; margin-bottom: 10px;
         }
-        .highlight-box h3 {
-            font-size: 1rem;
-            color: var(--text-primary);
-            font-weight: 700;
-            margin-bottom: 6px;
+        .pillar-box h3 { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+        .pillar-box p { font-size: 13.5px; margin: 0; line-height: 1.6; }
+
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+        .action-link {
+            padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+            border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary);
         }
-        .highlight-box p {
-            font-size: 13.5px;
-            margin-bottom: 0;
-        }
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 24px;
-        }
-        .about-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 14px;
-            text-decoration: none;
-            border: 1px solid var(--card-border);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-        }
-        .about-btn.primary {
-            background: var(--accent-color);
-            color: #fff;
-            border-color: var(--accent-color);
-        }
+        .action-link:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .action-link.primary { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
+        .action-link.primary:hover { background: var(--accent-hover); color: #fff; }
     </style>
 </head>
 <body class="light-theme">
@@ -141,50 +130,51 @@
         </div>
     </header>
 
-    <main class="container tools-section" style="padding-top: 32px; padding-bottom: 40px;">
-        <article class="about-card">
-            <h1>About OmniKitHub</h1>
+    <main class="page-wrap">
+        <article class="surface-card">
+            <div class="badge-pill"><i class="fa-solid fa-circle-info"></i> About Platform</div>
+            <h1>About <span>OmniKitHub</span></h1>
             <p>
-                Welcome to <strong>OmniKitHub.com</strong> — a collection of fast, lightweight, browser-based web utilities designed for students, writers, developers, creators, and everyday internet users.
+                <strong>OmniKitHub.com</strong> is a free online utility platform designed to help students, writers, creators, developers, and everyday users complete routine digital tasks quickly without installing heavy software.
             </p>
             <p>
-                অনেক সময় সাধারণ একটি কাজ—যেমন শব্দ বা কিওয়ার্ড গণনা, ইউনিট বা কারেন্সি কনভার্সন, নোট বা অ্যাসাইনমেন্ট ফরম্যাটিং, কিংবা ভিডিও থেকে অডিও আলাদা করা—করতে গিয়ে ভারী সফটওয়্যার বা জটিল ওয়েবসাইটের মুখোমুখি হতে হয়। OmniKitHub-এর লক্ষ্য হলো ব্রাউজারেই সহজ, দ্রুত ও পরিচ্ছন্ন টুল পৌঁছে দেওয়া।
+                From text formatting and word/keyword analysis to unit and currency conversion, handwritten-style note sheets, and browser-based audio extraction, every tool is built with a clean interface and fast performance.
             </p>
 
-            <h2>What We Focus On</h2>
-            <div class="highlights-grid">
-                <div class="highlight-box">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <h3>Browser-First Privacy</h3>
-                    <p>Many text, calculation, and media tools run directly inside your browser so your inputs and files stay on your device whenever client-side processing is used.</p>
+            <h2><i class="fa-solid fa-compass"></i> What Makes OmniKitHub Different</h2>
+            <div class="pillar-grid">
+                <div class="pillar-box">
+                    <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Privacy-Minded</h3>
+                    <p>Core utilities run directly inside your browser so your text and selected files stay on your device during client-side processing.</p>
                 </div>
-                <div class="highlight-box">
-                    <i class="fa-solid fa-bolt"></i>
-                    <h3>Fast &amp; Practical</h3>
-                    <p>Built with clean interfaces, responsive layouts, light and dark theme support, and practical controls without unnecessary clutter.</p>
+                <div class="pillar-box">
+                    <div class="pillar-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Fast &amp; Lightweight</h3>
+                    <p>Clean layouts, minimal overhead, and instant responses across desktop and mobile browsers.</p>
                 </div>
-                <div class="highlight-box">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <h3>Everyday Utility Suite</h3>
-                    <p>Organized around everyday tasks including text analysis, unit and currency conversions, handwritten-style note sheets, and audio extraction.</p>
+                <div class="pillar-box">
+                    <div class="pillar-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <h3>Practical &amp; Accessible</h3>
+                    <p>Straightforward controls, light and dark mode support, and clear export or copy options with zero sign-up friction.</p>
                 </div>
             </div>
 
-            <h2>How We Build &amp; Improve Tools</h2>
+            <h2><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
             <ul>
-                <li><strong>Simplicity Over Bloat:</strong> Each tool focuses on clear inputs, instant feedback, and straightforward export or copy actions.</li>
-                <li><strong>Mobile &amp; Desktop Friendly:</strong> Pages adapt across desktop screens and mobile browsers with accessible controls and keyboard support.</li>
-                <li><strong>Continuous Refinement:</strong> We regularly refine interfaces, add helpful options, and keep documentation transparent.</li>
+                <li>Deliver practical, dependable online utilities that save time on daily tasks.</li>
+                <li>Keep interfaces uncluttered, intuitive, and easy to use on any screen size.</li>
+                <li>Continuously refine tools, accuracy, and documentation based on real user needs.</li>
             </ul>
 
-            <h2>Connect With Us</h2>
+            <h2><i class="fa-solid fa-handshake"></i> Connect &amp; Policies</h2>
             <p>
-                Have feedback, found a bug, or want to suggest a useful web tool? Visit our <a href="contact.html" style="color:var(--accent-color);font-weight:700;">Contact Us</a> page or review our <a href="privacy-policy.html" style="color:var(--accent-color);font-weight:700;">Privacy Policy</a> and <a href="terms.html" style="color:var(--accent-color);font-weight:700;">Terms of Service</a>.
+                Questions, partnership ideas, or advertising inquiries can be sent via our <a href="contact.html" style="color:var(--accent-color);font-weight:700;">Contact Us</a> page. You can also review our <a href="privacy-policy.html" style="color:var(--accent-color);font-weight:700;">Privacy Policy</a> and <a href="terms.html" style="color:var(--accent-color);font-weight:700;">Terms of Service</a>.
             </p>
 
-            <div class="cta-row">
-                <a href="../index.html" class="about-btn primary"><i class="fa-solid fa-toolbox"></i> Explore All Tools</a>
-                <a href="contact.html" class="about-btn"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+            <div class="btn-row">
+                <a href="../index.html" class="action-link primary"><i class="fa-solid fa-toolbox"></i> Browse Tools</a>
+                <a href="contact.html" class="action-link"><i class="fa-solid fa-envelope"></i> Contact Us</a>
             </div>
         </article>
     </main>
