@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Speech to Text Voice Typing &amp; Document Studio (বাংলা, ইংরেজি ও আরবি) | OmniKitHub</title>
-    <meta name="description" content="Convert speech to text online in Bangla, Banglish, English, and Arabic with live interim preview, smart punctuation, MS Word & OpenDocument style editor tools, quick keyword insert, DOC export, A4 print/PDF, and text-only print.">
+    <meta name="description" content="Convert speech to text online in Bangla, Banglish, English, and Arabic with live interim preview, smart punctuation, clean spaces, document editor tools, DOC/TXT/PDF export, A4 print/PDF, and text-only print.">
     <meta name="keywords" content="speech to text, voice typing bangla, bangla voice typing, arabic voice typing, banglish to bangla converter, voice to pdf, doc to pdf, smart bangla punctuation, text to speech bangla, online dictation tool, document editor, ভয়েস টাইপিং বাংলা, বাংলা স্পিচ টু টেক্সট, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:title" content="Speech to Text Voice Typing &amp; Document Studio | OmniKitHub">
-    <meta property="og:description" content="Voice typing with Bangla, Banglish, English, and Arabic support, live interim text, smart punctuation, quick keyword bar, DOC export, and A4 PDF/print.">
+    <meta property="og:description" content="Voice typing with Bangla, Banglish, English, and Arabic support, live interim text, smart punctuation, clean spaces, quick keyword bar, DOC export, and A4 PDF/print.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/speech-to-text.html">
 
     <link rel="stylesheet" href="../style.css">
@@ -51,7 +51,7 @@
             },
             {
               "@type": "Question",
-              "name": "Can I export as DOC, A4 PDF, or print only the text area?",
+              "name": "Can I export as DOC, TXT, A4 PDF, or print only the text area?",
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Yes. You can download your edited text as a .TXT or .DOC file, export an A4 PDF, print A4 pages, or print only the text editor area."
@@ -64,7 +64,7 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1060px; width: 100%; margin: 24px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .main-wrapper { flex: 1; max-width: 1080px; width: 100%; margin: 24px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
         .tool-card, .visual-preview-card, .engagement-card, .seo-content-card {
             background: var(--bg-surface); border-radius: 18px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
@@ -160,10 +160,11 @@
             padding: 14px;
         }
         #editor {
-            width: 100%; min-height: 280px; max-height: 520px; overflow-y: auto;
+            width: 100%; min-height: 300px; max-height: 540px; overflow-y: auto;
             padding: 20px; border: 1px solid var(--card-border); border-radius: 8px;
             font-size: 16px; line-height: 1.75; outline: none; background: var(--bg-surface);
-            color: var(--text-primary); margin: 0 auto; transition: all .15s ease; overflow-wrap: anywhere;
+            color: var(--text-primary); margin: 0 auto; transition: all .15s ease;
+            overflow-wrap: anywhere; break-inside: auto; page-break-inside: auto;
         }
         #editor.margin-wide { padding: 28px 36px; }
         #editor.page-landscape { max-width: 100%; }
@@ -172,15 +173,18 @@
             content: attr(data-placeholder);
             color: var(--text-muted);
         }
+        #editor p, #editor div, #editor li {
+            break-inside: avoid; page-break-inside: avoid;
+        }
 
         .doc-inspector {
             display: none; margin-top: 12px; padding: 12px 14px; border-radius: 10px;
             background: var(--bg-primary); border: 1px solid var(--card-border);
             font-size: 13px; color: var(--text-secondary);
         }
-        .doc-inspector.open { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+        .doc-inspector.open { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
         .insp-item { background: var(--bg-surface); padding: 9px 12px; border-radius: 8px; border: 1px solid var(--card-border); }
-        .insp-item strong { display: block; font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; }
+        .insp-item strong { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
         .insp-item span { font-size: 15px; font-weight: 800; color: var(--text-primary); }
 
         .interim-box {
@@ -239,26 +243,18 @@
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
-        @page { size: A4; margin: 15mm; }
+        @page { size: A4 portrait; margin: 14mm; }
         @media print {
-            body.print-text-only .tool-header,
-            body.print-text-only .description,
-            body.print-text-only .controls,
-            body.print-text-only .doc-meta-bar,
-            body.print-text-only .options-bar,
-            body.print-text-only .quick-keyword-strip,
-            body.print-text-only .formatting-toolbar,
-            body.print-text-only .doc-inspector,
-            body.print-text-only .interim-box,
-            body.print-text-only .find-replace-bar,
-            body.print-text-only .status-bar,
-            body.print-text-only .export-bar,
+            body { background: #ffffff !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; }
             header, footer, .controls, .doc-meta-bar, .options-bar, .quick-keyword-strip,
             .formatting-toolbar, .doc-inspector, .interim-box, .find-replace-bar,
-            .export-bar, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
-            .main-wrapper { margin: 0; padding: 0; max-width: 100%; }
-            .tool-card, .editor-page-wrap { box-shadow: none; border: none; padding: 0; border-radius: 0; background: #fff; }
-            #editor { border: none; max-height: none; overflow: visible; padding: 0; }
+            .status-bar, .export-bar, .seo-content-card, .visual-preview-card,
+            .engagement-card, #omnikit-related-tools, .omnikit-auto-buttons { display: none !important; }
+            body.print-text-only .tool-header,
+            body.print-text-only .description { display: none !important; }
+            .main-wrapper { margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+            .tool-card, .editor-page-wrap { box-shadow: none !important; border: none !important; padding: 0 !important; border-radius: 0 !important; background: #ffffff !important; }
+            #editor { border: none !important; max-height: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; background: #ffffff !important; color: #0f172a !important; }
         }
     </style>
 </head>
@@ -276,14 +272,14 @@
     </header>
 
     <div class="main-wrapper">
-        <div class="tool-card">
+        <div class="tool-card" id="docStudioCard">
             <div class="tool-header">
                 <h1><i class="fa-solid fa-microphone-lines"></i> Speech to Text (Voice Typing &amp; Document Studio)</h1>
                 <span class="info-pill">Bangla • Banglish • English • Arabic</span>
             </div>
 
             <p class="description">
-                Dictate notes, articles, and messages in Bangla, Banglish-to-Bangla phonetic mode, English, or Arabic with live interim preview, smart punctuation, MS Word &amp; OpenDocument-style layout/formatting tools, quick keyword insert, DOC export, A4 print/PDF, and text-only print.
+                Dictate notes, articles, and messages in Bangla, Banglish-to-Bangla phonetic mode, English, or Arabic with live interim preview, smart punctuation, clean spaces, document formatting &amp; layout tools, quick keyword insert, DOC/TXT/PDF export, A4 print/PDF, and text-only print.
             </p>
 
             <div class="doc-meta-bar">
@@ -331,7 +327,7 @@
 
             <div class="options-bar">
                 <label><input type="checkbox" id="autoPunctuation" checked> Smart Punctuation (। , ?)</label>
-                <label><input type="checkbox" id="voiceCommands" checked> Voice Punctuation Words ("comma", "full stop", "question mark")</label>
+                <label><input type="checkbox" id="voiceCommands" checked> Voice Punctuation Words ("comma", "full stop", "দাঁড়ি", "কমা")</label>
                 <label><input type="checkbox" id="autoSaveDraft" checked> Auto-Save Draft</label>
             </div>
 
@@ -404,7 +400,7 @@
                 <button type="button" class="tool-mini-btn" onclick="changeCase('upper')">AA</button>
                 <button type="button" class="tool-mini-btn" onclick="changeCase('lower')">aa</button>
                 <button type="button" class="tool-mini-btn" onclick="execCmd('removeFormat')" title="Clear Formatting"><i class="fa-solid fa-eraser"></i></button>
-                <button type="button" class="tool-mini-btn" onclick="cleanFormatting()"><i class="fa-solid fa-broom"></i> Clean Spaces</button>
+                <button type="button" id="cleanSpacesBtn" class="tool-mini-btn" onclick="cleanFormatting()"><i class="fa-solid fa-broom"></i> Clean Spaces</button>
             </div>
 
             <div class="editor-page-wrap">
@@ -431,7 +427,7 @@
                 </div>
             </div>
 
-            <div class="export-bar">
+            <div class="export-bar" id="mainActionBar">
                 <button id="speakBtn" type="button" class="btn"><i class="fa-solid fa-volume-high"></i> Read Aloud</button>
                 <button id="stopSpeakBtn" type="button" class="btn"><i class="fa-solid fa-volume-xmark"></i> Stop Speech</button>
                 <button id="copyBtn" type="button" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
@@ -454,7 +450,7 @@
             </div>
             <div class="meta">
                 <h2>Multilingual Dictation &amp; Rich Document Studio</h2>
-                <p>Supports Bangla, Banglish-to-Bangla phonetic conversion, English, and Arabic with DOC, A4 PDF, and text-only print.</p>
+                <p>Supports Bangla, Banglish-to-Bangla phonetic conversion, English, and Arabic with Clean Spaces, DOC, A4 PDF, and text-only print.</p>
             </div>
         </div>
 
@@ -472,34 +468,20 @@
         <article class="seo-content-card">
             <h2>Guide to Bangla, Banglish, English &amp; Arabic Voice Typing &amp; Document Studio (ভয়েস টাইপিং ও ডকুমেন্ট গাইড)</h2>
             <p>
-                Speaking thoughts aloud is often faster than typing long notes, drafts, or messages on a keyboard or mobile screen. Users commonly search for <strong>speech to text</strong>, <strong>voice typing bangla</strong>, <strong>bangla voice typing</strong>, <strong>arabic voice typing</strong>, <strong>banglish to bangla converter</strong>, <strong>voice to pdf</strong>, <strong>doc to pdf</strong>, <strong>smart bangla punctuation</strong>, <strong>text to speech bangla</strong>, <strong>online dictation tool</strong>, or search in Bengali for <strong>ভয়েস টাইপিং বাংলা</strong>, <strong>বাংলা স্পিচ টু টেক্সট</strong>, and <strong>মুখে বলে লেখা</strong>.
-            </p>
-            <p>
-                OmniKitHub's <strong>Speech to Text (Voice Typing &amp; Document Studio)</strong> combines browser speech recognition with an MS Word and OpenDocument-inspired workspace, live interim word display, Banglish-to-Bangla phonetic word mapping, quick keyword &amp; punctuation chips, page/margin/line-spacing controls, snapshots, find-and-replace editing, text-to-speech playback, <code>.DOC</code>/<code>.TXT</code> export, A4 PDF export, and text-only printing.
+                Speaking thoughts aloud is often faster than typing long notes, drafts, or messages on a keyboard or mobile screen. Users commonly search for <strong>speech to text</strong>, <strong>voice typing bangla</strong>, <strong>bangla voice typing</strong>, <strong>arabic voice typing</strong>, <strong>banglish to bangla converter</strong>, <strong>voice to pdf</strong>, <strong>doc to pdf</strong>, <strong>smart bangla punctuation</strong>, <strong>text to speech bangla</strong>, <strong>online dictation tool</strong>, <strong>document editor</strong>, or search in Bengali for <strong>ভয়েস টাইপিং বাংলা</strong> and <strong>বাংলা স্পিচ টু টেক্সট</strong>.
             </p>
 
-            <h2>Modes &amp; Editing Features</h2>
-            <h3>1. Bangla, Banglish, English &amp; Arabic Modes</h3>
-            <p>
-                Select <strong>Bangla (Bangladesh)</strong> or <strong>Bangla (India)</strong> for Bengali speech recognition, <strong>Banglish to Bangla (Phonetic)</strong> to convert common Romanized Bengali words into Bangla script, <strong>English (US/UK)</strong> for English dictation, or <strong>Arabic (العربية)</strong> with RTL direction support.
-            </p>
+            <h3>How to Use Voice Typing, Clean Spaces &amp; Export Options</h3>
+            <ol>
+                <li>Select your preferred language (Bangla, Banglish to Bangla, English, or Arabic) and click <strong>Start Listening</strong>.</li>
+                <li>Use Quick Insert chips, formatting buttons, Find &amp; Replace, or <strong>Clean Spaces</strong> to polish extra spaces and line breaks.</li>
+                <li>Export as <strong>.TXT</strong>, <strong>.DOC</strong>, <strong>A4 PDF</strong>, print A4 pages, or click <strong>Print Text Only</strong> for a plain-text printout.</li>
+            </ol>
 
-            <h3>2. Office-Style Formatting, Quick Keywords, DOC Export, A4 PDF &amp; Text-Only Print</h3>
-            <p>
-                Use the quick insert strip for punctuation marks (<code>।</code>, <code>,</code>, <code>?</code>, <code>!</code>) and common Bangla, English, or Arabic phrases, format text with alignment, bold, italic, underline, subscript/superscript, lists, fonts, line spacing, colors, or case tools, load a <code>.txt</code>/<code>.doc</code> file, save as <code>.DOC</code> or <code>.TXT</code>, export an <strong>A4 PDF</strong>, or use <strong>Print Text Only</strong> to print just the editor content.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <p><strong>Which browsers support online speech to text voice typing?</strong> Browser speech recognition relies on the Web Speech API, supported in browsers such as Google Chrome and Microsoft Edge when microphone access is permitted.</p>
+            <p><strong>Can I export as DOC, TXT, A4 PDF, or print only the text area?</strong> Yes. You can save as .TXT or .DOC, generate an A4 PDF, print A4 pages, or use Print Text Only.</p>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Which browsers support online speech to text voice typing?</h3>
-            <p>
-                Browser speech recognition uses the Web Speech API, supported in browsers such as Google Chrome and Microsoft Edge when microphone permission is granted.
-            </p>
-            <h3>2. How do I print only the text area or export A4 PDF / DOC?</h3>
-            <p>
-                Click <strong>Print Text Only</strong> to print just the editor text, <strong>Print A4</strong> for A4 page printing, <strong>A4 PDF</strong> to save an A4 PDF, or <strong>Download .DOC</strong> to save a Word-compatible document file.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">speech to text</span>
                 <span class="keyword-tag">voice typing bangla</span>
@@ -507,8 +489,6 @@
                 <span class="keyword-tag">arabic voice typing</span>
                 <span class="keyword-tag">banglish to bangla converter</span>
                 <span class="keyword-tag">voice to pdf</span>
-                <span class="keyword-tag">doc to pdf</span>
-                <span class="keyword-tag">smart bangla punctuation</span>
                 <span class="keyword-tag">ভয়েস টাইপিং বাংলা</span>
                 <span class="keyword-tag">বাংলা স্পিচ টু টেক্সট</span>
             </div>
@@ -557,6 +537,32 @@
         const voteKey = `omnikit_vote_${TOOL_KEY}`;
         const likesKey = `omnikit_likes_${TOOL_KEY}`;
         const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+        const DRAFT_KEY = 'omnikithub_stt_draft_v2';
+        const SNAP_KEY = 'omnikithub_stt_snapshot_v2';
+
+        const editor = $('editor');
+        const docTitleInput = $('docTitleInput');
+        const languageSelect = $('languageSelect');
+        const startBtn = $('startBtn');
+        const stopBtn = $('stopBtn');
+        const interimPreview = $('interimPreview');
+        const recordingStatus = $('recordingStatus');
+        const saveState = $('saveState');
+
+        let isRecording = false;
+        let manualStop = false;
+        let recognition = null;
+
+        function escHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        function setSaveState(msg) {
+            if (saveState) saveState.textContent = msg;
+        }
 
         function bumpUsage() {
             const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
@@ -607,477 +613,609 @@
             syncUI();
         }
 
-        const DRAFT_KEY = 'omnikithub_stt_draft_v1';
-        const SNAP_KEY = 'omnikithub_stt_snap_v1';
-
-        const editor = $('editor');
-        const docTitleInput = $('docTitleInput');
-        const pageSetupSelect = $('pageSetupSelect');
-        const marginSelect = $('marginSelect');
-        const languageSelect = $('languageSelect');
-        const startBtn = $('startBtn');
-        const stopBtn = $('stopBtn');
-        const interimPreview = $('interimPreview');
-        const recordingStatus = $('recordingStatus');
-        const saveState = $('saveState');
-        const wordCountEl = $('wordCount');
-        const charCountEl = $('charCount');
-
-        const QUICK_SETS = {
-            punct: ['।', ',', '?', '!', ':', ';', ' — ', '\n'],
-            bn: ['আসসালামু আলাইকুম', 'ধন্যবাদ', 'আজকের তারিখ', 'গুরুত্বপূর্ণ বিষয়', 'সারসংক্ষেপ', 'পরিশেষে'],
-            en: ['Hello,', 'Thank you.', 'Important note:', 'Summary:', 'In conclusion,', 'Action items:'],
-            ar: ['السلام عليكم', 'بسم الله الرحمن الرحيم', 'شكراً لكم', 'ملاحظة مهمة:', 'والله أعلم']
-        };
-
-        const BANGLISH_MAP = {
-            'ami': 'আমি', 'tumi': 'তুমি', 'apni': 'আপনি', 'amra': 'আমরা', 'tara': 'তারা',
-            'ki': 'কি', 'kemon': 'কেমন', 'achen': 'আছেন', 'aso': 'আসো', 'jao': 'যাও',
-            'korbo': 'করবো', 'korte': 'করতে', 'hobe': 'হবে', 'ache': 'আছে', 'nai': 'নাই',
-            'dhonnobad': 'ধন্যবাদ', 'salam': 'সালাম', 'aj': 'আজ', 'kal': 'কাল', 'khub': 'খুব',
-            'valo': 'ভালো', 'bhalo': 'ভালো', 'kotha': 'কথা', 'kaj': 'কাজ', 'dekhi': 'দেখি'
-        };
-
-        function renderQuickChips(tab) {
-            const box = $('qkChips');
-            if (!box) return;
-            const list = QUICK_SETS[tab] || QUICK_SETS.punct;
-            box.innerHTML = '';
-            list.forEach(item => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'qk-chip';
-                btn.textContent = item === '\n' ? '↵ New Line' : item;
-                btn.addEventListener('click', () => {
-                    insertAtCursor(item);
-                    updateStats();
-                    saveDraft();
-                });
-                box.appendChild(btn);
-            });
+        function getEditorText() {
+            if (!editor) return '';
+            return (editor.innerText || editor.textContent || '').replace(/\u00A0/g, ' ');
         }
 
-        document.querySelectorAll('.qk-tab').forEach(tabBtn => {
-            tabBtn.addEventListener('click', () => {
-                document.querySelectorAll('.qk-tab').forEach(b => b.classList.remove('active'));
-                tabBtn.classList.add('active');
-                renderQuickChips(tabBtn.dataset.qk);
-            });
-        });
-
-        function insertAtCursor(text) {
-            editor.focus();
-            const sel = window.getSelection();
-            if (!sel || !sel.rangeCount) {
-                if (text === '\n') editor.appendChild(document.createElement('br'));
-                else editor.appendChild(document.createTextNode(text));
-                return;
-            }
-            const range = sel.getRangeAt(0);
-            if (!editor.contains(range.commonAncestorContainer)) {
-                range.selectNodeContents(editor);
-                range.collapse(false);
-            }
-            range.deleteContents();
-            const node = text === '\n' ? document.createElement('br') : document.createTextNode(text);
-            range.insertNode(node);
-            range.setStartAfter(node);
-            range.collapse(true);
-            sel.removeAllRanges();
-            sel.addRange(range);
-        }
-
-        window.execCmd = function(cmd, val) {
-            editor.focus();
-            document.execCommand(cmd, false, val || null);
-            updateStats();
-            saveDraft();
-        };
-
-        window.setTextDirection = function(dir) {
-            editor.setAttribute('dir', dir);
-            editor.style.textAlign = dir === 'rtl' ? 'right' : 'left';
-            saveDraft();
-        };
-
-        window.setEditorFont = function(font) {
-            editor.style.fontFamily = font;
-            saveDraft();
-        };
-
-        window.setLineSpacing = function(lh) {
-            editor.style.lineHeight = lh;
-            saveDraft();
-        };
-
-        window.insertDateStamp = function() {
-            const now = new Date().toLocaleString();
-            insertAtCursor(` [${now}] `);
-            updateStats();
-            saveDraft();
-        };
-
-        window.changeCase = function(mode) {
-            const plain = editor.innerText || '';
-            if (!plain.trim()) return;
-            editor.textContent = mode === 'upper' ? plain.toUpperCase() : plain.toLowerCase();
-            updateStats();
-            saveDraft();
-        };
-
-        window.cleanFormatting = function() {
-            const cleaned = (editor.innerText || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
-            editor.textContent = cleaned;
-            updateStats();
-            saveDraft();
-        };
-
-        function updateStats() {
-            const text = editor.innerText || '';
+        function updateCounts() {
+            const text = getEditorText();
             const trimmed = text.trim();
-            const words = trimmed ? trimmed.split(/\s+/).length : 0;
+            const words = trimmed ? trimmed.split(/\s+/).filter(Boolean).length : 0;
             const chars = text.length;
             const noSpace = text.replace(/\s+/g, '').length;
-            const paras = trimmed ? trimmed.split(/\n+/).filter(Boolean).length : 0;
+            const paras = trimmed ? trimmed.split(/\n\s*\n|\n/).map(p => p.trim()).filter(Boolean).length : 0;
 
-            wordCountEl.textContent = String(words);
-            charCountEl.textContent = String(chars);
-
+            if ($('wordCount')) $('wordCount').textContent = String(words);
+            if ($('charCount')) $('charCount').textContent = String(chars);
             if ($('inspParas')) $('inspParas').textContent = String(paras);
             if ($('inspNoSpace')) $('inspNoSpace').textContent = String(noSpace);
-            if ($('inspRead')) $('inspRead').textContent = `${Math.max(1, Math.ceil(words / 200))} min`;
-            if ($('inspSpeak')) $('inspSpeak').textContent = `${Math.max(1, Math.ceil(words / 130))} min`;
+            if ($('inspRead')) $('inspRead').textContent = `${words ? Math.max(1, Math.ceil(words / 200)) : 0} min`;
+            if ($('inspSpeak')) $('inspSpeak').textContent = `${words ? Math.max(1, Math.ceil(words / 130)) : 0} min`;
+
+            if ($('autoSaveDraft') && $('autoSaveDraft').checked) {
+                try {
+                    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                        html: editor.innerHTML,
+                        title: docTitleInput ? docTitleInput.value : 'OmniKitHub-Voice-Document'
+                    }));
+                    setSaveState('Saved');
+                } catch (_) {}
+            }
         }
 
-        function saveDraft() {
-            if (!$('autoSaveDraft')?.checked) return;
-            try {
-                localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                    title: docTitleInput.value,
-                    html: editor.innerHTML,
-                    lang: languageSelect.value,
-                    dir: editor.getAttribute('dir') || 'ltr'
-                }));
-                saveState.textContent = 'Draft saved';
-            } catch (_) {}
-        }
-
-        function loadDraft() {
+        function loadSavedDraft() {
             try {
                 const raw = localStorage.getItem(DRAFT_KEY);
                 if (!raw) return;
                 const d = JSON.parse(raw);
-                if (typeof d.title === 'string') docTitleInput.value = d.title;
-                if (typeof d.html === 'string') editor.innerHTML = d.html;
-                if (typeof d.lang === 'string') languageSelect.value = d.lang;
-                if (d.dir === 'rtl' || d.dir === 'ltr') {
-                    editor.setAttribute('dir', d.dir);
-                    editor.style.textAlign = d.dir === 'rtl' ? 'right' : 'left';
-                }
+                if (typeof d.html === 'string' && editor) editor.innerHTML = d.html;
+                if (typeof d.title === 'string' && docTitleInput) docTitleInput.value = d.title;
             } catch (_) {}
         }
 
-        editor.addEventListener('input', () => {
-            updateStats();
-            saveDraft();
-        });
+        // Clean extra spaces, &nbsp;, blank lines, and spaces before punctuation
+        window.cleanFormatting = function () {
+            if (!editor) return;
 
-        docTitleInput.addEventListener('input', saveDraft);
-
-        marginSelect.addEventListener('change', () => {
-            editor.classList.toggle('margin-wide', marginSelect.value === 'wide');
-        });
-
-        pageSetupSelect.addEventListener('change', () => {
-            editor.classList.toggle('page-landscape', pageSetupSelect.value === 'a4-landscape');
-        });
-
-        $('focusModeBtn').addEventListener('click', () => {
-            document.body.classList.toggle('focus-mode');
-        });
-
-        $('inspectorBtn').addEventListener('click', () => {
-            $('docInspector').classList.toggle('open');
-            updateStats();
-        });
-
-        $('toggleFindBtn').addEventListener('click', () => $('findReplaceBar').classList.add('open'));
-        $('closeFindBtn').addEventListener('click', () => $('findReplaceBar').classList.remove('open'));
-
-        $('replaceAllBtn').addEventListener('click', () => {
-            const findVal = $('findInput').value;
-            const repVal = $('replaceInput').value;
-            if (!findVal) return;
-            const current = editor.innerText || '';
-            const escaped = findVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            editor.textContent = current.replace(new RegExp(escaped, 'g'), repVal);
-            updateStats();
-            saveDraft();
-            saveState.textContent = 'Replaced matches';
-        });
-
-        $('docFileInput').addEventListener('change', e => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = evt => {
-                const raw = String(evt.target.result || '');
-                if (/\.html?$/i.test(file.name) || /<html[\s>]/i.test(raw)) {
-                    editor.innerHTML = raw;
-                } else {
-                    editor.textContent = raw;
+            function cleanNode(node) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    let val = node.nodeValue.replace(/\u00A0/g, ' ');
+                    val = val.replace(/[ \t]{2,}/g, ' ');
+                    val = val.replace(/\s+([,।.?!:;)\]\}])/g, '$1');
+                    val = val.replace(/([(\[\{])\s+/g, '$1');
+                    node.nodeValue = val;
+                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                    Array.from(node.childNodes).forEach(cleanNode);
                 }
-                docTitleInput.value = file.name.replace(/\.[^.]+$/, '') || docTitleInput.value;
-                updateStats();
-                saveDraft();
-                saveState.textContent = `Loaded ${file.name}`;
-            };
-            reader.readAsText(file);
-            e.target.value = '';
-        });
+            }
 
-        $('snapshotBtn').addEventListener('click', () => {
-            try {
-                localStorage.setItem(SNAP_KEY, editor.innerHTML);
-                saveState.textContent = 'Snapshot saved';
-            } catch (_) {}
-        });
+            cleanNode(editor);
 
-        $('restoreSnapBtn').addEventListener('click', () => {
-            try {
-                const snap = localStorage.getItem(SNAP_KEY);
-                if (snap !== null) {
-                    editor.innerHTML = snap;
-                    updateStats();
-                    saveDraft();
-                    saveState.textContent = 'Snapshot restored';
-                } else {
-                    saveState.textContent = 'No snapshot found';
+            const blocks = editor.querySelectorAll('p, div, li');
+            blocks.forEach(el => {
+                const txt = (el.textContent || '').replace(/\u00A0/g, '').trim();
+                const hasMediaOrHr = el.querySelector('hr, img, table, ul, ol, br');
+                if (!txt && !hasMediaOrHr && el !== editor) {
+                    el.remove();
                 }
-            } catch (_) {}
-        });
+            });
 
-        $('clearBtn').addEventListener('click', () => {
-            editor.innerHTML = '';
-            interimPreview.textContent = 'Idle';
-            updateStats();
-            saveDraft();
-            saveState.textContent = 'Cleared';
-        });
-
-        function applyBanglishPhonetic(str) {
-            return str.split(/\s+/).map(w => {
-                const low = w.toLowerCase().replace(/[^a-z]/g, '');
-                return BANGLISH_MAP[low] || w;
-            }).join(' ');
-        }
-
-        function applySmartPunctuation(str, isBangla) {
-            let out = str.trim();
-            if (!out) return '';
-            if ($('voiceCommands')?.checked) {
-                out = out
-                    .replace(/\b(comma|কমা)\b/gi, isBangla ? '، ' : ', ')
-                    .replace(/\b(full stop|period|দাঁড়ি|দাড়ি)\b/gi, isBangla ? '। ' : '. ')
-                    .replace(/\b(question mark|প্রশ্নবোধক)\b/gi, '? ')
-                    .replace(/\b(new line|নতুন লাইন)\b/gi, '\n')
+            const rawText = getEditorText();
+            if (rawText.trim().length > 0) {
+                const cleanedPlain = rawText
+                    .replace(/\r\n/g, '\n')
+                    .replace(/[ \t]{2,}/g, ' ')
+                    .replace(/\n{3,}/g, '\n\n')
+                    .replace(/[ \t]+\n/g, '\n')
+                    .replace(/\n[ \t]+/g, '\n')
+                    .replace(/\s+([,।.?!:;)\]\}])/g, '$1')
                     .trim();
+
+                const hasRichTags = editor.querySelector('b, strong, i, em, u, s, sub, sup, ul, ol, hr, font, span[style]');
+                if (!hasRichTags) {
+                    editor.innerHTML = cleanedPlain
+                        .split('\n\n')
+                        .map(para => `<p>${escHtml(para).replace(/\n/g, '<br>')}</p>`)
+                        .join('');
+                }
             }
-            if ($('autoPunctuation')?.checked && !/[।.?!,،:;]$/.test(out)) {
-                out += isBangla ? '।' : '.';
+
+            editor.focus();
+            updateCounts();
+            setSaveState('Spaces cleaned');
+        };
+
+        window.execCmd = function (cmd, value = null) {
+            if (!editor) return;
+            editor.focus();
+            document.execCommand(cmd, false, value);
+            updateCounts();
+        };
+
+        window.setTextDirection = function (dir) {
+            if (!editor) return;
+            editor.setAttribute('dir', dir);
+            editor.style.textAlign = dir === 'rtl' ? 'right' : 'left';
+            updateCounts();
+        };
+
+        window.setEditorFont = function (fontVal) {
+            if (!editor) return;
+            editor.style.fontFamily = fontVal;
+            updateCounts();
+        };
+
+        window.setLineSpacing = function (spacingVal) {
+            if (!editor) return;
+            editor.style.lineHeight = spacingVal;
+            updateCounts();
+        };
+
+        window.insertDateStamp = function () {
+            const now = new Date();
+            const stamp = now.toLocaleString('en-GB', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit'
+            });
+            insertTextAtCursor(stamp);
+        };
+
+        window.changeCase = function (mode) {
+            if (!editor) return;
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0 && !sel.isCollapsed && editor.contains(sel.anchorNode)) {
+                const txt = sel.toString();
+                const converted = mode === 'upper' ? txt.toUpperCase() : txt.toLowerCase();
+                document.execCommand('insertText', false, converted);
+            } else {
+                const current = getEditorText();
+                if (!current.trim()) return;
+                const converted = mode === 'upper' ? current.toUpperCase() : current.toLowerCase();
+                editor.textContent = converted;
             }
-            return out + ' ';
+            updateCounts();
+        };
+
+        function insertTextAtCursor(textToInsert) {
+            if (!editor) return;
+            editor.focus();
+            const sel = window.getSelection();
+            if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+                const range = sel.getRangeAt(0);
+                range.deleteContents();
+                const node = document.createTextNode(textToInsert);
+                range.insertNode(node);
+                range.setStartAfter(node);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+            } else {
+                editor.appendChild(document.createTextNode(textToInsert));
+            }
+            updateCounts();
         }
 
-        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        let recognition = null;
-        let isListening = false;
+        // Quick Keyword & Punctuation Chips
+        const qkData = {
+            punct: ['। ', ', ', '? ', '! ', ': ', ' - ', ' — ', '\n\n'],
+            bn: ['নমস্কার', 'আসসালামু আলাইকুম', 'ধন্যবাদ', 'আজকের তারিখ', 'গুরুত্বপূর্ণ বিষয়', 'উপসংহার'],
+            en: ['Hello,', 'Thank you,', 'Important Note:', 'Summary:', 'Action Items:', 'Best regards,'],
+            ar: ['السلام عليكم', 'بسم الله الرحمن الرحيم', 'شكراً لكم', 'ملاحظة مهمة:']
+        };
 
-        languageSelect.addEventListener('change', () => {
-            const v = languageSelect.value;
-            if (v === 'ar-SA') window.setTextDirection('rtl');
-            else window.setTextDirection('ltr');
-            saveDraft();
+        function renderQkChips(tabKey = 'punct') {
+            const wrap = $('qkChips');
+            if (!wrap) return;
+            const list = qkData[tabKey] || qkData.punct;
+            wrap.innerHTML = '';
+            list.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'qk-chip';
+                btn.textContent = item === '\n\n' ? 'New Paragraph' : item.trim();
+                btn.addEventListener('click', () => {
+                    const needsSpaceBefore = item.trim().length > 1 && getEditorText().length > 0 && !/\s$/.test(getEditorText());
+                    insertTextAtCursor((needsSpaceBefore ? ' ' : '') + item);
+                });
+                wrap.appendChild(btn);
+            });
+        }
+
+        document.querySelectorAll('.qk-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.qk-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                renderQkChips(tab.getAttribute('data-qk') || 'punct');
+            });
         });
 
-        startBtn.addEventListener('click', () => {
-            if (!SpeechRec) {
-                saveState.textContent = 'Speech recognition is not supported in this browser. Try Chrome or Edge.';
-                return;
-            }
-            if (isListening) return;
+        // Banglish phonetic helper
+        const banglishMap = [
+            ['ami', 'আমি'], ['tumi', 'তুমি'], ['apni', 'আপনি'], ['kemon', 'কেমন'],
+            ['achen', 'আছেন'], ['acho', 'আছো'], ['bangla', 'বাংলা'], ['desh', 'দেশ'],
+            ['amar', 'আমার'], ['tomar', 'তোমার'], ['khub', 'খুব'], ['valo', 'ভালো'],
+            ['bhalo', 'ভালো'], ['aj', 'আজ'], ['kal', 'কাল'], ['dhonnobad', 'ধন্যবাদ'],
+            ['korte', 'করতে'], ['pari', 'পারি'], ['hobe', 'হবে'], ['kotha', 'কথা'],
+            ['likha', 'লেখা'], ['kaj', 'কাজ'], ['shundor', 'সুন্দর'], ['sob', 'সব']
+        ];
 
-            recognition = new SpeechRec();
-            const chosen = languageSelect.value;
-            recognition.lang = chosen === 'banglish' ? 'en-US' : chosen;
-            recognition.interimResults = true;
+        function convertBanglish(str) {
+            return str.split(/(\s+)/).map(part => {
+                if (!part.trim() || /^\s+$/.test(part)) return part;
+                const clean = part.toLowerCase();
+                const hit = banglishMap.find(([lat]) => lat === clean);
+                return hit ? hit[1] : part;
+            }).join('');
+        }
+
+        function applyVoiceCommandsAndPunctuation(rawTranscript) {
+            let txt = (rawTranscript || '').trim();
+            if (!txt) return '';
+
+            if (languageSelect && languageSelect.value === 'banglish') {
+                txt = convertBanglish(txt);
+            }
+
+            if ($('voiceCommands') && $('voiceCommands').checked) {
+                txt = txt
+                    .replace(/\b(comma|কমা)\b/gi, ', ')
+                    .replace(/\b(full stop|period|দাঁড়ি|দাঁড়ি)\b/gi, '। ')
+                    .replace(/\b(question mark|প্রশ্নবোধক)\b/gi, '? ')
+                    .replace(/\b(exclamation mark|বিস্ময়চিহ্ন)\b/gi, '! ')
+                    .replace(/\b(new line|নতুন লাইন)\b/gi, '\n')
+                    .replace(/\b(new paragraph|নতুন প্যারা)\b/gi, '\n\n');
+            }
+
+            txt = txt.replace(/\s+([,।.?!:;])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+
+            if ($('autoPunctuation') && $('autoPunctuation').checked && txt.length > 0) {
+                const lastChar = txt.slice(-1);
+                if (!/[.!?।:;,]$/.test(lastChar)) {
+                    txt += /[\u0980-\u09FF]/.test(txt) ? '।' : '.';
+                }
+            }
+
+            return txt + ' ';
+        }
+
+        // Speech Recognition Setup
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition && startBtn && stopBtn) {
+            recognition = new SpeechRecognition();
             recognition.continuous = true;
+            recognition.interimResults = true;
 
             recognition.onstart = () => {
-                isListening = true;
+                isRecording = true;
+                manualStop = false;
                 startBtn.disabled = true;
                 stopBtn.disabled = false;
-                recordingStatus.style.display = 'inline-flex';
-                saveState.textContent = 'Listening...';
+                if (recordingStatus) recordingStatus.style.display = 'flex';
+                if (interimPreview) interimPreview.textContent = 'Listening...';
             };
 
             recognition.onresult = event => {
-                let interim = '';
-                let finalChunk = '';
-                for (let i = event.resultIndex; i < event.results.length; i++) {
-                    const transcript = event.results[i][0].transcript;
-                    if (event.results[i].isFinal) finalChunk += transcript;
-                    else interim += transcript;
-                }
-                interimPreview.textContent = interim || (finalChunk ? 'Processed' : 'Listening...');
+                let interimTranscript = '';
+                let finalTranscript = '';
 
-                if (finalChunk.trim()) {
-                    const isBangla = chosen.startsWith('bn') || chosen === 'banglish';
-                    const processed = chosen === 'banglish' ? applyBanglishPhonetic(finalChunk) : finalChunk;
-                    const formatted = applySmartPunctuation(processed, isBangla);
-                    insertAtCursor(formatted);
-                    updateStats();
-                    saveDraft();
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const piece = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += piece;
+                    } else {
+                        interimTranscript += piece;
+                    }
+                }
+
+                if (interimPreview) {
+                    interimPreview.textContent = interimTranscript || 'Listening...';
+                }
+
+                if (finalTranscript.trim()) {
+                    const processed = applyVoiceCommandsAndPunctuation(finalTranscript);
+                    insertTextAtCursor(processed);
                 }
             };
 
             recognition.onerror = err => {
-                saveState.textContent = `Speech error: ${err.error || 'unknown'}`;
+                if (interimPreview) interimPreview.textContent = `Speech error: ${err.error || 'unknown'}`;
             };
 
             recognition.onend = () => {
-                isListening = false;
-                startBtn.disabled = false;
-                stopBtn.disabled = true;
-                recordingStatus.style.display = 'none';
-                interimPreview.textContent = 'Idle';
-                saveState.textContent = 'Stopped';
-            };
-
-            try {
-                recognition.start();
-            } catch (_) {
-                isListening = false;
-                startBtn.disabled = false;
-                stopBtn.disabled = true;
-                recordingStatus.style.display = 'none';
-            }
-        });
-
-        stopBtn.addEventListener('click', () => {
-            if (recognition && isListening) recognition.stop();
-        });
-
-        $('speakBtn').addEventListener('click', () => {
-            if (!('speechSynthesis' in window)) {
-                saveState.textContent = 'Text-to-speech is not supported in this browser.';
-                return;
-            }
-            const txt = (editor.innerText || '').trim();
-            if (!txt) return;
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(txt);
-            const v = languageSelect.value;
-            utter.lang = v === 'banglish' ? 'bn-BD' : v;
-            window.speechSynthesis.speak(utter);
-            saveState.textContent = 'Reading aloud...';
-        });
-
-        $('stopSpeakBtn').addEventListener('click', () => {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                saveState.textContent = 'Speech stopped';
-            }
-        });
-
-        $('copyBtn').addEventListener('click', () => {
-            const txt = editor.innerText || '';
-            if (!txt.trim()) return;
-            (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
-                .then(() => { saveState.textContent = 'Copied text to clipboard'; })
-                .catch(() => { saveState.textContent = 'Could not copy automatically'; });
-        });
-
-        function fileSlug() {
-            return (docTitleInput.value.trim() || 'OmniKitHub-Voice-Document').replace(/[^a-zA-Z0-9_-]+/g, '_');
-        }
-
-        function triggerDownload(blob, filename) {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = filename;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-        }
-
-        $('downloadTxtBtn').addEventListener('click', () => {
-            const txt = editor.innerText || '';
-            triggerDownload(new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' }), `${fileSlug()}.txt`);
-            saveState.textContent = `Downloaded ${fileSlug()}.txt`;
-        });
-
-        $('downloadDocBtn').addEventListener('click', () => {
-            const dir = editor.getAttribute('dir') || 'ltr';
-            const docHtml = `<!DOCTYPE html><html dir="${dir}"><head><meta charset="utf-8"><title>${fileSlug()}</title></head><body>${editor.innerHTML}</body></html>`;
-            triggerDownload(new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' }), `${fileSlug()}.doc`);
-            saveState.textContent = `Downloaded ${fileSlug()}.doc`;
-        });
-
-        $('downloadPdfBtn').addEventListener('click', () => {
-            if (!window.html2pdf) {
-                saveState.textContent = 'PDF exporter did not load. Use Print A4 instead.';
-                return;
-            }
-            const opt = {
-                margin: 0.4,
-                filename: `${fileSlug()}.pdf`,
-                html2canvas: { scale: 2 },
-                jsPDF: {
-                    unit: 'in',
-                    format: pageSetupSelect.value === 'letter' ? 'letter' : 'a4',
-                    orientation: pageSetupSelect.value === 'a4-landscape' ? 'landscape' : 'portrait'
+                isRecording = false;
+                if (recordingStatus) recordingStatus.style.display = 'none';
+                if (!manualStop && startBtn.disabled) {
+                    try { recognition.start(); isRecording = true; if (recordingStatus) recordingStatus.style.display = 'flex'; return; } catch (_) {}
                 }
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                if (interimPreview) interimPreview.textContent = 'Idle';
             };
-            html2pdf().set(opt).from(editor).save();
-            saveState.textContent = `Exporting ${fileSlug()}.pdf...`;
-        });
 
-        $('printTextBtn').addEventListener('click', () => {
-            document.body.classList.add('print-text-only');
-            window.print();
-            setTimeout(() => document.body.classList.remove('print-text-only'), 400);
-        });
-
-        $('printBtn').addEventListener('click', () => {
-            document.body.classList.remove('print-text-only');
-            window.print();
-        });
-
-        $('shareBtn').addEventListener('click', async () => {
-            if (navigator.share) {
+            startBtn.addEventListener('click', () => {
+                const chosenLang = languageSelect ? languageSelect.value : 'en-US';
+                recognition.lang = chosenLang === 'banglish' ? 'en-US' : chosenLang;
+                if (chosenLang === 'ar-SA') {
+                    window.setTextDirection('rtl');
+                }
+                manualStop = false;
                 try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Dictate in Bangla, Banglish, English, and Arabic online on OmniKitHub.',
-                        url: window.location.href
-                    });
-                    return;
-                } catch (_) {}
-            }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                saveState.textContent = 'Tool link copied to clipboard';
-            }
-        });
+                    recognition.start();
+                } catch (_) {
+                    if (interimPreview) interimPreview.textContent = 'Microphone already active or blocked.';
+                }
+            });
 
+            stopBtn.addEventListener('click', () => {
+                manualStop = true;
+                try { recognition.stop(); } catch (_) {}
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                if (recordingStatus) recordingStatus.style.display = 'none';
+                if (interimPreview) interimPreview.textContent = 'Stopped';
+            });
+        } else if (startBtn) {
+            startBtn.addEventListener('click', () => {
+                if (interimPreview) interimPreview.textContent = 'Speech recognition is not supported in this browser. Try Chrome or Edge.';
+            });
+        }
+
+        // Page setup & margins
+        if ($('pageSetupSelect')) {
+            $('pageSetupSelect').addEventListener('change', e => {
+                if (!editor) return;
+                editor.classList.toggle('page-landscape', e.target.value === 'a4-landscape');
+            });
+        }
+
+        if ($('marginSelect')) {
+            $('marginSelect').addEventListener('change', e => {
+                if (!editor) return;
+                editor.classList.toggle('margin-wide', e.target.value === 'wide');
+            });
+        }
+
+        if ($('focusModeBtn')) {
+            $('focusModeBtn').addEventListener('click', () => {
+                document.body.classList.toggle('focus-mode');
+            });
+        }
+
+        if ($('inspectorBtn')) {
+            $('inspectorBtn').addEventListener('click', () => {
+                if ($('docInspector')) $('docInspector').classList.toggle('open');
+                updateCounts();
+            });
+        }
+
+        // Find & Replace
+        if ($('toggleFindBtn')) {
+            $('toggleFindBtn').addEventListener('click', () => {
+                if ($('findReplaceBar')) $('findReplaceBar').classList.toggle('open');
+            });
+        }
+        if ($('closeFindBtn')) {
+            $('closeFindBtn').addEventListener('click', () => {
+                if ($('findReplaceBar')) $('findReplaceBar').classList.remove('open');
+            });
+        }
+        if ($('replaceAllBtn')) {
+            $('replaceAllBtn').addEventListener('click', () => {
+                const findVal = $('findInput') ? $('findInput').value : '';
+                const repVal = $('replaceInput') ? $('replaceInput').value : '';
+                if (!findVal || !editor) return;
+                const current = getEditorText();
+                const escapedFind = findVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const updated = current.replace(new RegExp(escapedFind, 'g'), repVal);
+                editor.textContent = updated;
+                updateCounts();
+                setSaveState('Replaced');
+            });
+        }
+
+        // File Load (.TXT / .DOC / .HTML)
+        if ($('docFileInput')) {
+            $('docFileInput').addEventListener('change', e => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !editor) return;
+                const reader = new FileReader();
+                reader.onload = evt => {
+                    const content = String(evt.target.result || '');
+                    if (/\.html?$/i.test(file.name)) {
+                        editor.innerHTML = content;
+                    } else {
+                        editor.innerHTML = content
+                            .split(/\r?\n\r?\n/)
+                            .map(p => `<p>${escHtml(p).replace(/\r?\n/g, '<br>')}</p>`)
+                            .join('');
+                    }
+                    updateCounts();
+                    setSaveState(`Loaded ${file.name}`);
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+        }
+
+        // Snapshot & Restore
+        if ($('snapshotBtn')) {
+            $('snapshotBtn').addEventListener('click', () => {
+                if (!editor) return;
+                try {
+                    localStorage.setItem(SNAP_KEY, editor.innerHTML);
+                    setSaveState('Snapshot saved');
+                } catch (_) {}
+            });
+        }
+        if ($('restoreSnapBtn')) {
+            $('restoreSnapBtn').addEventListener('click', () => {
+                if (!editor) return;
+                try {
+                    const snap = localStorage.getItem(SNAP_KEY);
+                    if (snap !== null) {
+                        editor.innerHTML = snap;
+                        updateCounts();
+                        setSaveState('Snapshot restored');
+                    }
+                } catch (_) {}
+            });
+        }
+
+        if ($('clearBtn')) {
+            $('clearBtn').addEventListener('click', () => {
+                if (editor) editor.innerHTML = '';
+                if (interimPreview) interimPreview.textContent = 'Idle';
+                try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
+                updateCounts();
+                setSaveState('Cleared');
+            });
+        }
+
+        // Read Aloud (Speech Synthesis)
+        if ($('speakBtn')) {
+            $('speakBtn').addEventListener('click', () => {
+                const txt = getEditorText().trim();
+                if (!txt || !('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(txt);
+                const langVal = languageSelect ? languageSelect.value : 'en-US';
+                utter.lang = langVal === 'banglish' ? 'bn-BD' : langVal;
+                window.speechSynthesis.speak(utter);
+            });
+        }
+        if ($('stopSpeakBtn')) {
+            $('stopSpeakBtn').addEventListener('click', () => {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            });
+        }
+
+        // Copy, TXT, DOC, PDF, Print Text Only, Print A4, Share
+        if ($('copyBtn')) {
+            $('copyBtn').addEventListener('click', () => {
+                const txt = getEditorText();
+                if (!txt.trim()) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(txt).then(() => setSaveState('Copied'));
+                }
+            });
+        }
+
+        function safeTitle() {
+            const raw = (docTitleInput && docTitleInput.value.trim()) || 'OmniKitHub-Voice-Document';
+            return raw.replace(/[^a-zA-Z0-9\u0980-\u09FF_-]+/g, '-').replace(/^-|-$/g, '') || 'OmniKitHub-Voice-Document';
+        }
+
+        if ($('downloadTxtBtn')) {
+            $('downloadTxtBtn').addEventListener('click', () => {
+                const txt = getEditorText();
+                const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeTitle()}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                setSaveState('Downloaded .TXT');
+            });
+        }
+
+        if ($('downloadDocBtn')) {
+            $('downloadDocBtn').addEventListener('click', () => {
+                const htmlBody = editor ? editor.innerHTML : '';
+                const docHtml = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escHtml(safeTitle())}</title></head><body>${htmlBody}</body></html>`;
+                const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeTitle()}.doc`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                setSaveState('Downloaded .DOC');
+            });
+        }
+
+        if ($('downloadPdfBtn')) {
+            $('downloadPdfBtn').addEventListener('click', () => {
+                if (!editor || typeof html2pdf === 'undefined') {
+                    window.print();
+                    return;
+                }
+                const isLandscape = $('pageSetupSelect') && $('pageSetupSelect').value === 'a4-landscape';
+                const format = $('pageSetupSelect') && $('pageSetupSelect').value === 'letter' ? 'letter' : 'a4';
+                setSaveState('Generating PDF...');
+                html2pdf().set({
+                    margin: 12,
+                    filename: `${safeTitle()}.pdf`,
+                    image: { type: 'jpeg', quality: 0.96 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                    jsPDF: { unit: 'mm', format, orientation: isLandscape ? 'landscape' : 'portrait' }
+                }).from(editor).save().then(() => setSaveState('Downloaded PDF'));
+            });
+        }
+
+        if ($('printTextBtn')) {
+            $('printTextBtn').addEventListener('click', () => {
+                const plain = getEditorText().trim();
+                if (!plain) {
+                    setSaveState('Nothing to print');
+                    return;
+                }
+                const dir = editor ? (editor.getAttribute('dir') || 'ltr') : 'ltr';
+                const paras = plain
+                    .split(/\n\s*\n/)
+                    .map(p => `<p>${escHtml(p).replace(/\n/g, '<br>')}</p>`)
+                    .join('');
+
+                const win = window.open('', '_blank', 'width=850,height=650');
+                if (!win) {
+                    document.body.classList.add('print-text-only');
+                    window.print();
+                    setTimeout(() => document.body.classList.remove('print-text-only'), 400);
+                    return;
+                }
+
+                win.document.open();
+                win.document.write(`<!DOCTYPE html>
+<html lang="en" dir="${dir}">
+<head>
+<meta charset="UTF-8">
+<title>${escHtml(safeTitle())} - Text Only</title>
+<style>
+  @page { size: A4 portrait; margin: 16mm; }
+  body { font-family: 'Hind Siliguri', Arial, sans-serif; color: #0f172a; background: #fff; font-size: 12pt; line-height: 1.75; margin: 0; direction: ${dir}; }
+  h1 { font-size: 14pt; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid #cbd5e1; break-inside: avoid; }
+  p { margin: 0 0 12px; break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head>
+<body>
+  <h1>${escHtml(safeTitle())}</h1>
+  ${paras}
+</body>
+</html>`);
+                win.document.close();
+                setSaveState('Opened Text Only print');
+                setTimeout(() => {
+                    try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 300); }
+                }, 250);
+            });
+        }
+
+        if ($('printBtn')) {
+            $('printBtn').addEventListener('click', () => {
+                setSaveState('Opening A4 print...');
+                setTimeout(() => window.print(), 120);
+            });
+        }
+
+        if ($('shareBtn')) {
+            $('shareBtn').addEventListener('click', () => {
+                const url = window.location.href;
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url }).catch(() => {});
+                } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(() => setSaveState('Link copied'));
+                }
+            });
+        }
+
+        if (editor) {
+            editor.addEventListener('input', updateCounts);
+            editor.addEventListener('keyup', updateCounts);
+        }
+        if (docTitleInput) {
+            docTitleInput.addEventListener('input', updateCounts);
+        }
+
+        renderQkChips('punct');
+        loadSavedDraft();
+        updateCounts();
         bumpUsage();
         initFeedback();
-        loadDraft();
-        renderQuickChips('punct');
-        updateStats();
     })();
     </script>
 </body>
