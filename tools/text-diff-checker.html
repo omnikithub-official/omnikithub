@@ -76,11 +76,13 @@
             --remove-text: #f87171;
         }
 
-        .main-wrapper { flex: 1; max-width: 1140px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .tool-card {
-            background: var(--bg-surface); border-radius: 18px; padding: 28px;
+        .main-wrapper { flex: 1; max-width: 1140px; width: 100%; margin: 24px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .tool-card, .visual-preview-card, .engagement-card, .seo-content-card {
+            background: var(--bg-surface); border-radius: 18px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+            overflow-wrap: break-word; word-wrap: break-word;
         }
+        .tool-card { padding: 28px; }
         .tool-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
         .tool-header h1 { font-size: clamp(1.3rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
@@ -99,6 +101,7 @@
         .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 16px; }
         @media (max-width: 820px) { .diff-grid { grid-template-columns: 1fr; } }
 
+        .text-box-wrapper { min-width: 0; }
         .text-box-wrapper label {
             display: flex; justify-content: space-between; align-items: center;
             gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 13px;
@@ -107,7 +110,7 @@
         .file-input { font-size: 12px; color: var(--text-secondary); max-width: 220px; }
 
         textarea {
-            width: 100%; height: 220px; padding: 13px 15px;
+            width: 100%; max-width: 100%; height: 220px; padding: 13px 15px;
             border: 1px solid var(--card-border); border-radius: 12px; font-size: 13.5px;
             line-height: 1.6; background: var(--bg-primary); color: var(--text-primary);
             outline: none; resize: vertical;
@@ -138,7 +141,7 @@
 
         .result-panel {
             display: none; border: 1px solid var(--card-border); border-radius: 12px;
-            padding: 18px; background: var(--bg-primary); margin-bottom: 18px;
+            padding: 18px; background: var(--bg-primary); margin-bottom: 18px; overflow-wrap: anywhere;
         }
         .result-header {
             display: flex; justify-content: space-between; align-items: center;
@@ -149,21 +152,34 @@
 
         .diff-output {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-word;
+            font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
             max-height: 460px; overflow-y: auto;
         }
         .line-added { background: var(--add-bg); color: var(--add-text); padding: 3px 8px; border-radius: 5px; display: block; margin-bottom: 2px; }
         .line-removed { background: var(--remove-bg); color: var(--remove-text); padding: 3px 8px; border-radius: 5px; display: block; margin-bottom: 2px; }
         .line-same { color: var(--text-secondary); padding: 3px 8px; display: block; }
 
-        .status-line { font-size: 12.5px; font-weight: 600; color: var(--accent-color); min-height: 18px; margin-top: 8px; }
+        .status-line { font-size: 12.5px; font-weight: 600; color: var(--accent-color); min-height: 18px; margin-top: 8px; overflow-wrap: anywhere; }
 
         .action-bar {
             display: flex; gap: 9px; flex-wrap: wrap; padding-top: 16px;
             border-top: 1px solid var(--card-border);
         }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
@@ -173,7 +189,7 @@
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            header, footer, .diff-grid, .options-row, .btn-bar, .action-bar, .status-line, .seo-content-card { display: none !important; }
+            header, footer, .diff-grid, .options-row, .btn-bar, .action-bar, .status-line, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
             .tool-card { box-shadow: none; border: none; padding: 0; }
         }
     </style>
@@ -264,7 +280,31 @@
             <div id="statusLine" class="status-line" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="6" y="10" width="22" height="28" rx="4" stroke="#dc2626" stroke-width="2"/>
+                    <rect x="36" y="10" width="22" height="28" rx="4" stroke="#16a34a" stroke-width="2"/>
+                    <path d="M29 24H35" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>Side-by-Side LCS Line Diff Comparison</h2>
+                <p>Aligns unchanged lines, highlights added (+) and removed (-) edits, filters changes, and exports reports.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <article class="seo-content-card">
             <h2>Guide to Comparing Text &amp; Source Code Differences (টেক্সট ও সোর্স কোডের পার্থক্য যাচাই গাইড)</h2>
             <p>
@@ -363,219 +403,287 @@
 
     <script src="../script.js"></script>
     <script>
-        const text1 = document.getElementById('text1');
-        const text2 = document.getElementById('text2');
-        const compareBtn = document.getElementById('compareBtn');
-        const resultPanel = document.getElementById('resultPanel');
-        const diffOutput = document.getElementById('diffOutput');
-        const statusLine = document.getElementById('statusLine');
+        (function(){
+            const $ = id => document.getElementById(id);
 
-        const statAdded = document.getElementById('statAdded');
-        const statRemoved = document.getElementById('statRemoved');
-        const statSame = document.getElementById('statSame');
+            function todayIso() {
+                const d = new Date();
+                return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            }
 
-        const ignoreCaseEl = document.getElementById('ignoreCase');
-        const ignoreTrailingSpaceEl = document.getElementById('ignoreTrailingSpace');
-        const onlyChangedEl = document.getElementById('onlyChanged');
+            const TOOL_KEY = 'text_diff_checker';
+            const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+            const totalKey = `omnikit_total_${TOOL_KEY}`;
+            const voteKey = `omnikit_vote_${TOOL_KEY}`;
+            const likesKey = `omnikit_likes_${TOOL_KEY}`;
+            const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
 
-        let lastPlainDiff = '';
+            function bumpUsage() {
+                const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+                const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+                localStorage.setItem(todayKey, String(todayVal));
+                localStorage.setItem(totalKey, String(totalVal));
+                if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+                if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+            }
 
-        function normalizeLine(line) {
-            let out = line;
-            if (ignoreTrailingSpaceEl.checked) out = out.replace(/[ \t]+$/g, '');
-            if (ignoreCaseEl.checked) out = out.toLowerCase();
-            return out;
-        }
+            function initFeedback() {
+                let likes = Number(localStorage.getItem(likesKey)) || 0;
+                let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+                let currentVote = localStorage.getItem(voteKey) || '';
 
-        function computeLineDiff(aLines, bLines) {
-            const n = aLines.length;
-            const m = bLines.length;
-            const aNorm = aLines.map(normalizeLine);
-            const bNorm = bLines.map(normalizeLine);
+                function syncUI() {
+                    if ($('like-count')) $('like-count').textContent = String(likes);
+                    if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                    if ($('like-btn')) {
+                        $('like-btn').classList.toggle('active', currentVote === 'like');
+                        $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                    }
+                    if ($('dislike-btn')) {
+                        $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                        $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                    }
+                    localStorage.setItem(likesKey, String(likes));
+                    localStorage.setItem(dislikesKey, String(dislikes));
+                    localStorage.setItem(voteKey, currentVote);
+                }
 
-            if (n * m > 2500000) {
-                const ops = [];
-                const maxL = Math.max(n, m);
-                for (let i = 0; i < maxL; i++) {
-                    if (i < n && i < m) {
-                        if (aNorm[i] === bNorm[i]) ops.push({ type: 'same', text: bLines[i] });
-                        else {
+                if ($('like-btn')) {
+                    $('like-btn').addEventListener('click', () => {
+                        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                        syncUI();
+                    });
+                }
+
+                if ($('dislike-btn')) {
+                    $('dislike-btn').addEventListener('click', () => {
+                        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                        syncUI();
+                    });
+                }
+
+                syncUI();
+            }
+
+            const text1 = $('text1');
+            const text2 = $('text2');
+            const compareBtn = $('compareBtn');
+            const resultPanel = $('resultPanel');
+            const diffOutput = $('diffOutput');
+            const statusLine = $('statusLine');
+
+            const statAdded = $('statAdded');
+            const statRemoved = $('statRemoved');
+            const statSame = $('statSame');
+
+            const ignoreCaseEl = $('ignoreCase');
+            const ignoreTrailingSpaceEl = $('ignoreTrailingSpace');
+            const onlyChangedEl = $('onlyChanged');
+
+            let lastPlainDiff = '';
+
+            function normalizeLine(line) {
+                let out = line;
+                if (ignoreTrailingSpaceEl.checked) out = out.replace(/[ \t]+$/g, '');
+                if (ignoreCaseEl.checked) out = out.toLowerCase();
+                return out;
+            }
+
+            function computeLineDiff(aLines, bLines) {
+                const n = aLines.length;
+                const m = bLines.length;
+                const aNorm = aLines.map(normalizeLine);
+                const bNorm = bLines.map(normalizeLine);
+
+                if (n * m > 2500000) {
+                    const ops = [];
+                    const maxL = Math.max(n, m);
+                    for (let i = 0; i < maxL; i++) {
+                        if (i < n && i < m) {
+                            if (aNorm[i] === bNorm[i]) ops.push({ type: 'same', text: bLines[i] });
+                            else {
+                                ops.push({ type: 'rem', text: aLines[i] });
+                                ops.push({ type: 'add', text: bLines[i] });
+                            }
+                        } else if (i < n) {
                             ops.push({ type: 'rem', text: aLines[i] });
+                        } else {
                             ops.push({ type: 'add', text: bLines[i] });
                         }
-                    } else if (i < n) {
-                        ops.push({ type: 'rem', text: aLines[i] });
-                    } else {
-                        ops.push({ type: 'add', text: bLines[i] });
+                    }
+                    return ops;
+                }
+
+                const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+                for (let i = n - 1; i >= 0; i--) {
+                    for (let j = m - 1; j >= 0; j--) {
+                        if (aNorm[i] === bNorm[j]) {
+                            dp[i][j] = dp[i + 1][j + 1] + 1;
+                        } else {
+                            dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+                        }
                     }
                 }
+
+                const ops = [];
+                let i = 0, j = 0;
+                while (i < n && j < m) {
+                    if (aNorm[i] === bNorm[j]) {
+                        ops.push({ type: 'same', text: bLines[j] });
+                        i++; j++;
+                    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+                        ops.push({ type: 'rem', text: aLines[i] });
+                        i++;
+                    } else {
+                        ops.push({ type: 'add', text: bLines[j] });
+                        j++;
+                    }
+                }
+                while (i < n) { ops.push({ type: 'rem', text: aLines[i++] }); }
+                while (j < m) { ops.push({ type: 'add', text: bLines[j++] }); }
                 return ops;
             }
 
-            const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
-            for (let i = n - 1; i >= 0; i--) {
-                for (let j = m - 1; j >= 0; j--) {
-                    if (aNorm[i] === bNorm[j]) {
-                        dp[i][j] = dp[i + 1][j + 1] + 1;
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, c => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                }[c]));
+            }
+
+            function runCompare() {
+                if (!text1.value && !text2.value) {
+                    statusLine.textContent = 'Enter or upload text in at least one side to compare.';
+                    return;
+                }
+
+                const aLines = text1.value.split(/\r?\n/);
+                const bLines = text2.value.split(/\r?\n/);
+                const ops = computeLineDiff(aLines, bLines);
+
+                let added = 0, removed = 0, same = 0;
+                let html = '';
+                const plainLines = [];
+
+                ops.forEach(op => {
+                    if (op.type === 'add') {
+                        added++;
+                        plainLines.push('+ ' + op.text);
+                        html += `<span class="line-added">+ ${escapeHtml(op.text)}</span>`;
+                    } else if (op.type === 'rem') {
+                        removed++;
+                        plainLines.push('- ' + op.text);
+                        html += `<span class="line-removed">- ${escapeHtml(op.text)}</span>`;
                     } else {
-                        dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+                        same++;
+                        if (!onlyChangedEl.checked) {
+                            plainLines.push('  ' + op.text);
+                            html += `<span class="line-same">  ${escapeHtml(op.text)}</span>`;
+                        }
                     }
+                });
+
+                statAdded.textContent = added;
+                statRemoved.textContent = removed;
+                statSame.textContent = same;
+                lastPlainDiff = plainLines.join('\n');
+
+                if (!html) {
+                    html = '<span class="line-same">No added or removed lines to display with current filter.</span>';
                 }
+                diffOutput.innerHTML = html;
+                resultPanel.style.display = 'block';
+                statusLine.textContent = `Comparison complete: +${added} added, -${removed} removed, ${same} unchanged.`;
             }
 
-            const ops = [];
-            let i = 0, j = 0;
-            while (i < n && j < m) {
-                if (aNorm[i] === bNorm[j]) {
-                    ops.push({ type: 'same', text: bLines[j] });
-                    i++; j++;
-                } else if (dp[i + 1][j] >= dp[i][j + 1]) {
-                    ops.push({ type: 'rem', text: aLines[i] });
-                    i++;
-                } else {
-                    ops.push({ type: 'add', text: bLines[j] });
-                    j++;
-                }
-            }
-            while (i < n) { ops.push({ type: 'rem', text: aLines[i++] }); }
-            while (j < m) { ops.push({ type: 'add', text: bLines[j++] }); }
-            return ops;
-        }
-
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-        }
-
-        function runCompare() {
-            if (!text1.value && !text2.value) {
-                statusLine.textContent = 'Enter or upload text in at least one side to compare.';
-                return;
+            function loadFile(file, targetArea) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    targetArea.value = e.target.result || '';
+                    statusLine.textContent = `Loaded ${file.name}.`;
+                };
+                reader.readAsText(file);
             }
 
-            const aLines = text1.value.split(/\r?\n/);
-            const bLines = text2.value.split(/\r?\n/);
-            const ops = computeLineDiff(aLines, bLines);
+            $('file1').addEventListener('change', e => loadFile(e.target.files[0], text1));
+            $('file2').addEventListener('change', e => loadFile(e.target.files[0], text2));
+            compareBtn.addEventListener('click', runCompare);
 
-            let added = 0, removed = 0, same = 0;
-            let html = '';
-            const plainLines = [];
+            $('swapBtn').addEventListener('click', () => {
+                const tmp = text1.value;
+                text1.value = text2.value;
+                text2.value = tmp;
+                if (resultPanel.style.display === 'block') runCompare();
+            });
 
-            ops.forEach(op => {
-                if (op.type === 'add') {
-                    added++;
-                    plainLines.push('+ ' + op.text);
-                    html += `<span class="line-added">+ ${escapeHtml(op.text)}</span>`;
-                } else if (op.type === 'rem') {
-                    removed++;
-                    plainLines.push('- ' + op.text);
-                    html += `<span class="line-removed">- ${escapeHtml(op.text)}</span>`;
-                } else {
-                    same++;
-                    if (!onlyChangedEl.checked) {
-                        plainLines.push('  ' + op.text);
-                        html += `<span class="line-same">  ${escapeHtml(op.text)}</span>`;
-                    }
+            $('demoBtn').addEventListener('click', () => {
+                text1.value = "function calcTotal(price, tax) {\n  const total = price + tax;\n  return total;\n}";
+                text2.value = "function calcTotal(price, tax, discount = 0) {\n  const subtotal = price + tax - discount;\n  return Math.max(0, subtotal);\n}";
+                runCompare();
+            });
+
+            $('copyDiffBtn').addEventListener('click', async () => {
+                if (!lastPlainDiff) return;
+                if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(lastPlainDiff);
+                    statusLine.textContent = 'Copied diff output to clipboard.';
                 }
             });
 
-            statAdded.textContent = added;
-            statRemoved.textContent = removed;
-            statSame.textContent = same;
-            lastPlainDiff = plainLines.join('\n');
+            $('clearBtn').addEventListener('click', () => {
+                text1.value = '';
+                text2.value = '';
+                $('file1').value = '';
+                $('file2').value = '';
+                resultPanel.style.display = 'none';
+                diffOutput.innerHTML = '';
+                lastPlainDiff = '';
+                statAdded.textContent = '0';
+                statRemoved.textContent = '0';
+                statSame.textContent = '0';
+                statusLine.textContent = 'Cleared all inputs.';
+            });
 
-            if (!html) {
-                html = '<span class="line-same">No added or removed lines to display with current filter.</span>';
-            }
-            diffOutput.innerHTML = html;
-            resultPanel.style.display = 'block';
-            statusLine.textContent = `Comparison complete: +${added} added, -${removed} removed, ${same} unchanged.`;
-        }
+            $('downloadPdfBtn').addEventListener('click', () => {
+                if (resultPanel.style.display === 'none') {
+                    statusLine.textContent = 'Run Compare Differences first before saving a PDF report.';
+                    return;
+                }
+                if (!window.html2pdf) {
+                    window.print();
+                    return;
+                }
+                const opt = {
+                    margin: 0.5,
+                    filename: 'omnikithub-text-diff-report.pdf',
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                };
+                html2pdf().set(opt).from($('printableReport')).save();
+            });
 
-        function loadFile(file, targetArea) {
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                targetArea.value = e.target.result || '';
-                statusLine.textContent = `Loaded ${file.name}.`;
-            };
-            reader.readAsText(file);
-        }
+            $('printBtn').addEventListener('click', () => window.print());
 
-        document.getElementById('file1').addEventListener('change', e => loadFile(e.target.files[0], text1));
-        document.getElementById('file2').addEventListener('change', e => loadFile(e.target.files[0], text2));
-        compareBtn.addEventListener('click', runCompare);
+            $('shareBtn').addEventListener('click', async () => {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: document.title,
+                            text: 'Compare text and code differences online on OmniKitHub.',
+                            url: window.location.href
+                        });
+                    } catch (_) {}
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(window.location.href);
+                    statusLine.textContent = 'Tool link copied to clipboard.';
+                }
+            });
 
-        document.getElementById('swapBtn').addEventListener('click', () => {
-            const tmp = text1.value;
-            text1.value = text2.value;
-            text2.value = tmp;
-            if (resultPanel.style.display === 'block') runCompare();
-        });
-
-        document.getElementById('demoBtn').addEventListener('click', () => {
-            text1.value = "function calcTotal(price, tax) {\n  const total = price + tax;\n  return total;\n}";
-            text2.value = "function calcTotal(price, tax, discount = 0) {\n  const subtotal = price + tax - discount;\n  return Math.max(0, subtotal);\n}";
-            runCompare();
-        });
-
-        document.getElementById('copyDiffBtn').addEventListener('click', async () => {
-            if (!lastPlainDiff) return;
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(lastPlainDiff);
-                statusLine.textContent = 'Copied diff output to clipboard.';
-            }
-        });
-
-        document.getElementById('clearBtn').addEventListener('click', () => {
-            text1.value = '';
-            text2.value = '';
-            document.getElementById('file1').value = '';
-            document.getElementById('file2').value = '';
-            resultPanel.style.display = 'none';
-            diffOutput.innerHTML = '';
-            lastPlainDiff = '';
-            statAdded.textContent = '0';
-            statRemoved.textContent = '0';
-            statSame.textContent = '0';
-            statusLine.textContent = 'Cleared all inputs.';
-        });
-
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
-            if (resultPanel.style.display === 'none') {
-                statusLine.textContent = 'Run Compare Differences first before saving a PDF report.';
-                return;
-            }
-            if (!window.html2pdf) {
-                window.print();
-                return;
-            }
-            const opt = {
-                margin: 0.5,
-                filename: 'omnikithub-text-diff-report.pdf',
-                html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-            };
-            html2pdf().set(opt).from(document.getElementById('printableReport')).save();
-        });
-
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
-
-        document.getElementById('shareBtn').addEventListener('click', async () => {
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: document.title,
-                        text: 'Compare text and code differences online on OmniKitHub.',
-                        url: window.location.href
-                    });
-                } catch (_) {}
-            } else if (navigator.clipboard) {
-                await navigator.clipboard.writeText(window.location.href);
-                statusLine.textContent = 'Tool link copied to clipboard.';
-            }
-        });
+            bumpUsage();
+            initFeedback();
+        })();
     </script>
 </body>
 </html>
