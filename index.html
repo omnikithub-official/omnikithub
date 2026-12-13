@@ -1,554 +1,657 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Social Media Banner &amp; Thumbnail Studio — Free Cover Maker | OmniKitHub</title>
-    <meta name="description" content="Create eye-catching thumbnails, blog banners, and social media cover graphics online for free with live preview, custom gradients, background photos, and PNG export.">
-    <meta name="keywords" content="social media banner studio, thumbnail maker online, youtube thumbnail creator, blog cover banner, free banner studio, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/banner-thumbnail-studio.html">
+<meta charset="UTF-8">
+<title>OmniKitHub - Free Online Professional Utilities &amp; AI Tools</title>
+<meta name="description" content="OmniKitHub offers free tools, ultra-fast, secure online utility tools including AI assistant, PDF tools, media converters, generators, and calculators. No signup required.">
+<meta name="keywords" content="online tools, AI assistant, pdf converter, image compressor, speech to text, qr generator, resume builder, speed test, omnikithub">
+<meta name="author" content="OmniKitHub">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="anZQJ4qVf4AR0Him312YC7apktu8qpeurMBukTvjFNc">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<!-- Google AdSense: এখানে আপনার গুগল অ্যাডসেন্সের মেটা ট্যাগটি পেস্ট করে দেবেন -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.omnikithub.com/">
+<meta property="og:title" content="OmniKitHub - Free Online Professional Utilities &amp; AI Tools">
+<meta property="og:description" content="Free tools, privacy-first, client-side web utilities and AI tools directly in your browser.">
+<link rel="canonical" href="https://www.omnikithub.com/">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@keyframes rgbFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/banner-thumbnail-studio.html">
-    <meta property="og:title" content="Social Media Banner & Thumbnail Studio | OmniKitHub">
-    <meta property="og:description" content="Design bold thumbnails and social banners directly in your browser with instant high-res PNG export.">
+@keyframes floatArt {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Social Media Banner & Thumbnail Studio - OmniKitHub",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://www.omnikithub.com/tools/banner-thumbnail-studio.html"
-    }
-    </script>
+.omni-rgb-hub {
+  margin: 40px auto 32px;
+  padding: 2px;
+  border-radius: 26px;
+  background: linear-gradient(120deg, #ff0055, #ff7b00, #ffd500, #00e676, #00b0ff, #7c4dff, #ff0055);
+  background-size: 300% 300%;
+  animation: rgbFlow 8s ease infinite;
+  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.28);
+}
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+.omni-rgb-inner {
+  border-radius: 24px;
+  background: #090d16;
+  color: #f8fafc;
+  padding: 32px 26px;
+  position: relative;
+  overflow: hidden;
+}
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Montserrat:wght@700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+.omni-rgb-inner::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  right: -120px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+  pointer-events: none;
+}
 
-    <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
+/* Title Banner with Rich Gradient Background */
+.studio-title-banner {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(124, 58, 237, 0.24) 50%, rgba(236, 72, 153, 0.2) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 1;
+}
 
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+@media (max-width: 880px) {
+  .studio-title-banner {
+    grid-template-columns: 1fr;
+  }
+}
 
-        .controls-panel, .canvas-panel, .studio-guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
+.studio-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(90deg, #ff0055, #7c3aed, #00b0ff);
+  background-size: 200% 200%;
+  animation: rgbFlow 5s ease infinite;
+  margin-bottom: 12px;
+}
 
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+.studio-main-heading {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.4px;
+  background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 45%, #f0abfc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
+.studio-animated-sub {
+  margin: 12px 0 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e2e8f0;
+  min-height: 28px;
+  font-weight: 500;
+}
 
-        .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .tpl-btn {
-            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
-        }
-        .tpl-btn.active, .tpl-btn:hover {
-            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
-        }
+.studio-animated-sub span#studio-dynamic-sub {
+  color: #38bdf8;
+  font-weight: 700;
+  border-right: 2px solid #38bdf8;
+  padding-right: 4px;
+}
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+.studio-audience-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        input[type="text"], input[type="color"], select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-        input:focus, select:focus { border-color: var(--accent-color); }
-        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
+.studio-chip {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  color: #cbd5e1;
+}
 
-        .file-mini {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 10px; padding: 9px 11px; font-size: 12px;
-        }
+/* Large New Visual Illustration Box */
+.studio-hero-artwork {
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatArt 5s ease-in-out infinite;
+}
 
-        .banner-stage {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 20px; min-height: 360px;
-            display: flex; align-items: center; justify-content: center;
-        }
+.studio-hero-artwork svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+}
 
-        .banner-card {
-            width: 100%; aspect-ratio: 16 / 9; border-radius: 16px;
-            padding: 28px 32px; color: #ffffff; position: relative; overflow: hidden;
-            display: flex; flex-direction: column; justify-content: space-between;
-            background: linear-gradient(135deg, #090d16 0%, #1d4ed8 55%, #7c3aed 100%);
-            box-shadow: 0 20px 44px rgba(15, 23, 42, .26);
-            transition: aspect-ratio .2s ease, background .2s ease;
-        }
-        .banner-card.ratio-og { aspect-ratio: 1.91 / 1; }
-        .banner-card.ratio-cover { aspect-ratio: 2 / 1; }
+/* 12 RGB Interactive Studio Modules */
+.rgb-studio-dock {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
 
-        .banner-bg-photo {
-            position: absolute; inset: 0; width: 100%; height: 100%;
-            object-fit: cover; opacity: 0.28; z-index: 0; pointer-events: none;
-        }
-        .banner-inner {
-            position: relative; z-index: 1; height: 100%;
-            display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-        }
+@media (max-width: 780px) {
+  .rgb-studio-dock {
+    grid-template-columns: 1fr;
+  }
+}
 
-        .banner-pill {
-            display: inline-block; align-self: flex-start; padding: 5px 12px;
-            border-radius: 999px; font-size: 11px; font-weight: 800;
-            text-transform: uppercase; letter-spacing: .8px;
-            background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.3);
-        }
+.rgb-studio-item {
+  position: relative;
+  border-radius: 16px;
+  padding: 1.5px;
+  background: linear-gradient(115deg, #ff0055, #ff9100, #00e676, #00b0ff, #d500f9, #ff0055);
+  background-size: 300% 300%;
+  animation: rgbFlow 7s linear infinite;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-        .banner-headline {
-            margin: 6px 0 0; font-size: clamp(22px, 3.2vw, 36px);
-            font-weight: 900; line-height: 1.12; text-shadow: 0 4px 18px rgba(0, 0, 0, .35);
-        }
-        .banner-subline { margin: 8px 0 0; font-size: 13.5px; opacity: .92; max-width: 90%; }
+.rgb-studio-item:nth-child(2n) { animation-delay: -1.5s; }
+.rgb-studio-item:nth-child(3n) { animation-delay: -3s; }
+.rgb-studio-item:nth-child(4n) { animation-delay: -4.5s; }
 
-        .banner-bottom {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            font-size: 12px; font-weight: 700; opacity: .9;
-        }
-        .banner-brand-tag {
-            padding: 5px 12px; border-radius: 8px;
-            background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.2);
-        }
+.rgb-studio-item:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 14px 30px rgba(0, 176, 255, 0.25);
+}
 
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+.rgb-studio-body {
+  background: #0f172a;
+  border-radius: 14.5px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  height: 100%;
+  transition: background 0.2s ease;
+}
 
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+.rgb-studio-item:hover .rgb-studio-body {
+  background: #131f38;
+}
 
-        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
-        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
-        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
-        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
-        .guide-list li { margin-bottom: 6px; }
+.rgb-studio-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
 
-        @media print {
-            body { background: #fff !important; }
-            header, footer, nav.crumbs, .controls-panel, .studio-guide-card, .canvas-panel h2 { display: none !important; }
-            .main-wrapper, .studio-workspace, .canvas-panel, .banner-stage { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
-        }
-    </style>
+.rgb-icon-orb {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.22));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.rgb-studio-text {
+  min-width: 0;
+}
+
+.rgb-studio-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.rgb-code {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+.rgb-free-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.rgb-studio-text h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rgb-studio-text p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.rgb-open-pill {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.rgb-studio-item:hover .rgb-open-pill {
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  border-color: transparent;
+}
+</style>
 </head>
 <body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
-    </header>
 
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Social Media Banner &amp; Thumbnail Studio</nav>
+<header class="navbar"><div class="container nav-container">
+  <a href="index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-panorama"></i> Banner &amp; Thumbnail Studio</h1>
-                    <span class="studio-badge">Studio #12 • Free</span>
-                </div>
+<section class="hero-section">
+  <canvas id="particle-canvas"></canvas>
+  <div class="container hero-container">
+    <h1 class="hero-title">Free Online Professional Tools for Everyone</h1>
+    <p class="hero-subtitle"><span id="typed-text"></span><span class="typing-cursor"></span></p>
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" id="tool-search" placeholder="Search tools (e.g., Speech to Text, PDF Merger, Speed Test)..." onkeyup="filterTools()" aria-label="Search tools">
+    </div>
+    <div class="stats"><span>⚡ 30 Free Tools</span><span>🔒 No Signup</span><span>📱 Mobile Friendly</span></div>
+  </div>
+</section>
 
-                <div class="sec-label">1. Starter Presets</div>
-                <div class="tpl-grid" id="bTplGrid">
-                    <button type="button" class="tpl-btn active" data-btpl="tech"><i class="fa-solid fa-bolt"></i> Tech Thumbnail</button>
-                    <button type="button" class="tpl-btn" data-btpl="blog"><i class="fa-solid fa-newspaper"></i> Blog Share Card</button>
-                    <button type="button" class="tpl-btn" data-btpl="guide"><i class="fa-solid fa-graduation-cap"></i> Tutorial Cover</button>
-                    <button type="button" class="tpl-btn" data-btpl="launch"><i class="fa-solid fa-rocket"></i> Product Launch</button>
-                </div>
+<!-- Ad Space 1 (Top Banner Placeholder) -->
+<main class="container tools-section">
+  <div class="section-header">
+    <h2>Explore Tools</h2>
+    <div class="category-filter">
+      <button class="filter-btn active" onclick="filterCategory('all')">All (30)</button>
+      <button class="filter-btn" onclick="filterCategory('ai-text')">AI &amp; Text</button>
+      <button class="filter-btn" onclick="filterCategory('doc-career')">Document &amp; Career</button>
+      <button class="filter-btn" onclick="filterCategory('pdf-image')">PDF &amp; Image</button>
+      <button class="filter-btn" onclick="filterCategory('media')">Media &amp; Audio</button>
+      <button class="filter-btn" onclick="filterCategory('calc-utilities')">Calculators &amp; Utilities</button>
+      <button class="filter-btn" onclick="filterCategory('developer')">Developer</button>
+    </div>
+  </div>
 
-                <div class="sec-label">2. Title, Tag &amp; Channel</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bBadge">Top Highlight Tag</label>
-                        <input type="text" id="bBadge" value="STEP-BY-STEP GUIDE">
-                    </div>
-                    <div class="field">
-                        <label for="bChannel">Creator / Brand Label</label>
-                        <input type="text" id="bChannel" value="OmniKitHub Studio">
-                    </div>
-                </div>
+  <div class="tools-grid" id="tools-grid">
+    <a href="tools/speech-to-text.html" class="tool-card" data-category="ai-text"><div class="card-icon">🎙️</div><div class="card-badge">AI &amp; Text</div><h3>Speech to Text (Voice Typing)</h3><p>Convert spoken voice into instant editable text supporting multiple global languages.</p></a>
+    <a href="tools/text-to-handwriting.html" class="tool-card" data-category="ai-text"><div class="card-icon">✒️</div><div class="card-badge">AI &amp; Text</div><h3>Text to Handwriting Maker</h3><p>Convert typed digital text into realistic handwritten pages for assignments and notes.</p></a>
+    <a href="tools/ai-assistant.html" class="tool-card" data-category="ai-text"><div class="card-icon">🤖</div><div class="card-badge">AI &amp; Text</div><h3>Smart AI Assistant &amp; Humanizer</h3><p>Ask queries, summarize documents, analyze images, and refine AI-written text into natural human style.</p></a>
+    <a href="tools/word-counter.html" class="tool-card" data-category="ai-text"><div class="card-icon">🔢</div><div class="card-badge">AI &amp; Text</div><h3>Word, Character &amp; Paragraph Counter</h3><p>Detailed breakdown of words, characters, sentences, paragraphs, and estimated reading duration.</p></a>
+    <a href="tools/fancy-text-generator.html" class="tool-card" data-category="ai-text"><div class="card-icon">🔤</div><div class="card-badge">AI &amp; Text</div><h3>Fancy Text &amp; Font Generator</h3><p>Generate stylish fonts and unique calligraphy symbols for social media bios and posts.</p></a>
+    <a href="tools/text-case-converter.html" class="tool-card" data-category="ai-text"><div class="card-icon">🔠</div><div class="card-badge">AI &amp; Text</div><h3>Text Case Converter &amp; Cleaner</h3><p>Convert text to UPPERCASE, lowercase, Title Case, camelCase, and clean extra line breaks.</p></a>
+    <a href="tools/plagiarism-ai-detector.html" class="tool-card" data-category="ai-text"><div class="card-icon">🛡️</div><div class="card-badge">AI &amp; Text</div><h3>Plagiarism &amp; AI Content Detector</h3><p>Analyze text uniqueness, verify originality score, and detect AI-generated patterns.</p></a>
+    <a href="tools/text-diff-checker.html" class="tool-card" data-category="ai-text"><div class="card-icon">🆚</div><div class="card-badge">Text &amp; Code</div><h3>Text Diff &amp; Compare Tool</h3><p>Compare two text documents or code side-by-side to highlight line differences instantly.</p></a>
 
-                <div class="field">
-                    <label for="bTitle">Main Thumbnail / Banner Title</label>
-                    <input type="text" id="bTitle" value="12 Browser Studios for Creators">
-                </div>
+    <a href="tools/resume-builder.html" class="tool-card" data-category="doc-career"><div class="card-icon">📄</div><div class="card-badge">Career</div><h3>Smart CV &amp; Resume Builder</h3><p>Create modern, ATS-friendly professional resumes and CVs with instant PDF export.</p></a>
+    <a href="tools/document-formatter.html" class="tool-card" data-category="doc-career"><div class="card-icon">📝</div><div class="card-badge">Document</div><h3>Assignment &amp; Document Formatter</h3><p>Format academic assignments, structure headers, fonts, and clean up messy layouts.</p></a>
+    <a href="tools/policy-generator.html" class="tool-card" data-category="doc-career"><div class="card-icon">⚖️</div><div class="card-badge">Legal</div><h3>Privacy Policy &amp; Terms Generator</h3><p>Generate AdSense-compliant legal pages, terms of service, and privacy policies instantly.</p></a>
 
-                <div class="field">
-                    <label for="bSub">Subtitle / Hook Line</label>
-                    <input type="text" id="bSub" value="Fast visual & utility workspaces directly in your browser">
-                </div>
+    <a href="tools/photo-signature-resizer.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🪪</div><div class="card-badge">PDF &amp; Image</div><h3>Photo Resizer &amp; Signature Crop</h3><p>Crop and resize passport photos and digital signatures to exact dimensions for job/exam forms.</p></a>
+    <a href="tools/image-compressor.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🗜️</div><div class="card-badge">PDF &amp; Image</div><h3>Image Compressor</h3><p>Reduce file size of JPG, PNG, WebP images significantly without sacrificing visual quality.</p></a>
+    <a href="tools/background-remover.html" class="tool-card" data-category="pdf-image"><div class="card-icon">✨</div><div class="card-badge">PDF &amp; Image</div><h3>Background Remover</h3><p>Extract backgrounds from photos to generate clean transparent PNG cutouts automatically.</p></a>
+    <a href="tools/image-upscaler.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🔍</div><div class="card-badge">PDF &amp; Image</div><h3>AI Image Upscaler &amp; Enlarger</h3><p>Increase low-resolution image dimensions up to 4x with AI sharpening and noise reduction.</p></a>
+    <a href="tools/image-to-pdf.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🖼️</div><div class="card-badge">PDF &amp; Image</div><h3>Image / JPG to PDF Converter</h3><p>Convert single or multiple image files into structured, single-document PDF files.</p></a>
+    <a href="tools/pdf-merger.html" class="tool-card" data-category="pdf-image"><div class="card-icon">📎</div><div class="card-badge">PDF &amp; Image</div><h3>PDF Merger &amp; Joiner</h3><p>Combine multiple separate PDF documents into one organized, unified PDF file.</p></a>
+    <a href="tools/pdf-word-converter.html" class="tool-card" data-category="pdf-image"><div class="card-icon">🔁</div><div class="card-badge">PDF &amp; Image</div><h3>PDF to Word / Word to PDF Converter</h3><p>Bi-directional converter to swap document formats seamlessly while preserving text integrity.</p></a>
 
-                <div class="sec-label">3. Format, Font &amp; Gradient</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="bRatio">Canvas Ratio</label>
-                        <select id="bRatio">
-                            <option value="16:9" selected>Thumbnail (16:9)</option>
-                            <option value="og">Social Card (1.91:1)</option>
-                            <option value="cover">Wide Banner (2:1)</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="bFont">Font Style</label>
-                        <select id="bFont">
-                            <option value="'Montserrat', 'Hind Siliguri', sans-serif" selected>Montserrat Bold</option>
-                            <option value="'Poppins', 'Hind Siliguri', sans-serif">Poppins Modern</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="bSize">Headline (<span id="bSizeVal">34</span>px)</label>
-                        <input type="range" id="bSize" min="22" max="46" value="34">
-                    </div>
-                </div>
+    <a href="tools/json-formatter.html" class="tool-card" data-category="developer"><div class="card-icon">🧩</div><div class="card-badge">Developer</div><h3>JSON Formatter &amp; Validator</h3><p>Format, validate and minify JSON with exact error locations.</p></a>
+    <a href="tools/video-to-mp3.html" class="tool-card" data-category="media"><div class="card-icon">🎵</div><div class="card-badge">Media</div><h3>Video to MP3 &amp; Audio Extractor</h3><p>Extract background soundtrack or voice tracks from video files into high-quality MP3s.</p></a>
+    <a href="tools/screen-voice-recorder.html" class="tool-card" data-category="media"><div class="card-icon">🖥️</div><div class="card-badge">Media</div><h3>Online Screen &amp; Voice Recorder</h3><p>Record browser tabs, full desktop screens, or microphone audio directly without extensions.</p></a>
 
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="bCol1">Gradient Start</label>
-                        <input type="color" id="bCol1" value="#090d16">
-                    </div>
-                    <div class="field">
-                        <label for="bCol2">Gradient Mid</label>
-                        <input type="color" id="bCol2" value="#1d4ed8">
-                    </div>
-                    <div class="field">
-                        <label for="bCol3">Gradient End</label>
-                        <input type="color" id="bCol3" value="#7c3aed">
-                    </div>
-                </div>
+    <a href="tools/qr-generator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🔳</div><div class="card-badge">Utility</div><h3>Interactive QR Code Generator &amp; Stylist</h3><p>Create styled custom QR codes with custom brand logos, colors, and download formats.</p></a>
+    <a href="tools/unit-currency-converter.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🪙</div><div class="card-badge">Calculator</div><h3>Unit &amp; Currency Converter</h3><p>Convert metrics, length, weight, temperatures, and live global currency conversion rates.</p></a>
+    <a href="tools/age-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">📅</div><div class="card-badge">Calculator</div><h3>Age &amp; Date Difference Calculator</h3><p>Calculate exact age in years, months, days, and total elapsed duration between dates.</p></a>
+    <a href="tools/emi-loan-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">📊</div><div class="card-badge">Calculator</div><h3>EMI &amp; Loan Calculator</h3><p>Estimate monthly loan EMIs, interest breakdowns, and complete amortization schedules.</p></a>
+    <a href="tools/percentage-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">％</div><div class="card-badge">Calculator</div><h3>Percentage Calculator</h3><p>Quick percentage increases, decreases, discounts, and markups mathematical solutions.</p></a>
+    <a href="tools/bmi-calorie-calculator.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">❤️</div><div class="card-badge">Calculator</div><h3>BMI &amp; Calorie Calculator</h3><p>Calculate Body Mass Index (BMI) and daily maintenance calorie burn targets.</p></a>
+    <a href="tools/internet-speed-test.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🚀</div><div class="card-badge">Network</div><h3>Internet Speed Test</h3><p>Measure real-time download speed, upload bandwidth rate, and connection latency.</p></a>
+    <a href="tools/page-speed-ping-tester.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🛰️</div><div class="card-badge">Network</div><h3>Page Speed &amp; Ping Tester</h3><p>Evaluate website server response time, ping latency, and page performance score.</p></a>
+    <a href="tools/speed-test.html" class="tool-card" data-category="calc-utilities"><div class="card-icon">🔎</div><div class="card-badge">SEO Tool</div><h3>Meta &amp; Source Inspector</h3><p>Analyze website SEO meta tags, title length, Open Graph cards, and view HTML source code instantly.</p></a>
+  </div>
+</main>
 
-                <div class="field">
-                    <label>Optional Background Photo</label>
-                    <div class="file-mini">
-                        <input type="file" id="bBgInput" accept="image/*">
-                        <button type="button" id="bClearBgBtn" class="btn" style="padding:6px 10px;font-size:11.5px;">Remove Photo</button>
-                    </div>
-                </div>
+<!-- Ad Space 2 -->
+<div class="container ad-wrapper"><div class="ad-placeholder">
+  <script>if(window.ezstandalone){ezstandalone.cmd.push(function(){ezstandalone.showAds({});});}</script>
+</div></div>
 
-                <div class="action-row">
-                    <button type="button" id="dlBannerPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export High-Res PNG</button>
-                    <button type="button" id="printBannerBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
-                    <button type="button" id="resetBannerBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
+<section class="container seo-info-section">
+  <h2>Why Use OmniKitHub for Daily Professional Tasks?</h2>
+  <p>OmniKitHub is an all-in-one suite of online utilities engineered to make digital tasks fast, efficient, and private. From AI document assistant processing and PDF tools to financial calculators and network diagnosis, OmniKitHub provides modern client-side utilities without complex software installations.</p>
+  <div class="features-list">
+    <div class="feature-item"><span>⚡</span><div><h4>Lightning Fast &amp; Browser-Based</h4><p>Execute conversions, calculations, and AI processing straight in your web browser for speed.</p></div></div>
+    <div class="feature-item"><span>🔒</span><div><h4>100% Secure &amp; Private</h4><p>Your uploaded files, text, and personal documents never leave your browser memory.</p></div></div>
+    <div class="feature-item"><span>📱</span><div><h4>Fully Responsive Design</h4><p>Optimized for laptops, mobile smartphones, and tablets for smooth accessibility on any screen.</p></div></div>
+  </div>
+</section>
 
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Banner &amp; Thumbnail Canvas
-                </h2>
-                <div class="banner-stage">
-                    <div class="banner-card" id="bannerCard">
-                        <img id="bannerBgPhoto" class="banner-bg-photo" alt="" style="display:none;">
-                        <div class="banner-inner">
-                            <div>
-                                <span class="banner-pill" id="outBBadge">STEP-BY-STEP GUIDE</span>
-                                <h3 class="banner-headline" id="outBTitle">12 Browser Studios for Creators</h3>
-                                <p class="banner-subline" id="outBSub">Fast visual &amp; utility workspaces directly in your browser</p>
-                            </div>
-                            <div class="banner-bottom">
-                                <span class="banner-brand-tag" id="outBChannel">OmniKitHub Studio</span>
-                                <span id="outBRatioTxt">1280 × 720 px</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- RGB Creative & Utility Studios Hub -->
+<section class="container" aria-label="OmniKitHub Interactive Studios">
+  <div class="omni-rgb-hub">
+    <div class="omni-rgb-inner">
+      <div class="studio-title-banner">
+        <div>
+          <div class="studio-eyebrow"><i class="fa-solid fa-sparkles"></i> 12 FREE CREATIVE &amp; STUDENT STUDIOS</div>
+          <h2 class="studio-main-heading">OmniKitHub Next-Gen Visual &amp; Productivity Studios</h2>
+          <p class="studio-animated-sub">Built for students, creators &amp; professionals — <span id="studio-dynamic-sub">Design Posters &amp; Logos in Seconds</span></p>
+          <div class="studio-audience-chips">
+            <span class="studio-chip">🎓 Student Friendly</span>
+            <span class="studio-chip">🎨 Live Canvas Preview</span>
+            <span class="studio-chip">⚡ 100% Free Forever</span>
+            <span class="studio-chip">📥 Instant Export</span>
+          </div>
         </div>
 
-        <article class="studio-guide-card">
-            <h2>How to Create High-Clarity Thumbnails &amp; Social Banners</h2>
-            <p>Social Media Banner &amp; Thumbnail Studio helps creators, bloggers, and educators design crisp cover graphics and video thumbnails directly in the browser with instant high-resolution PNG export.</p>
-
-            <h3>Tips for Eye-Catching Covers &amp; Thumbnails</h3>
-            <ul class="guide-list">
-                <li><strong>Keep headlines short and punchy:</strong> Three to six bold words are much easier to read on mobile feeds than a long sentence.</li>
-                <li><strong>Use high-contrast gradients or dimmed photos:</strong> Strong contrast ensures your main title stands out clearly at small thumbnail sizes.</li>
-                <li><strong>Match the aspect ratio to your placement:</strong> Choose 16:9 for video thumbnails, 1.91:1 for link/blog share cards, or 2:1 for wide header banners.</li>
-            </ul>
-        </article>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
+        <div class="studio-hero-artwork" aria-hidden="true">
+          <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rgbGrad1" x1="0" y1="0" x2="360" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff0055"/>
+                <stop offset="50%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#00b0ff"/>
+              </linearGradient>
+              <linearGradient id="screenBg" x1="20" y1="16" x2="340" y2="204" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1e293b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect x="12" y="10" width="336" height="200" rx="18" fill="url(#screenBg)" stroke="url(#rgbGrad1)" stroke-width="2.5"/>
+            <circle cx="34" cy="28" r="5" fill="#ff5f56"/>
+            <circle cx="50" cy="28" r="5" fill="#ffbd2e"/>
+            <circle cx="66" cy="28" r="5" fill="#27c93f"/>
+            <rect x="26" y="46" width="84" height="148" rx="10" fill="#0b1220" stroke="#334155" stroke-width="1.2"/>
+            <rect x="36" y="60" width="64" height="12" rx="6" fill="url(#rgbGrad1)"/>
+            <rect x="36" y="82" width="54" height="8" rx="4" fill="#475569"/>
+            <rect x="36" y="98" width="60" height="8" rx="4" fill="#475569"/>
+            <rect x="36" y="114" width="48" height="8" rx="4" fill="#475569"/>
+            <rect x="36" y="138" width="64" height="42" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+            <rect x="122" y="46" width="212" height="148" rx="12" fill="#0b1220" stroke="#38bdf8" stroke-width="1.4"/>
+            <circle cx="176" cy="106" r="32" fill="url(#rgbGrad1)" fill-opacity="0.25" stroke="url(#rgbGrad1)" stroke-width="2.5"/>
+            <path d="M164 114L174 100L182 110L190 98" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="224" y="76" width="92" height="14" rx="7" fill="#f8fafc"/>
+            <rect x="224" y="98" width="76" height="9" rx="4.5" fill="#94a3b8"/>
+            <rect x="224" y="114" width="84" height="9" rx="4.5" fill="#64748b"/>
+            <rect x="224" y="138" width="74" height="24" rx="12" fill="url(#rgbGrad1)"/>
+          </svg>
         </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+      </div>
+
+      <div class="rgb-studio-dock">
+        <a href="tools/invoice-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🧾</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 01</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Invoice Studio</h3>
+                <p>Itemized bills, tax/discount math &amp; A4 PDF export.</p>
+              </div>
             </div>
-        </div>
-    </footer>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-    <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const statusMsg = $('statusMsg');
-        let bgImgSrc = '';
+        <a href="tools/photo-editor-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🎨</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 02</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Photo Editor Studio</h3>
+                <p>Filters, brightness, contrast, crop &amp; color tuning.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        const bPresets = {
-            tech: { badge: 'STEP-BY-STEP GUIDE', title: '12 Browser Studios for Creators', sub: 'Fast visual & utility workspaces directly in your browser', channel: 'OmniKitHub Studio', ratio: '16:9', c1: '#090d16', c2: '#1d4ed8', c3: '#7c3aed' },
-            blog: { badge: 'FEATURED ARTICLE', title: 'Speed Up Your Web Workflow', sub: 'Practical tips, clean layouts, and instant browser tools', channel: 'OmniKitHub Blog', ratio: 'og', c1: '#0f172a', c2: '#0284c7', c3: '#0d9488' },
-            guide: { badge: 'TUTORIAL', title: 'Complete Beginner Walkthrough', sub: 'Everything you need to know from setup to final export', channel: 'OmniKitHub Academy', ratio: '16:9', c1: '#1e1b4b', c2: '#4338ca', c3: '#ec4899' },
-            launch: { badge: 'NEW RELEASE', title: 'Creative Studio Suite Is Live', sub: 'Design, convert, and export without heavy software installs', channel: 'OmniKitHub', ratio: 'cover', c1: '#111827', c2: '#7c3aed', c3: '#f59e0b' }
-        };
+        <a href="tools/poster-design-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">📣</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 03</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Poster Design Studio</h3>
+                <p>Event banners, promos &amp; bold typography templates.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
+        <a href="tools/logo-design-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">💎</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 04</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Logo Design Studio</h3>
+                <p>Brand emblems, icons, taglines &amp; custom palettes.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        function getExportSize() {
-            const r = $('bRatio').value;
-            if (r === 'og') return { w: 1200, h: 630, label: '1200 × 630 px' };
-            if (r === 'cover') return { w: 1600, h: 800, label: '1600 × 800 px' };
-            return { w: 1280, h: 720, label: '1280 × 720 px' };
-        }
+        <a href="tools/business-card-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">💳</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 05</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Business Card Studio</h3>
+                <p>Modern visiting cards with print-ready layouts.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        function wrapLines(ctx, text, maxW) {
-            const words = String(text || '').trim().split(/\s+/).filter(Boolean);
-            if (!words.length) return [''];
-            const lines = [];
-            let cur = words[0];
-            for (let i = 1; i < words.length; i++) {
-                const test = `${cur} ${words[i]}`;
-                if (ctx.measureText(test).width <= maxW) {
-                    cur = test;
-                } else {
-                    lines.push(cur);
-                    cur = words[i];
-                }
-            }
-            lines.push(cur);
-            return lines;
-        }
+        <a href="tools/magic-tool-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🪄</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 06</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Magic Tool Studio</h3>
+                <p>One-click text cleanup, color &amp; smart utilities.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        function renderBanner() {
-            const sizeInfo = getExportSize();
-            $('bSizeVal').textContent = $('bSize').value;
-            $('outBBadge').textContent = $('bBadge').value || 'BANNER';
-            $('outBTitle').textContent = $('bTitle').value || 'Headline';
-            $('outBTitle').style.fontSize = `${$('bSize').value}px`;
-            $('outBSub').textContent = $('bSub').value || '';
-            $('outBChannel').textContent = $('bChannel').value || 'OmniKitHub';
-            $('outBRatioTxt').textContent = sizeInfo.label;
+        <a href="tools/image-art-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🖼️</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 07</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Image Art Studio</h3>
+                <p>Artistic photo frames, borders &amp; visual effects.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-            const card = $('bannerCard');
-            card.style.fontFamily = $('bFont').value;
-            card.style.background = `linear-gradient(135deg, ${$('bCol1').value} 0%, ${$('bCol2').value} 55%, ${$('bCol3').value} 100%)`;
+        <a href="tools/presentation-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">📽️</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 08</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Presentation Studio</h3>
+                <p>Clean slide decks for students &amp; project pitches.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-            card.classList.remove('ratio-og', 'ratio-cover');
-            if ($('bRatio').value === 'og') card.classList.add('ratio-og');
-            if ($('bRatio').value === 'cover') card.classList.add('ratio-cover');
+        <a href="tools/template-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🧩</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 09</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Template Studio</h3>
+                <p>Ready notices, certificates &amp; structured sheets.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-            const bgEl = $('bannerBgPhoto');
-            if (bgImgSrc) {
-                bgEl.src = bgImgSrc;
-                bgEl.style.display = 'block';
-            } else {
-                bgEl.removeAttribute('src');
-                bgEl.style.display = 'none';
-            }
-        }
+        <a href="tools/video-downloader-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🎬</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 10</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Free Online Video Downloader Studio</h3>
+                <p>Media link inspector, format &amp; resolution helper.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        function drawFittedBgImage(ctx, im, w, h) {
-            const iw = im.naturalWidth || im.width || w;
-            const ih = im.naturalHeight || im.height || h;
-            const scale = Math.max(w / iw, h / ih);
-            const dw = iw * scale;
-            const dh = ih * scale;
-            const dx = (w - dw) / 2;
-            const dy = (h - dh) / 2;
-            ctx.save();
-            ctx.globalAlpha = 0.28;
-            ctx.drawImage(im, dx, dy, dw, dh);
-            ctx.restore();
-        }
+        <a href="tools/webp-converter-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🔄</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 11</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>WEBP Converter Studio</h3>
+                <p>Convert JPG/PNG to WEBP &amp; back with quality slider.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
 
-        function exportBannerPng() {
-            const { w, h } = getExportSize();
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
+        <a href="tools/banner-thumbnail-studio.html" class="rgb-studio-item">
+          <div class="rgb-studio-body">
+            <div class="rgb-studio-left">
+              <div class="rgb-icon-orb">🖼️</div>
+              <div class="rgb-studio-text">
+                <div class="rgb-studio-meta"><span class="rgb-code">Studio 12</span><span class="rgb-free-tag">FREE</span></div>
+                <h3>Social Media Banner &amp; Thumbnail Studio</h3>
+                <p>Bold thumbnails, blog banners &amp; social covers with instant export.</p>
+              </div>
+            </div>
+            <span class="rgb-open-pill">Open <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            const grad = ctx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, $('bCol1').value);
-            grad.addColorStop(0.55, $('bCol2').value);
-            grad.addColorStop(1, $('bCol3').value);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, w, h);
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+      <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Legal &amp; Pages</h4>
+      <ul>
+        <li><a href="pages/about.html">About Us</a></li>
+        <li><a href="pages/contact.html">Contact Us</a></li>
+        <li><a href="pages/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="pages/terms.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
 
-            const drawTextLayer = () => {
-                const pad = Math.round(w * 0.055);
-                const innerW = w - pad * 2;
-                const fontFam = $('bFont').value.includes('Poppins') ? 'Arial, sans-serif' : '"Hind Siliguri", Arial, sans-serif';
-
-                ctx.fillStyle = '#ffffff';
-                ctx.textAlign = 'left';
-                ctx.textBaseline = 'top';
-
-                const badgePx = Math.max(16, Math.round(w * 0.015));
-                ctx.font = `bold ${badgePx}px ${fontFam}`;
-                ctx.fillText(($('bBadge').value || 'BANNER').toUpperCase(), pad, pad);
-
-                const titlePx = Math.max(28, Math.round((Number($('bSize').value) || 34) * (w / 640)));
-                ctx.font = `900 ${titlePx}px ${fontFam}`;
-                const tLines = wrapLines(ctx, $('bTitle').value || 'Headline', innerW);
-                let y = pad + badgePx + Math.round(h * 0.045);
-                tLines.forEach(line => {
-                    ctx.fillText(line, pad, y);
-                    y += Math.round(titlePx * 1.15);
-                });
-
-                const subPx = Math.max(18, Math.round(w * 0.021));
-                ctx.font = `600 ${subPx}px ${fontFam}`;
-                ctx.fillStyle = 'rgba(255,255,255,0.92)';
-                const sLines = wrapLines(ctx, $('bSub').value || '', Math.round(innerW * 0.9));
-                y += Math.round(h * 0.02);
-                sLines.forEach(line => {
-                    ctx.fillText(line, pad, y);
-                    y += Math.round(subPx * 1.38);
-                });
-
-                const chanPx = Math.max(16, Math.round(w * 0.017));
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `bold ${chanPx}px ${fontFam}`;
-                ctx.fillText($('bChannel').value || 'OmniKitHub', pad, h - pad - chanPx);
-
-                const link = document.createElement('a');
-                link.download = `omnikit-banner-${w}x${h}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                setStatus(`Exported ${w} × ${h} px PNG.`);
-            };
-
-            if (bgImgSrc) {
-                const im = new Image();
-                im.onload = () => {
-                    drawFittedBgImage(ctx, im, w, h);
-                    drawTextLayer();
-                };
-                im.onerror = drawTextLayer;
-                im.src = bgImgSrc;
-            } else {
-                drawTextLayer();
-            }
-        }
-
-        document.querySelectorAll('.tpl-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const p = bPresets[btn.dataset.btpl];
-                if (!p) return;
-                document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                $('bBadge').value = p.badge;
-                $('bTitle').value = p.title;
-                $('bSub').value = p.sub;
-                $('bChannel').value = p.channel;
-                $('bRatio').value = p.ratio;
-                $('bCol1').value = p.c1;
-                $('bCol2').value = p.c2;
-                $('bCol3').value = p.c3;
-                renderBanner();
-                setStatus(`Applied "${btn.textContent.trim()}" preset.`);
-            });
-        });
-
-        ['bBadge', 'bChannel', 'bTitle', 'bSub', 'bRatio', 'bFont', 'bSize', 'bCol1', 'bCol2', 'bCol3'].forEach(id => {
-            $(id).addEventListener('input', renderBanner);
-            $(id).addEventListener('change', renderBanner);
-        });
-
-        $('bBgInput').addEventListener('change', e => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                bgImgSrc = ev.target.result;
-                renderBanner();
-                setStatus('Background image applied.');
-            };
-            reader.readAsDataURL(f);
-        });
-
-        $('bClearBgBtn').addEventListener('click', () => {
-            bgImgSrc = '';
-            $('bBgInput').value = '';
-            renderBanner();
-            setStatus('Background image removed.');
-        });
-
-        $('dlBannerPngBtn').addEventListener('click', exportBannerPng);
-        $('printBannerBtn').addEventListener('click', () => window.print());
-        $('resetBannerBtn').addEventListener('click', () => {
-            bgImgSrc = '';
-            $('bBgInput').value = '';
-            $('bSize').value = '34';
-            $('bFont').value = "'Montserrat', 'Hind Siliguri', sans-serif";
-            document.querySelector('.tpl-btn[data-btpl="tech"]').click();
-            setStatus('Reset Banner & Thumbnail Studio.');
-        });
-
-        renderBanner();
-    })();
-    </script>
+<script src="script.js"></script>
+<script>
+(function(){
+  const el = document.getElementById('studio-dynamic-sub');
+  if (!el) return;
+  const phrases = [
+    'Design Posters & Logos in Seconds',
+    'Build Slides, Notices & Invoices Fast',
+    'Tune Photos, WEBP & Social Banners Live'
+  ];
+  let idx = 0;
+  setInterval(() => {
+    idx = (idx + 1) % phrases.length;
+    el.textContent = phrases[idx];
+  }, 3200);
+})();
+</script>
 </body>
 </html>
