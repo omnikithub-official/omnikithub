@@ -64,20 +64,22 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1060px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .tool-card {
-            background: var(--bg-surface); border-radius: 18px; padding: 28px;
+        .main-wrapper { flex: 1; max-width: 1060px; width: 100%; margin: 24px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
+        .tool-card, .visual-preview-card, .engagement-card, .seo-content-card {
+            background: var(--bg-surface); border-radius: 18px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+            overflow-wrap: break-word; word-wrap: break-word;
         }
+        .tool-card { padding: 28px; }
         .tool-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; }
+        .tool-header h1 { font-size: clamp(1.35rem, 2.8vw, 1.85rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
         .description { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.65; }
 
         .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
         select, input[type="color"], input[type="text"] {
             padding: 9px 12px; border-radius: 9px; border: 1px solid var(--card-border);
-            font-size: 13.5px; background: var(--bg-primary); color: var(--text-primary); outline: none;
+            font-size: 13.5px; background: var(--bg-primary); color: var(--text-primary); outline: none; max-width: 100%;
         }
         select:focus, input[type="text"]:focus { border-color: var(--accent-color); }
         input[type="color"] { width: 42px; height: 36px; padding: 2px; cursor: pointer; }
@@ -161,7 +163,7 @@
             width: 100%; min-height: 280px; max-height: 520px; overflow-y: auto;
             padding: 20px; border: 1px solid var(--card-border); border-radius: 8px;
             font-size: 16px; line-height: 1.75; outline: none; background: var(--bg-surface);
-            color: var(--text-primary); margin: 0 auto; transition: all .15s ease;
+            color: var(--text-primary); margin: 0 auto; transition: all .15s ease; overflow-wrap: anywhere;
         }
         #editor.margin-wide { padding: 28px 36px; }
         #editor.page-landscape { max-width: 100%; }
@@ -185,7 +187,7 @@
             margin-top: 10px; padding: 9px 13px; border-radius: 9px;
             background: var(--bg-primary); border: 1px dashed var(--card-border);
             font-size: 13px; color: var(--text-secondary); min-height: 36px;
-            display: flex; align-items: center; gap: 8px;
+            display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere;
         }
         .interim-text { color: var(--text-primary); font-style: italic; }
 
@@ -211,10 +213,24 @@
         }
 
         body.focus-mode .seo-content-card,
-        body.focus-mode .crumbs { display: none; }
+        body.focus-mode .visual-preview-card,
+        body.focus-mode .engagement-card { display: none; }
         body.focus-mode .main-wrapper { max-width: 1140px; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
@@ -239,7 +255,7 @@
             body.print-text-only .export-bar,
             header, footer, .controls, .doc-meta-bar, .options-bar, .quick-keyword-strip,
             .formatting-toolbar, .doc-inspector, .interim-box, .find-replace-bar,
-            .export-bar, .seo-content-card { display: none !important; }
+            .export-bar, .seo-content-card, .visual-preview-card, .engagement-card { display: none !important; }
             .main-wrapper { margin: 0; padding: 0; max-width: 100%; }
             .tool-card, .editor-page-wrap { box-shadow: none; border: none; padding: 0; border-radius: 0; background: #fff; }
             #editor { border: none; max-height: none; overflow: visible; padding: 0; }
@@ -428,6 +444,31 @@
             </div>
         </div>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="24" y="8" width="16" height="22" rx="8" stroke="#2563eb" stroke-width="2.2"/>
+                    <path d="M18 24C18 31.7 24.3 38 32 38C39.7 38 46 31.7 46 24" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="32" y1="38" x2="32" y2="43" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>Multilingual Dictation &amp; Rich Document Studio</h2>
+                <p>Supports Bangla, Banglish-to-Bangla phonetic conversion, English, and Arabic with DOC, A4 PDF, and text-only print.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <article class="seo-content-card">
             <h2>Guide to Bangla, Banglish, English &amp; Arabic Voice Typing &amp; Document Studio (ভয়েস টাইপিং ও ডকুমেন্ট গাইড)</h2>
             <p>
@@ -503,358 +544,405 @@
     <script src="../script.js"></script>
     <script>
     (function(){
+        const $ = id => document.getElementById(id);
+
+        function todayIso() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        const TOOL_KEY = 'speech_to_text_studio';
+        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+        const totalKey = `omnikit_total_${TOOL_KEY}`;
+        const voteKey = `omnikit_vote_${TOOL_KEY}`;
+        const likesKey = `omnikit_likes_${TOOL_KEY}`;
+        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+        function bumpUsage() {
+            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+            localStorage.setItem(todayKey, String(todayVal));
+            localStorage.setItem(totalKey, String(totalVal));
+            if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+            if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+        }
+
+        function initFeedback() {
+            let likes = Number(localStorage.getItem(likesKey)) || 0;
+            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+            let currentVote = localStorage.getItem(voteKey) || '';
+
+            function syncUI() {
+                if ($('like-count')) $('like-count').textContent = String(likes);
+                if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                if ($('like-btn')) {
+                    $('like-btn').classList.toggle('active', currentVote === 'like');
+                    $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                }
+                if ($('dislike-btn')) {
+                    $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                    $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                }
+                localStorage.setItem(likesKey, String(likes));
+                localStorage.setItem(dislikesKey, String(dislikes));
+                localStorage.setItem(voteKey, currentVote);
+            }
+
+            if ($('like-btn')) {
+                $('like-btn').addEventListener('click', () => {
+                    if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                    else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                    syncUI();
+                });
+            }
+
+            if ($('dislike-btn')) {
+                $('dislike-btn').addEventListener('click', () => {
+                    if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                    else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                    syncUI();
+                });
+            }
+
+            syncUI();
+        }
+
         const DRAFT_KEY = 'omnikithub_stt_draft_v1';
-        const SNAP_KEY = 'omnikithub_stt_snapshot_v1';
+        const SNAP_KEY = 'omnikithub_stt_snap_v1';
 
-        const startBtn = document.getElementById('startBtn');
-        const stopBtn = document.getElementById('stopBtn');
-        const clearBtn = document.getElementById('clearBtn');
-        const copyBtn = document.getElementById('copyBtn');
-        const downloadTxtBtn = document.getElementById('downloadTxtBtn');
-        const downloadDocBtn = document.getElementById('downloadDocBtn');
-        const downloadPdfBtn = document.getElementById('downloadPdfBtn');
-        const printTextBtn = document.getElementById('printTextBtn');
-        const printBtn = document.getElementById('printBtn');
-        const shareBtn = document.getElementById('shareBtn');
-        const speakBtn = document.getElementById('speakBtn');
-        const stopSpeakBtn = document.getElementById('stopSpeakBtn');
-        const docFileInput = document.getElementById('docFileInput');
-        const snapshotBtn = document.getElementById('snapshotBtn');
-        const restoreSnapBtn = document.getElementById('restoreSnapBtn');
-        const focusModeBtn = document.getElementById('focusModeBtn');
-        const inspectorBtn = document.getElementById('inspectorBtn');
-
-        const docTitleInput = document.getElementById('docTitleInput');
-        const pageSetupSelect = document.getElementById('pageSetupSelect');
-        const marginSelect = document.getElementById('marginSelect');
-        const docInspector = document.getElementById('docInspector');
-
-        const editor = document.getElementById('editor');
-        const interimPreview = document.getElementById('interimPreview');
-        const languageSelect = document.getElementById('languageSelect');
-        const wordCount = document.getElementById('wordCount');
-        const charCount = document.getElementById('charCount');
-        const saveState = document.getElementById('saveState');
-        const recordingStatus = document.getElementById('recordingStatus');
-        const autoPunctuation = document.getElementById('autoPunctuation');
-        const voiceCommands = document.getElementById('voiceCommands');
-        const autoSaveDraft = document.getElementById('autoSaveDraft');
-
-        const findReplaceBar = document.getElementById('findReplaceBar');
-        const findInput = document.getElementById('findInput');
-        const replaceInput = document.getElementById('replaceInput');
-        const qkChips = document.getElementById('qkChips');
-
-        let recognition = null;
-        let isListening = false;
+        const editor = $('editor');
+        const docTitleInput = $('docTitleInput');
+        const pageSetupSelect = $('pageSetupSelect');
+        const marginSelect = $('marginSelect');
+        const languageSelect = $('languageSelect');
+        const startBtn = $('startBtn');
+        const stopBtn = $('stopBtn');
+        const interimPreview = $('interimPreview');
+        const recordingStatus = $('recordingStatus');
+        const saveState = $('saveState');
+        const wordCountEl = $('wordCount');
+        const charCountEl = $('charCount');
 
         const QUICK_SETS = {
-            punct: ['।', ',', '?', '!', ':', ';', '—', '"', '(', ')'],
-            bn: ['আমি', 'এবং', 'কিন্তু', 'তাই', 'আজকে', 'খুব ভালো', 'ধন্যবাদ।', 'কীভাবে', 'কেন?'],
-            en: ['Hello,', 'Thank you.', 'However,', 'Therefore,', 'In summary,', 'Please note:', 'What is', 'Why?'],
-            ar: ['بِسْمِ اللَّهِ', 'السَّلَامُ عَلَيْكُمْ', 'وَعَلَيْكُمُ السَّلَامُ', 'الْحَمْدُ لِلَّهِ', 'إِنْ شَاءَ اللَّهُ', 'مَا شَاءَ اللَّهُ', 'شُكْرًا', 'نَعَمْ', 'لَا']
+            punct: ['।', ',', '?', '!', ':', ';', ' — ', '\n'],
+            bn: ['আসসালামু আলাইকুম', 'ধন্যবাদ', 'আজকের তারিখ', 'গুরুত্বপূর্ণ বিষয়', 'সারসংক্ষেপ', 'পরিশেষে'],
+            en: ['Hello,', 'Thank you.', 'Important note:', 'Summary:', 'In conclusion,', 'Action items:'],
+            ar: ['السلام عليكم', 'بسم الله الرحمن الرحيم', 'شكراً لكم', 'ملاحظة مهمة:', 'والله أعلم']
         };
 
         const BANGLISH_MAP = {
-            'ami': 'আমি', 'tumi': 'তুমি', 'apni': 'আপনি', 'tomar': 'তোমার',
-            'amar': 'আমার', 'amader': 'আমাদের', 'sathe': 'সাথে', 'sate': 'সাথে',
-            'dekha': 'দেখা', 'korte': 'করতে', 'korbo': 'করবো', 'kori': 'করি',
-            'chai': 'চাই', 'kemon': 'কেমন', 'acho': 'আছো', 'achho': 'আছো',
-            'achen': 'আছেন', 'dhanyabad': 'ধন্যবাদ', 'dhonnobad': 'ধন্যবাদ',
-            'bhalo': 'ভালো', 'valo': 'ভালো', 'khub': 'খুব', 'na': 'না',
-            'ha': 'হ্যাঁ', 'han': 'হ্যাঁ', 'ki': 'কী', 'kore': 'করে',
-            'amra': 'আমরা', 'kothay': 'কোথায়', 'keno': 'কেন', 'aj': 'আজ',
-            'ajke': 'আজকে', 'kal': 'কাল', 'bazar': 'বাজার', 'bari': 'বাড়ি',
-            'khabar': 'খাবার', 'pani': 'পানি', 'kaj': 'কাজ', 'somoy': 'সময়'
+            'ami': 'আমি', 'tumi': 'তুমি', 'apni': 'আপনি', 'amra': 'আমরা', 'tara': 'তারা',
+            'ki': 'কি', 'kemon': 'কেমন', 'achen': 'আছেন', 'aso': 'আসো', 'jao': 'যাও',
+            'korbo': 'করবো', 'korte': 'করতে', 'hobe': 'হবে', 'ache': 'আছে', 'nai': 'নাই',
+            'dhonnobad': 'ধন্যবাদ', 'salam': 'সালাম', 'aj': 'আজ', 'kal': 'কাল', 'khub': 'খুব',
+            'valo': 'ভালো', 'bhalo': 'ভালো', 'kotha': 'কথা', 'kaj': 'কাজ', 'dekhi': 'দেখি'
         };
 
-        function getBaseFilename() {
-            const raw = (docTitleInput.value || 'OmniKitHub-Voice-Document').trim();
-            return raw.replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, '-') || 'OmniKitHub-Voice-Document';
+        function renderQuickChips(tab) {
+            const box = $('qkChips');
+            if (!box) return;
+            const list = QUICK_SETS[tab] || QUICK_SETS.punct;
+            box.innerHTML = '';
+            list.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'qk-chip';
+                btn.textContent = item === '\n' ? '↵ New Line' : item;
+                btn.addEventListener('click', () => {
+                    insertAtCursor(item);
+                    updateStats();
+                    saveDraft();
+                });
+                box.appendChild(btn);
+            });
         }
 
-        function banglishToBangla(text) {
-            return text
-                .toLowerCase()
-                .split(/\s+/)
-                .filter(Boolean)
-                .map(w => BANGLISH_MAP[w] || w)
-                .join(' ');
-        }
+        document.querySelectorAll('.qk-tab').forEach(tabBtn => {
+            tabBtn.addEventListener('click', () => {
+                document.querySelectorAll('.qk-tab').forEach(b => b.classList.remove('active'));
+                tabBtn.classList.add('active');
+                renderQuickChips(tabBtn.dataset.qk);
+            });
+        });
 
-        function applyVoiceCommands(text, isBangla) {
-            if (!voiceCommands.checked) return text;
-            let out = text;
-            out = out.replace(/\b(comma|কমা)\b/gi, ',');
-            out = out.replace(/\b(question mark|প্রশ্নবোধক)\b/gi, '?');
-            out = out.replace(/\b(exclamation mark|বিস্ময়চিহ্ন)\b/gi, '!');
-            out = out.replace(/\b(full stop|period|পূর্ণবিরতি|দাড়ি|দাঁড়ি)\b/gi, isBangla ? '।' : '.');
-            out = out.replace(/\s+([,?!।.])/g, '$1');
-            return out.trim();
-        }
-
-        function processText(rawText, lang) {
-            let processed = rawText.trim();
-            if (!processed) return '';
-
-            const isBangla = lang.startsWith('bn') || lang === 'banglish';
-            if (lang === 'banglish') {
-                processed = banglishToBangla(processed);
-            }
-
-            processed = applyVoiceCommands(processed, isBangla);
-
-            if (autoPunctuation.checked && processed) {
-                const endsWithMark = /[.?!।,؟؛]$/.test(processed);
-                if (!endsWithMark) {
-                    const looksQuestion = /^(kemon|ki|kothay|keno|karon|how|what|where|why|who|কী|কি|কেন|কোথায়|কেমন|ما|ماذا|لماذا|أين|كيف)\b/i.test(processed);
-                    if (looksQuestion) {
-                        processed += lang.startsWith('ar') ? '؟' : '?';
-                    } else {
-                        processed += isBangla ? '।' : '.';
-                    }
-                }
-            }
-
-            return processed;
-        }
-
-        function updateInspector(text) {
-            const words = text ? text.split(/\s+/).length : 0;
-            const paras = text ? text.split(/\n+/).filter(p => p.trim()).length : 0;
-            const noSpace = text.replace(/\s+/g, '').length;
-            document.getElementById('inspParas').textContent = paras;
-            document.getElementById('inspNoSpace').textContent = noSpace;
-            document.getElementById('inspRead').textContent = Math.max(words ? 1 : 0, Math.ceil(words / 200)) + ' min';
-            document.getElementById('inspSpeak').textContent = Math.max(words ? 1 : 0, Math.ceil(words / 130)) + ' min';
-        }
-
-        function updateCounts() {
-            const text = (editor.innerText || '').trim();
-            const words = text ? text.split(/\s+/).length : 0;
-            wordCount.textContent = words;
-            charCount.textContent = text.length;
-            updateInspector(text);
-            if (autoSaveDraft.checked) {
-                try {
-                    localStorage.setItem(DRAFT_KEY, editor.innerHTML);
-                    saveState.textContent = 'Draft saved';
-                } catch (_) {
-                    saveState.textContent = 'Local storage unavailable';
-                }
-            } else {
-                saveState.textContent = 'Auto-save off';
-            }
-        }
-
-        function loadDraft() {
-            try {
-                const saved = localStorage.getItem(DRAFT_KEY);
-                if (saved) editor.innerHTML = saved;
-            } catch (_) {}
-            updateCounts();
-        }
-
-        function insertIntoEditor(snippet) {
+        function insertAtCursor(text) {
             editor.focus();
-            const isMark = /^[.,?!।؟:;—")\]}]+$/.test(snippet);
-            const current = editor.innerText || '';
-            const needLeadingSpace = !isMark && current.length > 0 && !/[\s\n]$/.test(current);
-            const textToInsert = (needLeadingSpace ? ' ' : '') + snippet + ' ';
-            try {
-                document.execCommand('insertText', false, textToInsert);
-            } catch (_) {
-                editor.innerText = current + textToInsert;
+            const sel = window.getSelection();
+            if (!sel || !sel.rangeCount) {
+                if (text === '\n') editor.appendChild(document.createElement('br'));
+                else editor.appendChild(document.createTextNode(text));
+                return;
             }
-            updateCounts();
+            const range = sel.getRangeAt(0);
+            if (!editor.contains(range.commonAncestorContainer)) {
+                range.selectNodeContents(editor);
+                range.collapse(false);
+            }
+            range.deleteContents();
+            const node = text === '\n' ? document.createElement('br') : document.createTextNode(text);
+            range.insertNode(node);
+            range.setStartAfter(node);
+            range.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(range);
         }
 
-        window.insertDateStamp = function() {
-            const now = new Date().toLocaleString();
-            insertIntoEditor(`[${now}]`);
-            saveState.textContent = 'Date/time inserted';
+        window.execCmd = function(cmd, val) {
+            editor.focus();
+            document.execCommand(cmd, false, val || null);
+            updateStats();
+            saveDraft();
         };
 
-        window.setEditorFont = function(fontVal) {
-            editor.style.fontFamily = fontVal;
-            saveState.textContent = 'Font updated';
+        window.setTextDirection = function(dir) {
+            editor.setAttribute('dir', dir);
+            editor.style.textAlign = dir === 'rtl' ? 'right' : 'left';
+            saveDraft();
+        };
+
+        window.setEditorFont = function(font) {
+            editor.style.fontFamily = font;
+            saveDraft();
         };
 
         window.setLineSpacing = function(lh) {
             editor.style.lineHeight = lh;
-            saveState.textContent = `Line spacing ${lh}`;
+            saveDraft();
         };
+
+        window.insertDateStamp = function() {
+            const now = new Date().toLocaleString();
+            insertAtCursor(` [${now}] `);
+            updateStats();
+            saveDraft();
+        };
+
+        window.changeCase = function(mode) {
+            const plain = editor.innerText || '';
+            if (!plain.trim()) return;
+            editor.textContent = mode === 'upper' ? plain.toUpperCase() : plain.toLowerCase();
+            updateStats();
+            saveDraft();
+        };
+
+        window.cleanFormatting = function() {
+            const cleaned = (editor.innerText || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+            editor.textContent = cleaned;
+            updateStats();
+            saveDraft();
+        };
+
+        function updateStats() {
+            const text = editor.innerText || '';
+            const trimmed = text.trim();
+            const words = trimmed ? trimmed.split(/\s+/).length : 0;
+            const chars = text.length;
+            const noSpace = text.replace(/\s+/g, '').length;
+            const paras = trimmed ? trimmed.split(/\n+/).filter(Boolean).length : 0;
+
+            wordCountEl.textContent = String(words);
+            charCountEl.textContent = String(chars);
+
+            if ($('inspParas')) $('inspParas').textContent = String(paras);
+            if ($('inspNoSpace')) $('inspNoSpace').textContent = String(noSpace);
+            if ($('inspRead')) $('inspRead').textContent = `${Math.max(1, Math.ceil(words / 200))} min`;
+            if ($('inspSpeak')) $('inspSpeak').textContent = `${Math.max(1, Math.ceil(words / 130))} min`;
+        }
+
+        function saveDraft() {
+            if (!$('autoSaveDraft')?.checked) return;
+            try {
+                localStorage.setItem(DRAFT_KEY, JSON.stringify({
+                    title: docTitleInput.value,
+                    html: editor.innerHTML,
+                    lang: languageSelect.value,
+                    dir: editor.getAttribute('dir') || 'ltr'
+                }));
+                saveState.textContent = 'Draft saved';
+            } catch (_) {}
+        }
+
+        function loadDraft() {
+            try {
+                const raw = localStorage.getItem(DRAFT_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (typeof d.title === 'string') docTitleInput.value = d.title;
+                if (typeof d.html === 'string') editor.innerHTML = d.html;
+                if (typeof d.lang === 'string') languageSelect.value = d.lang;
+                if (d.dir === 'rtl' || d.dir === 'ltr') {
+                    editor.setAttribute('dir', d.dir);
+                    editor.style.textAlign = d.dir === 'rtl' ? 'right' : 'left';
+                }
+            } catch (_) {}
+        }
+
+        editor.addEventListener('input', () => {
+            updateStats();
+            saveDraft();
+        });
+
+        docTitleInput.addEventListener('input', saveDraft);
 
         marginSelect.addEventListener('change', () => {
             editor.classList.toggle('margin-wide', marginSelect.value === 'wide');
-            saveState.textContent = `Margins: ${marginSelect.value}`;
         });
 
         pageSetupSelect.addEventListener('change', () => {
             editor.classList.toggle('page-landscape', pageSetupSelect.value === 'a4-landscape');
-            saveState.textContent = `Page: ${pageSetupSelect.value}`;
         });
 
-        focusModeBtn.addEventListener('click', () => {
+        $('focusModeBtn').addEventListener('click', () => {
             document.body.classList.toggle('focus-mode');
-            const active = document.body.classList.contains('focus-mode');
-            focusModeBtn.innerHTML = active
-                ? '<i class="fa-solid fa-compress"></i> Exit Focus'
-                : '<i class="fa-solid fa-expand"></i> Focus';
         });
 
-        inspectorBtn.addEventListener('click', () => {
-            docInspector.classList.toggle('open');
+        $('inspectorBtn').addEventListener('click', () => {
+            $('docInspector').classList.toggle('open');
+            updateStats();
         });
 
-        snapshotBtn.addEventListener('click', () => {
+        $('toggleFindBtn').addEventListener('click', () => $('findReplaceBar').classList.add('open'));
+        $('closeFindBtn').addEventListener('click', () => $('findReplaceBar').classList.remove('open'));
+
+        $('replaceAllBtn').addEventListener('click', () => {
+            const findVal = $('findInput').value;
+            const repVal = $('replaceInput').value;
+            if (!findVal) return;
+            const current = editor.innerText || '';
+            const escaped = findVal.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            editor.textContent = current.replace(new RegExp(escaped, 'g'), repVal);
+            updateStats();
+            saveDraft();
+            saveState.textContent = 'Replaced matches';
+        });
+
+        $('docFileInput').addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = evt => {
+                const raw = String(evt.target.result || '');
+                if (/\.html?$/i.test(file.name) || /<html[\s>]/i.test(raw)) {
+                    editor.innerHTML = raw;
+                } else {
+                    editor.textContent = raw;
+                }
+                docTitleInput.value = file.name.replace(/\.[^.]+$/, '') || docTitleInput.value;
+                updateStats();
+                saveDraft();
+                saveState.textContent = `Loaded ${file.name}`;
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        $('snapshotBtn').addEventListener('click', () => {
             try {
                 localStorage.setItem(SNAP_KEY, editor.innerHTML);
                 saveState.textContent = 'Snapshot saved';
             } catch (_) {}
         });
 
-        restoreSnapBtn.addEventListener('click', () => {
+        $('restoreSnapBtn').addEventListener('click', () => {
             try {
                 const snap = localStorage.getItem(SNAP_KEY);
-                if (!snap) {
+                if (snap !== null) {
+                    editor.innerHTML = snap;
+                    updateStats();
+                    saveDraft();
+                    saveState.textContent = 'Snapshot restored';
+                } else {
                     saveState.textContent = 'No snapshot found';
-                    return;
                 }
-                editor.innerHTML = snap;
-                updateCounts();
-                saveState.textContent = 'Snapshot restored';
             } catch (_) {}
         });
 
-        function renderQuickChips(tabKey) {
-            const items = QUICK_SETS[tabKey] || QUICK_SETS.punct;
-            qkChips.innerHTML = '';
-            for (const item of items) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'qk-chip';
-                btn.textContent = item;
-                btn.addEventListener('click', () => insertIntoEditor(item));
-                qkChips.appendChild(btn);
-            }
+        $('clearBtn').addEventListener('click', () => {
+            editor.innerHTML = '';
+            interimPreview.textContent = 'Idle';
+            updateStats();
+            saveDraft();
+            saveState.textContent = 'Cleared';
+        });
+
+        function applyBanglishPhonetic(str) {
+            return str.split(/\s+/).map(w => {
+                const low = w.toLowerCase().replace(/[^a-z]/g, '');
+                return BANGLISH_MAP[low] || w;
+            }).join(' ');
         }
 
-        document.querySelectorAll('.qk-tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('.qk-tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-                renderQuickChips(tab.dataset.qk);
-            });
-        });
-        renderQuickChips('punct');
-
-        window.execCmd = function(cmd, value = null) {
-            editor.focus();
-            try {
-                document.execCommand(cmd, false, value);
-            } catch (_) {}
-            updateCounts();
-        };
-
-        window.setTextDirection = function(dir) {
-            editor.setAttribute('dir', dir);
-            editor.style.textAlign = dir === 'rtl' ? 'right' : 'left';
-            editor.focus();
-            saveState.textContent = `Direction: ${dir.toUpperCase()}`;
-        };
-
-        window.changeCase = function(mode) {
-            const text = editor.innerText || '';
-            if (!text) return;
-            editor.innerText = mode === 'upper' ? text.toUpperCase() : text.toLowerCase();
-            updateCounts();
-        };
-
-        window.cleanFormatting = function() {
-            const text = (editor.innerText || '')
-                .replace(/[ \t]{2,}/g, ' ')
-                .replace(/\n{3,}/g, '\n\n')
-                .trim();
-            editor.innerText = text;
-            updateCounts();
-            saveState.textContent = 'Spaces cleaned';
-        };
-
-        languageSelect.addEventListener('change', () => {
-            if (languageSelect.value.startsWith('ar')) {
-                setTextDirection('rtl');
-                document.querySelector('.qk-tab[data-qk="ar"]')?.click();
-            } else if (languageSelect.value.startsWith('bn') || languageSelect.value === 'banglish') {
-                setTextDirection('ltr');
-                document.querySelector('.qk-tab[data-qk="bn"]')?.click();
-            } else {
-                setTextDirection('ltr');
-                document.querySelector('.qk-tab[data-qk="en"]')?.click();
+        function applySmartPunctuation(str, isBangla) {
+            let out = str.trim();
+            if (!out) return '';
+            if ($('voiceCommands')?.checked) {
+                out = out
+                    .replace(/\b(comma|কমা)\b/gi, isBangla ? '، ' : ', ')
+                    .replace(/\b(full stop|period|দাঁড়ি|দাড়ি)\b/gi, isBangla ? '। ' : '. ')
+                    .replace(/\b(question mark|প্রশ্নবোধক)\b/gi, '? ')
+                    .replace(/\b(new line|নতুন লাইন)\b/gi, '\n')
+                    .trim();
             }
-        });
-
-        docFileInput.addEventListener('change', e => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = evt => {
-                const raw = String(evt.target.result || '');
-                if (/\.html?$/i.test(file.name) || /<body[\s>]/i.test(raw)) {
-                    const tmp = document.createElement('div');
-                    tmp.innerHTML = raw;
-                    editor.innerHTML = tmp.innerHTML;
-                } else {
-                    editor.innerText = raw;
-                }
-                updateCounts();
-                saveState.textContent = `Loaded ${file.name}`;
-            };
-            reader.readAsText(file);
-            docFileInput.value = '';
-        });
+            if ($('autoPunctuation')?.checked && !/[।.?!,،:;]$/.test(out)) {
+                out += isBangla ? '।' : '.';
+            }
+            return out + ' ';
+        }
 
         const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRec) {
+        let recognition = null;
+        let isListening = false;
+
+        languageSelect.addEventListener('change', () => {
+            const v = languageSelect.value;
+            if (v === 'ar-SA') window.setTextDirection('rtl');
+            else window.setTextDirection('ltr');
+            saveDraft();
+        });
+
+        startBtn.addEventListener('click', () => {
+            if (!SpeechRec) {
+                saveState.textContent = 'Speech recognition is not supported in this browser. Try Chrome or Edge.';
+                return;
+            }
+            if (isListening) return;
+
             recognition = new SpeechRec();
-            recognition.continuous = true;
+            const chosen = languageSelect.value;
+            recognition.lang = chosen === 'banglish' ? 'en-US' : chosen;
             recognition.interimResults = true;
+            recognition.continuous = true;
 
             recognition.onstart = () => {
                 isListening = true;
                 startBtn.disabled = true;
                 stopBtn.disabled = false;
-                recordingStatus.style.display = 'flex';
-                interimPreview.textContent = 'Listening...';
+                recordingStatus.style.display = 'inline-flex';
+                saveState.textContent = 'Listening...';
             };
 
-            recognition.onresult = (event) => {
+            recognition.onresult = event => {
+                let interim = '';
                 let finalChunk = '';
-                let interimChunk = '';
-
                 for (let i = event.resultIndex; i < event.results.length; i++) {
                     const transcript = event.results[i][0].transcript;
-                    if (event.results[i].isFinal) {
-                        finalChunk += transcript + ' ';
-                    } else {
-                        interimChunk += transcript;
-                    }
+                    if (event.results[i].isFinal) finalChunk += transcript;
+                    else interim += transcript;
                 }
-
-                interimPreview.textContent = interimChunk.trim() || 'Listening...';
+                interimPreview.textContent = interim || (finalChunk ? 'Processed' : 'Listening...');
 
                 if (finalChunk.trim()) {
-                    const formatted = processText(finalChunk, languageSelect.value);
-                    if (formatted) {
-                        const existing = editor.innerText.trim();
-                        editor.innerText = existing ? `${existing} ${formatted}` : formatted;
-                        updateCounts();
-                    }
+                    const isBangla = chosen.startsWith('bn') || chosen === 'banglish';
+                    const processed = chosen === 'banglish' ? applyBanglishPhonetic(finalChunk) : finalChunk;
+                    const formatted = applySmartPunctuation(processed, isBangla);
+                    insertAtCursor(formatted);
+                    updateStats();
+                    saveDraft();
                 }
             };
 
-            recognition.onerror = (e) => {
-                interimPreview.textContent = 'Error: ' + (e.error || 'recognition error');
+            recognition.onerror = err => {
+                saveState.textContent = `Speech error: ${err.error || 'unknown'}`;
             };
 
             recognition.onend = () => {
@@ -863,158 +951,117 @@
                 stopBtn.disabled = true;
                 recordingStatus.style.display = 'none';
                 interimPreview.textContent = 'Idle';
+                saveState.textContent = 'Stopped';
             };
-        } else {
-            startBtn.disabled = true;
-            interimPreview.textContent = 'Speech recognition is not supported in this browser. You can still type and edit manually.';
-        }
 
-        startBtn.addEventListener('click', () => {
-            if (!recognition || isListening) return;
-            recognition.lang = languageSelect.value === 'banglish' ? 'en-US' : languageSelect.value;
             try {
                 recognition.start();
-            } catch (_) {}
+            } catch (_) {
+                isListening = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                recordingStatus.style.display = 'none';
+            }
         });
 
         stopBtn.addEventListener('click', () => {
             if (recognition && isListening) recognition.stop();
         });
 
-        clearBtn.addEventListener('click', () => {
-            editor.innerHTML = '';
-            interimPreview.textContent = 'Idle';
-            try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
-            updateCounts();
-            saveState.textContent = 'Cleared';
-        });
-
-        document.getElementById('toggleFindBtn').addEventListener('click', () => {
-            findReplaceBar.classList.toggle('open');
-            if (findReplaceBar.classList.contains('open')) findInput.focus();
-        });
-
-        document.getElementById('closeFindBtn').addEventListener('click', () => {
-            findReplaceBar.classList.remove('open');
-        });
-
-        document.getElementById('replaceAllBtn').addEventListener('click', () => {
-            const target = findInput.value;
-            if (!target) return;
-            const replacement = replaceInput.value;
-            const current = editor.innerText;
-            const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            editor.innerText = current.replace(new RegExp(escaped, 'g'), replacement);
-            updateCounts();
-            saveState.textContent = 'Replaced occurrences';
-        });
-
-        speakBtn.addEventListener('click', () => {
-            const text = (editor.innerText || '').trim();
-            if (!text || !('speechSynthesis' in window)) return;
+        $('speakBtn').addEventListener('click', () => {
+            if (!('speechSynthesis' in window)) {
+                saveState.textContent = 'Text-to-speech is not supported in this browser.';
+                return;
+            }
+            const txt = (editor.innerText || '').trim();
+            if (!txt) return;
             window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            const selected = languageSelect.value;
-            utter.lang = selected === 'banglish' ? 'bn-BD' : selected;
+            const utter = new SpeechSynthesisUtterance(txt);
+            const v = languageSelect.value;
+            utter.lang = v === 'banglish' ? 'bn-BD' : v;
             window.speechSynthesis.speak(utter);
-            saveState.textContent = 'Speaking...';
-            utter.onend = () => { saveState.textContent = 'Speech finished'; };
+            saveState.textContent = 'Reading aloud...';
         });
 
-        stopSpeakBtn.addEventListener('click', () => {
+        $('stopSpeakBtn').addEventListener('click', () => {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
                 saveState.textContent = 'Speech stopped';
             }
         });
 
-        copyBtn.addEventListener('click', async () => {
-            const text = (editor.innerText || '').trim();
-            if (!text) return;
-            if (navigator.clipboard) {
-                try {
-                    await navigator.clipboard.writeText(text);
-                    saveState.textContent = 'Copied to clipboard';
-                } catch (_) {}
-            }
+        $('copyBtn').addEventListener('click', () => {
+            const txt = editor.innerText || '';
+            if (!txt.trim()) return;
+            (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+                .then(() => { saveState.textContent = 'Copied text to clipboard'; })
+                .catch(() => { saveState.textContent = 'Could not copy automatically'; });
         });
 
-        downloadTxtBtn.addEventListener('click', () => {
-            const text = (editor.innerText || '').trim();
-            if (!text) return;
-            const blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+        function fileSlug() {
+            return (docTitleInput.value.trim() || 'OmniKitHub-Voice-Document').replace(/[^a-zA-Z0-9_-]+/g, '_');
+        }
+
+        function triggerDownload(blob, filename) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${getBaseFilename()}.txt`;
+            a.download = filename;
             document.body.appendChild(a);
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1500);
-            saveState.textContent = 'Downloaded .TXT';
+        }
+
+        $('downloadTxtBtn').addEventListener('click', () => {
+            const txt = editor.innerText || '';
+            triggerDownload(new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' }), `${fileSlug()}.txt`);
+            saveState.textContent = `Downloaded ${fileSlug()}.txt`;
         });
 
-        downloadDocBtn.addEventListener('click', () => {
-            const htmlBody = (editor.innerHTML || '').trim();
-            if (!htmlBody) return;
+        $('downloadDocBtn').addEventListener('click', () => {
             const dir = editor.getAttribute('dir') || 'ltr';
-            const docContent =
-                '<html xmlns:o="urn:schemas-microsoft-com:office:office" ' +
-                'xmlns:w="urn:schemas-microsoft-com:office:word" ' +
-                'xmlns="http://www.w3.org/TR/REC-html40">' +
-                `<head><meta charset="utf-8"><title>${getBaseFilename()}</title></head>` +
-                `<body dir="${dir}" style="font-family:sans-serif;font-size:12pt;line-height:1.6;">${htmlBody}</body></html>`;
-            const blob = new Blob(['\ufeff', docContent], { type: 'application/msword;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${getBaseFilename()}.doc`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-            saveState.textContent = 'Downloaded .DOC';
+            const docHtml = `<!DOCTYPE html><html dir="${dir}"><head><meta charset="utf-8"><title>${fileSlug()}</title></head><body>${editor.innerHTML}</body></html>`;
+            triggerDownload(new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' }), `${fileSlug()}.doc`);
+            saveState.textContent = `Downloaded ${fileSlug()}.doc`;
         });
 
-        downloadPdfBtn.addEventListener('click', () => {
-            const text = (editor.innerText || '').trim();
-            if (!text) return;
+        $('downloadPdfBtn').addEventListener('click', () => {
             if (!window.html2pdf) {
-                document.body.classList.add('print-text-only');
-                window.print();
-                document.body.classList.remove('print-text-only');
+                saveState.textContent = 'PDF exporter did not load. Use Print A4 instead.';
                 return;
             }
-            const setup = pageSetupSelect.value;
-            const isLand = setup === 'a4-landscape';
-            const format = setup === 'letter' ? 'letter' : 'a4';
             const opt = {
-                margin: [0.5, 0.5, 0.5, 0.5],
-                filename: `${getBaseFilename()}.pdf`,
+                margin: 0.4,
+                filename: `${fileSlug()}.pdf`,
                 html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: format, orientation: isLand ? 'landscape' : 'portrait' }
+                jsPDF: {
+                    unit: 'in',
+                    format: pageSetupSelect.value === 'letter' ? 'letter' : 'a4',
+                    orientation: pageSetupSelect.value === 'a4-landscape' ? 'landscape' : 'portrait'
+                }
             };
             html2pdf().set(opt).from(editor).save();
-            saveState.textContent = 'Exporting PDF...';
+            saveState.textContent = `Exporting ${fileSlug()}.pdf...`;
         });
 
-        printTextBtn.addEventListener('click', () => {
+        $('printTextBtn').addEventListener('click', () => {
             document.body.classList.add('print-text-only');
             window.print();
-            setTimeout(() => document.body.classList.remove('print-text-only'), 300);
+            setTimeout(() => document.body.classList.remove('print-text-only'), 400);
         });
 
-        printBtn.addEventListener('click', () => {
+        $('printBtn').addEventListener('click', () => {
             document.body.classList.remove('print-text-only');
             window.print();
         });
 
-        shareBtn.addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
                         title: document.title,
-                        text: 'Free Bangla, English & Arabic Speech to Text Voice Typing tool.',
+                        text: 'Dictate in Bangla, Banglish, English, and Arabic online on OmniKitHub.',
                         url: window.location.href
                     });
                     return;
@@ -1022,13 +1069,15 @@
             }
             if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
-                saveState.textContent = 'Tool link copied';
+                saveState.textContent = 'Tool link copied to clipboard';
             }
         });
 
-        editor.addEventListener('input', updateCounts);
-        autoSaveDraft.addEventListener('change', updateCounts);
+        bumpUsage();
+        initFeedback();
         loadDraft();
+        renderQuickChips('punct');
+        updateStats();
     })();
     </script>
 </body>
