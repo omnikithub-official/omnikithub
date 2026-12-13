@@ -73,14 +73,16 @@
         .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
         .crumbs a:hover { color: var(--accent-color); }
 
-        .main-wrapper { flex: 1; max-width: 1280px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
+        .main-wrapper { flex: 1; max-width: 1280px; width: 100%; margin: 16px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
         .app-container { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
         @media (max-width: 940px) { .app-container { grid-template-columns: 1fr; } }
 
-        .editor-card, .preview-card {
-            background: var(--bg-surface); border-radius: 18px; padding: 26px;
+        .editor-card, .preview-card, .visual-preview-card, .engagement-card, .seo-content-card {
+            background: var(--bg-surface); border-radius: 18px;
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
+            overflow-wrap: break-word; word-wrap: break-word;
         }
+        .editor-card, .preview-card { padding: 26px; }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
         .header h1 { font-size: clamp(1.3rem, 2.6vw, 1.75rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
@@ -97,10 +99,10 @@
         input[type="text"], input[type="email"], textarea, input[type="file"], select {
             width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
             border-radius: 9px; font-size: 13.5px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
+            color: var(--text-primary); outline: none; max-width: 100%;
         }
         input:focus, textarea:focus, select:focus { border-color: var(--accent-color); }
-        textarea { height: 84px; resize: vertical; line-height: 1.55; }
+        textarea { height: 84px; resize: vertical; line-height: 1.55; overflow-wrap: anywhere; }
 
         .customizer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         @media (max-width: 600px) { .customizer-grid { grid-template-columns: 1fr; } }
@@ -108,7 +110,7 @@
         .cv-paper {
             background: #ffffff; color: #0f172a; padding: 32px; border-radius: 10px;
             border: 1px solid var(--card-border); box-shadow: var(--card-shadow);
-            min-height: 680px; font-family: var(--cv-font);
+            min-height: 680px; font-family: var(--cv-font); overflow-wrap: anywhere;
         }
 
         .cv-top {
@@ -126,11 +128,11 @@
         .cv-section-heading {
             font-size: 13px; font-weight: 800; color: #0f172a;
             border-bottom: 1px solid #cbd5e1; padding-bottom: 3px;
-            margin: 15px 0 7px; text-transform: uppercase; letter-spacing: .5px;
+            margin: 15px 0 7px; text-transform: uppercase; letter-spacing: .5px; break-after: avoid;
         }
-        .cv-text { font-size: 13px; line-height: 1.6; color: #334155; white-space: pre-line; }
+        .cv-text { font-size: 13px; line-height: 1.6; color: #334155; white-space: pre-line; break-inside: avoid; }
 
-        .cv-signature-img { max-height: 44px; margin-top: 8px; display: none; }
+        .cv-signature-img { max-height: 44px; margin-top: 8px; display: none; break-inside: avoid; }
         .status-note { font-size: 12.5px; font-weight: 600; color: var(--accent-color); min-height: 18px; margin-top: 10px; }
 
         .action-bar { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
@@ -146,13 +148,26 @@
         .btn-share { background: #059669; color: #fff; border: none; }
         .btn-share:hover { background: #047857; color: #fff; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
+        .visual-preview-card .meta { flex: 1; min-width: 220px; }
+        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
+        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .engagement-card { justify-content: space-between; }
+        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
+        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
+        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
         .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
         .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); break-inside: avoid; }
         .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
         .seo-content-card details p { margin: 8px 0 0; }
         .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -161,7 +176,7 @@
         @page { size: A4 portrait; margin: 10mm; }
 
         @media print {
-            header, footer, nav.crumbs, .editor-card, .action-bar, .seo-content-card, .status-note { display: none !important; }
+            header, footer, nav.crumbs, .editor-card, .action-bar, .seo-content-card, .status-note, .visual-preview-card, .engagement-card { display: none !important; }
             .main-wrapper, .app-container, .preview-card { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; max-width: 100% !important; }
             .cv-paper { box-shadow: none; border: none; padding: 0; min-height: auto; }
         }
@@ -323,6 +338,33 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
             </div>
         </div>
 
+        <div class="visual-preview-card" aria-label="Tool visual preview">
+            <div class="thumb">
+                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="20" cy="18" r="7" stroke="#2563eb" stroke-width="2.2"/>
+                    <path d="M11 35C11 30.5 15 28 20 28C25 28 29 30.5 29 35" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="35" y1="14" x2="53" y2="14" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="35" y1="22" x2="50" y2="22" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="35" y1="30" x2="47" y2="30" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="meta">
+                <h2>ATS-Friendly CV Layout with Custom Theme, Photo &amp; PDF Export</h2>
+                <p>Live resume sheet with accent color, font family, photo shape, address fields, signature preview, and auto-saved draft.</p>
+            </div>
+        </div>
+
+        <div class="engagement-card" aria-label="Tool usage and feedback">
+            <div class="usage-stats">
+                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+            </div>
+            <div class="feedback-group">
+                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+            </div>
+        </div>
+
         <article class="seo-content-card">
             <h2>Guide to Building an ATS-Friendly Resume &amp; CV (সিভি ও রিজিউমি তৈরির পূর্ণাঙ্গ গাইড)</h2>
             <p>
@@ -382,8 +424,70 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
     <script src="../script.js"></script>
     <script>
     (function(){
-        const STORAGE_KEY = 'omnikithub_resume_draft_v1';
         const $ = id => document.getElementById(id);
+
+        function todayIso() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        const TOOL_KEY = 'ats_resume_cv_builder';
+        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
+        const totalKey = `omnikit_total_${TOOL_KEY}`;
+        const voteKey = `omnikit_vote_${TOOL_KEY}`;
+        const likesKey = `omnikit_likes_${TOOL_KEY}`;
+        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+
+        function bumpUsage() {
+            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
+            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
+            localStorage.setItem(todayKey, String(todayVal));
+            localStorage.setItem(totalKey, String(totalVal));
+            if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
+            if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
+        }
+
+        function initFeedback() {
+            let likes = Number(localStorage.getItem(likesKey)) || 0;
+            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
+            let currentVote = localStorage.getItem(voteKey) || '';
+
+            function syncUI() {
+                if ($('like-count')) $('like-count').textContent = String(likes);
+                if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
+                if ($('like-btn')) {
+                    $('like-btn').classList.toggle('active', currentVote === 'like');
+                    $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
+                }
+                if ($('dislike-btn')) {
+                    $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
+                    $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
+                }
+                localStorage.setItem(likesKey, String(likes));
+                localStorage.setItem(dislikesKey, String(dislikes));
+                localStorage.setItem(voteKey, currentVote);
+            }
+
+            if ($('like-btn')) {
+                $('like-btn').addEventListener('click', () => {
+                    if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
+                    else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
+                    syncUI();
+                });
+            }
+
+            if ($('dislike-btn')) {
+                $('dislike-btn').addEventListener('click', () => {
+                    if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
+                    else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
+                    syncUI();
+                });
+            }
+
+            syncUI();
+        }
+
+        const STORAGE_KEY = 'omnikithub_resume_draft_v1';
 
         const nameInput = $('nameInput');
         const roleInput = $('roleInput');
@@ -586,9 +690,11 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
             prevSign.style.display = 'none';
             try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
             updatePreview();
-            statusNote.textContent = 'Draft cleared.';
+            statusNote.textContent = 'Cleared saved CV draft.';
         });
 
+        bumpUsage();
+        initFeedback();
         loadDraft();
         updatePreview();
     })();
