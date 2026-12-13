@@ -34,7 +34,7 @@
 .t-hero p{color:var(--text-secondary);max-width:740px;margin-top:8px}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
 @media(max-width:800px){.calc{grid-template-columns:1fr}}
-.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;box-shadow:var(--card-shadow)}
+.panel,.visual-preview-card,.engagement-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .f{margin-bottom:14px}
 .f label{display:block;font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
@@ -43,14 +43,33 @@
 .chk{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--text-secondary)}
 .chk input{width:auto}
 .err{color:#dc2626;font-size:.9rem;min-height:20px}
-.big{font-size:clamp(2.4rem,8vw,3.2rem);font-weight:800;color:var(--accent-color);line-height:1}
+.big{font-size:clamp(2.4rem,8vw,3.2rem);font-weight:800;color:var(--accent-color);line-height:1;overflow-wrap:anywhere}
 .cap{font-size:.8rem;font-weight:600;color:var(--text-secondary)}
 .badge{display:inline-block;padding:5px 16px;border-radius:20px;font-weight:700;font-size:.9rem;color:#fff;background:#10b981;margin:8px 0 12px}
 .scale{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#f59e0b 0 14%,#10b981 14% 40%,#f97316 40% 60%,#ef4444 60%);margin:10px 0 18px}
 .scale i{position:absolute;top:-4px;width:6px;height:20px;border-radius:3px;background:var(--text-primary);transform:translateX(-3px);transition:left .3s}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--card-border);font-size:.92rem}
-.kv b{text-align:right}
-.note{font-size:.82rem;color:var(--text-secondary);margin-top:10px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--card-border);font-size:.92rem;break-inside:avoid}
+.kv b{text-align:right;overflow-wrap:anywhere}
+.note{font-size:.82rem;color:var(--text-secondary);margin-top:10px;break-inside:avoid}
+
+.print-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--card-border)}
+.mini-select{padding:7px 11px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.84rem;font-weight:700}
+.btn-mini{padding:7px 13px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn-mini:hover{border-color:var(--accent-color);color:var(--accent-color)}
+
+.visual-preview-card{margin:18px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.visual-preview-card .thumb{flex:0 0 110px;height:76px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center}
+.visual-preview-card .meta{flex:1;min-width:220px}
+.visual-preview-card h2{font-size:1.05rem;margin:0 0 4px;color:var(--text-primary)}
+.visual-preview-card p{margin:0;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
+
+.engagement-card{margin:18px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.usage-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--text-secondary)}
+.usage-pill{background:var(--bg-primary);border:1px solid var(--card-border);padding:6px 12px;border-radius:999px;font-weight:700;color:var(--text-primary)}
+.feedback-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.vote-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.vote-btn.active,.vote-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+
 .article{max-width:820px;padding-bottom:20px}
 .article h2{font-size:1.4rem;margin:30px 0 10px}
 .article p,.article li{color:var(--text-secondary);margin-bottom:10px}
@@ -59,7 +78,7 @@
 .article th,.article td{border:1px solid var(--card-border);padding:8px 10px;text-align:left;color:var(--text-secondary)}
 .article th{background:var(--accent-light);color:var(--text-primary)}
 .article .scroll{overflow-x:auto}
-.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface)}
+.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface);break-inside:avoid}
 .article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
 .article details p{margin:8px 0 0}
 .related{max-width:1100px;margin:36px auto 10px}
@@ -105,9 +124,22 @@
         <select id="act"><option value="1.2">Sedentary: little or no exercise</option><option value="1.375">Light: exercise 1 to 3 days a week</option><option value="1.55" selected>Moderate: exercise 3 to 5 days a week</option><option value="1.725">Very active: exercise 6 to 7 days a week</option><option value="1.9">Extra active: hard training or physical job</option></select></div>
       <label class="chk"><input type="checkbox" id="asia"> Use Asian BMI cut-offs (23 and 27.5)</label>
       <div class="err" id="err" role="alert"></div>
+
+      <div class="print-bar">
+        <select id="print-margin" class="mini-select" aria-label="Print Margin">
+          <option value="15mm" selected>Margin: Normal</option>
+          <option value="8mm">Margin: Narrow</option>
+          <option value="22mm">Margin: Wide</option>
+        </select>
+        <select id="print-color-mode" class="mini-select" aria-label="Print Color Mode">
+          <option value="color" selected>Color Print</option>
+          <option value="bw">Black &amp; White</option>
+        </select>
+        <button type="button" class="btn-mini" id="print-bmi-btn"><i class="fa-solid fa-print"></i> Print Report</button>
+      </div>
     </div>
 
-    <div class="panel" aria-live="polite">
+    <div class="panel" id="printable-bmi-report" aria-live="polite">
       <div class="cap">YOUR BMI</div>
       <div class="big" id="bmi">–</div>
       <div class="badge" id="cat">–</div>
@@ -120,6 +152,31 @@
       <p class="note">Estimates only, not medical advice. Adult BMI categories apply from age 18.</p>
     </div>
   </section>
+
+  <div class="visual-preview-card" aria-label="Tool visual preview">
+    <div class="thumb">
+      <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="10" y="6" width="44" height="36" rx="8" stroke="#2563eb" stroke-width="2.5"/>
+        <circle cx="32" cy="18" r="5" stroke="#2563eb" stroke-width="2.2"/>
+        <path d="M22 33C24 28 40 28 42 33" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="meta">
+      <h2>BMI Range &amp; Daily Calorie Targets</h2>
+      <p>Calculates BMI, healthy weight range (including Asian cut-offs), BMR, TDEE, and printable summary cards without layout overflow.</p>
+    </div>
+  </div>
+
+  <div class="engagement-card" aria-label="Tool usage and feedback">
+    <div class="usage-stats">
+      <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
+      <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
+    </div>
+    <div class="feedback-group">
+      <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
+      <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
+    </div>
+  </div>
 
   <article class="article">
     <h2>What is BMI?</h2>
@@ -204,6 +261,75 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
   function n(i){var v=$(i).value;return v===''?NaN:+v}
+
+  function todayIso(){
+    var d=new Date();
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  }
+
+  var TOOL_KEY='bmi_calorie_calculator';
+  var todayKey='omnikit_today_'+TOOL_KEY+'_'+todayIso();
+  var totalKey='omnikit_total_'+TOOL_KEY;
+  var voteKey='omnikit_vote_'+TOOL_KEY;
+  var likesKey='omnikit_likes_'+TOOL_KEY;
+  var dislikesKey='omnikit_dislikes_'+TOOL_KEY;
+
+  function bumpUsage(){
+    var todayVal=(Number(localStorage.getItem(todayKey))||0)+1;
+    var totalVal=(Number(localStorage.getItem(totalKey))||0)+1;
+    localStorage.setItem(todayKey,String(todayVal));
+    localStorage.setItem(totalKey,String(totalVal));
+    $('tool-today-count').textContent=todayVal;
+    $('tool-total-count').textContent=totalVal;
+  }
+
+  function initFeedback(){
+    var likes=Number(localStorage.getItem(likesKey))||0;
+    var dislikes=Number(localStorage.getItem(dislikesKey))||0;
+    var currentVote=localStorage.getItem(voteKey)||'';
+
+    function syncUI(){
+      $('like-count').textContent=likes;
+      $('dislike-count').textContent=dislikes;
+      $('like-btn').classList.toggle('active',currentVote==='like');
+      $('dislike-btn').classList.toggle('active',currentVote==='dislike');
+      $('like-btn').setAttribute('aria-pressed',String(currentVote==='like'));
+      $('dislike-btn').setAttribute('aria-pressed',String(currentVote==='dislike'));
+      localStorage.setItem(likesKey,String(likes));
+      localStorage.setItem(dislikesKey,String(dislikes));
+      localStorage.setItem(voteKey,currentVote);
+    }
+
+    $('like-btn').addEventListener('click',function(){
+      if(currentVote==='like'){currentVote='';likes=Math.max(0,likes-1);}
+      else{if(currentVote==='dislike')dislikes=Math.max(0,dislikes-1);currentVote='like';likes+=1;}
+      syncUI();
+    });
+
+    $('dislike-btn').addEventListener('click',function(){
+      if(currentVote==='dislike'){currentVote='';dislikes=Math.max(0,dislikes-1);}
+      else{if(currentVote==='like')likes=Math.max(0,likes-1);currentVote='dislike';dislikes+=1;}
+      syncUI();
+    });
+
+    syncUI();
+  }
+
+  function printBmiClean(){
+    var target=$('printable-bmi-report');
+    if(!target)return;
+    var margin=$('print-margin')?$('print-margin').value:'15mm';
+    var isBW=$('print-color-mode')?$('print-color-mode').value==='bw':false;
+    var win=window.open('','_blank','width=850,height=650');
+    if(!win){window.print();return;}
+    win.document.open();
+    win.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>BMI & Calorie Report</title><style>@page{size:A4;margin:'+margin+';}body{font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;margin:0;padding:0;overflow-wrap:break-word;'+(isBW?'filter:grayscale(100%);':'')+'}.cap{font-size:11px;font-weight:700;color:#475569}.big{font-size:34px;font-weight:800;color:'+(isBW?'#111827':'#2563eb')+';line-height:1.1}.badge{display:inline-block;padding:4px 12px;border-radius:14px;font-size:12px;font-weight:700;border:1px solid #cbd5e1;margin:8px 0 12px}.scale{height:10px;border-radius:6px;background:#e2e8f0;margin-bottom:14px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e2e8f0;font-size:13px;break-inside:avoid}.note{font-size:11px;color:#475569;margin-top:12px}</style></head><body>'+target.innerHTML+'</body></html>');
+    win.document.close();
+    setTimeout(function(){
+      try{win.focus();win.print();}finally{setTimeout(function(){try{win.close();}catch(_){}},200);}
+    },250);
+  }
+
   function setUnit(){var im=$('unit').value==='i';$('wm').hidden=$('hm').hidden=im;$('wi').hidden=$('hi').hidden=!im;
     if(im){$('lb').value=Math.round(n('kg')*2.20462*10)/10||'';var c=n('cm')/2.54;$('ft').value=Math.floor(c/12)||'';$('inch').value=Math.round((c%12)*2)/2||''}
     else{$('kg').value=Math.round(n('lb')*0.453592*10)/10||'';$('cm').value=Math.round((n('ft')*12+n('inch'))*2.54*2)/2||''}
@@ -231,7 +357,10 @@
     $('gain').textContent=kcal(td+500);
   }
   $('unit').onchange=setUnit;
+  $('print-bmi-btn').addEventListener('click',printBmiClean);
   ['sex','age','kg','lb','cm','ft','inch','act','asia'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+  bumpUsage();
+  initFeedback();
   calc();
 })();
 </script>
