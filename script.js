@@ -1,11 +1,12 @@
 /* ==========================================================================
    OmniKitHub.com - Main Global JavaScript
-   Features: Dark/Light Mode, Instant Live Search, Dynamic Category Filter & Universal Export Engine
+   Features: Dark/Light Mode, Instant Live Search, Dynamic Category Filter,
+             Clean Print Support & Auto Related Tools Section
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
-    initAutoExportButtons();
     initSearchAndCategory();
+    initRelatedTools();
 });
 
 /* --------------------------------------------------------------------------
@@ -17,7 +18,6 @@ function initTheme() {
 
     if (!themeToggleBtn) return;
 
-    // Check saved theme preference or default to light theme
     const savedTheme = localStorage.getItem("omnikithub_theme") || "light";
 
     if (savedTheme === "dark") {
@@ -32,7 +32,6 @@ function initTheme() {
         themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
     }
 
-    // Toggle click handler
     themeToggleBtn.addEventListener("click", () => {
         if (body.classList.contains("dark-theme")) {
             body.classList.remove("dark-theme");
@@ -84,16 +83,13 @@ function filterCategory(categoryName, element = null) {
     const toolCards = document.querySelectorAll(".tool-card");
     const searchInput = document.getElementById("tool-search");
 
-    // Clear search box when clicking categories
     if (searchInput) searchInput.value = "";
 
-    // Active button class toggle
     filterButtons.forEach(btn => btn.classList.remove("active"));
 
     if (element) {
         element.classList.add("active");
     } else {
-        // Find matching button if called via onclick attribute
         filterButtons.forEach(btn => {
             if (btn.getAttribute("onclick") && btn.getAttribute("onclick").includes("'" + categoryName + "'")) {
                 btn.classList.add("active");
@@ -101,7 +97,6 @@ function filterCategory(categoryName, element = null) {
         });
     }
 
-    // Show/Hide relevant tool cards
     toolCards.forEach(card => {
         const cardCategory = card.getAttribute("data-category");
 
@@ -113,7 +108,6 @@ function filterCategory(categoryName, element = null) {
     });
 }
 
-// Bind search input and category buttons safely
 function initSearchAndCategory() {
     const searchInput = document.getElementById("tool-search");
     if (searchInput) {
@@ -123,8 +117,7 @@ function initSearchAndCategory() {
 
     const filterButtons = document.querySelectorAll(".filter-btn");
     filterButtons.forEach(btn => {
-        btn.addEventListener("click", function (e) {
-            // Support both direct click binding and onclick attribute parsing
+        btn.addEventListener("click", function () {
             let category = this.getAttribute("data-category");
             if (!category && this.getAttribute("onclick")) {
                 const match = /['"]([^'"]+)['"]/.exec(this.getAttribute("onclick"));
@@ -137,17 +130,20 @@ function initSearchAndCategory() {
 }
 
 /* --------------------------------------------------------------------------
-3B. Clean Element Print Helper (Prints only target element without extra page chrome)
+4. Clean Element Print Helper
    -------------------------------------------------------------------------- */
-function printElementClean(selectorOrEl, docTitle = '') {
-    const target = typeof selectorOrEl === 'string'
+function printElementClean(selectorOrEl, docTitle = "") {
+    const target = typeof selectorOrEl === "string"
         ? document.querySelector(selectorOrEl)
         : selectorOrEl;
-    if (!target) return;
+    if (!target) {
+        window.print();
+        return;
+    }
 
-    const dir = target.getAttribute('dir') || document.dir || 'ltr';
+    const dir = target.getAttribute("dir") || document.dir || "ltr";
     const contentHtml = target.innerHTML;
-    const win = window.open('', '_blank', 'width=850,height=650');
+    const win = window.open("", "_blank", "width=850,height=650");
 
     if (!win) {
         window.print();
@@ -159,7 +155,7 @@ function printElementClean(selectorOrEl, docTitle = '') {
 <html lang="en" dir="${dir}">
 <head>
 <meta charset="UTF-8">
-<title>${docTitle || 'Print'}</title>
+<title>${docTitle || document.title || "Print"}</title>
 <style>
   @page { size: A4; margin: 15mm; }
   body {
@@ -187,214 +183,191 @@ function printElementClean(selectorOrEl, docTitle = '') {
         } finally {
             setTimeout(() => {
                 try { win.close(); } catch (_) {}
-            }, 200);
+            }, 250);
         }
     }, 250);
 }
 
-/* ==========================================================================
-4. Universal Omni-Export Engine (Print, PDF, JPG, PNG & Share)
-   ========================================================================== */
-function exportToolContent(contentElementId, actionType = 'print', title = 'OmniKitHub Document') {
-    const element = document.getElementById(contentElementId);
-    if (!element) {
-        alert("কন্টেন্ট পাওয়া যায়নি!");
-        return;
-    }
+/* --------------------------------------------------------------------------
+5. Related Tools Auto-Renderer for Tool Pages
+   -------------------------------------------------------------------------- */
+function initRelatedTools() {
+    const pathname = window.location.pathname || "";
+    const isToolPage = pathname.includes("/tools/") || document.querySelector(".tool-container, .app-container, .container-box");
+    if (!isToolPage) return;
+    if (document.getElementById("omnikit-related-tools")) return;
 
-    let rawContent = element.value !== undefined ? element.value : element.innerHTML;
+    const hostContainer = document.querySelector("main.main-wrapper") || document.querySelector(".main-wrapper") || document.querySelector("main");
+    if (!hostContainer) return;
 
-    if (!rawContent || !rawContent.trim()) {
-        alert("অ্যাকশন করার জন্য কোনো টেক্সট বা ডেটা নেই!");
-        return;
-    }
+    const inSubdir = pathname.includes("/tools/") || pathname.includes("/pages/");
+    const prefix = inSubdir ? "" : "tools/";
+    const currentSlug = (pathname.split("/").pop() || "").toLowerCase();
 
-    let paragraphs = rawContent.split(/\r?\n\r?\n/);
-    let formattedHTML = paragraphs.map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
-
-    if (actionType === 'share') {
-        if (navigator.share) {
-            navigator.share({
-                title: title,
-                text: rawContent,
-                url: window.location.href
-            }).catch(() => {});
-        } else {
-            navigator.clipboard.writeText(rawContent);
-            alert("টেক্সট ক্লিপবোর্ডে কপি হয়ে গেছে!");
+    const catalog = [
+        {
+            slug: "word-counter.html",
+            title: "Word & Character Counter",
+            desc: "Count words, characters, reading time, and keyword density.",
+            cat: "text",
+            icon: "fa-chart-simple"
+        },
+        {
+            slug: "text-to-handwriting.html",
+            title: "Text to Handwriting",
+            desc: "Convert notes into handwritten A4 sheets, PNG, or PDF.",
+            cat: "text",
+            icon: "fa-pen-fancy"
+        },
+        {
+            slug: "unit-currency-converter.html",
+            title: "Unit & Currency Converter",
+            desc: "Convert length, weight, temperature, storage, and currency.",
+            cat: "converter",
+            icon: "fa-scale-balanced"
+        },
+        {
+            slug: "video-to-mp3.html",
+            title: "Video to MP3 Extractor",
+            desc: "Extract and trim MP3 or WAV audio locally in your browser.",
+            cat: "media",
+            icon: "fa-file-audio"
+        },
+        {
+            slug: "image-converter.html",
+            title: "Image Converter & Resizer",
+            desc: "Convert and resize JPG, PNG, and WebP images easily.",
+            cat: "media",
+            icon: "fa-image"
+        },
+        {
+            slug: "pdf-tools.html",
+            title: "PDF Tools Suite",
+            desc: "Merge, split, and organize PDF documents online.",
+            cat: "pdf",
+            icon: "fa-file-pdf"
         }
-        return;
+    ];
+
+    const currentItem = catalog.find(item => item.slug === currentSlug);
+    const others = catalog.filter(item => item.slug !== currentSlug);
+
+    if (currentItem) {
+        others.sort((a, b) => {
+            const aMatch = a.cat === currentItem.cat ? -1 : 0;
+            const bMatch = b.cat === currentItem.cat ? -1 : 0;
+            return aMatch - bMatch;
+        });
     }
 
-    const exportWindow = window.open('', '', 'height=800,width=1000');
-    if (!exportWindow) {
-        alert("পপআপ ব্লক করা আছে, অনুগ্রহ করে পপআপ অনুমোদন করুন।");
-        return;
-    }
+    const picked = others.slice(0, 4);
+    if (!picked.length) return;
 
-    exportWindow.document.write(`
-        <!DOCTYPE html>
-        <html lang="bn">
-        <head>
-            <meta charset="UTF-8">
-            <title>${title}</title>
-            <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"><\/script>
-            <style>
-                @page {
-                    size: A4 portrait;
-                    margin: 20mm 15mm 20mm 15mm;
-                }
-                html, body {
-                    width: 210mm;
-                    background-color: #ffffff;
-                    color: #111111;
-                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                    line-height: 1.6;
-                    font-size: 12pt;
-                    margin: 0;
-                    padding: 0;
-                }
-                .export-page {
-                    width: 100%;
-                    box-sizing: border-box;
-                    padding: 10mm;
-                    background: #ffffff;
-                }
-                .header {
-                    border-bottom: 2px solid #222222;
-                    padding-bottom: 8mm;
-                    margin-bottom: 20px;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                }
-                .header h1 {
-                    font-size: 15pt;
-                    margin: 0;
-                    color: #000000;
-                }
-                .content {
-                    word-wrap: break-word;
-                    overflow-wrap: break-word;
-                    text-align: justify;
-                }
-                p {
-                    margin-bottom: 14px;
-                    page-break-inside: avoid;
-                    break-inside: avoid;
-                }
-                .action-bar {
-                    margin-top: 20px;
-                    text-align: center;
-                }
-                .action-bar button {
-                    padding: 10px 20px;
-                    margin: 0 5px;
-                    background: #007bff;
-                    color: white;
-                    border: none;
-                    border-radius: 5px;
-                    cursor: pointer;
-                    font-size: 11pt;
-                }
-                .action-bar button:hover {
-                    background: #0056b3;
-                }
-                @media print {
-                    .action-bar { display: none; }
-                    body { -webkit-print-color-adjust: exact; }
-                }
-            </style>
-        </head>
-        <body>
-            <div class="export-page" id="captureArea">
-                <div class="header">
-                    <h1>${title}</h1>
-                    <span style="font-size: 10pt; color: #555555;">OmniKitHub.com</span>
-                </div>
-                <div class="content">
-                    ${formattedHTML}
-                </div>
-            </div>
-
-            <div class="action-bar">
-                <button onclick="window.print()">🖨️ Print / Save PDF</button>
-                <button onclick="downloadImage('png')">📥 Download PNG</button>
-                <button onclick="downloadImage('jpg')">📥 Download JPG</button>
-                <button onclick="window.close()">❌ Close</button>
-            </div>
-
-            <script>
-                function downloadImage(type) {
-                    const captureElement = document.getElementById('captureArea');
-                    html2canvas(captureElement, { scale: 2 }).then(canvas => {
-                        const link = document.createElement('a');
-                        link.download = '${title.toLowerCase().replace(/\s+/g, '_')}.' + type;
-                        link.href = canvas.toDataURL('image/' + (type === 'jpg' ? 'jpeg' : 'png'));
-                        link.click();
-                    });
-                }
-
-                window.onload = function() {
-                    if ('${actionType}' === 'print') {
-                        setTimeout(() => { window.print(); }, 500);
-                    }
-                }
-            <\/script>
-        </body>
-        </html>
-    `);
-
-    exportWindow.document.close();
-    exportWindow.focus();
-}
-
-/* ==========================================================================
-5. Auto-Injection Engine: Automatically injects buttons & binds actions
-   ========================================================================== */
-function initAutoExportButtons() {
-    const targetInput = document.getElementById("user-input") || document.querySelector("textarea") || document.querySelector(".tool-output");
-
-    if (targetInput && !document.querySelector(".omnikit-auto-buttons")) {
-        const buttonContainer = document.createElement("div");
-        buttonContainer.className = "omnikit-auto-buttons";
-        buttonContainer.style.cssText = "margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;";
-
-        buttonContainer.innerHTML = `
-            <button type="button" class="print-btn" style="padding: 9px 16px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">🖨️ Print / PDF</button>
-            <button type="button" class="png-btn" style="padding: 9px 16px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">🖼️ Download PNG</button>
-            <button type="button" class="jpg-btn" style="padding: 9px 16px; background: #ffc107; color: black; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">📷 Download JPG</button>
-            <button type="button" class="share-btn" style="padding: 9px 16px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">🔗 Share</button>
+    if (!document.getElementById("omnikit-related-style")) {
+        const style = document.createElement("style");
+        style.id = "omnikit-related-style";
+        style.textContent = `
+            #omnikit-related-tools {
+                margin-top: 22px;
+                padding: 24px 28px;
+                border-radius: 18px;
+                background: var(--bg-surface, #ffffff);
+                border: 1px solid var(--card-border, #e2e8f0);
+                box-shadow: var(--card-shadow, 0 4px 16px rgba(15, 23, 42, 0.06));
+            }
+            #omnikit-related-tools h2 {
+                margin: 0 0 14px;
+                font-size: 1.25rem;
+                font-weight: 800;
+                color: var(--accent-color, #2563eb);
+            }
+            .omnikit-related-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                gap: 14px;
+            }
+            .omnikit-related-card {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                padding: 15px 16px;
+                border-radius: 12px;
+                background: var(--bg-primary, #f8fafc);
+                border: 1px solid var(--card-border, #e2e8f0);
+                text-decoration: none;
+                color: var(--text-primary, #0f172a);
+                transition: transform 0.15s ease, border-color 0.15s ease;
+            }
+            .omnikit-related-card:hover {
+                transform: translateY(-2px);
+                border-color: var(--accent-color, #2563eb);
+            }
+            .omnikit-related-title {
+                font-size: 0.98rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--text-primary, #0f172a);
+            }
+            .omnikit-related-title i {
+                color: var(--accent-color, #2563eb);
+            }
+            .omnikit-related-desc {
+                margin: 0;
+                font-size: 0.84rem;
+                line-height: 1.5;
+                color: var(--text-secondary, #475569);
+            }
+            @media print {
+                #omnikit-related-tools { display: none !important; }
+            }
         `;
-
-        if (targetInput.parentNode) {
-            targetInput.parentNode.insertBefore(buttonContainer, targetInput.nextSibling);
-        }
+        document.head.appendChild(style);
     }
 
-    document.body.addEventListener("click", (e) => {
-        const btn = e.target.closest(".print-btn, .png-btn, .jpg-btn, .share-btn");
-        if (!btn) return;
+    const section = document.createElement("section");
+    section.id = "omnikit-related-tools";
+    section.setAttribute("aria-label", "Related Tools");
 
-        const activeTarget = document.getElementById("user-input") || document.querySelector("textarea") || document.querySelector(".tool-output");
-        const title = document.title || "OmniKitHub Document";
-        const targetId = activeTarget ? activeTarget.id || "user-input" : "user-input";
+    const heading = document.createElement("h2");
+    heading.innerHTML = '<i class="fa-solid fa-layer-group"></i> Related Tools on OmniKitHub';
+    section.appendChild(heading);
 
-        if (btn.classList.contains("print-btn")) {
-            exportToolContent(targetId, 'print', title);
-        } else if (btn.classList.contains("png-btn")) {
-            exportToolContent(targetId, 'png', title);
-        } else if (btn.classList.contains("jpg-btn")) {
-            exportToolContent(targetId, 'jpg', title);
-        } else if (btn.classList.contains("share-btn")) {
-            exportToolContent(targetId, 'share', title);
-        }
+    const grid = document.createElement("div");
+    grid.className = "omnikit-related-grid";
+
+    picked.forEach(item => {
+        const link = document.createElement("a");
+        link.className = "omnikit-related-card";
+        link.href = `${prefix}${item.slug}`;
+
+        const titleDiv = document.createElement("div");
+        titleDiv.className = "omnikit-related-title";
+
+        const icon = document.createElement("i");
+        icon.className = `fa-solid ${item.icon}`;
+        titleDiv.appendChild(icon);
+
+        const titleText = document.createElement("span");
+        titleText.textContent = item.title;
+        titleDiv.appendChild(titleText);
+
+        const descP = document.createElement("p");
+        descP.className = "omnikit-related-desc";
+        descP.textContent = item.desc;
+
+        link.append(titleDiv, descP);
+        grid.appendChild(link);
     });
+
+    section.appendChild(grid);
+    hostContainer.appendChild(section);
 }
 
-/* ==========================================================================
-6. Theme Sync: tool page-er `dark-mode` class ke `dark-theme`-er sathe mila
-   ========================================================================== */
+/* --------------------------------------------------------------------------
+6. Theme Sync
+   -------------------------------------------------------------------------- */
 (function () {
     const sync = () => document.body.classList.toggle("dark-mode", document.body.classList.contains("dark-theme"));
     document.addEventListener("DOMContentLoaded", sync);
@@ -403,14 +376,14 @@ function initAutoExportButtons() {
 
 // Auto Insert Futuristic Hexagon Favicon across all pages
 (function () {
-    let faviconUrl = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>";
+    const faviconUrl = "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>";
 
     let link = document.querySelector("link[rel*='icon']");
     if (!link) {
-        link = document.createElement('link');
-        document.getElementsByTagName('head')[0].appendChild(link);
+        link = document.createElement("link");
+        document.getElementsByTagName("head")[0].appendChild(link);
     }
-    link.type = 'image/svg+xml';
-    link.rel = 'icon';
+    link.type = "image/svg+xml";
+    link.rel = "icon";
     link.href = faviconUrl;
 })();
