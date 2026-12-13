@@ -7,8 +7,9 @@ document.addEventListener("DOMContentLoaded", () => {
     initAutoExportButtons();
     initSearchAndCategory();
 });
+
 /* --------------------------------------------------------------------------
-   1. Dark / Light Theme Toggle Engine
+1. Dark / Light Theme Toggle Engine
    -------------------------------------------------------------------------- */
 function initTheme() {
     const themeToggleBtn = document.getElementById("theme-toggle");
@@ -50,7 +51,7 @@ function initTheme() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Live Search Filter for Tools
+2. Live Search Filter for Tools
    -------------------------------------------------------------------------- */
 function filterTools() {
     const searchInput = document.getElementById("tool-search");
@@ -76,7 +77,7 @@ function filterTools() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Category Filtering Engine
+3. Category Filtering Engine
    -------------------------------------------------------------------------- */
 function filterCategory(categoryName, element = null) {
     const filterButtons = document.querySelectorAll(".filter-btn");
@@ -135,8 +136,64 @@ function initSearchAndCategory() {
     });
 }
 
+/* --------------------------------------------------------------------------
+3B. Clean Element Print Helper (Prints only target element without extra page chrome)
+   -------------------------------------------------------------------------- */
+function printElementClean(selectorOrEl, docTitle = '') {
+    const target = typeof selectorOrEl === 'string'
+        ? document.querySelector(selectorOrEl)
+        : selectorOrEl;
+    if (!target) return;
+
+    const dir = target.getAttribute('dir') || document.dir || 'ltr';
+    const contentHtml = target.innerHTML;
+    const win = window.open('', '_blank', 'width=850,height=650');
+
+    if (!win) {
+        window.print();
+        return;
+    }
+
+    win.document.open();
+    win.document.write(`<!DOCTYPE html>
+<html lang="en" dir="${dir}">
+<head>
+<meta charset="UTF-8">
+<title>${docTitle || 'Print'}</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111827;
+    background: #ffffff;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0;
+    direction: ${dir};
+  }
+  img { max-width: 100%; height: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #334155; padding: 6px 8px; }
+</style>
+</head>
+<body>${contentHtml}</body>
+</html>`);
+    win.document.close();
+
+    setTimeout(() => {
+        try {
+            win.focus();
+            win.print();
+        } finally {
+            setTimeout(() => {
+                try { win.close(); } catch (_) {}
+            }, 200);
+        }
+    }, 250);
+}
+
 /* ==========================================================================
-   4. Universal Omni-Export Engine (Print, PDF, JPG, PNG & Share)
+4. Universal Omni-Export Engine (Print, PDF, JPG, PNG & Share)
    ========================================================================== */
 function exportToolContent(contentElementId, actionType = 'print', title = 'OmniKitHub Document') {
     const element = document.getElementById(contentElementId);
@@ -147,7 +204,7 @@ function exportToolContent(contentElementId, actionType = 'print', title = 'Omni
 
     let rawContent = element.value !== undefined ? element.value : element.innerHTML;
 
-    if (!rawContent.trim()) {
+    if (!rawContent || !rawContent.trim()) {
         alert("অ্যাকশন করার জন্য কোনো টেক্সট বা ডেটা নেই!");
         return;
     }
@@ -293,7 +350,7 @@ function exportToolContent(contentElementId, actionType = 'print', title = 'Omni
 }
 
 /* ==========================================================================
-   5. Auto-Injection Engine: Automatically injects buttons & binds actions
+5. Auto-Injection Engine: Automatically injects buttons & binds actions
    ========================================================================== */
 function initAutoExportButtons() {
     const targetInput = document.getElementById("user-input") || document.querySelector("textarea") || document.querySelector(".tool-output");
@@ -304,10 +361,10 @@ function initAutoExportButtons() {
         buttonContainer.style.cssText = "margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;";
 
         buttonContainer.innerHTML = `
-            <button class="print-btn" style="padding: 9px 16px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">🖨️ Print / PDF</button>
-            <button class="png-btn" style="padding: 9px 16px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">🖼️ Download PNG</button>
-            <button class="jpg-btn" style="padding: 9px 16px; background: #ffc107; color: black; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">📷 Download JPG</button>
-            <button class="share-btn" style="padding: 9px 16px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">🔗 Share</button>
+            <button type="button" class="print-btn" style="padding: 9px 16px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">🖨️ Print / PDF</button>
+            <button type="button" class="png-btn" style="padding: 9px 16px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">🖼️ Download PNG</button>
+            <button type="button" class="jpg-btn" style="padding: 9px 16px; background: #ffc107; color: black; border: none; border-radius: 5px; cursor: pointer; font-weight: 500;">📷 Download JPG</button>
+            <button type="button" class="share-btn" style="padding: 9px 16px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: 500;">🔗 Share</button>
         `;
 
         if (targetInput.parentNode) {
@@ -316,24 +373,27 @@ function initAutoExportButtons() {
     }
 
     document.body.addEventListener("click", (e) => {
+        const btn = e.target.closest(".print-btn, .png-btn, .jpg-btn, .share-btn");
+        if (!btn) return;
+
         const activeTarget = document.getElementById("user-input") || document.querySelector("textarea") || document.querySelector(".tool-output");
         const title = document.title || "OmniKitHub Document";
         const targetId = activeTarget ? activeTarget.id || "user-input" : "user-input";
 
-        if (e.target.classList.contains("print-btn")) {
+        if (btn.classList.contains("print-btn")) {
             exportToolContent(targetId, 'print', title);
-        } else if (e.target.classList.contains("png-btn")) {
+        } else if (btn.classList.contains("png-btn")) {
             exportToolContent(targetId, 'png', title);
-        } else if (e.target.classList.contains("jpg-btn")) {
+        } else if (btn.classList.contains("jpg-btn")) {
             exportToolContent(targetId, 'jpg', title);
-        } else if (e.target.classList.contains("share-btn")) {
+        } else if (btn.classList.contains("share-btn")) {
             exportToolContent(targetId, 'share', title);
         }
     });
 }
 
 /* ==========================================================================
-   6. Theme Sync: tool page-er `dark-mode` class ke `dark-theme`-er sathe mila
+6. Theme Sync: tool page-er `dark-mode` class ke `dark-theme`-er sathe mila
    ========================================================================== */
 (function () {
     const sync = () => document.body.classList.toggle("dark-mode", document.body.classList.contains("dark-theme"));
