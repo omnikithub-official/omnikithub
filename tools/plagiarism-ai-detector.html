@@ -232,12 +232,12 @@
                         <strong id="avgSentLen">0</strong>
                     </div>
                     <div class="metric-box">
-                        <span>Repeated 4-Word Phrases</span>
-                        <strong id="repeatPhrases">0</strong>
+                        <span>Sentence Length Range</span>
+                        <strong id="sentRange">-</strong>
                     </div>
                     <div class="metric-box">
-                        <span>Most Repeated Word</span>
-                        <strong id="topWord">-</strong>
+                        <span>Repeated 4-Word Phrases</span>
+                        <strong id="repeatPhrases">0</strong>
                     </div>
                 </div>
 
@@ -250,6 +250,7 @@
             <div class="action-bar no-print">
                 <button type="button" id="scanBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Analyze Text</button>
                 <button type="button" id="copySummaryBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Summary</button>
+                <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Save .TXT</button>
                 <button type="button" id="downloadPdfBtn" class="btn"><i class="fa-solid fa-file-pdf"></i> Save PDF Report</button>
                 <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print Report</button>
                 <button type="button" id="shareBtn" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share Tool</button>
@@ -266,8 +267,8 @@
             <h3>How to Analyze a Draft</h3>
             <ol>
                 <li>Paste text into the editor or load a <code>.txt</code> or <code>.md</code> file.</li>
-                <li>Click <strong>Analyze Text</strong> to review word variety, average sentence length, repeated phrases, and formulaic transition hits.</li>
-                <li>Edit repetitive or formulaic phrasing, then copy the summary or save a PDF report.</li>
+                <li>Click <strong>Analyze Text</strong> to review word variety, average sentence length, sentence length range, repeated phrases, and formulaic transition hits.</li>
+                <li>Edit repetitive or formulaic phrasing, then copy the summary or save a .TXT or PDF report.</li>
             </ol>
 
             <h3>Frequently Asked Questions</h3>
@@ -329,8 +330,8 @@
         const origBar = $('origBar');
         const uniqueRatioEl = $('uniqueRatio');
         const avgSentLenEl = $('avgSentLen');
+        const sentRangeEl = $('sentRange');
         const repeatPhrasesEl = $('repeatPhrases');
-        const topWordEl = $('topWord');
         const scanDetails = $('scanDetails');
         const fileInput = $('fileInput');
 
@@ -416,6 +417,11 @@
 
             const sentences = raw.split(/[.!?।]+/).map(s => s.trim()).filter(Boolean);
             const sentCount = Math.max(1, sentences.length);
+            const sentLengths = sentences.length
+                ? sentences.map(s => getWords(s).length).filter(n => n > 0)
+                : [words.length];
+            const minSent = Math.min(...sentLengths);
+            const maxSent = Math.max(...sentLengths);
             const avgSentLen = words.length / sentCount;
 
             const uniqueSet = new Set(words);
@@ -449,23 +455,23 @@
 
             uniqueRatioEl.textContent = `${(uniqueRatio * 100).toFixed(1)}%`;
             avgSentLenEl.textContent = avgSentLen.toFixed(1);
+            sentRangeEl.textContent = `${minSent}–${maxSent} w`;
             repeatPhrasesEl.textContent = String(repeated4Grams);
-            topWordEl.textContent = topWord;
 
             const phraseNote = matchedPhrases.length
                 ? ` Formulaic phrases spotted: ${matchedPhrases.join(', ')}.`
                 : ' No stiff formulaic phrases from the watchlist spotted.';
 
             const detailMsg =
-                `Analyzed ${words.length} words across ${sentCount} sentence(s). ` +
+                `Analyzed ${words.length} words across ${sentCount} sentence(s) (${minSent}–${maxSent} words/sentence). ` +
                 `Unique word ratio is ${(uniqueRatio * 100).toFixed(1)}%, average sentence length is ${avgSentLen.toFixed(1)} words, ` +
-                `and ${repeated4Grams} repeated 4-word phrase(s) were detected.${phraseNote} ` +
+                `most repeated word is ${topWord}, and ${repeated4Grams} repeated 4-word phrase(s) were detected.${phraseNote} ` +
                 `Local heuristic check only—does not search live web pages or guarantee authorship.`;
 
             scanDetails.textContent = detailMsg;
             lastSummaryText =
                 `AI-Style Signal: ${signal}% | Vocabulary & Rhythm Variety: ${varietyScore}% | ` +
-                `Unique Words: ${(uniqueRatio * 100).toFixed(1)}% | Avg Words/Sentence: ${avgSentLen.toFixed(1)} | ` +
+                `Unique Words: ${(uniqueRatio * 100).toFixed(1)}% | Avg Words/Sentence: ${avgSentLen.toFixed(1)} (${minSent}–${maxSent}) | ` +
                 `Repeated 4-Word Phrases: ${repeated4Grams} | Top Word: ${topWord}`;
             statusMsg.textContent = 'Local pattern analysis complete.';
         });
@@ -478,6 +484,22 @@
             (navigator.clipboard ? navigator.clipboard.writeText(lastSummaryText) : Promise.reject())
                 .then(() => { statusMsg.textContent = 'Copied analysis summary to clipboard.'; })
                 .catch(() => { statusMsg.textContent = 'Could not copy summary automatically.'; });
+        });
+
+        $('downloadTxtBtn').addEventListener('click', () => {
+            if (!lastSummaryText) {
+                statusMsg.textContent = 'Run text analysis first to save a .TXT report.';
+                return;
+            }
+            const content = `${lastSummaryText}\n\nDetails:\n${scanDetails.textContent}\n`;
+            const blob = new Blob(['\ufeff' + content], { type: 'text/plain;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'OmniKitHub-Text-Analysis-Report.txt';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            statusMsg.textContent = 'Downloaded OmniKitHub-Text-Analysis-Report.txt';
         });
 
         $('clearBtn').addEventListener('click', () => {
