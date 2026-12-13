@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy & Terms Generator (প্রাইভেসি পলিসি ও টার্মস জেনারেটর) | OmniKitHub</title>
-    <meta name="description" content="Generate draft Privacy Policy, Terms & Conditions, Disclaimer, and Refund Policy templates for websites with PDF, HTML, and TXT export. ওয়েবসাইটের প্রাইভেসি পলিসি ও টার্মস টেমপ্লেট তৈরি করুন।">
-    <meta name="keywords" content="privacy policy generator, terms and conditions generator, adsense compliant policy, gdpr policy generator, disclaimer generator, website legal pages, refund policy generator, প্রাইভেসি পলিসি জেনারেটর, টার্মস অ্যান্ড কন্ডিশনস, omnikithub">
+    <title>Privacy Policy &amp; Terms Generator | প্রাইভেসি পলিসি ও টার্মস জেনারেটর | Privacy Policy Bananor Niyom | OmniKitHub</title>
+    <meta name="description" content="Generate draft Privacy Policy, Terms & Conditions, Disclaimer, and Refund Policy templates for websites with PDF, HTML, and TXT export. প্রাইভেসি পলিসি ও টার্মস জেনারেটর টুল।">
+    <meta name="keywords" content="privacy policy generator, terms and conditions generator, adsense compliant policy, gdpr policy generator, disclaimer generator, website legal pages, refund policy generator, privacy policy bananor niyom, প্রাইভেসি পলিসি জেনারেটর, টার্মস অ্যান্ড কন্ডিশনস">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/policy-generator.html">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -15,13 +15,14 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="Privacy Policy & Terms Generator | OmniKitHub">
+    <meta property="og:title" content="Privacy Policy &amp; Terms Generator | OmniKitHub">
     <meta property="og:description" content="Generate Privacy Policy, Terms & Conditions, Disclaimer, and Refund Policy drafts with PDF, HTML, and TXT export.">
     <meta property="og:url" content="https://www.omnikithub.com/tools/policy-generator.html">
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <script type="application/ld+json">
     {
@@ -30,10 +31,10 @@
         {
           "@type": "WebApplication",
           "name": "Privacy Policy & Terms Generator - OmniKitHub",
-          "alternateName": ["Legal Page Generator", "প্রাইভেসি পলিসি জেনারেটর"],
+          "alternateName": ["Legal Page Generator", "প্রাইভেসি পলিসি জেনারেটর", "টার্মস অ্যান্ড কন্ডিশনস"],
           "url": "https://www.omnikithub.com/tools/policy-generator.html",
           "applicationCategory": "BusinessApplication",
-          "operatingSystem": "All",
+          "operatingSystem": "Any (Web Browser)",
           "inLanguage": ["en", "bn"],
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
         },
@@ -63,8 +64,11 @@
     </script>
 
     <style>
-        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 24px auto; padding: 0 20px; }
-        .app-container { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; }
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1240px; width: 100%; margin: 16px auto 32px; padding: 0 20px; }
+        .app-container { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
         @media (max-width: 940px) { .app-container { grid-template-columns: 1fr; } }
 
         .editor-card, .preview-card {
@@ -72,7 +76,7 @@
             box-shadow: var(--card-shadow); border: 1px solid var(--card-border);
         }
         .header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .header h1 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
+        .header h1 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); color: var(--accent-color); font-weight: 800; margin: 0; }
         .info-pill { font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
 
         .draft-notice {
@@ -84,25 +88,31 @@
         .section-title {
             font-size: 12.5px; font-weight: 800; margin: 16px 0 8px;
             color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;
+            padding-bottom: 5px; text-transform: uppercase; letter-spacing: .4px;
         }
 
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-primary); }
 
-        input[type="text"], input[type="email"], select {
+        input[type="text"], input[type="email"], input[type="date"], select {
             width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
             border-radius: 9px; font-size: 13.5px; background: var(--bg-primary);
             color: var(--text-primary); outline: none;
         }
         input:focus, select:focus { border-color: var(--accent-color); }
 
+        .check-row {
+            display: flex; align-items: center; gap: 8px; font-size: 12.5px;
+            font-weight: 600; color: var(--text-primary); margin-bottom: 12px;
+        }
+        .check-row input { width: auto; cursor: pointer; }
+
         .tab-bar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
         .tab-btn {
             background: var(--bg-primary); color: var(--text-primary);
             border: 1px solid var(--card-border); padding: 8px 13px;
             border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-            transition: all 0.15s ease;
+            transition: all .15s ease;
         }
         .tab-btn.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
 
@@ -111,7 +121,8 @@
             border: 1px solid var(--card-border); min-height: 520px; max-height: 620px;
             overflow-y: auto; font-size: 14px; line-height: 1.7;
         }
-        .legal-paper h2 { color: #1e293b; margin-bottom: 10px; font-size: 20px; font-weight: 800; }
+        .legal-paper h2 { color: #1e293b; margin-bottom: 8px; font-size: 20px; font-weight: 800; }
+        .legal-paper .doc-meta { font-size: 12px; color: #64748b; margin-bottom: 12px; }
         .legal-paper h3 { color: #2563eb; margin: 16px 0 6px; font-size: 15px; font-weight: 700; }
         .legal-paper p { margin-bottom: 10px; }
         .legal-paper ul { padding-left: 20px; margin-bottom: 10px; }
@@ -123,7 +134,7 @@
             padding: 10px 15px; border-radius: 10px; border: 1px solid var(--card-border);
             background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
             cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-            transition: all 0.15s ease;
+            transition: all .15s ease;
         }
         .btn:hover { border-color: var(--accent-color); color: var(--accent-color); transform: translateY(-1px); }
         .btn-primary { background: var(--accent-color); color: #fff; border: none; }
@@ -131,17 +142,21 @@
         .btn-share { background: #059669; color: #fff; border: none; }
         .btn-share:hover { background: #047857; color: #fff; }
 
-        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 28px; border: 1px solid var(--card-border); line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
+        .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); padding: 32px; margin-top: 26px; border: 1px solid var(--card-border); line-height: 1.8; }
+        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
         .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
+        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
         .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
         .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); }
+        .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
+        .seo-content-card details p { margin: 8px 0 0; }
+        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
         .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
 
         @media print {
-            header, footer, .editor-card, .action-bar, .seo-content-card, .status-msg { display: none !important; }
+            header, footer, nav.crumbs, .editor-card, .action-bar, .seo-content-card, .status-msg { display: none !important; }
+            .main-wrapper, .app-container, .preview-card { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; max-width: 100% !important; }
             .legal-paper { max-height: none; border: none; padding: 0; }
         }
     </style>
@@ -159,9 +174,10 @@
         </div>
     </header>
 
-    <div class="main-wrapper">
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Policy Generator</nav>
+
         <div class="app-container">
-            <!-- Left Form -->
             <div class="editor-card">
                 <div class="header">
                     <h1><i class="fa-solid fa-scale-balanced"></i> Legal Page Generator</h1>
@@ -194,6 +210,10 @@
                     <input type="email" id="siteEmail" value="contact@omnikithub.com">
                 </div>
                 <div class="form-group">
+                    <label for="effectiveDate">Effective Date:</label>
+                    <input type="date" id="effectiveDate" value="2026-12-13">
+                </div>
+                <div class="form-group">
                     <label for="siteType">Site / Platform Type:</label>
                     <select id="siteType">
                         <option value="utility" selected>Content / Utility Website</option>
@@ -210,11 +230,16 @@
                         <option value="United Kingdom">United Kingdom</option>
                     </select>
                 </div>
+                <label class="check-row">
+                    <input type="checkbox" id="includeCookiesAds" checked>
+                    Include Cookies, Analytics &amp; Advertising section (Privacy Policy)
+                </label>
 
                 <div class="action-bar">
                     <button type="button" id="downloadPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Save PDF</button>
                     <button type="button" id="downloadHtmlBtn" class="btn"><i class="fa-solid fa-code"></i> Download HTML</button>
                     <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-file-lines"></i> Download TXT</button>
+                    <button type="button" id="copyHtmlBtn" class="btn"><i class="fa-solid fa-file-code"></i> Copy HTML</button>
                     <button type="button" id="copyBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
                     <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
                     <button type="button" id="shareBtn" class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> Share</button>
@@ -222,90 +247,43 @@
                 <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
             </div>
 
-            <!-- Right Preview -->
             <div class="preview-card">
-                <h2 id="previewTitle" style="font-size: 17px; margin-bottom: 12px; color: var(--accent-color); font-weight: 800;">
+                <h2 id="previewTitle" style="font-size:17px;margin:0 0 12px;color:var(--accent-color);font-weight:800;">
                     Live Generated Privacy Policy
                 </h2>
                 <div class="legal-paper" id="legalPaper"></div>
             </div>
         </div>
 
-        <!-- 1000+ Words SEO & Multilingual Content -->
         <article class="seo-content-card">
-            <h2>Guide to Website Legal Pages: Privacy Policy, Terms, Disclaimer &amp; Refund Policy (ওয়েবসাইটের প্রাইভেসি পলিসি, টার্মস ও ডিসক্লেইমার গাইড)</h2>
+            <h2>Guide to Website Legal Pages: Privacy Policy, Terms, Disclaimer &amp; Refund Policy (প্রাইভেসি পলিসি ও টার্মস গাইড)</h2>
             <p>
-                Publishing a clear Privacy Policy, Terms &amp; Conditions, Disclaimer, and—when selling products or subscriptions—a Refund Policy is a standard step when launching a website, blog, online tool portal, or digital service. People searching for <strong>privacy policy generator</strong>, <strong>terms and conditions generator</strong>, <strong>adsense compliant policy</strong>, <strong>gdpr policy generator</strong>, <strong>disclaimer generator</strong>, <strong>website legal pages</strong>, or searching in Bengali for <strong>প্রাইভেসি পলিসি জেনারেটর</strong>, <strong>টার্মস অ্যান্ড কন্ডিশনস</strong>, and <strong>ওয়েবসাইট পলিসি তৈরি</strong> usually need a clean starting structure they can customize for their site.
-            </p>
-            <p>
-                OmniKitHub's <strong>Legal Page Generator</strong> fills in your site name, URL, contact email, platform type, and jurisdiction note to produce formatted draft sections that you can copy, print, or export as PDF, HTML, or TXT.
+                Whether you search for <strong>privacy policy generator</strong>, <strong>terms and conditions generator</strong>, <strong>adsense compliant policy</strong>, <strong>gdpr policy generator</strong>, <strong>disclaimer generator</strong>, <strong>refund policy generator</strong>, <strong>privacy policy bananor niyom</strong>, or search in Bengali for <strong>প্রাইভেসি পলিসি জেনারেটর</strong>, <strong>টার্মস অ্যান্ড কন্ডিশনস</strong>, and <strong>ওয়েবসাইট পলিসি তৈরি</strong>, clear legal drafts help organize visitor disclosures and site terms.
             </p>
 
-            <h2>Core Pages Every Website Should Review</h2>
-            <h3>1. Privacy Policy</h3>
-            <p>
-                A Privacy Policy explains what information is collected when visitors use your site—such as contact messages, analytics data, or advertising cookies—and how users can reach out with questions or data requests. If you run analytics or ad networks, make sure your disclosures match the exact services active on your domain.
-            </p>
-
-            <h3>2. Terms &amp; Conditions</h3>
-            <p>
-                Terms &amp; Conditions set basic ground rules for using your website, intellectual property ownership, acceptable use, and limitations of liability.
-            </p>
-
-            <h3>3. Disclaimer</h3>
-            <p>
-                A Disclaimer clarifies that informational or utility content is provided for general use without warranties of completeness or uninterrupted availability.
-            </p>
-
-            <h3>4. Return &amp; Refund Policy</h3>
-            <p>
-                If you sell physical goods, digital downloads, or paid plans, a clear refund and return policy sets expectations around eligibility windows, condition requirements, and contact channels.
-            </p>
-
-            <h2>Tips Before Publishing Your Legal Pages</h2>
-            <ul>
-                <li><strong>Match Actual Practices:</strong> Never leave statements about cookies, third-party ads, or refunds that do not match how your site actually operates.</li>
-                <li><strong>Keep Contact Details Working:</strong> Use a monitored email address or contact page link so visitors and partners can reach you.</li>
-                <li><strong>Seek Legal Review When Needed:</strong> Automated templates do not replace qualified legal advice for regulated industries, commerce, or strict regional compliance rules.</li>
-            </ul>
-
-            <h2>How to Generate &amp; Export</h2>
+            <h3>How to Generate &amp; Customize Your Draft</h3>
             <ol>
-                <li><strong>Pick a Document Tab:</strong> Choose Privacy Policy, Terms &amp; Conditions, Disclaimer, or Refund Policy.</li>
-                <li><strong>Enter Site Information:</strong> Update the website name, URL, contact email, site type, and jurisdiction note.</li>
-                <li><strong>Export or Copy:</strong> Download PDF, HTML, or TXT, or copy the text directly into your CMS or page editor.</li>
+                <li>Pick Privacy Policy, Terms &amp; Conditions, Disclaimer, or Refund Policy.</li>
+                <li>Enter your site name, URL, contact email, effective date, platform type, and region note.</li>
+                <li>Export as PDF, HTML, or TXT, or copy text/HTML into your website editor and review before publishing.</li>
             </ol>
 
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Can I edit the generated policy after downloading?</h3>
-            <p>
-                Yes. Exporting as HTML or TXT makes it easy to open the file in a text or code editor and customize clauses before publishing.
-            </p>
+            <h3>Frequently Asked Questions</h3>
+            <details><summary>Are generated templates formal legal advice?</summary><p>No. They are draft starting points and should be reviewed against your actual data practices, cookies/ads setup, and local laws.</p></details>
+            <details><summary>Can I copy the HTML directly for WordPress or static pages?</summary><p>Yes. Click <strong>Copy HTML</strong> or <strong>Download HTML</strong> to paste or edit the markup directly.</p></details>
+            <details><summary>Does this guarantee AdSense or GDPR approval?</summary><p>No tool can guarantee approval; your site content, disclosures, and consent/ad configuration must accurately reflect how your site operates.</p></details>
 
-            <h3>2. Does this tool guarantee Google AdSense or GDPR approval?</h3>
-            <p>
-                No generator can guarantee approval or compliance on its own; policies must be paired with accurate site disclosures, consent/ad settings where required, and genuine site content.
-            </p>
-
-            <h3>3. Is this generator free?</h3>
-            <p>
-                Yes, it is free to use on OmniKitHub.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
             <div class="keyword-tags">
                 <span class="keyword-tag">privacy policy generator</span>
                 <span class="keyword-tag">terms and conditions generator</span>
-                <span class="keyword-tag">adsense compliant policy</span>
-                <span class="keyword-tag">gdpr policy generator</span>
                 <span class="keyword-tag">disclaimer generator</span>
-                <span class="keyword-tag">website legal pages</span>
                 <span class="keyword-tag">refund policy generator</span>
+                <span class="keyword-tag">privacy policy bananor niyom</span>
                 <span class="keyword-tag">প্রাইভেসি পলিসি জেনারেটর</span>
                 <span class="keyword-tag">টার্মস অ্যান্ড কন্ডিশনস</span>
             </div>
         </article>
-    </div>
+    </main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -335,14 +313,18 @@
 
     <script src="../script.js"></script>
     <script>
-        const siteName = document.getElementById('siteName');
-        const siteUrl = document.getElementById('siteUrl');
-        const siteEmail = document.getElementById('siteEmail');
-        const siteType = document.getElementById('siteType');
-        const siteCountry = document.getElementById('siteCountry');
-        const legalPaper = document.getElementById('legalPaper');
-        const previewTitle = document.getElementById('previewTitle');
-        const statusMsg = document.getElementById('statusMsg');
+    (function(){
+        const $ = id => document.getElementById(id);
+        const siteName = $('siteName');
+        const siteUrl = $('siteUrl');
+        const siteEmail = $('siteEmail');
+        const effectiveDate = $('effectiveDate');
+        const siteType = $('siteType');
+        const siteCountry = $('siteCountry');
+        const includeCookiesAds = $('includeCookiesAds');
+        const legalPaper = $('legalPaper');
+        const previewTitle = $('previewTitle');
+        const statusMsg = $('statusMsg');
 
         let currentDoc = 'privacy';
 
@@ -352,18 +334,21 @@
             }[c]));
         }
 
-        function switchDoc(type, btn) {
+        window.switchDoc = function(type, btn) {
             currentDoc = type;
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             statusMsg.textContent = '';
             updateGenerator();
-        }
+        };
 
         function updateGenerator() {
             const name = esc(siteName.value.trim() || 'Our Website');
-            const url = esc(siteUrl.value.trim() || 'https://example.com');
+            const rawUrl = (siteUrl.value.trim() || 'https://example.com');
+            const safeHref = /^https?:\/\//i.test(rawUrl) ? esc(rawUrl) : '#';
+            const url = esc(rawUrl);
             const email = esc(siteEmail.value.trim() || 'contact@example.com');
+            const eff = esc(effectiveDate.value || '2026-12-13');
             const country = esc(siteCountry.value);
             const type = siteType.value;
 
@@ -375,21 +360,26 @@
 
             if (currentDoc === 'privacy') {
                 previewTitle.textContent = 'Live Generated Privacy Policy (Draft)';
+                const cookiesSection = includeCookiesAds.checked
+                    ? `<h3>2. Cookies, Analytics &amp; Advertising</h3><p>${name} and third-party services (such as analytics or advertising providers) may use cookies or similar technologies to measure site performance or display ads. Review your active ad/analytics setup and adjust disclosures accordingly.</p>`
+                    : '';
+                const nextNum = includeCookiesAds.checked ? 3 : 2;
                 legalPaper.innerHTML =
                     `<h2>Privacy Policy for ${name}</h2>` +
-                    `<p>At <strong>${name}</strong>, accessible from <a href="${url}" rel="noopener">${url}</a>, we aim to be transparent about how visitor information is handled. This draft template should be reviewed to match your actual analytics, advertising, and data practices.</p>` +
+                    `<div class="doc-meta">Effective Date: ${eff}</div>` +
+                    `<p>At <strong>${name}</strong>, accessible from <a href="${safeHref}" rel="noopener">${url}</a>, we aim to be transparent about how visitor information is handled. This draft template should be reviewed to match your actual analytics, advertising, and data practices.</p>` +
                     `<p>If you have questions about this policy, contact us at <a href="mailto:${email}">${email}</a>.</p>` +
                     `<h3>1. Information We Collect</h3>${typeClause}` +
-                    `<h3>2. Cookies, Analytics &amp; Advertising</h3>` +
-                    `<p>${name} and third-party services (such as analytics or advertising providers) may use cookies or similar technologies to measure site performance or display ads. Review your active ad/analytics setup and adjust disclosures accordingly.</p>` +
-                    `<h3>3. Data Requests &amp; Regional Rights (${country})</h3>` +
+                    cookiesSection +
+                    `<h3>${nextNum}. Data Requests &amp; Regional Rights (${country})</h3>` +
                     `<p>Depending on applicable laws in ${country} and your region, visitors may ask to access, correct, or request deletion of personal data they shared directly with ${name}.</p>` +
-                    `<h3>4. Policy Updates</h3>` +
+                    `<h3>${nextNum + 1}. Policy Updates</h3>` +
                     `<p>We may update this Privacy Policy periodically. Any revised version takes effect when posted on ${url}.</p>`;
             } else if (currentDoc === 'terms') {
                 previewTitle.textContent = 'Live Generated Terms & Conditions (Draft)';
                 legalPaper.innerHTML =
                     `<h2>Terms and Conditions for ${name}</h2>` +
+                    `<div class="doc-meta">Effective Date: ${eff}</div>` +
                     `<p>Welcome to <strong>${name}</strong> (${url}). By accessing or using this website, you agree to review and follow these draft terms of use.</p>` +
                     `<h3>1. Acceptable Use</h3>` +
                     `<p>You agree to use ${name} lawfully and not to disrupt, scrape abusively, or interfere with site availability or security.</p>` +
@@ -403,6 +393,7 @@
                 previewTitle.textContent = 'Live Generated Disclaimer (Draft)';
                 legalPaper.innerHTML =
                     `<h2>Disclaimer for ${name}</h2>` +
+                    `<div class="doc-meta">Effective Date: ${eff}</div>` +
                     `<p>All information and utilities on <strong>${name}</strong> (${url}) are provided in good faith for general informational and practical purposes.</p>` +
                     `<h3>1. No Warranty or Professional Advice</h3>` +
                     `<p>${name} makes no guarantees regarding completeness, accuracy, or fitness for a specific legal, financial, or technical purpose. Verify critical outputs independently.</p>` +
@@ -414,6 +405,7 @@
                 previewTitle.textContent = 'Live Generated Return & Refund Policy (Draft)';
                 legalPaper.innerHTML =
                     `<h2>Return &amp; Refund Policy for ${name}</h2>` +
+                    `<div class="doc-meta">Effective Date: ${eff}</div>` +
                     `<p>This draft policy applies to purchases or paid offerings made through <strong>${name}</strong> (${url}). Customize timelines and terms to match your actual offering.</p>` +
                     `<h3>1. Refund &amp; Return Window</h3>` +
                     `<p>Review your product or service terms carefully and submit refund or return requests to <a href="mailto:${email}">${email}</a> within the stated eligibility window.</p>` +
@@ -424,7 +416,7 @@
             }
         }
 
-        [siteName, siteUrl, siteEmail, siteType, siteCountry].forEach(inp => {
+        [siteName, siteUrl, siteEmail, effectiveDate, siteType, siteCountry, includeCookiesAds].forEach(inp => {
             inp.addEventListener('input', updateGenerator);
             inp.addEventListener('change', updateGenerator);
         });
@@ -445,7 +437,7 @@
             setTimeout(() => URL.revokeObjectURL(url), 1500);
         }
 
-        document.getElementById('downloadPdfBtn').addEventListener('click', () => {
+        $('downloadPdfBtn').addEventListener('click', () => {
             if (!window.html2pdf) {
                 statusMsg.textContent = 'PDF library did not load.';
                 return;
@@ -454,33 +446,38 @@
                 margin: 0.4,
                 filename: `${slugName()}.pdf`,
                 html2canvas: { scale: 2 },
-                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
             };
             html2pdf().set(opt).from(legalPaper).save();
             statusMsg.textContent = `Exported ${slugName()}.pdf`;
         });
 
-        document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        $('downloadHtmlBtn').addEventListener('click', () => {
             const htmlDoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(previewTitle.textContent)}</title></head><body>${legalPaper.innerHTML}</body></html>`;
             saveFile(new Blob([htmlDoc], { type: 'text/html;charset=utf-8' }), `${slugName()}.html`);
             statusMsg.textContent = `Downloaded ${slugName()}.html`;
         });
 
-        document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+        $('downloadTxtBtn').addEventListener('click', () => {
             saveFile(new Blob(['\ufeff' + legalPaper.innerText], { type: 'text/plain;charset=utf-8' }), `${slugName()}.txt`);
             statusMsg.textContent = `Downloaded ${slugName()}.txt`;
         });
 
-        document.getElementById('copyBtn').addEventListener('click', () => {
-            const txt = legalPaper.innerText;
-            (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+        $('copyHtmlBtn').addEventListener('click', () => {
+            (navigator.clipboard ? navigator.clipboard.writeText(legalPaper.innerHTML) : Promise.reject())
+                .then(() => { statusMsg.textContent = 'Copied HTML markup to clipboard.'; })
+                .catch(() => { statusMsg.textContent = 'Could not copy HTML automatically.'; });
+        });
+
+        $('copyBtn').addEventListener('click', () => {
+            (navigator.clipboard ? navigator.clipboard.writeText(legalPaper.innerText) : Promise.reject())
                 .then(() => { statusMsg.textContent = 'Copied policy text to clipboard.'; })
                 .catch(() => { statusMsg.textContent = 'Could not copy automatically.'; });
         });
 
-        document.getElementById('printBtn').addEventListener('click', () => window.print());
+        $('printBtn').addEventListener('click', () => window.print());
 
-        document.getElementById('shareBtn').addEventListener('click', async () => {
+        $('shareBtn').addEventListener('click', async () => {
             if (navigator.share) {
                 try {
                     await navigator.share({
@@ -488,14 +485,17 @@
                         text: 'Generate draft Privacy Policy, Terms, Disclaimer, and Refund Policy pages.',
                         url: window.location.href
                     });
+                    return;
                 } catch (_) {}
-            } else if (navigator.clipboard) {
+            }
+            if (navigator.clipboard) {
                 await navigator.clipboard.writeText(window.location.href);
                 statusMsg.textContent = 'Tool link copied to clipboard.';
             }
         });
 
         updateGenerator();
+    })();
     </script>
 </body>
 </html>
