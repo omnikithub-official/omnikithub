@@ -20,6 +20,146 @@
 <link rel="canonical" href="https://www.omnikithub.com/">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+.pro-studios-showcase {
+  margin: 36px auto 28px;
+  padding: 32px 26px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.25);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+.pro-studios-showcase::before {
+  content: "";
+  position: absolute;
+  inset: -120px auto auto -120px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
+  pointer-events: none;
+}
+.pro-studios-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 1;
+}
+.pro-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ec4899, #8b5cf6, #06b6d4);
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+.pro-studios-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #ffffff, #bae6fd, #f5d0fe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pro-studios-sub {
+  margin: 8px 0 0;
+  max-width: 720px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+.pro-free-badge {
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  color: #6ee7b7;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.pro-studios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.pro-studio-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  border-radius: 18px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.pro-studio-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: #38bdf8;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 16px 32px rgba(56, 189, 248, 0.22);
+}
+.pro-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.pro-num-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(139, 92, 246, 0.28);
+  color: #e9d5ff;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+}
+.pro-studio-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+.pro-studio-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+.pro-studio-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+.pro-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #38bdf8;
+  margin-top: 2px;
+}
+</style>
 </head>
 <body class="light-theme">
 
@@ -106,6 +246,128 @@
     <div class="feature-item"><span>⚡</span><div><h4>Lightning Fast & Browser-Based</h4><p>Execute conversions, calculations, and AI processing straight in your web browser for speed.</p></div></div>
     <div class="feature-item"><span>🔒</span><div><h4>100% Secure & Private</h4><p>Your uploaded files, text, and personal documents never leave your browser memory.</p></div></div>
     <div class="feature-item"><span>📱</span><div><h4>Fully Responsive Design</h4><p>Optimized for laptops, mobile smartphones, and tablets for smooth accessibility on any screen.</p></div></div>
+  </div>
+</section>
+
+<!-- 12 ঝাঁকানাকা PRO STUDIO SHOWCASE (30 Tools এর নিচে এবং Footer এর ঠিক ওপরে) -->
+<section class="container pro-studios-showcase" id="pro-12-studios">
+  <div class="pro-studios-top">
+    <div>
+      <div class="pro-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> ঝাঁকানাকা PRO SUITE • 12 STUDIOS</div>
+      <h2 class="pro-studios-title">12 All-in-One Creative &amp; Utility Studios</h2>
+      <p class="pro-studios-sub">Canva-inspired split-screen studios with ready templates, live canvas editing, custom fonts &amp; colors, and instant export—built right into OmniKitHub.</p>
+    </div>
+    <div class="pro-free-badge"><i class="fa-solid fa-crown"></i> 100% FREE • NO LOGIN</div>
+  </div>
+
+  <div class="pro-studios-grid">
+    <a href="tools/invoice-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🧾</span><span class="pro-num-pill">STUDIO #01</span></div>
+        <h3 style="margin-top:10px;">Invoice Studio</h3>
+        <p>Create clean bills, itemized invoices, tax/discount totals, and print or export PDF in seconds.</p>
+      </div>
+      <span class="pro-card-cta">Open Invoice Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/photo-editor-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🎨</span><span class="pro-num-pill">STUDIO #02</span></div>
+        <h3 style="margin-top:10px;">Photo Editor Studio</h3>
+        <p>Adjust brightness, contrast, saturation, filters, crop/rotate, and download edited photos.</p>
+      </div>
+      <span class="pro-card-cta">Open Photo Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/poster-design-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">📣</span><span class="pro-num-pill">STUDIO #03</span></div>
+        <h3 style="margin-top:10px;">Poster Design Studio</h3>
+        <p>Design eye-catching event flyers, promos, and announcements with bold templates and gradients.</p>
+      </div>
+      <span class="pro-card-cta">Open Poster Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/logo-design-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">💎</span><span class="pro-num-pill">STUDIO #04</span></div>
+        <h3 style="margin-top:10px;">Logo Design Studio</h3>
+        <p>Craft brand marks, icons, taglines, and badge styles with live color and typography control.</p>
+      </div>
+      <span class="pro-card-cta">Open Logo Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/business-card-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">💳</span><span class="pro-num-pill">STUDIO #05</span></div>
+        <h3 style="margin-top:10px;">Business Card Studio</h3>
+        <p>Design visiting and business cards with clean layouts, contact details, and print-ready sizing.</p>
+      </div>
+      <span class="pro-card-cta">Open Card Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/magic-tool-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🪄</span><span class="pro-num-pill">STUDIO #06</span></div>
+        <h3 style="margin-top:10px;">Magic Tool Studio</h3>
+        <p>Smart one-click helpers for text cleanup, formatting, color palettes, and rapid productivity.</p>
+      </div>
+      <span class="pro-card-cta">Open Magic Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/image-art-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🖼️</span><span class="pro-num-pill">STUDIO #07</span></div>
+        <h3 style="margin-top:10px;">Image Art Studio</h3>
+        <p>Turn ordinary pictures into stylish art frames, collage borders, and creative visual cards.</p>
+      </div>
+      <span class="pro-card-cta">Open Art Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/presentation-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">📽️</span><span class="pro-num-pill">STUDIO #08</span></div>
+        <h3 style="margin-top:10px;">Presentation Studio</h3>
+        <p>Build Gamma-style clean slide decks for classes, pitches, and projects with instant preview.</p>
+      </div>
+      <span class="pro-card-cta">Open Slide Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/template-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🧩</span><span class="pro-num-pill">STUDIO #09</span></div>
+        <h3 style="margin-top:10px;">Template Studio</h3>
+        <p>Ready-to-edit templates for notices, certificates, banners, and structured sheets in one place.</p>
+      </div>
+      <span class="pro-card-cta">Open Template Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/video-downloader-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🎬</span><span class="pro-num-pill">STUDIO #10</span></div>
+        <h3 style="margin-top:10px;">Free Online Video Downloader Studio</h3>
+        <p>Clean media helper workspace for link inspection, format/resolution checklist, and quick notes.</p>
+      </div>
+      <span class="pro-card-cta">Open Downloader Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/webp-converter-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">🔄</span><span class="pro-num-pill">STUDIO #11</span></div>
+        <h3 style="margin-top:10px;">WEBP Converter Studio</h3>
+        <p>Convert images to and from WEBP with quality control, size comparison, and instant download.</p>
+      </div>
+      <span class="pro-card-cta">Open WEBP Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
+
+    <a href="tools/qr-barcode-studio.html" class="pro-studio-card">
+      <div>
+        <div class="pro-card-head"><span class="pro-studio-icon">📱</span><span class="pro-num-pill">STUDIO #12</span></div>
+        <h3 style="margin-top:10px;">Smart QR &amp; Barcode Studio</h3>
+        <p>Generate custom QR codes and barcodes for links, Wi-Fi, cards, and products with export options.</p>
+      </div>
+      <span class="pro-card-cta">Open QR &amp; Barcode Studio <i class="fa-solid fa-arrow-right"></i></span>
+    </a>
   </div>
 </section>
 
