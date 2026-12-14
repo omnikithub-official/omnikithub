@@ -1,7 +1,8 @@
 /* ==========================================================================
    OmniKitHub.com - Main Global JavaScript
    Features: Dark/Light Mode, Instant Live Search, Dynamic Category Filter,
-             Clean Print & Print Text Only Fallback, Smart Related Tools
+             Clean Print & Print Text Only Fallback, Smart Related Tools,
+             Hero Bubbles & Typed Subtitle
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
@@ -9,7 +10,127 @@ document.addEventListener("DOMContentLoaded", () => {
     removeLegacyDuplicateBars();
     initTextToolPrintFallback();
     initRelatedTools();
+    initHeroTypedText();
+    initHeroBubbles();
 });
+
+/* --------------------------------------------------------------------------
+0. Hero Typed Subtitle & Rising Bubbles Animation (#particle-canvas)
+   -------------------------------------------------------------------------- */
+function initHeroTypedText() {
+    const el = document.getElementById("typed-text");
+    if (!el) return;
+
+    const phrases = [
+        "Fast, secure, client-side tools & AI utilities.",
+        "PDF, Image, Text, Media & Developer tools in one hub.",
+        "No signup required — works right in your browser."
+    ];
+
+    let phraseIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function tick() {
+        const current = phrases[phraseIdx];
+        if (!deleting) {
+            charIdx++;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx === current.length) {
+                deleting = true;
+                setTimeout(tick, 1800);
+                return;
+            }
+            setTimeout(tick, 55);
+        } else {
+            charIdx--;
+            el.textContent = current.slice(0, charIdx);
+            if (charIdx === 0) {
+                deleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                setTimeout(tick, 350);
+                return;
+            }
+            setTimeout(tick, 30);
+        }
+    }
+
+    tick();
+}
+
+function initHeroBubbles() {
+    const canvas = document.getElementById("particle-canvas");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const heroSection = canvas.parentElement || canvas;
+    let width = 0;
+    let height = 0;
+    let bubbles = [];
+
+    function createBubble(randomY = false) {
+        const radius = 2 + Math.random() * 5.5;
+        return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : height + radius + Math.random() * 20,
+            r: radius,
+            vy: 0.45 + Math.random() * 1.15,
+            swaySpeed: 0.008 + Math.random() * 0.015,
+            swayAmp: 0.35 + Math.random() * 0.9,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.16 + Math.random() * 0.34,
+            hue: Math.random() > 0.5 ? "56, 189, 248" : "168, 85, 247"
+        };
+    }
+
+    function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = heroSection.clientWidth || window.innerWidth;
+        height = heroSection.clientHeight || 360;
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = Math.min(48, Math.max(18, Math.floor(width / 32)));
+        bubbles = Array.from({ length: targetCount }, () => createBubble(true));
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < bubbles.length; i++) {
+            const b = bubbles[i];
+            b.y -= b.vy;
+            b.phase += b.swaySpeed;
+            b.x += Math.cos(b.phase) * b.swayAmp;
+
+            if (b.y < -b.r - 10) {
+                bubbles[i] = createBubble(false);
+                continue;
+            }
+
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${b.hue}, ${b.alpha})`;
+            ctx.fill();
+
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha * 0.65})`;
+            ctx.stroke();
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(draw);
+}
 
 /* --------------------------------------------------------------------------
 1. Dark / Light Theme Toggle Engine
@@ -221,7 +342,7 @@ function printTextOnlyContent(customText = "") {
     }
 
     if (!text || !text.trim()) {
-        alert("প্রিন্ট করার জন্য কোনো টেক্সট পাওয়া যায়নি!");
+        alert("প্রিন্ট করার জন্য কোনো টেক্সট পাওয়া যায়নি!");
         return;
     }
 
