@@ -39,17 +39,17 @@
 
 .omni-rgb-hub {
   margin: 40px auto 32px;
-  padding: 2px;
+  padding: 2.5px;
   border-radius: 26px;
-  background: linear-gradient(120deg, #ff0055, #ff7b00, #ffd500, #00e676, #00b0ff, #7c4dff, #ff0055);
+  background: linear-gradient(120deg, #ff1766, #ff9100, #ffe600, #00e676, #00b8ff, #9d4edd, #ff1766);
   background-size: 300% 300%;
   animation: rgbFlow 8s ease infinite;
-  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.28);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.35), 0 0 42px rgba(168, 85, 247, 0.25), 0 18px 45px rgba(15, 23, 42, 0.22);
 }
 
 .omni-rgb-inner {
   border-radius: 24px;
-  background: #090d16;
+  background: linear-gradient(145deg, #132242 0%, #1a284e 52%, #241d4a 100%);
   color: #f8fafc;
   padding: 32px 26px;
   position: relative;
@@ -59,12 +59,12 @@
 .omni-rgb-inner::before {
   content: "";
   position: absolute;
-  top: -140px;
-  right: -120px;
+  top: -120px;
+  right: -100px;
   width: 360px;
   height: 360px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.14) 55%, transparent 72%);
   pointer-events: none;
 }
 
@@ -76,8 +76,8 @@
   gap: 24px;
   padding: 24px 26px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.24) 0%, rgba(124, 58, 237, 0.24) 50%, rgba(236, 72, 153, 0.2) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.28) 0%, rgba(139, 92, 246, 0.26) 50%, rgba(236, 72, 153, 0.22) 100%);
+  border: 1px solid rgba(186, 230, 253, 0.28);
   margin-bottom: 26px;
   position: relative;
   z-index: 1;
@@ -146,15 +146,15 @@
   font-weight: 700;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(148, 163, 184, 0.28);
-  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(186, 230, 253, 0.28);
+  color: #e2e8f0;
 }
 
 /* Large New Visual Illustration Box */
 .studio-hero-artwork {
-  background: rgba(15, 23, 42, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(186, 230, 253, 0.26);
   border-radius: 18px;
   padding: 14px;
   display: flex;
@@ -318,13 +318,13 @@
 <section class="hero-section">
   <canvas id="particle-canvas"></canvas>
   <div class="container hero-container">
-    <h1 class="hero-title">100% Free Online Professional Utilities &amp; AI Tools</h1>
+    <h1 class="hero-title">Free Online Professional Utilities &amp; AI Tools</h1>
     <p class="hero-subtitle"><span id="typed-text"></span><span class="typing-cursor"></span></p>
     <div class="search-box">
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input type="text" id="tool-search" placeholder="Search tools (e.g., Speech to Text, PDF Merger, Speed Test)..." onkeyup="filterTools()" aria-label="Search tools">
     </div>
-    <div class="stats"><span>⚡ 30 Free Tools</span><span>🔒 No Signup</span><span>📱 Mobile Friendly</span></div>
+    <div class="stats"><span>⚡ 42 Free Tools</span><span>🔒 No Signup</span><span>📱 Mobile Friendly</span></div>
   </div>
 </section>
 
@@ -682,12 +682,21 @@
   runTypewriter();
 })();
 
-// Rising Small Bubbles / Particles in Hero Section (#particle-canvas)
+// Rising Multi-Color Small Bubbles / Particles in Hero Section (#particle-canvas)
 (function(){
   const canvas = document.getElementById('particle-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  const palette = [
+    '56, 189, 248',   // Sky Blue
+    '168, 85, 247',   // Purple
+    '244, 63, 94',    // Rose / Pink
+    '16, 185, 129',   // Emerald
+    '251, 191, 36',   // Amber / Gold
+    '99, 102, 241'    // Indigo
+  ];
 
   const parent = canvas.parentElement || canvas;
   let width = 0;
@@ -695,17 +704,18 @@
   let particles = [];
 
   function makeParticle(randomY = false) {
-    const radius = 1.8 + Math.random() * 4.5;
+    const radius = 1.2 + Math.random() * 2.1;
+    const color = palette[Math.floor(Math.random() * palette.length)];
     return {
       x: Math.random() * width,
-      y: randomY ? Math.random() * height : height + radius + Math.random() * 16,
+      y: randomY ? Math.random() * height : height + radius + Math.random() * 14,
       r: radius,
-      speedY: 0.5 + Math.random() * 1.25,
+      speedY: 0.22 + Math.random() * 0.43,
       driftPhase: Math.random() * Math.PI * 2,
-      driftSpeed: 0.01 + Math.random() * 0.015,
-      driftAmp: 0.35 + Math.random() * 0.85,
-      opacity: 0.18 + Math.random() * 0.38,
-      color: Math.random() > 0.5 ? '56, 189, 248' : '168, 85, 247'
+      driftSpeed: 0.007 + Math.random() * 0.011,
+      driftAmp: 0.22 + Math.random() * 0.5,
+      opacity: 0.22 + Math.random() * 0.42,
+      color: color
     };
   }
 
@@ -720,7 +730,7 @@
     canvas.style.height = height + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(55, Math.max(22, Math.floor(width / 28)));
+    const count = Math.min(68, Math.max(28, Math.floor(width / 24)));
     particles = Array.from({ length: count }, () => makeParticle(true));
   }
 
@@ -733,7 +743,7 @@
       p.driftPhase += p.driftSpeed;
       p.x += Math.sin(p.driftPhase) * p.driftAmp;
 
-      if (p.y < -p.r - 10) {
+      if (p.y < -p.r - 8) {
         particles[i] = makeParticle(false);
         continue;
       }
@@ -742,8 +752,8 @@
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${p.color}, ${p.opacity})`;
       ctx.fill();
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = `rgba(255, 255, 255, ${p.opacity * 0.7})`;
+      ctx.lineWidth = 0.7;
+      ctx.strokeStyle = `rgba(255, 255, 255, ${p.opacity * 0.65})`;
       ctx.stroke();
     }
 
