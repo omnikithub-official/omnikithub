@@ -207,7 +207,7 @@
 }
 
 .rgb-studio-body {
-  background: #0f172a;
+  background: linear-gradient(135deg, #1d3557 0%, #264653 100%);
   border-radius: 14.5px;
   padding: 15px 18px;
   display: flex;
@@ -218,8 +218,22 @@
   transition: background 0.2s ease;
 }
 
+/* Individual Vibrant Card Colors for All 12 Studios */
+.rgb-studio-item:nth-child(1) .rgb-studio-body { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+.rgb-studio-item:nth-child(2) .rgb-studio-body { background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%); }
+.rgb-studio-item:nth-child(3) .rgb-studio-body { background: linear-gradient(135deg, #be185d 0%, #e11d48 100%); }
+.rgb-studio-item:nth-child(4) .rgb-studio-body { background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); }
+.rgb-studio-item:nth-child(5) .rgb-studio-body { background: linear-gradient(135deg, #b45309 0%, #d97706 100%); }
+.rgb-studio-item:nth-child(6) .rgb-studio-body { background: linear-gradient(135deg, #047857 0%, #059669 100%); }
+.rgb-studio-item:nth-child(7) .rgb-studio-body { background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%); }
+.rgb-studio-item:nth-child(8) .rgb-studio-body { background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); }
+.rgb-studio-item:nth-child(9) .rgb-studio-body { background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%); }
+.rgb-studio-item:nth-child(10) .rgb-studio-body { background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); }
+.rgb-studio-item:nth-child(11) .rgb-studio-body { background: linear-gradient(135deg, #15803d 0%, #16a34a 100%); }
+.rgb-studio-item:nth-child(12) .rgb-studio-body { background: linear-gradient(135deg, #9d174d 0%, #db2777 100%); }
+
 .rgb-studio-item:hover .rgb-studio-body {
-  background: #131f38;
+  filter: brightness(1.08);
 }
 
 .rgb-studio-left {
@@ -238,8 +252,8 @@
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.22));
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .rgb-studio-text {
@@ -257,7 +271,7 @@
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.7px;
-  color: #38bdf8;
+  color: #f0f9ff;
   text-transform: uppercase;
 }
 
@@ -266,24 +280,25 @@
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 999px;
-  background: rgba(16, 185, 129, 0.18);
-  color: #6ee7b7;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
 }
 
 .rgb-studio-text h3 {
   margin: 0;
-  font-size: 15.5px;
-  font-weight: 800;
+  font-size: 17.5px;
+  font-weight: 900;
   color: #ffffff;
+  letter-spacing: -0.2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .rgb-studio-text p {
-  margin: 3px 0 0;
+  margin: 4px 0 0;
   font-size: 12.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
   line-height: 1.4;
 }
 
@@ -294,8 +309,8 @@
   font-size: 12px;
   font-weight: 800;
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -303,8 +318,8 @@
 }
 
 .rgb-studio-item:hover .rgb-open-pill {
-  background: linear-gradient(90deg, #2563eb, #7c3aed);
-  border-color: transparent;
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 </style>
 </head>
