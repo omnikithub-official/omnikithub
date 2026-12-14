@@ -119,12 +119,9 @@ function initSearchAndCategory() {
 
     const filterButtons = document.querySelectorAll(".filter-btn");
     filterButtons.forEach(btn => {
+        if (btn.getAttribute("onclick")) return;
         btn.addEventListener("click", function () {
             let category = this.getAttribute("data-category");
-            if (!category && this.getAttribute("onclick")) {
-                const match = /['"]([^'"]+)['"]/.exec(this.getAttribute("onclick"));
-                if (match) category = match[1];
-            }
             if (!category) category = "all";
             filterCategory(category, this);
         });
@@ -221,7 +218,7 @@ function printTextOnlyContent(customText = "") {
     }
 
     if (!text || !text.trim()) {
-        alert("প্রিন্ট করার জন্য কোনো টেক্সট পাওয়া যায়নি!");
+        alert("প্রিন্ট করার জন্য কোনো টেক্সট পাওয়া যায়নি!");
         return;
     }
 
