@@ -1,7 +1,7 @@
 /* ==========================================================================
    OmniKitHub.com - Main Global JavaScript
    Features: Dark/Light Mode, Instant Live Search, Dynamic Category Filter,
-           Clean Print & Print Text Only Fallback, Smart Related Tools
+             Clean Print & Print Text Only Fallback, Smart Related Tools
    ========================================================================== */
 document.addEventListener("DOMContentLoaded", () => {
     initTheme();
