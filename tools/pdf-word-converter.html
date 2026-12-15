@@ -1,845 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDF to Word & Word to PDF Converter (পিডিএফ টু ওয়ার্ড ও ওয়ার্ড টু পিডিএফ) | OmniKitHub</title>
-    <meta name="description" content="Convert PDF to Word and Word (.docx) or text to PDF online for free with OCR support for English and Bangla. পিডিএফ থেকে ওয়ার্ড এবং ওয়ার্ড বা টেক্সট থেকে পিডিএফ তৈরি করুন সহজেই।">
-    <meta name="keywords" content="pdf to word converter, word to pdf converter, convert pdf to word online free, pdf to doc, docx to pdf, text to pdf, pdf text extractor, bangla pdf converter, scanned pdf to text, ocr pdf online, পিডিএফ টু ওয়ার্ড কনভার্টার, ওয়ার্ড টু পিডিএফ, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/pdf-word-converter.html">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:title" content="PDF to Word & Word to PDF Converter (পিডিএফ টু ওয়ার্ড) | OmniKitHub">
-    <meta property="og:description" content="Extract text from PDFs with optional OCR or convert Word/text to PDF in your browser.">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/pdf-word-converter.html">
-
-    <link rel="stylesheet" href="../style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "PDF to Word & Word to PDF Converter - OmniKitHub",
-          "alternateName": ["PDF & Word Document Converter", "পিডিএফ টু ওয়ার্ড ও ওয়ার্ড টু পিডিএফ"],
-          "url": "https://www.omnikithub.com/tools/pdf-word-converter.html",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "All",
-          "inLanguage": ["en", "bn"],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How do I convert a PDF to a Word document here?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Select PDF to Word, upload one or more PDF files, optionally choose page ranges or enable OCR for scanned pages, review or edit the text, and click Download Word (.doc) or Download TXT."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do I convert Word (.docx) or Bangla/English text to PDF?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Select Word / Text to PDF, upload a .docx or .txt file or type text in the editor, pick page size, Bangla font, font size, and margin, and click Download PDF."
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
-
-    <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); margin-bottom: 10px; }
-        .crumbs a:hover { color: var(--accent-color); }
-        .main-wrapper { flex: 1; max-width: 1020px; width: 100%; margin: 20px auto 36px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
-        .tool-container, .visual-preview-card, .engagement-card, .seo-content-card { background: var(--bg-surface); border: 1px solid var(--card-border); border-radius: 18px; box-shadow: var(--card-shadow); overflow-wrap: break-word; word-wrap: break-word; }
-        .tool-container { padding: 28px; }
-        .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; margin: 0; }
-        .tool-badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 22px; line-height: 1.65; }
-
-        .mode-selector {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;
-            background: var(--bg-primary); padding: 6px; border-radius: 14px; border: 1px solid var(--card-border);
-        }
-        .mode-btn {
-            padding: 12px 16px; border-radius: 10px; border: none; background: transparent;
-            color: var(--text-primary); font-weight: 700; cursor: pointer; transition: all 0.2s ease;
-            display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px;
-        }
-        .mode-btn.active { background: var(--accent-color); color: #fff; }
-
-        .upload-area {
-            border: 2px dashed var(--accent-color); border-radius: 14px; padding: 32px 20px;
-            text-align: center; background: rgba(37, 99, 235, 0.03); cursor: pointer;
-            transition: all 0.2s ease; margin-bottom: 16px;
-        }
-        .upload-area:hover, .upload-area.drag { background: rgba(37, 99, 235, 0.08); transform: translateY(-1px); }
-
-        .opts {
-            display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px;
-            color: var(--text-secondary); font-size: 0.9rem; background: var(--bg-primary);
-            padding: 14px 16px; border-radius: 12px; border: 1px solid var(--card-border);
-        }
-        .opts input[type="text"], .opts select {
-            padding: 8px 11px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-size: 0.88rem;
-        }
-
-        .progress-wrap {
-            width: 100%; height: 8px; background: var(--bg-primary); border-radius: 999px;
-            overflow: hidden; margin-bottom: 10px; border: 1px solid var(--card-border); display: none;
-        }
-        .progress-bar { height: 100%; width: 0%; background: var(--accent-color); transition: width 0.25s ease; }
-
-        #status { min-height: 22px; font-size: 0.9rem; font-weight: 600; color: var(--accent-color); margin-bottom: 10px; overflow-wrap: anywhere; }
-
-        textarea {
-            width: 100%; height: 290px; padding: 16px; border-radius: 12px;
-            border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary);
-            font-size: 0.96rem; outline: none; resize: vertical; line-height: 1.65;
-            font-family: "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", system-ui, sans-serif;
-            overflow-wrap: anywhere;
-        }
-        textarea:focus { border-color: var(--accent-color); }
-
-        .meta-row {
-            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-            margin: 10px 0 18px; font-size: 0.86rem; color: var(--text-secondary); align-items: center;
-        }
-        .filename-inline { display: flex; align-items: center; gap: 8px; }
-        .filename-inline input {
-            padding: 6px 10px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 0.85rem; width: 190px;
-        }
-
-        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
-        .action-btn {
-            padding: 11px 18px; border-radius: 10px; border: 1px solid var(--accent-color);
-            background: var(--accent-color); color: #fff; font-weight: 700; font-size: 0.92rem;
-            cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s ease;
-        }
-        .action-btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
-        .action-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .action-btn.ghost { background: var(--bg-surface); color: var(--text-primary); border-color: var(--card-border); }
-        .action-btn.ghost:hover:not(:disabled) { border-color: var(--accent-color); color: var(--accent-color); }
-
-        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
-        .visual-preview-card .meta { flex: 1; min-width: 220px; }
-        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
-        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
-
-        .engagement-card { justify-content: space-between; }
-        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
-        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
-        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-
-        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.45rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
-        .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.12rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
-        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
-        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
-
-        #toast {
-            position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%);
-            background: var(--text-primary); color: var(--bg-surface); padding: 10px 18px;
-            border-radius: 999px; font-weight: 700; font-size: 0.88rem; opacity: 0;
-            pointer-events: none; transition: opacity 0.2s; z-index: 9999;
-        }
-        #toast.show { opacity: 1; }
-
-        @page { size: A4; margin: 14mm; }
-        @media (max-width: 600px) {
-            .main-wrapper { padding: 0 12px; margin: 12px auto 24px; }
-            .tool-container, .seo-content-card { padding: 18px; }
-            .mode-selector { grid-template-columns: 1fr; }
-            .btn-row { justify-content: stretch; }
-            .btn-row .action-btn { flex: 1 1 45%; justify-content: center; }
-        }
-        @media print {
-            header, footer, .seo-content-card, .visual-preview-card, .engagement-card, .btn-row, .mode-selector, .upload-area, .opts, .crumbs { display: none !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Word &amp; Word to PDF Converter with OCR | পিডিএফ টু ওয়ার্ড | पीडीएफ टू वर्ड | OmniKitHub</title>
+<meta name="description" content="Extract text from PDF (with OCR for English, Bangla, Hindi) or turn Word and text into PDF. পিডিএফ থেকে ওয়ার্ড · पीडीएफ से वर्ड · pdf theke word banano. Free and private.">
+<meta name="keywords" content="pdf to word converter, word to pdf converter, pdf text extractor, ocr pdf online, scanned pdf to text, docx to pdf, text to pdf, bangla ocr, পিডিএফ টু ওয়ার্ড, ওয়ার্ড টু পিডিএফ, पीडीएफ टू वर्ड, वर्ड टू पीडीएफ, pdf theke word banano">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/pdf-word-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:title" content="PDF to Word & Word to PDF Converter with OCR">
+<meta property="og:url" content="https://www.omnikithub.com/tools/pdf-word-converter.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"PDF to Word & Word to PDF Converter","alternateName":["পিডিএফ টু ওয়ার্ড","पीडीएफ टू वर्ड"],"url":"https://www.omnikithub.com/tools/pdf-word-converter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (Web Browser)","inLanguage":["en","bn","hi"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"PDF & Word Converter","item":"https://www.omnikithub.com/tools/pdf-word-converter.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does this keep my PDF layout in Word?","acceptedAnswer":{"@type":"Answer","text":"No. It extracts the text only. Images, tables, columns and exact fonts are not rebuilt, so expect to reformat in Word."}},
+{"@type":"Question","name":"How do I extract text from a scanned PDF?","acceptedAnswer":{"@type":"Answer","text":"Tick the OCR option, choose the language (English, Bangla or Hindi) and upload the PDF. Each page is read as an image and converted to text."}},
+{"@type":"Question","name":"Why does Bangla text from my PDF look garbled?","acceptedAnswer":{"@type":"Answer","text":"The PDF probably uses an old non-Unicode font such as Bijoy. Use the OCR option, which reads the page visually instead of the hidden text."}},
+{"@type":"Question","name":"Can I convert a .docx file to PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes, as text. The tool reads the text of the .docx and builds a PDF. Images, tables and styles inside the Word file are not kept."}},
+{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Files are processed in your browser. OCR downloads language data from a CDN, but your document is not sent anywhere."}},
+{"@type":"Question","name":"Can I save Bangla or Hindi text as PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. For non-Latin scripts the tool opens a print window where you choose Save as PDF, which uses your device fonts for correct shaping."}}
+]}]}
+</script>
+<style>
+.crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.crumbs a:hover{color:var(--accent-color)}
+.t-hero{padding:18px 0 8px}
+.t-hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.t-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
+.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--card-shadow)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--bg-primary);padding:6px;border-radius:14px;border:1px solid var(--card-border);margin-bottom:16px}
+.mode{padding:11px;border:0;border-radius:10px;background:transparent;color:var(--text-primary);font-weight:700;cursor:pointer}
+.mode[aria-pressed=true]{background:var(--accent-color);color:#fff}
+.note{font-size:.85rem;color:var(--text-secondary);background:var(--accent-light);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.drop{border:2px dashed var(--accent-color);border-radius:14px;padding:26px 14px;text-align:center;cursor:pointer;background:var(--accent-light);margin-bottom:14px}
+.drop.over{background:var(--card-border)}.drop strong{display:block}.drop span{font-size:.85rem;color:var(--text-secondary)}
+.opts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;font-size:.88rem;color:var(--text-secondary);background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.opts input[type=text],.opts select,.fn input{padding:8px 10px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary)}
+.pg{height:8px;border-radius:8px;background:var(--bg-primary);border:1px solid var(--card-border);overflow:hidden;margin-bottom:8px}
+.pg i{display:block;height:100%;width:0;background:var(--accent-color);transition:width .25s}
+#st{min-height:22px;font-size:.9rem;font-weight:600;color:var(--accent-color);margin-bottom:8px}#st.err{color:#dc2626}
+#ed{width:100%;height:280px;padding:14px;border-radius:12px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font:.96rem/1.65 "Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;resize:vertical}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:10px 0 14px;font-size:.85rem;color:var(--text-secondary);align-items:center}
+.fn{display:flex;gap:8px;align-items:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{padding:10px 16px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font-weight:700;cursor:pointer}
+.btn.p{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+.btn:hover{border-color:var(--accent-color)}
+.btn:focus-visible,.mode:focus-visible,.drop:focus-visible,#ed:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.fb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--text-secondary);margin-top:14px}
+.article{max-width:820px;padding-bottom:20px}
+.article h2{font-size:1.4rem;margin:30px 0 10px}
+.article p,.article li{color:var(--text-secondary);margin-bottom:10px}
+.article ol,.article ul{padding-left:22px}
+.article code{background:var(--accent-light);padding:2px 6px;border-radius:6px;font-size:.9em}
+.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface)}
+.article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+.article details p{margin:8px 0 0}
+@media(max-width:600px){.modes{grid-template-columns:1fr}.bar{justify-content:stretch}.bar .btn{flex:1 1 45%}}
+.related{max-width:1100px;margin:36px auto 10px}
+.related h2{font-size:1.3rem;margin-bottom:14px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.rel-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--card-border);border-radius:14px;background:var(--bg-surface);transition:border-color .2s,transform .2s}
+.rel-card:hover{border-color:var(--accent-color);transform:translateY(-3px)}
+.rel-card:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.rel-card span{font-size:1.5rem}.rel-card b{font-size:1rem;color:var(--text-primary)}.rel-card small{font-size:.82rem;color:var(--text-secondary)}
+</style>
 </head>
 <body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
-    </header>
 
-    <div class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / PDF to Word &amp; Word to PDF</nav>
+<header class="navbar"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
 
-        <div class="tool-container">
-            <div class="tool-header">
-                <h1><i class="fa-solid fa-file-word"></i> PDF to Word &amp; Word to PDF Converter</h1>
-                <div class="tool-badge-group">
-                    <span class="info-pill">PDF ↔ Word / Text</span>
-                    <span class="info-pill">English &amp; Bangla OCR</span>
-                </div>
-            </div>
+<main class="container">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / PDF &amp; Word Converter</nav>
+  <section class="t-hero">
+    <h1>PDF to Word &amp; Word to PDF Converter with OCR</h1>
+    <p>Pull the text out of a PDF (scanned pages too, in English, Bangla or Hindi), or turn Word and text into a PDF. Also known as পিডিএফ টু ওয়ার্ড, पीडीएफ टू वर्ड and pdf theke word banano. Free and private.</p>
+  </section>
 
-            <p class="description">
-                Extract text from PDFs into Word (.doc) or TXT—including scanned PDFs via OCR—or turn Word (.docx) and text into a PDF. Supports <strong>pdf to word converter</strong>, <strong>word to pdf converter</strong>, and <strong>পিডিএফ টু ওয়ার্ড</strong> workflows.
-            </p>
-
-            <div class="mode-selector">
-                <button id="mode-p2w" type="button" class="mode-btn active" onclick="switchMode('p2w')">
-                    <i class="fa-solid fa-file-pdf"></i> PDF to Word
-                </button>
-                <button id="mode-w2p" type="button" class="mode-btn" onclick="switchMode('w2p')">
-                    <i class="fa-solid fa-file-word"></i> Word / Text to PDF
-                </button>
-            </div>
-
-            <div id="upload-box" class="upload-area" onclick="document.getElementById('file-input').click()">
-                <i class="fa-solid fa-file-export" style="font-size: 2.4rem; color: var(--accent-color); margin-bottom: 10px;"></i>
-                <div id="upload-title" style="font-weight: 800; font-size: 1.08rem; color: var(--text-primary);">Upload PDF File</div>
-                <div style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px;">
-                    Click to choose file(s) or drag &amp; drop • একাধিক ফাইল একসাথে সিলেক্ট করতে পারেন
-                </div>
-                <input type="file" id="file-input" accept=".pdf" multiple style="display: none;">
-            </div>
-
-            <div id="opts-p2w" class="opts">
-                <label>Pages: <input type="text" id="page-range" placeholder="e.g., 1-3, 5 (blank = all)" size="22"></label>
-                <label><input type="checkbox" id="ocr"> Scanned PDF? Use OCR</label>
-                <select id="ocr-lang" aria-label="OCR language">
-                    <option value="eng">English</option>
-                    <option value="ben">Bangla (বাংলা)</option>
-                    <option value="ben+eng">Bangla + English</option>
-                </select>
-                <small>First-time OCR downloads language training data.</small>
-            </div>
-
-            <div id="opts-w2p" class="opts" style="display: none;">
-                <label>Page size:
-                    <select id="pg-size">
-                        <option value="595,842">A4</option>
-                        <option value="612,792">Letter</option>
-                    </select>
-                </label>
-                <label>Bangla font:
-                    <select id="pg-bfont">
-                        <option value="Noto Sans Bengali">Noto Sans Bengali</option>
-                        <option value="Hind Siliguri">Hind Siliguri</option>
-                        <option value="Noto Serif Bengali">Noto Serif Bengali</option>
-                    </select>
-                </label>
-                <label>Font size:
-                    <select id="pg-font">
-                        <option>10</option>
-                        <option>11</option>
-                        <option selected>12</option>
-                        <option>14</option>
-                        <option>16</option>
-                        <option>18</option>
-                    </select>
-                </label>
-                <label>Margin:
-                    <select id="pg-margin">
-                        <option value="30">Narrow</option>
-                        <option value="50" selected>Normal</option>
-                        <option value="70">Wide</option>
-                    </select>
-                </label>
-            </div>
-
-            <div class="progress-wrap" id="progress-wrap">
-                <div class="progress-bar" id="progress-bar"></div>
-            </div>
-            <div id="status" role="status" aria-live="polite"></div>
-
-            <textarea id="text-editor" placeholder="Extracted or typed text will appear here..."></textarea>
-
-            <div class="meta-row">
-                <span id="counter">0 words · 0 characters</span>
-                <div class="filename-inline">
-                    <label for="out-filename">File name:</label>
-                    <input type="text" id="out-filename" value="OmniKitHub-Converted">
-                </div>
-                <label id="marker-wrap"><input type="checkbox" id="markers" checked> Add page markers</label>
-            </div>
-
-            <div class="btn-row">
-                <button type="button" class="action-btn ghost" onclick="copyText()"><i class="fa-solid fa-copy"></i> Copy</button>
-                <button type="button" class="action-btn ghost" onclick="printText()"><i class="fa-solid fa-print"></i> Print</button>
-                <button type="button" class="action-btn ghost" onclick="shareTool()"><i class="fa-solid fa-share-nodes"></i> Share</button>
-                <button type="button" class="action-btn ghost" onclick="clearAll()"><i class="fa-solid fa-trash"></i> Clear</button>
-                <button id="txt-btn" type="button" class="action-btn ghost" onclick="downloadTxt()"><i class="fa-solid fa-file-lines"></i> Download TXT</button>
-                <button id="download-btn" type="button" class="action-btn" onclick="downloadResult()"><i class="fa-solid fa-download"></i> Download Word (.doc)</button>
-            </div>
-        </div>
-
-        <div class="visual-preview-card" aria-label="Tool visual preview">
-            <div class="thumb">
-                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect x="8" y="9" width="18" height="30" rx="3" stroke="#2563eb" stroke-width="2.2"/>
-                    <rect x="38" y="9" width="18" height="30" rx="3" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2.2"/>
-                    <path d="M29 24H35M32 21L35 24L32 27" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-            <div class="meta">
-                <h2>PDF Text Extraction, Bangla/English OCR &amp; Word/Text to PDF</h2>
-                <p>Extracts selectable or scanned PDF text into Word/TXT and renders editable text or .docx documents into A4/Letter PDFs.</p>
-            </div>
-        </div>
-
-        <div class="engagement-card" aria-label="Tool usage and feedback">
-            <div class="usage-stats">
-                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
-                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
-            </div>
-            <div class="feedback-group">
-                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
-                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
-            </div>
-        </div>
-
-        <!-- 1000+ Words SEO & Multilingual Content -->
-        <article class="seo-content-card">
-            <h2>Complete Guide to PDF to Word &amp; Word/Text to PDF Conversion (পিডিএফ থেকে ওয়ার্ড ও ওয়ার্ড থেকে পিডিএফ গাইড)</h2>
-            <p>
-                Converting documents between PDF, Word (.docx / .doc), and plain text (.txt) is a daily requirement for students, office staff, researchers, writers, and developers. Whether someone searches for <strong>pdf to word converter</strong>, <strong>word to pdf converter</strong>, <strong>convert pdf to word online free</strong>, <strong>pdf to doc</strong>, <strong>docx to pdf</strong>, <strong>text to pdf</strong>, <strong>pdf text extractor</strong>, <strong>bangla pdf converter</strong>, <strong>scanned pdf to text</strong>, <strong>ocr pdf online</strong>, or searches in Bengali for <strong>পিডিএফ টু ওয়ার্ড কনভার্টার</strong>, <strong>ওয়ার্ড টু পিডিএফ</strong>, or <strong>স্ক্যান পিডিএফ থেকে লেখা বের করা</strong>, having a fast browser-based converter simplifies everyday document work.
-            </p>
-            <p>
-                OmniKitHub's <strong>PDF to Word &amp; Word to PDF Converter</strong> lets you extract selectable text from PDFs, run Optical Character Recognition (OCR) on scanned pages in English, Bangla, or both, edit text directly in the browser, and export as a Word-compatible <code>.doc</code>, <code>.txt</code>, or <code>.pdf</code> file.
-            </p>
-
-            <h2>How Both Conversion Modes Work</h2>
-            <h3>1. PDF to Word (Text Extraction &amp; Optional OCR)</h3>
-            <p>
-                For standard digital PDFs that contain selectable text, the tool reads text page by page—letting you filter specific page ranges such as <code>1-3, 5</code> and include or omit page markers. If a PDF is a scanned image with no selectable text layer, enabling <strong>Scanned PDF? Use OCR</strong> renders each page onto a canvas and recognizes text using Tesseract OCR in English (<code>eng</code>), Bangla (<code>ben</code>), or combined (<code>ben+eng</code>).
-            </p>
-
-            <h3>2. Word (.docx) or Text (.txt) to PDF</h3>
-            <p>
-                Switch to <strong>Word / Text to PDF</strong> to upload a <code>.docx</code> or <code>.txt</code> file, or type/paste text directly into the editor. You can choose A4 or Letter page size, font size, margins, and a Bangla font (such as <em>Noto Sans Bengali</em>, <em>Hind Siliguri</em>, or <em>Noto Serif Bengali</em>) for non-Latin scripts.
-            </p>
-
-            <h2>Step-by-Step Usage Tips</h2>
-            <ol>
-                <li><strong>Choose Your Mode:</strong> Click <strong>PDF to Word</strong> to extract text from PDFs, or <strong>Word / Text to PDF</strong> to generate a PDF document.</li>
-                <li><strong>Upload or Type Content:</strong> Drag and drop files into the upload box, select page ranges or OCR language if needed, or edit the text directly inside the text area.</li>
-                <li><strong>Set Output File Name &amp; Download:</strong> Customize the file name if desired and click <strong>Download Word (.doc)</strong>, <strong>Download TXT</strong>, or <strong>Download PDF</strong>.</li>
-            </ol>
-
-            <h2>Important Limitations &amp; Best Practices</h2>
-            <ul>
-                <li><strong>Layout &amp; Complex Formatting:</strong> Extracting text into Word focuses on readable text content rather than exact multi-column graphic layouts, complex tables, or embedded illustrations.</li>
-                <li><strong>Use .docx Instead of Legacy Binary .doc for Input:</strong> When uploading Word files in Word-to-PDF mode, save files in modern <code>.docx</code> format so the parser can read them reliably.</li>
-                <li><strong>OCR Accuracy Depends on Scan Clarity:</strong> High-contrast, straight, well-lit scans produce much cleaner OCR text than blurry or skewed pages.</li>
-            </ul>
-
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <h3>1. Can I extract only specific pages from a large PDF?</h3>
-            <p>
-                Yes. In <strong>PDF to Word</strong> mode, enter page numbers or ranges like <code>1-2, 4</code> in the <strong>Pages</strong> box; leaving it blank processes all pages.
-            </p>
-
-            <h3>2. Does this support Bangla text when creating a PDF?</h3>
-            <p>
-                Yes. When non-Latin characters such as Bangla are detected, the PDF builder renders wrapped lines with your selected Bangla font across pages.
-            </p>
-
-            <h3>3. Can I edit extracted text before downloading?</h3>
-            <p>
-                Yes. The text editor is editable, so you can fix typos, remove unwanted lines, or add notes before copying, printing, or downloading.
-            </p>
-
-            <h2>Search Terms Matched on This Tool</h2>
-            <div class="keyword-tags">
-                <span class="keyword-tag">pdf to word converter</span>
-                <span class="keyword-tag">word to pdf converter</span>
-                <span class="keyword-tag">convert pdf to word online free</span>
-                <span class="keyword-tag">pdf to doc</span>
-                <span class="keyword-tag">docx to pdf</span>
-                <span class="keyword-tag">text to pdf</span>
-                <span class="keyword-tag">bangla pdf converter</span>
-                <span class="keyword-tag">scanned pdf to text</span>
-                <span class="keyword-tag">ocr pdf online</span>
-                <span class="keyword-tag">পিডিএফ টু ওয়ার্ড কনভার্টার</span>
-                <span class="keyword-tag">ওয়ার্ড টু পিডিএফ</span>
-            </div>
-        </article>
+  <section class="panel" aria-label="Converter">
+    <div class="modes" role="group" aria-label="Mode">
+      <button class="mode" id="m1" type="button" aria-pressed="true">PDF → Word / Text</button>
+      <button class="mode" id="m2" type="button" aria-pressed="false">Word / Text → PDF</button>
     </div>
+    <p class="note" id="note">This tool <strong>extracts the text</strong> of a PDF. Images, tables, columns and exact fonts are not rebuilt in the Word file.</p>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files">
+      <strong id="dt">Upload PDF file(s)</strong><span>Click to choose or drag and drop · একাধিক ফাইল চলবে</span>
+      <input type="file" id="fi" accept=".pdf" multiple hidden>
+    </div>
+    <div class="opts" id="o1">
+      <label>Pages <input type="text" id="rng" placeholder="e.g. 1-3, 5 (blank = all)" size="20"></label>
+      <label><input type="checkbox" id="ocr"> Scanned PDF? Use OCR</label>
+      <select id="ol" aria-label="OCR language"><option value="eng">English</option><option value="ben">Bangla (বাংলা)</option><option value="ben+eng">Bangla + English</option><option value="hin">Hindi (हिन्दी)</option><option value="hin+eng">Hindi + English</option></select>
+      <label><input type="checkbox" id="mk" checked> Page markers</label>
+      <small>The first OCR run downloads language data.</small>
+    </div>
+    <div class="opts" id="o2" hidden>
+      <label>Page <select id="ps"><option value="595,842">A4</option><option value="612,792">Letter</option></select></label>
+      <label>Font size <select id="fs"><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option></select></label>
+      <label>Margin <select id="mg"><option value="30">Narrow</option><option value="50" selected>Normal</option><option value="70">Wide</option></select></label>
+      <label>Bangla / Hindi font <select id="bf"><option>Noto Sans Bengali</option><option>Hind Siliguri</option><option>Noto Serif Bengali</option></select></label>
+    </div>
+    <div class="pg" id="pgw" hidden><i id="pgb"></i></div>
+    <div id="st" role="status" aria-live="polite"></div>
+    <textarea id="ed" placeholder="Extracted or typed text appears here…" aria-label="Text"></textarea>
+    <div class="meta">
+      <span id="cnt">0 words · 0 characters</span>
+      <span class="fn"><label for="fn">File name</label><input type="text" id="fn" value="OmniKitHub-Converted"></span>
+    </div>
+    <div class="bar">
+      <button class="btn" id="copy" type="button">Copy</button>
+      <button class="btn" id="prn" type="button">Print</button>
+      <button class="btn" id="clr" type="button">Clear</button>
+      <button class="btn" id="txt" type="button">Download TXT</button>
+      <button class="btn p" id="dl" type="button">Download Word (.doc)</button>
+    </div>
+    <div class="fb">Was this tool helpful? <button class="btn" id="up" type="button" aria-label="Helpful">👍</button><button class="btn" id="dn" type="button" aria-label="Not helpful">👎</button><span id="fbm"></span></div>
+    <div class="omnikit-auto-buttons" hidden></div>
+  </section>
 
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+  <article class="article">
+    <h2>What this converter does</h2>
+    <p>This tool moves text between PDF, Word and plain text, entirely inside your browser. In the first mode it reads a PDF page by page and gives you the text, which you can edit and save as a Word-compatible <code>.doc</code> or a <code>.txt</code> file. In the second mode it takes text typed into the box, or the text of a <code>.docx</code> or <code>.txt</code> file, and turns it into a PDF. It is honest about its limits: it works with text, not with page design, so it is best for copying content out of a PDF or making a simple, clean PDF from writing.</p>
 
-    <div id="toast"></div>
+    <h2>How to extract text from a PDF</h2>
+    <ol>
+      <li>Choose PDF → Word / Text and upload one or more PDF files.</li>
+      <li>Optionally type page numbers such as <code>1-3, 5</code> to read only those pages.</li>
+      <li>Wait while the pages are read. The text appears in the editor so you can fix errors.</li>
+      <li>Download the result as Word (.doc) or TXT, or copy it.</li>
+    </ol>
+    <p>If nothing appears, the PDF is probably a scan, which means each page is a picture with no text inside. Tick the OCR option and upload it again.</p>
 
-    <script src="../script.js"></script>
-    <script>
-        if (window.pdfjsLib) {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-        }
+    <h2>Using OCR on scanned pages</h2>
+    <p>OCR, or optical character recognition, looks at each page as an image and tries to recognise the letters. This tool offers English, Bangla, Hindi and combined options. Accuracy depends on the scan. Straight, sharp, high-contrast pages with plain fonts give good results. Blurry photos, skewed pages, handwriting, decorative fonts and small print give weaker results, and Bangla and Hindi conjunct letters are harder than plain English. Always proofread the output. For better results, scan at around 300 DPI, keep the page flat and choose the language that matches the page.</p>
 
-        let mode = 'p2w';
-        let lastFiles = [];
+    <h2>Why Bangla text sometimes comes out garbled</h2>
+    <p>Many older Bangla PDFs were made with legacy fonts such as Bijoy or SutonnyMJ, which are not Unicode. The letters look right on screen, but the hidden text underneath is a jumble of symbols, so copying it gives nonsense. This is a property of the PDF, not a fault of the tool. The fix is to use the OCR option with Bangla, which reads what you see rather than what is hidden.</p>
 
-        const $ = id => document.getElementById(id);
-        const fileInput = $('file-input');
-        const ed = $('text-editor');
-        const statusEl = $('status');
-        const progressWrap = $('progress-wrap');
-        const progressBar = $('progress-bar');
-        const outFilename = $('out-filename');
+    <h2>How to make a PDF from text or Word</h2>
+    <ol>
+      <li>Choose Word / Text → PDF.</li>
+      <li>Upload a <code>.docx</code> or <code>.txt</code> file, or type directly in the editor.</li>
+      <li>Pick the page size, font size and margin.</li>
+      <li>Press Download PDF.</li>
+    </ol>
+    <p>For English and other Latin text, the PDF is created directly and downloads at once. For Bangla, Hindi or any other non-Latin script, a print window opens. Choose Save as PDF there. This lets your device draw the letters with correct shaping, which a simple PDF builder cannot do. A <code>.docx</code> file is read as text only, so pictures, tables and styles inside it are not carried over. Old binary <code>.doc</code> files are not supported, so save them as <code>.docx</code> first.</p>
 
-        function todayIso() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
+    <h2>What converts well and what does not</h2>
+    <ul>
+      <li><strong>Works well:</strong> articles, notes, reports, book chapters and forms that are mostly paragraphs of text.</li>
+      <li><strong>Partly works:</strong> lists and simple headings. Line breaks may differ from the original.</li>
+      <li><strong>Not kept:</strong> images, charts, complex tables, multi-column layouts, headers, footers and mathematical formulas.</li>
+    </ul>
 
-        const TOOL_KEY = 'pdf_word_converter';
-        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
-        const totalKey = `omnikit_total_${TOOL_KEY}`;
-        const voteKey = `omnikit_vote_${TOOL_KEY}`;
-        const likesKey = `omnikit_likes_${TOOL_KEY}`;
-        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
+    <h2>Choosing the right output</h2>
+    <p>Use TXT when you only need the words, for example to paste into an email or an editor. Use the Word-compatible file when you want to keep working in Microsoft Word or a similar program, where you can restore headings and formatting. Use PDF when you want a file that looks the same on every device and is easy to share or submit.</p>
 
-        function bumpUsage() {
-            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
-            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
-            localStorage.setItem(todayKey, String(todayVal));
-            localStorage.setItem(totalKey, String(totalVal));
-            if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
-            if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
-        }
+    <h2>Tips for cleaner results</h2>
+    <ul>
+      <li>Process long documents in batches of a few pages. This keeps the browser responsive, especially with OCR.</li>
+      <li>Remove page markers if you plan to paste the text straight into another document.</li>
+      <li>After extraction, use find and replace to remove repeated headers, footers and page numbers.</li>
+      <li>Check numbers, names and dates carefully after OCR, because these are the easiest details to misread.</li>
+      <li>Rename the output file in the file name box before you download so that you can find it later.</li>
+      <li>For a scan taken with a phone, crop the edges and increase contrast first, then run the OCR.</li>
+    </ul>
 
-        function initFeedback() {
-            let likes = Number(localStorage.getItem(likesKey)) || 0;
-            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
-            let currentVote = localStorage.getItem(voteKey) || '';
+    <h2>Privacy and speed</h2>
+    <p>Your files are processed on your own device and are not uploaded to a server. To keep the page fast, the tool loads each helper library only when you need it, so the first use of a feature may take a moment. OCR also downloads language data the first time, which can be several megabytes, so a stable connection helps.</p>
 
-            function syncUI() {
-                if ($('like-count')) $('like-count').textContent = String(likes);
-                if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
-                if ($('like-btn')) {
-                    $('like-btn').classList.toggle('active', currentVote === 'like');
-                    $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
-                }
-                if ($('dislike-btn')) {
-                    $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
-                    $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
-                }
-                localStorage.setItem(likesKey, String(likes));
-                localStorage.setItem(dislikesKey, String(dislikes));
-                localStorage.setItem(voteKey, currentVote);
-            }
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>No text found:</strong> the PDF is likely scanned. Enable OCR.</li>
+      <li><strong>The OCR is slow:</strong> reduce the page range and process a few pages at a time.</li>
+      <li><strong>The print window did not open:</strong> allow pop-ups for this site.</li>
+      <li><strong>Words are joined or split strangely:</strong> this can happen with PDFs that place each letter separately. Edit in the box before downloading.</li>
+    </ul>
 
-            if ($('like-btn')) {
-                $('like-btn').addEventListener('click', () => {
-                    if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
-                    else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
-                    syncUI();
-                });
-            }
+    <h2>Frequently asked questions</h2>
+    <details><summary>Does this keep my PDF layout in Word?</summary><p>No. It extracts the text only. Images, tables, columns and exact fonts are not rebuilt, so expect to reformat in Word.</p></details>
+    <details><summary>How do I extract text from a scanned PDF?</summary><p>Tick the OCR option, choose the language (English, Bangla or Hindi) and upload the PDF. Each page is read as an image and converted to text.</p></details>
+    <details><summary>Why does Bangla text from my PDF look garbled?</summary><p>The PDF probably uses an old non-Unicode font such as Bijoy. Use the OCR option, which reads the page visually instead of the hidden text.</p></details>
+    <details><summary>Can I convert a .docx file to PDF?</summary><p>Yes, as text. The tool reads the text of the .docx and builds a PDF. Images, tables and styles inside the Word file are not kept.</p></details>
+    <details><summary>Are my files uploaded?</summary><p>No. Files are processed in your browser. OCR downloads language data from a CDN, but your document is not sent anywhere.</p></details>
+    <details><summary>Can I save Bangla or Hindi text as PDF?</summary><p>Yes. For non-Latin scripts the tool opens a print window where you choose Save as PDF, which uses your device fonts for correct shaping.</p></details>
+  </article>
+<section class="container related" aria-label="Related tools"><h2>Related tools</h2><div class="rel-grid"><a class="rel-card" href="image-to-pdf.html"><span>🖼️</span><b>Image to PDF</b><small>Turn photos into one PDF</small></a><a class="rel-card" href="pdf-merger.html"><span>📎</span><b>PDF Merger</b><small>Combine PDFs into one file</small></a><a class="rel-card" href="document-formatter.html"><span>📝</span><b>Assignment Formatter</b><small>Cover page, headings and PDF export</small></a><a class="rel-card" href="pdf-word-converter.html"><span>🔢</span><b>Word Counter</b><small>Words, characters and reading time</small></a></div></section>
+</main>
 
-            if ($('dislike-btn')) {
-                $('dislike-btn').addEventListener('click', () => {
-                    if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
-                    else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
-                    syncUI();
-                });
-            }
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <p>Free online toolkit for daily text, media, PDF and web tasks.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+</footer>
 
-            syncUI();
-        }
+<script src="../script.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},ed=$('ed'),mode='p2w',files=[],C='https://cdnjs.cloudflare.com/ajax/libs/';
+  var L={pdfjs:C+'pdf.js/2.16.105/pdf.min.js',pdflib:C+'pdf-lib/1.17.1/pdf-lib.min.js',mammoth:C+'mammoth/1.4.2/mammoth.browser.min.js',tess:C+'tesseract.js/4.1.1/tesseract.min.js'},P={};
+  function lib(k){return P[k]||(P[k]=new Promise(function(res,rej){var s=document.createElement('script');s.src=L[k];
+    s.onload=function(){if(k==='pdfjs')pdfjsLib.GlobalWorkerOptions.workerSrc=C+'pdf.js/2.16.105/pdf.worker.min.js';res()};
+    s.onerror=function(){delete P[k];rej(new Error('Could not load a required library. Check your connection and try again.'))};document.head.appendChild(s)}))}
+  function say(t,e){var s=$('st');s.textContent=t;s.className=e?'err':''}
+  function prog(p){var w=$('pgw');if(p==null){w.hidden=true;$('pgb').style.width='0';return}w.hidden=false;$('pgb').style.width=Math.min(100,p)+'%'}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function base(){return ($('fn').value||'OmniKitHub-Converted').replace(/\.(doc|docx|pdf|txt)$/i,'').replace(/[\\/:*?"<>|]+/g,'_').trim()||'OmniKitHub-Converted'}
+  function save(b,n){var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+  function count(){var v=ed.value.trim();$('cnt').textContent=(v?v.split(/\s+/).length:0)+' words · '+ed.value.length+' characters'}
+  ed.addEventListener('input',count);
 
-        function setProgress(pct) {
-            if (pct === null || pct === undefined) {
-                progressWrap.style.display = 'none';
-                progressBar.style.width = '0%';
-                return;
-            }
-            progressWrap.style.display = 'block';
-            progressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
-        }
+  function setMode(m){
+    mode=m;files=[];ed.value='';say('');prog(null);count();
+    $('m1').setAttribute('aria-pressed',m==='p2w');$('m2').setAttribute('aria-pressed',m==='w2p');
+    $('o1').hidden=m!=='p2w';$('o2').hidden=m!=='w2p';$('txt').hidden=m!=='p2w';
+    $('dt').textContent=m==='p2w'?'Upload PDF file(s)':'Upload Word (.docx) or text (.txt)';
+    $('fi').accept=m==='p2w'?'.pdf':'.txt,.docx';
+    ed.placeholder=m==='p2w'?'Extracted text appears here…':'Type or paste text, or upload a .docx / .txt file…';
+    $('dl').textContent=m==='p2w'?'Download Word (.doc)':'Download PDF';
+    $('note').innerHTML=m==='p2w'?'This tool <strong>extracts the text</strong> of a PDF. Images, tables, columns and exact fonts are not rebuilt in the Word file.':'Text only: images, tables and styles inside a .docx are not carried into the PDF.';
+  }
+  $('m1').onclick=function(){setMode('p2w')};$('m2').onclick=function(){setMode('w2p')};
 
-        function toast(msg) {
-            const t = $('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            clearTimeout(toast.t);
-            toast.t = setTimeout(() => t.classList.remove('show'), 2000);
-        }
+  function pages(str,n){var s=new Set(),c=(str||'').trim();if(!c){for(var i=1;i<=n;i++)s.add(i);return s}
+    c.split(',').forEach(function(p){var m=p.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)return;var a=+m[1],b=m[2]?+m[2]:a;if(a>b){var t=a;a=b;b=t}for(var i=Math.max(a,1);i<=Math.min(b,n);i++)s.add(i)});return s}
+  async function readPdf(f){
+    await lib('pdfjs');
+    var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+    var list=Array.from(pages($('rng').value,pdf.numPages)).sort(function(a,b){return a-b});
+    if(!list.length)throw new Error('No valid pages in that range. This PDF has '+pdf.numPages+' page(s).');
+    var ocr=$('ocr').checked,out='';if(ocr)await lib('tess');
+    for(var k=0;k<list.length;k++){
+      var n=list[k];prog((k+.5)/list.length*100);say((ocr?'OCR':'Reading')+' page '+n+' of '+pdf.numPages+'…');
+      var pg=await pdf.getPage(n),t='';
+      if(ocr){var vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+        await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+        var r=await Tesseract.recognize(c,$('ol').value);t=(r&&r.data&&r.data.text||'').trim()}
+      else{var tc=await pg.getTextContent();t=tc.items.map(function(i){return i.str+(i.hasEOL?'\n':' ')}).join('').replace(/ +\n/g,'\n').trim()}
+      out+=($('mk').checked?'--- Page '+n+' ---\n':'')+t+'\n\n';
+    }
+    prog(100);return out.trim()}
+  async function readDoc(f){
+    prog(40);
+    if(/\.docx$/i.test(f.name)){await lib('mammoth');var r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});prog(100);return r.value||''}
+    if(/\.txt$/i.test(f.name)){var t=await f.text();prog(100);return t}
+    throw new Error(f.name+' is not supported. Save it as .docx or .txt.')}
+  async function handle(list){
+    var fl=Array.prototype.slice.call(list);if(!fl.length)return;files=fl;
+    $('fn').value=fl.length>1?'OmniKitHub-Converted':(fl[0].name.replace(/\.[^.]+$/,'')||'OmniKitHub-Converted');
+    var parts=[];
+    try{
+      for(var i=0;i<fl.length;i++){var f=fl[i];
+        if(mode==='p2w'&&!/\.pdf$/i.test(f.name))throw new Error(f.name+' is not a PDF file.');
+        var t=mode==='p2w'?await readPdf(f):await readDoc(f);parts.push(fl.length>1?'===== '+f.name+' =====\n'+t:t)}
+      ed.value=parts.join('\n\n');
+      var bare=ed.value.replace(/--- Page \d+ ---|===== .* =====/g,'').trim();
+      if(!bare&&mode==='p2w')say('No selectable text found. This may be a scanned PDF. Tick "Scanned PDF? Use OCR" and upload again.',1);else say('Done. You can edit the text before downloading.');
+    }catch(e){say(e.message||'Could not read the file.',1);prog(null)}
+    count()}
+  ['rng','ocr','ol','mk'].forEach(function(id){$(id).addEventListener('change',function(){if(mode==='p2w'&&files.length)handle(files)})});
+  var dr=$('drop'),fi=$('fi');
+  dr.onclick=function(){fi.click()};dr.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+  fi.onchange=function(){handle(fi.files);fi.value=''};
+  ['dragenter','dragover'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove('over')})});
+  dr.addEventListener('drop',function(e){handle(e.dataTransfer.files)});
 
-        function esc(s) {
-            return String(s).replace(/[&<>"']/g, c => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[c]));
-        }
-
-        function getCleanBaseName() {
-            const raw = (outFilename.value || 'OmniKitHub-Converted')
-                .replace(/\.(doc|docx|pdf|txt)$/i, '')
-                .replace(/[\\/:*?"<>|]+/g, '_')
-                .trim();
-            return raw || 'OmniKitHub-Converted';
-        }
-
-        function save(blob, name) {
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = name;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1500);
-        }
-
-        function updateCount() {
-            const v = ed.value.trim();
-            $('counter').textContent = `${v ? v.split(/\s+/).length : 0} words · ${ed.value.length} characters`;
-        }
-        ed.addEventListener('input', updateCount);
-
-        function switchMode(m) {
-            mode = m;
-            lastFiles = [];
-            ed.value = '';
-            statusEl.textContent = '';
-            setProgress(null);
-            updateCount();
-
-            $('mode-p2w').classList.toggle('active', m === 'p2w');
-            $('mode-w2p').classList.toggle('active', m === 'w2p');
-            $('opts-p2w').style.display = m === 'p2w' ? '' : 'none';
-            $('opts-w2p').style.display = m === 'w2p' ? '' : 'none';
-            $('marker-wrap').style.display = m === 'p2w' ? '' : 'none';
-            $('txt-btn').style.display = m === 'p2w' ? '' : 'none';
-            $('upload-title').textContent = m === 'p2w'
-                ? 'Upload PDF File'
-                : 'Upload Word (.docx) or Text (.txt) File';
-            fileInput.accept = m === 'p2w' ? '.pdf,.application/pdf' : '.txt,.docx';
-            ed.placeholder = m === 'p2w'
-                ? 'Extracted text will appear here...'
-                : 'Type or paste text here, or upload a .docx / .txt file...';
-            $('download-btn').innerHTML = m === 'p2w'
-                ? '<i class="fa-solid fa-file-word"></i> Download Word (.doc)'
-                : '<i class="fa-solid fa-file-pdf"></i> Download PDF';
-        }
-
-        function parsePages(str, total) {
-            const set = new Set();
-            const clean = (str || '').trim();
-            if (!clean) {
-                for (let i = 1; i <= total; i++) set.add(i);
-                return set;
-            }
-            clean.split(',').forEach(part => {
-                const m = part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
-                if (!m) return;
-                let a = parseInt(m[1], 10);
-                let b = m[2] ? parseInt(m[2], 10) : a;
-                if (a > b) [a, b] = [b, a];
-                for (let i = Math.max(a, 1); i <= Math.min(b, total); i++) set.add(i);
-            });
-            return set;
-        }
-
-        async function readPdf(file) {
-            const data = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data }).promise;
-            const pages = [...parsePages($('page-range').value, pdf.numPages)].sort((a, b) => a - b);
-            if (!pages.length) {
-                throw new Error(`No valid pages in range. This PDF has ${pdf.numPages} page(s).`);
-            }
-
-            const useOcr = $('ocr').checked;
-            let out = '';
-
-            for (let idx = 0; idx < pages.length; idx++) {
-                const n = pages[idx];
-                const pct = Math.round(((idx + 0.5) / pages.length) * 100);
-                setProgress(pct);
-                statusEl.textContent = `${useOcr ? 'OCR' : 'Reading'} page ${n} of ${pdf.numPages}...`;
-
-                const page = await pdf.getPage(n);
-                let t = '';
-                if (useOcr) {
-                    if (!window.Tesseract) throw new Error('OCR library did not load. Refresh and try again.');
-                    const vp = page.getViewport({ scale: 2 });
-                    const c = document.createElement('canvas');
-                    c.width = vp.width;
-                    c.height = vp.height;
-                    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-                    const res = await Tesseract.recognize(c, $('ocr-lang').value);
-                    t = (res && res.data && res.data.text ? res.data.text : '').trim();
-                } else {
-                    const tc = await page.getTextContent();
-                    t = tc.items.map(it => it.str + (it.hasEOL ? '\n' : ' ')).join('').replace(/ +\n/g, '\n').trim();
-                }
-                out += ($('markers').checked ? `--- Page ${n} ---\n` : '') + t + '\n\n';
-            }
-
-            setProgress(100);
-            return out.trim();
-        }
-
-        async function readDoc(file) {
-            setProgress(40);
-            if (/\.docx$/i.test(file.name)) {
-                if (!window.mammoth) throw new Error('Word reader failed to load. Refresh and try again.');
-                const buf = await file.arrayBuffer();
-                const res = await mammoth.extractRawText({ arrayBuffer: buf });
-                setProgress(100);
-                return res.value || '';
-            }
-            if (/\.txt$/i.test(file.name)) {
-                const txt = await file.text();
-                setProgress(100);
-                return txt;
-            }
-            throw new Error(`${file.name} is not supported. Save as .docx or .txt.`);
-        }
-
-        async function handleFiles(list) {
-            const files = [...list];
-            if (!files.length) return;
-            lastFiles = files;
-
-            const autoBase = files.length > 1
-                ? 'OmniKitHub-Converted'
-                : (files[0].name.replace(/\.[^.]+$/, '') || 'OmniKitHub-Converted');
-            outFilename.value = autoBase;
-
-            if (mode === 'p2w' && !window.pdfjsLib) {
-                statusEl.textContent = 'PDF reader library did not load. Check connection and refresh.';
-                return;
-            }
-
-            const parts = [];
-            try {
-                for (const f of files) {
-                    if (mode === 'p2w' && !/\.pdf$/i.test(f.name)) {
-                        throw new Error(`${f.name} is not a PDF file.`);
-                    }
-                    const t = mode === 'p2w' ? await readPdf(f) : await readDoc(f);
-                    parts.push(files.length > 1 ? `===== ${f.name} =====\n${t}` : t);
-                }
-                ed.value = parts.join('\n\n');
-                const bare = ed.value.replace(/--- Page \d+ ---|===== .* =====/g, '').trim();
-                statusEl.textContent = (!bare && mode === 'p2w')
-                    ? 'No selectable text found. This may be a scanned PDF—tick "Scanned PDF? Use OCR" and re-upload.'
-                    : 'Done. You can edit the text before downloading.';
-            } catch (err) {
-                statusEl.textContent = err.message || 'Could not read file.';
-                setProgress(null);
-            }
-            updateCount();
-        }
-
-        ['page-range', 'ocr', 'ocr-lang', 'markers'].forEach(id => {
-            $(id).addEventListener('change', () => {
-                if (mode === 'p2w' && lastFiles.length) handleFiles(lastFiles);
-            });
-        });
-
-        fileInput.addEventListener('change', e => {
-            handleFiles(e.target.files);
-            e.target.value = '';
-        });
-
-        const box = $('upload-box');
-        ['dragenter', 'dragover'].forEach(ev => box.addEventListener(ev, e => {
-            e.preventDefault();
-            box.classList.add('drag');
-        }));
-        ['dragleave', 'drop'].forEach(ev => box.addEventListener(ev, e => {
-            e.preventDefault();
-            box.classList.remove('drag');
-        }));
-        box.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
-
-        function downloadWordDoc() {
-            const text = ed.value;
-            if (!text.trim()) return toast('Nothing to export yet.');
-            const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:"Noto Sans Bengali","Calibri",sans-serif;font-size:12pt;line-height:1.6;white-space:pre-wrap;}</style></head><body>${esc(text).replace(/\n/g, '<br>')}</body></html>`;
-            save(new Blob(['\ufeff', html], { type: 'application/msword' }), `${getCleanBaseName()}.doc`);
-            toast('Word (.doc) downloaded');
-        }
-
-        function downloadTxt() {
-            const text = ed.value;
-            if (!text.trim()) return toast('Nothing to export yet.');
-            save(new Blob([text], { type: 'text/plain;charset=utf-8' }), `${getCleanBaseName()}.txt`);
-            toast('TXT downloaded');
-        }
-
-        async function downloadTextAsPdf() {
-            const text = ed.value;
-            if (!text.trim()) return toast('Enter or upload text first.');
-            if (!window.PDFLib) return toast('PDF library failed to load.');
-
-            const [w, h] = $('pg-size').value.split(',').map(Number);
-            const margin = parseInt($('pg-margin').value, 10) || 50;
-            const fontSize = parseInt($('pg-font').value, 10) || 12;
-            const bFont = $('pg-bfont').value || 'Noto Sans Bengali';
-
-            const hasBangla = /[\u0980-\u09FF]/.test(text);
-            if (hasBangla) {
-                const printWin = window.open('', '_blank');
-                if (printWin) {
-                    printWin.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(getCleanBaseName())}</title><style>@page{size:${w}pt ${h}pt;margin:${margin}pt;}body{margin:0;font-family:"${bFont}","Noto Sans Bengali",sans-serif;font-size:${fontSize}pt;line-height:1.65;color:#111827;white-space:pre-wrap;word-break:break-word;}</style></head><body>${esc(text).replace(/\n/g, '<br>')}</body></html>`);
-                    printWin.document.close();
-                    printWin.focus();
-                    setTimeout(() => { printWin.print(); }, 300);
-                }
-                toast('Opened print/PDF dialog for Bangla text');
-                return;
-            }
-
-            const pdfDoc = await PDFLib.PDFDocument.create();
-            const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
-            const maxWidth = Math.max(100, w - margin * 2);
-            const lineHeight = fontSize * 1.45;
-
-            let page = pdfDoc.addPage([w, h]);
-            let y = h - margin - fontSize;
-
-            const paragraphs = text.replace(/\r\n/g, '\n').split('\n');
-            for (const para of paragraphs) {
-                const words = para.split(/\s+/).filter(Boolean);
-                let line = '';
-                for (const word of words) {
-                    const testLine = line ? `${line} ${word}` : word;
-                    const width = font.widthOfTextAtSize(testLine, fontSize);
-                    if (width > maxWidth && line) {
-                        if (y < margin + lineHeight) {
-                            page = pdfDoc.addPage([w, h]);
-                            y = h - margin - fontSize;
-                        }
-                        page.drawText(line, { x: margin, y, size: fontSize, font });
-                        y -= lineHeight;
-                        line = word;
-                    } else {
-                        line = testLine;
-                    }
-                }
-                if (line) {
-                    if (y < margin + lineHeight) {
-                        page = pdfDoc.addPage([w, h]);
-                        y = h - margin - fontSize;
-                    }
-                    page.drawText(line, { x: margin, y, size: fontSize, font });
-                    y -= lineHeight;
-                } else {
-                    y -= lineHeight * 0.6;
-                }
-            }
-
-            const bytes = await pdfDoc.save();
-            save(new Blob([bytes], { type: 'application/pdf' }), `${getCleanBaseName()}.pdf`);
-            toast('PDF downloaded');
-        }
-
-        function downloadResult() {
-            if (mode === 'p2w') downloadWordDoc();
-            else downloadTextAsPdf();
-        }
-
-        function copyText() {
-            if (!ed.value.trim()) return toast('Nothing to copy.');
-            (navigator.clipboard ? navigator.clipboard.writeText(ed.value) : Promise.reject())
-                .then(() => toast('Copied to clipboard'))
-                .catch(() => { ed.select(); document.execCommand('copy'); toast('Copied to clipboard'); });
-        }
-
-        function printText() {
-            if (!ed.value.trim()) return toast('Nothing to print.');
-            const f = document.createElement('iframe');
-            f.style.cssText = 'position:fixed;width:0;height:0;border:0';
-            document.body.appendChild(f);
-            const div = f.contentDocument.createElement('div');
-            div.style.cssText = 'white-space:pre-wrap;word-break:break-word;font:14px/1.6 "Noto Sans Bengali",sans-serif;padding:20px';
-            div.textContent = ed.value;
-            f.contentDocument.body.appendChild(div);
-            setTimeout(() => {
-                f.contentWindow.focus();
-                f.contentWindow.print();
-                setTimeout(() => f.remove(), 1500);
-            }, 250);
-        }
-
-        function shareTool() {
-            if (navigator.share) navigator.share({ title: document.title, url: location.href }).catch(() => {});
-            else if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => toast('Link copied'));
-        }
-
-        function clearAll() {
-            ed.value = '';
-            lastFiles = [];
-            statusEl.textContent = '';
-            setProgress(null);
-            updateCount();
-        }
-
-        bumpUsage();
-        initFeedback();
-        updateCount();
-    </script>
+  function needText(){if(!ed.value.trim()){say('Nothing to export yet.',1);return false}return true}
+  function dlDoc(){if(!needText())return;
+    var h='<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:"Noto Sans Bengali",Calibri,sans-serif;font-size:12pt;line-height:1.6}</style></head><body>'+esc(ed.value).replace(/\n/g,'<br>')+'</body></html>';
+    save(new Blob(['\ufeff',h],{type:'application/msword'}),base()+'.doc');say('✓ Word (.doc) downloaded')}
+  function dlTxt(){if(!needText())return;save(new Blob([ed.value],{type:'text/plain;charset=utf-8'}),base()+'.txt');say('✓ TXT downloaded')}
+  async function dlPdf(){
+    var text=ed.value;if(!text.trim()){say('Enter or upload text first.',1);return}
+    var sz=$('ps').value.split(',').map(Number),w=sz[0],h=sz[1],m=+$('mg').value,fs=+$('fs').value;
+    if(/[^\u0009\u000A\u000D\u0020-\u007E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026\u20AC]/.test(text)){
+      var win=window.open('','_blank');if(!win){say('Please allow pop-ups, then try again.',1);return}
+      var f=$('bf').value,gf=encodeURIComponent(f).replace(/%20/g,'+');
+      win.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+esc(base())+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+gf+'&family=Noto+Sans+Devanagari&display=swap"><style>@page{size:'+w+'pt '+h+'pt;margin:'+m+'pt}body{margin:0;font-family:"'+f+'","Noto Sans Devanagari",sans-serif;font-size:'+fs+'pt;line-height:1.65;color:#111;white-space:pre-wrap;word-break:break-word}</style></head><body>'+esc(text)+'</body></html>');
+      win.document.close();setTimeout(function(){win.focus();win.print()},900);
+      say('In the print window, choose "Save as PDF".');return}
+    try{
+      await lib('pdflib');
+      text=text.replace(/\r\n?/g,'\n').replace(/\t/g,'    ').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+      var doc=await PDFLib.PDFDocument.create(),font=await doc.embedFont(PDFLib.StandardFonts.Helvetica),mw=w-2*m,lh=fs*1.45,page=doc.addPage([w,h]),y=h-m-fs;
+      var put=function(l){if(y<m){page=doc.addPage([w,h]);y=h-m-fs}page.drawText(l,{x:m,y:y,size:fs,font:font});y-=lh};
+      text.split('\n').forEach(function(para){
+        if(!para.trim()){y-=lh*.6;return}
+        var line='';
+        para.split(/\s+/).filter(Boolean).forEach(function(wd){
+          while(font.widthOfTextAtSize(wd,fs)>mw){var i=wd.length;while(i>1&&font.widthOfTextAtSize(wd.slice(0,i),fs)>mw)i--;if(line){put(line);line=''}put(wd.slice(0,i));wd=wd.slice(i)}
+          var t=line?line+' '+wd:wd;if(font.widthOfTextAtSize(t,fs)>mw&&line){put(line);line=wd}else line=t});
+        if(line)put(line)});
+      save(new Blob([await doc.save()],{type:'application/pdf'}),base()+'.pdf');say('✓ PDF downloaded');
+    }catch(e){say(e.message||'PDF could not be created.',1)}}
+  $('dl').onclick=function(){mode==='p2w'?dlDoc():dlPdf()};$('txt').onclick=dlTxt;
+  $('copy').onclick=function(){if(!needText())return;(navigator.clipboard?navigator.clipboard.writeText(ed.value):Promise.reject()).then(function(){say('✓ Copied')},function(){ed.select();say('Press Ctrl+C to copy')})};
+  $('prn').onclick=function(){if(!needText())return;var f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);
+    var d=f.contentDocument.createElement('div');d.style.cssText='white-space:pre-wrap;word-break:break-word;font:14px/1.6 "Noto Sans Bengali",sans-serif;padding:20px';d.textContent=ed.value;f.contentDocument.body.appendChild(d);
+    setTimeout(function(){f.contentWindow.focus();f.contentWindow.print();setTimeout(function(){f.remove()},1500)},250)};
+  $('clr').onclick=function(){ed.value='';files=[];say('');prog(null);count()};
+  function vote(v){if(window.gtag)gtag('event','tool_feedback',{tool:'pdf_word_converter',value:v});$('fbm').textContent='Thank you for your feedback!'}
+  $('up').onclick=function(){vote('helpful')};$('dn').onclick=function(){vote('not_helpful')};
+  count();
+})();
+</script>
 </body>
 </html>
