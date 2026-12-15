@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video File Size Calculator, Link Checker &amp; Frame Capture | ভিডিও সাইজ ক্যালকুলেটর – OmniKitHub</title>
+<meta name="description" content="Free video format and resolution info studio: estimate video file size by resolution and bitrate, inspect media links, and capture frames from local videos. ভিডিও সাইজ হিসাব করুন বিনামূল্যে।">
+<meta name="keywords" content="video file size calculator, video bitrate calculator, video size estimator, video frame capture online, media link checker, video resolution info, ভিডিও সাইজ ক্যালকুলেটর, ভিডিও ফাইল সাইজ হিসাব, ভিডিও থেকে ছবি তোলা, omnikithub">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/video-info-studio.html">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.omnikithub.com/tools/video-info-studio.html">
+<meta property="og:title" content="Video File Size Calculator, Link Checker &amp; Frame Capture | OmniKitHub">
+<meta property="og:description" content="Estimate video size by resolution and bitrate, check media links and capture frames in your browser. No downloads.">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"WebApplication","name":"Video Format & Resolution Info Studio","url":"https://www.omnikithub.com/tools/video-info-studio.html","applicationCategory":"MultimediaApplication","operatingSystem":"Web Browser","inLanguage":["en","bn"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+    {"@type":"FAQPage","mainEntity":[
+      {"@type":"Question","name":"Does this tool download videos?","acceptedAnswer":{"@type":"Answer","text":"No. It does not download any video. It estimates file sizes, checks the format of a link you paste, and reads information from video files that you open from your own device."}},
+      {"@type":"Question","name":"How is the video file size estimated?","acceptedAnswer":{"@type":"Answer","text":"Size in megabytes equals bitrate in megabits per second times 60 times minutes, divided by 8. The tool uses typical bitrates for each resolution, so the result is an estimate."}},
+      {"@type":"Question","name":"Can I capture a frame from a video?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open a video file from your device, pause on the frame you want and click Capture Frame to save it as a PNG image."}},
+      {"@type":"Question","name":"Are my video files uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Local videos are opened in your own browser and are not uploaded to our server."}},
+      {"@type":"Question","name":"এই টুল কি ভিডিও ডাউনলোড করে?","acceptedAnswer":{"@type":"Answer","text":"না। এটি কোনো ভিডিও ডাউনলোড করে না। এটি ভিডিওর ফাইল সাইজ হিসাব করে, লিংক পরীক্ষা করে এবং আপনার ডিভাইসের ভিডিও থেকে ফ্রেম সংগ্রহ করে।"}},
+      {"@type":"Question","name":"ভিডিওর সাইজ কীভাবে হিসাব হয়?","acceptedAnswer":{"@type":"Answer","text":"সময় (মিনিট), রেজোলিউশন এবং সাধারণ বিটরেট দিয়ে আনুমানিক সাইজ বের করা হয়। এটি একটি অনুমান, প্রকৃত ফাইলের সাইজ কিছুটা আলাদা হতে পারে।"}}
+    ]}
+  ]
+}
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+<style>
+.crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.crumbs a:hover{color:var(--accent-color)}
+.main-wrapper{flex:1;max-width:1360px;width:100%;margin:16px auto 36px;padding:0 20px}
+.studio-workspace{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start}
+@media(max-width:980px){.studio-workspace{grid-template-columns:1fr}}
+.controls-panel,.canvas-panel,.studio-guide-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--card-shadow)}
+.controls-panel,.canvas-panel{padding:24px}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.panel-top h1{margin:0;font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.3;color:var(--accent-color);font-weight:800}
+.studio-badge{font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--badge-bg);color:var(--badge-text)}
+.sec-label{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--accent-color);border-bottom:1px solid var(--card-border);padding-bottom:5px;margin:18px 0 11px}
+.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:620px){.mode-tabs{grid-template-columns:1fr}}
+.mode-tab{padding:9px 10px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.mode-tab.active,.mode-tab:hover{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:620px){.grid-2,.grid-3{grid-template-columns:1fr}}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:4px}
+input[type=text],input[type=number],input[type=file],select{width:100%;padding:9px 11px;border:1px solid var(--card-border);border-radius:9px;font-size:13px;background:var(--bg-primary);color:var(--text-primary);outline:none}
+input:focus,select:focus{border-color:var(--accent-color)}
+.inspector-box{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:14px;font-size:13px;line-height:1.65}
+.kv-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--card-border)}
+.kv-row:last-child{border-bottom:none}
+.kv-row strong{text-align:right;word-break:break-all}
+.calc-hero{background:linear-gradient(135deg,rgba(37,99,235,.12),rgba(124,58,237,.12));border:1px solid var(--card-border);border-radius:14px;padding:18px;text-align:center;margin-bottom:14px}
+.calc-big{font-size:28px;font-weight:900;color:var(--accent-color);line-height:1.2}
+.calc-sub{font-size:12.5px;color:var(--text-secondary);margin-top:4px}
+.queue-list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.queue-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bg-primary);border:1px solid var(--card-border);font-size:12.5px}
+.queue-item-main{min-width:0;flex:1}
+.queue-url{font-weight:700;word-break:break-all}
+.queue-meta{font-size:11px;color:var(--text-muted);margin-top:2px}
+.queue-empty{font-size:12.5px;color:var(--text-muted);padding:10px}
+.local-video-wrap{background:#090d16;border-radius:12px;padding:12px;border:1px solid var(--card-border);text-align:center;margin-bottom:14px}
+video#localVideoEl{width:100%;max-height:320px;border-radius:8px;background:#000}
+.notice-banner{margin-top:14px;padding:11px 14px;border-radius:10px;font-size:12px;line-height:1.55;color:var(--text-secondary);background:var(--bg-primary);border-left:3px solid var(--accent-color)}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{padding:10px 14px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary);font-weight:700;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+.btn-primary{background:var(--accent-color);color:#fff;border:none}
+.btn-primary:hover{background:var(--accent-hover);color:#fff}
+.status-msg{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent-color);min-height:18px}
+.studio-guide-card{margin-top:26px;padding:28px;line-height:1.8}
+.studio-guide-card h2{margin:18px 0 10px;font-size:1.3rem;color:var(--accent-color)}
+.studio-guide-card h2:first-child{margin-top:0}
+.studio-guide-card h3{margin:16px 0 6px;font-size:1.05rem}
+.studio-guide-card p{margin:0 0 12px;font-size:14.5px;color:var(--text-secondary)}
+.guide-list{margin:0 0 14px 20px;color:var(--text-secondary);font-size:14.5px}
+.guide-list li{margin-bottom:6px}
+.guide-table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 16px}
+.guide-table th,.guide-table td{border:1px solid var(--card-border);padding:8px 10px;text-align:left;color:var(--text-secondary)}
+.guide-table th{background:var(--bg-primary);color:var(--text-primary)}
+.table-scroll{overflow-x:auto}
+.related a{display:inline-block;margin:4px 6px 4px 0;padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.9rem;font-weight:600}
+.related a:hover{background:var(--accent-color);color:#fff}
+</style>
+</head>
+<body class="light-theme">
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+  </div>
+</header>
+
+<main class="main-wrapper">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#studios-section">Studios</a> / Video Format &amp; Resolution Info Studio</nav>
+
+  <div class="studio-workspace">
+    <div class="controls-panel">
+      <div class="panel-top">
+        <h1><i class="fa-solid fa-clapperboard"></i> Video Format &amp; Resolution Info Studio <span lang="bn">| ভিডিও সাইজ ক্যালকুলেটর</span></h1>
+        <span class="studio-badge">Studio #10 • No Downloads</span>
+      </div>
+
+      <div class="sec-label">1. Choose Mode | মোড বাছাই করুন</div>
+      <div class="mode-tabs" id="vModeTabs">
+        <button type="button" class="mode-tab active" data-vmode="link"><i class="fa-solid fa-link"></i> Link &amp; Queue</button>
+        <button type="button" class="mode-tab" data-vmode="calc"><i class="fa-solid fa-hard-drive"></i> Size Planner</button>
+        <button type="button" class="mode-tab" data-vmode="frame"><i class="fa-solid fa-camera"></i> Local Video Info</button>
+      </div>
+
+      <div id="vPanelLink">
+        <div class="sec-label">2. Media Link Inspector</div>
+        <div class="field">
+          <label for="mediaUrlInput">Paste a media link</label>
+          <input type="text" id="mediaUrlInput" placeholder="https://example.com/sample-video.mp4?utm_source=test">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="mediaPresetTag">Label</label>
+            <input type="text" id="mediaPresetTag" value="1080p MP4 Reference">
+          </div>
+          <div class="field">
+            <label for="mediaFormatSel">Format note</label>
+            <select id="mediaFormatSel">
+              <option value="MP4 (H.264/AAC)" selected>MP4 (H.264/AAC)</option>
+              <option value="WEBM (VP9/Opus)">WEBM (VP9/Opus)</option>
+              <option value="MP3 (Audio Only)">MP3 (Audio Only)</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row" style="margin-top:6px">
+          <button type="button" id="inspectUrlBtn" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Inspect Link</button>
+          <button type="button" id="addQueueBtn" class="btn"><i class="fa-solid fa-plus"></i> Add to Queue</button>
+        </div>
+      </div>
+
+      <div id="vPanelCalc" style="display:none">
+        <div class="sec-label">2. Duration, Resolution &amp; Bitrate</div>
+        <div class="grid-3">
+          <div class="field">
+            <label for="durMinutes">Duration (minutes)</label>
+            <input type="number" id="durMinutes" min="0.1" step="0.5" value="10">
+          </div>
+          <div class="field">
+            <label for="resProfile">Resolution</label>
+            <select id="resProfile">
+              <option value="480">480p SD (~1.5 Mbps)</option>
+              <option value="720">720p HD (~3.5 Mbps)</option>
+              <option value="1080" selected>1080p FHD (~6.5 Mbps)</option>
+              <option value="2160">4K UHD (~18 Mbps)</option>
+              <option value="audio">Audio MP3 (~0.19 Mbps)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="clipCount">Number of clips</label>
+            <input type="number" id="clipCount" min="1" max="500" value="1">
+          </div>
+        </div>
+      </div>
+
+      <div id="vPanelFrame" style="display:none">
+        <div class="sec-label">2. Open a Video From Your Device</div>
+        <div class="field">
+          <label for="localVideoFile">Select video (MP4, WEBM, MOV)</label>
+          <input type="file" id="localVideoFile" accept="video/*">
+        </div>
+        <div class="action-row" style="margin-top:8px">
+          <button type="button" id="snapFrameBtn" class="btn btn-primary"><i class="fa-solid fa-camera"></i> Capture Frame (PNG)</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="copySummaryBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Output</button>
+        <button type="button" id="exportListBtn" class="btn"><i class="fa-solid fa-file-export"></i> Export .TXT</button>
+        <button type="button" id="clearQueueBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      </div>
+
+      <div class="notice-banner">
+        <strong>Please note:</strong> This tool does not download videos and does not contact the website behind a link. It only reads the text of the link, estimates file sizes, and opens videos from your own device in your browser. Please respect copyright and platform terms.
+      </div>
+      <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="canvas-panel">
+      <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color)"><i class="fa-solid fa-desktop"></i> Live Workspace</h2>
+
+      <div id="vOutLink">
+        <div class="inspector-box" style="margin-bottom:14px">
+          <div class="kv-row"><span>Link status</span><strong id="outUrlStatus">Ready</strong></div>
+          <div class="kv-row"><span>Host / domain</span><strong id="outUrlHost">-</strong></div>
+          <div class="kv-row"><span>Path</span><strong id="outUrlPath">-</strong></div>
+          <div class="kv-row"><span>File type (from link)</span><strong id="outUrlExt">-</strong></div>
+          <div class="kv-row"><span>Clean link</span><strong id="outCleanUrl">-</strong></div>
+        </div>
+        <div class="sec-label" style="margin-top:6px">Saved Queue (<span id="queueCount">0</span>)</div>
+        <div class="queue-list" id="queueList"></div>
+      </div>
+
+      <div id="vOutCalc" style="display:none">
+        <div class="calc-hero">
+          <div class="calc-big" id="outEstSize">-</div>
+          <div class="calc-sub" id="outEstDetail">-</div>
+        </div>
+        <div class="inspector-box">
+          <div class="kv-row"><span>Total duration</span><strong id="outTotalDur">-</strong></div>
+          <div class="kv-row"><span>Typical bitrate</span><strong id="outBitrate">-</strong></div>
+          <div class="kv-row"><span>Estimated size (GB)</span><strong id="outSizeGb">-</strong></div>
+        </div>
+      </div>
+
+      <div id="vOutFrame" style="display:none">
+        <div class="local-video-wrap"><video id="localVideoEl" controls playsinline></video></div>
+        <div class="inspector-box">
+          <div class="kv-row"><span>File name</span><strong id="infName">-</strong></div>
+          <div class="kv-row"><span>Format</span><strong id="infType">-</strong></div>
+          <div class="kv-row"><span>File size</span><strong id="infSize">-</strong></div>
+          <div class="kv-row"><span>Resolution</span><strong id="infRes">-</strong></div>
+          <div class="kv-row"><span>Duration</span><strong id="infDur">-</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <article class="studio-guide-card">
+    <h2>About the Video Format &amp; Resolution Info Studio</h2>
+    <p>This free studio brings three small but useful video helpers into one page: a link inspector, a video file size planner and a local video info and frame capture tool. It is built for students, editors, YouTubers, teachers and anyone who works with video and wants quick answers without installing software. It does not download any video and does not upload your files.</p>
+    <p>Video files are large, and it is easy to run out of phone storage, hit a data limit or fill a hard drive when you plan a shoot or an archive. Knowing roughly how big a video will be before you record or export it saves time and money. This tool gives you that estimate in a few seconds.</p>
+
+    <h2>How to Use Each Mode</h2>
+    <h3>1. Link &amp; Queue</h3>
+    <ol class="guide-list">
+      <li>Paste a media link into the box and click <strong>Inspect Link</strong>.</li>
+      <li>The tool shows whether the link uses HTTP or HTTPS, the host domain, the path, the file type guessed from the ending (for example .mp4) and a clean version of the link without tracking parameters.</li>
+      <li>Click <strong>Add to Queue</strong> to keep the link in a saved list with your own label. The list is stored only in your browser.</li>
+      <li>Use <strong>Copy Output</strong> or <strong>Export .TXT</strong> to take the list with you.</li>
+    </ol>
+
+    <h3>2. Size Planner</h3>
+    <ol class="guide-list">
+      <li>Enter the length of the video in minutes.</li>
+      <li>Select a resolution, from 480p up to 4K, or audio only.</li>
+      <li>Enter how many clips you plan to have.</li>
+      <li>The estimate updates at once, in MB or GB.</li>
+    </ol>
+
+    <h3>3. Local Video Info</h3>
+    <ol class="guide-list">
+      <li>Choose a video file from your phone or computer.</li>
+      <li>The tool shows its name, format, size, resolution and duration.</li>
+      <li>Pause the player on any moment and click <strong>Capture Frame</strong> to save that frame as a PNG image, useful for a thumbnail or a screenshot for notes.</li>
+    </ol>
+
+    <h2>How the File Size Is Estimated</h2>
+    <p>The size of a video is roughly its bitrate multiplied by its length. The formula used here is: <strong>size in MB = bitrate (Mbps) × 60 × minutes ÷ 8</strong>. For example, a 10 minute video at about 6.5 Mbps comes to about 487 MB. The table shows the typical bitrates used by the planner.</p>
+    <div class="table-scroll">
+      <table class="guide-table">
+        <thead><tr><th>Resolution</th><th>Typical bitrate</th><th>About size per 10 minutes</th></tr></thead>
+        <tbody>
+          <tr><td>480p SD</td><td>1.5 Mbps</td><td>~112 MB</td></tr>
+          <tr><td>720p HD</td><td>3.5 Mbps</td><td>~262 MB</td></tr>
+          <tr><td>1080p Full HD</td><td>6.5 Mbps</td><td>~487 MB</td></tr>
+          <tr><td>4K Ultra HD</td><td>18 Mbps</td><td>~1.3 GB</td></tr>
+          <tr><td>Audio MP3</td><td>0.19 Mbps</td><td>~14 MB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These numbers are only a guide. The real size depends on the codec, the frame rate, how much motion the video has and the settings of your camera or editing software. Treat the result as a planning figure, not an exact value.</p>
+
+    <h2>Useful Tips</h2>
+    <ul class="guide-list">
+      <li><strong>Plan storage before you record.</strong> Multiply your expected length by the number of clips and compare the result with your free space.</li>
+      <li><strong>Check mobile data before you upload.</strong> If you will upload a video over a mobile connection, the estimate helps you decide whether to lower the resolution.</li>
+      <li><strong>Choose the right resolution.</strong> For a small phone screen, 720p is often enough and the file is much smaller than 1080p or 4K.</li>
+      <li><strong>Clean links before sharing.</strong> Removing tracking parameters makes a link shorter and more private.</li>
+    </ul>
+
+    <h2>What This Tool Does Not Do</h2>
+    <p>It does not download videos from any website, and it does not bypass any restriction. It does not send your local video files anywhere. If you need to turn a video you own into audio, try the <a href="video-to-mp3.html">Video to MP3 tool</a> instead.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Does this tool download videos?</strong><br>No. It does not download any video. It estimates file sizes, checks the format of a link you paste, and reads information from video files that you open from your own device.</p>
+    <p><strong>How is the video file size estimated?</strong><br>Size in megabytes equals bitrate in megabits per second times 60 times minutes, divided by 8. The tool uses typical bitrates for each resolution, so the result is an estimate.</p>
+    <p><strong>Can I capture a frame from a video?</strong><br>Yes. Open a video file from your device, pause on the frame you want and click Capture Frame to save it as a PNG image.</p>
+    <p><strong>Are my video files uploaded anywhere?</strong><br>No. Local videos are opened in your own browser and are not uploaded to our server.</p>
+    <p><strong>Why does the resolution show as zero?</strong><br>Some formats cannot be read by your browser. Try an MP4 or WEBM file.</p>
+
+    <h2 lang="bn">ভিডিও সাইজ ক্যালকুলেটর ও ফরম্যাট ইনফো স্টুডিও</h2>
+    <p lang="bn">এটি একটি ফ্রি অনলাইন টুল, যা ভিডিওর আনুমানিক ফাইল সাইজ হিসাব করে, মিডিয়া লিংক পরীক্ষা করে এবং আপনার ডিভাইসের ভিডিওর রেজোলিউশন, সময় ও সাইজ দেখায়। এই টুল কোনো ভিডিও ডাউনলোড করে না এবং আপনার ভিডিও কোথাও আপলোডও করে না। সবকিছু আপনার ব্রাউজারেই হয়।</p>
+    <h3 lang="bn">কীভাবে ব্যবহার করবেন</h3>
+    <ol class="guide-list" lang="bn">
+      <li>“Size Planner” মোড খুলুন।</li>
+      <li>ভিডিওর দৈর্ঘ্য মিনিটে লিখুন এবং রেজোলিউশন (480p, 720p, 1080p বা 4K) বাছাই করুন।</li>
+      <li>সঙ্গে সঙ্গে আনুমানিক সাইজ MB বা GB-তে দেখতে পাবেন।</li>
+      <li>“Local Video Info” মোডে ফোন বা কম্পিউটার থেকে ভিডিও খুলে এর সাইজ ও রেজোলিউশন দেখুন, আর পছন্দের ফ্রেম PNG ছবি হিসেবে সংরক্ষণ করুন।</li>
+    </ol>
+    <h3 lang="bn">কখন কাজে লাগে?</h3>
+    <p lang="bn">ভিডিও রেকর্ড করার আগে ফোনের স্টোরেজ কতটা লাগবে জানতে, মোবাইল ডেটায় ভিডিও আপলোডের আগে সাইজ আন্দাজ করতে, কিংবা ভিডিও থেকে থাম্বনেইলের জন্য একটি ফ্রেম তুলে নিতে এই টুল কাজে লাগে। মনে রাখবেন, হিসাবটি আনুমানিক। আসল ফাইলের সাইজ কোডেক ও সেটিংসের ওপর কিছুটা কম-বেশি হতে পারে।</p>
+    <p lang="bn"><strong>এই টুল কি ভিডিও ডাউনলোড করে?</strong><br>না। এটি কোনো ভিডিও ডাউনলোড করে না।</p>
+    <p lang="bn"><strong>আমার ভিডিও কি সার্ভারে যায়?</strong><br>না। ভিডিও আপনার ব্রাউজারেই খোলে, কোথাও আপলোড হয় না।</p>
+
+    <h2>Related Tools</h2>
+    <div class="related">
+      <a href="video-to-mp3.html">Video to MP3</a>
+      <a href="screen-voice-recorder.html">Screen &amp; Voice Recorder</a>
+      <a href="banner-thumbnail-studio.html">Banner &amp; Thumbnail Studio</a>
+      <a href="webp-converter-studio.html">WEBP Converter</a>
+      <a href="image-compressor.html">Image Compressor</a>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+      <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Legal &amp; Pages</h4>
+      <ul>
+        <li><a href="../pages/about.html">About Us</a></li>
+        <li><a href="../pages/contact.html">Contact Us</a></li>
+        <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../pages/terms.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const QUEUE_KEY = 'omnikit_video_studio_queue_v1';
+  const statusMsg = $('statusMsg');
+  let activeVMode = 'link';
+  let queue = [];
+  let currentObjectUrl = null;
+
+  function setStatus(m){ statusMsg.textContent = m || ''; }
+  function saveQueue(){ try{ localStorage.setItem(QUEUE_KEY, JSON.stringify(queue)); }catch(_){} }
+  function loadQueue(){
+    try{
+      const parsed = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+      if(Array.isArray(parsed)) queue = parsed.filter(q => q && typeof q.url === 'string');
+    }catch(_){}
+  }
+  function fmtBytes(b){
+    if(b >= 1073741824) return (b/1073741824).toFixed(2) + ' GB';
+    if(b >= 1048576) return (b/1048576).toFixed(1) + ' MB';
+    return Math.max(1, Math.round(b/1024)) + ' KB';
+  }
+  function fmtDur(s){
+    if(!isFinite(s)) return '-';
+    const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), x = Math.floor(s%60);
+    return (h ? h + 'h ' : '') + m + 'm ' + x + 's';
+  }
+
+  function inspectLink(){
+    const raw = ($('mediaUrlInput').value || '').trim();
+    const set = (st, host, path, ext, clean) => {
+      $('outUrlStatus').textContent = st; $('outUrlHost').textContent = host;
+      $('outUrlPath').textContent = path; $('outUrlExt').textContent = ext; $('outCleanUrl').textContent = clean;
+    };
+    if(!raw){ set('Empty', '-', '-', '-', '-'); return null; }
+    try{
+      const u = new URL(raw);
+      const ok = u.protocol === 'https:' || u.protocol === 'http:';
+      const m = u.pathname.match(/\.([a-z0-9]{2,5})$/i);
+      const ext = m ? '.' + m[1].toLowerCase() : 'Not detected';
+      const clean = u.origin + u.pathname;
+      set(ok ? 'Valid (' + u.protocol.replace(':','') + ')' : 'Check protocol', u.hostname || '-', u.pathname || '/', ext, clean);
+      return { ok, host: u.hostname };
+    }catch(_){
+      set('Invalid URL format', '-', '-', '-', raw);
+      return null;
+    }
+  }
+
+  function renderQueue(){
+    const list = $('queueList');
+    $('queueCount').textContent = String(queue.length);
+    list.textContent = '';
+    if(!queue.length){
+      const e = document.createElement('div');
+      e.className = 'queue-empty';
+      e.textContent = 'No links in the queue yet. Add one from the left panel.';
+      list.appendChild(e);
+      return;
+    }
+    queue.forEach((item, idx) => {
+      const row = document.createElement('div'); row.className = 'queue-item';
+      const main = document.createElement('div'); main.className = 'queue-item-main';
+      const u = document.createElement('div'); u.className = 'queue-url'; u.textContent = item.url;
+      const meta = document.createElement('div'); meta.className = 'queue-meta';
+      meta.textContent = (item.label || 'Media link') + ' • ' + (item.fmt || 'MP4');
+      main.appendChild(u); main.appendChild(meta);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn'; btn.title = 'Remove'; btn.setAttribute('aria-label', 'Remove');
+      btn.style.cssText = 'padding:6px 10px;font-size:11.5px';
+      btn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+      btn.addEventListener('click', () => { queue.splice(idx, 1); saveQueue(); renderQueue(); setStatus('Removed from queue.'); });
+      row.appendChild(main); row.appendChild(btn);
+      list.appendChild(row);
+    });
+  }
+
+  function updateSizeCalc(){
+    const mins = Math.max(0.1, Number($('durMinutes').value) || 0.1);
+    const clips = Math.max(1, Number($('clipCount').value) || 1);
+    const prof = $('resProfile').value;
+    const rates = { '480':1.5, '720':3.5, '1080':6.5, '2160':18, 'audio':0.192 };
+    const mbps = rates[prof] || 6.5;
+    const totalMin = mins * clips;
+    const totalMb = (mbps * 60 * totalMin) / 8;
+    const totalGb = totalMb / 1024;
+    $('outEstSize').textContent = totalMb >= 1024 ? '~' + totalGb.toFixed(2) + ' GB' : '~' + totalMb.toFixed(1) + ' MB';
+    $('outEstDetail').textContent = 'Estimate for ' + clips + ' clip(s) x ' + mins + ' min (' + totalMin.toFixed(1) + ' min total) at about ' + mbps + ' Mbps';
+    $('outTotalDur').textContent = totalMin.toFixed(1) + ' min';
+    $('outBitrate').textContent = mbps.toFixed(2) + ' Mbps';
+    $('outSizeGb').textContent = totalGb.toFixed(2) + ' GB';
+  }
+
+  function switchVMode(mode){
+    activeVMode = mode;
+    document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.vmode === mode));
+    $('vPanelLink').style.display = mode === 'link' ? 'block' : 'none';
+    $('vPanelCalc').style.display = mode === 'calc' ? 'block' : 'none';
+    $('vPanelFrame').style.display = mode === 'frame' ? 'block' : 'none';
+    $('vOutLink').style.display = mode === 'link' ? 'block' : 'none';
+    $('vOutCalc').style.display = mode === 'calc' ? 'block' : 'none';
+    $('vOutFrame').style.display = mode === 'frame' ? 'block' : 'none';
+    if(mode === 'calc') updateSizeCalc();
+    if(mode === 'link') inspectLink();
+  }
+  document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => switchVMode(b.dataset.vmode)));
+
+  $('inspectUrlBtn').addEventListener('click', () => {
+    const info = inspectLink();
+    setStatus(info && info.ok ? 'Inspected host: ' + info.host : 'Please enter a valid http or https link.');
+  });
+  $('addQueueBtn').addEventListener('click', () => {
+    const url = ($('mediaUrlInput').value || '').trim();
+    if(!url){ setStatus('Enter a link first.'); return; }
+    queue.unshift({ url: url, label: ($('mediaPresetTag').value || 'Media item').trim(), fmt: $('mediaFormatSel').value });
+    saveQueue(); renderQueue(); setStatus('Added to queue.');
+  });
+
+  ['durMinutes','resProfile','clipCount'].forEach(id => {
+    $(id).addEventListener('input', updateSizeCalc);
+    $(id).addEventListener('change', updateSizeCalc);
+  });
+
+  $('localVideoFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const vid = $('localVideoEl');
+    if(currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = URL.createObjectURL(f);
+    vid.src = currentObjectUrl;
+    $('infName').textContent = f.name;
+    $('infType').textContent = f.type || 'Unknown';
+    $('infSize').textContent = fmtBytes(f.size);
+    $('infRes').textContent = '-'; $('infDur').textContent = '-';
+    setStatus('Loaded "' + f.name + '".');
+  });
+  $('localVideoEl').addEventListener('loadedmetadata', () => {
+    const v = $('localVideoEl');
+    $('infRes').textContent = v.videoWidth ? v.videoWidth + ' x ' + v.videoHeight + ' px' : 'Not readable';
+    $('infDur').textContent = fmtDur(v.duration);
+  });
+
+  $('snapFrameBtn').addEventListener('click', () => {
+    const vid = $('localVideoEl');
+    if(!vid.src || !vid.videoWidth){ setStatus('Open a video and pause on the frame you want first.'); return; }
+    const c = document.createElement('canvas');
+    c.width = vid.videoWidth; c.height = vid.videoHeight;
+    c.getContext('2d').drawImage(vid, 0, 0, c.width, c.height);
+    const a = document.createElement('a');
+    a.download = 'video-frame-' + Math.round(vid.currentTime || 0) + 's.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    setStatus('Captured frame at ' + vid.currentTime.toFixed(1) + 's (' + c.width + ' x ' + c.height + ' px).');
+  });
+
+  function buildReportText(){
+    if(activeVMode === 'calc') return 'Video size estimate:\n' + $('outEstSize').textContent + '\n' + $('outEstDetail').textContent;
+    if(activeVMode === 'frame') return 'Video info:\nName: ' + $('infName').textContent + '\nFormat: ' + $('infType').textContent + '\nSize: ' + $('infSize').textContent + '\nResolution: ' + $('infRes').textContent + '\nDuration: ' + $('infDur').textContent;
+    const lines = queue.map((q, i) => (i + 1) + '. [' + q.fmt + '] ' + q.label + ' -> ' + q.url);
+    return 'OmniKitHub media link queue:\n\n' + (lines.join('\n') || '(empty)');
+  }
+
+  $('copySummaryBtn').addEventListener('click', () => {
+    const txt = buildReportText();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(() => setStatus('Copied!'), () => setStatus('Copy failed. Please copy manually.'));
+    } else { setStatus('Copy is not supported in this browser.'); }
+  });
+
+  $('exportListBtn').addEventListener('click', () => {
+    const blob = new Blob([buildReportText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.download = 'video-info-studio.txt'; a.href = url; a.click();
+    URL.revokeObjectURL(url);
+    setStatus('Exported .TXT file.');
+  });
+
+  $('clearQueueBtn').addEventListener('click', () => {
+    if(activeVMode === 'link'){ queue = []; saveQueue(); renderQueue(); setStatus('Cleared the queue.'); }
+    else if(activeVMode === 'calc'){
+      $('durMinutes').value = '10'; $('resProfile').value = '1080'; $('clipCount').value = '1';
+      updateSizeCalc(); setStatus('Reset the size planner.');
+    } else {
+      const v = $('localVideoEl'); v.removeAttribute('src'); v.load();
+      $('localVideoFile').value = '';
+      ['infName','infType','infSize','infRes','infDur'].forEach(id => $(id).textContent = '-');
+      if(currentObjectUrl){ URL.revokeObjectURL(currentObjectUrl); currentObjectUrl = null; }
+      setStatus('Cleared the video preview.');
+    }
+  });
+
+  loadQueue(); inspectLink(); renderQueue(); updateSizeCalc();
+})();
+</script>
+</body>
+</html>
