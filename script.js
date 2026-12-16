@@ -529,5 +529,5 @@ function initRelatedTools() {
 //   var target = [document.documentElement, document.body].filter(Boolean).pop();
 //   if (target) target.appendChild(s);
 // })();
-<script>(function(s){s.dataset.zone='12508658',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>(function(s){s.dataset.zone='12505240',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
