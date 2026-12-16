@@ -517,3 +517,16 @@ function initRelatedTools() {
     link.rel = "icon";
     link.href = faviconUrl;
 })();
+
+// Monetag In-Page Push (Zone 12505083)
+(function () {
+  if (window.__omnikithubInPagePushLoaded) return;
+  window.__omnikithubInPagePushLoaded = true;
+
+  var s = document.createElement('script');
+  s.dataset.zone = '12505083';
+  s.src = 'https://nap5k.com/tag.min.js';
+  var target = [document.documentElement, document.body].filter(Boolean).pop();
+  if (target) target.appendChild(s);
+})();
+
