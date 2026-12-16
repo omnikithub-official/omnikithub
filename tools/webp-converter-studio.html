@@ -35,103 +35,53 @@
     <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
-
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
-
-        .controls-panel, .canvas-panel, .studio-guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
-
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
-
-        .upload-box {
-            border: 2px dashed var(--card-border); border-radius: 12px; padding: 14px;
-            text-align: center; background: var(--bg-primary); cursor: pointer;
-            transition: border-color .15s ease, background .15s ease;
-        }
-        .upload-box:hover { border-color: var(--accent-color); background: var(--accent-light); }
-        .upload-box input[type="file"] { display: none; }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
-
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        select:focus { border-color: var(--accent-color); }
-
-        .slider-box { background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; margin-bottom: 11px; }
-        .slider-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-        .slider-val { color: var(--accent-color); font-variant-numeric: tabular-nums; }
-        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
-
-        .compare-strip {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-            margin-bottom: 14px;
-        }
-        @media (max-width: 600px) { .compare-strip { grid-template-columns: 1fr; } }
-
-        .compare-card {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 12px; padding: 12px; text-align: center;
-        }
-        .compare-card span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
-        .compare-card strong { display: block; font-size: 15px; font-weight: 800; color: var(--text-primary); margin-top: 3px; }
-        .compare-card.highlight strong { color: var(--accent-color); }
-
-        .preview-stage {
-            background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
-            border: 1px solid var(--card-border); border-radius: 14px;
-            padding: 18px; min-height: 400px; display: flex;
-            align-items: center; justify-content: center; overflow: hidden;
-        }
-        [data-theme="dark"] .preview-stage {
-            background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
-        }
-
-        #webpPreviewImg {
-            max-width: 100%; max-height: 440px; width: auto; height: auto;
-            border-radius: 8px; box-shadow: 0 14px 30px rgba(15, 23, 42, .2);
-        }
-
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
-
-        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
-        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
-        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
-        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
-        .guide-list li { margin-bottom: 6px; }
+        .crumbs { font-size:.85rem; color:var(--text-muted); padding:18px 0 0; }
+        .crumbs a:hover { color:var(--accent-color); }
+        .main-wrapper { flex:1; max-width:1360px; width:100%; margin:16px auto 36px; padding:0 20px; box-sizing:border-box; }
+        .studio-workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:24px; align-items:start; }
+        @media (max-width:980px) { .studio-workspace { grid-template-columns:minmax(0,1fr); } }
+        .controls-panel, .canvas-panel, .studio-guide-card { background:var(--bg-surface); border:1px solid var(--card-border); border-radius:18px; box-shadow:var(--card-shadow); }
+        .controls-panel, .canvas-panel { padding:24px; }
+        .panel-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+        .panel-top h1 { margin:0; font-size:clamp(1.3rem,2.5vw,1.7rem); color:var(--accent-color); font-weight:800; }
+        .studio-badge { font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:999px; background:var(--badge-bg); color:var(--badge-text); }
+        .sec-label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--accent-color); border-bottom:1px solid var(--card-border); padding-bottom:5px; margin:18px 0 11px; }
+        .upload-box { display:block; border:2px dashed var(--card-border); border-radius:12px; padding:14px; text-align:center; background:var(--bg-primary); cursor:pointer; }
+        .upload-box:hover, .upload-box.drag, .upload-box:focus-visible { border-color:var(--accent-color); background:var(--accent-light); }
+        .upload-box input[type="file"] { display:none; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+        @media (max-width:620px) { .grid-2 { grid-template-columns:1fr; } }
+        .field { margin-bottom:11px; }
+        .field label { display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:var(--text-primary); }
+        select { width:100%; padding:9px 11px; border:1px solid var(--card-border); border-radius:9px; font-size:13px; background:var(--bg-primary); color:var(--text-primary); outline:none; }
+        select:focus { border-color:var(--accent-color); }
+        .slider-box { background:var(--bg-primary); border:1px solid var(--card-border); border-radius:10px; padding:10px 12px; margin-bottom:11px; }
+        .slider-top { display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px; }
+        .slider-val { color:var(--accent-color); font-variant-numeric:tabular-nums; }
+        input[type="range"] { width:100%; accent-color:var(--accent-color); cursor:pointer; }
+        input[type="range"]:disabled { opacity:.4; cursor:not-allowed; }
+        .compare-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+        @media (max-width:600px) { .compare-strip { grid-template-columns:1fr; } }
+        .compare-card { background:var(--bg-primary); border:1px solid var(--card-border); border-radius:12px; padding:12px; text-align:center; }
+        .compare-card span { display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700; }
+        .compare-card strong { display:block; font-size:15px; font-weight:800; color:var(--text-primary); margin-top:3px; }
+        .compare-card.highlight strong { color:var(--accent-color); }
+        .preview-stage { background:repeating-conic-gradient(#e2e8f0 0% 25%,#f8fafc 0% 50%) 50% / 20px 20px; border:1px solid var(--card-border); border-radius:14px; padding:18px; min-height:400px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+        [data-theme="dark"] .preview-stage { background:repeating-conic-gradient(#1e293b 0% 25%,#0f172a 0% 50%) 50% / 20px 20px; }
+        #webpPreviewImg { max-width:100%; max-height:440px; border-radius:8px; box-shadow:0 14px 30px rgba(15,23,42,.2); }
+        .action-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+        .btn { padding:10px 14px; border-radius:10px; border:1px solid var(--card-border); background:var(--bg-surface); color:var(--text-primary); font-weight:700; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; gap:7px; }
+        .btn:hover { border-color:var(--accent-color); color:var(--accent-color); }
+        .btn:disabled { opacity:.5; cursor:wait; }
+        .btn-primary { background:var(--accent-color); color:#fff; border:none; }
+        .btn-primary:hover { background:var(--accent-hover); color:#fff; }
+        .status-msg { margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent-color); min-height:18px; overflow-wrap:anywhere; }
+        .studio-guide-card { margin-top:26px; padding:28px; line-height:1.8; }
+        .studio-guide-card h2 { margin:0 0 10px; font-size:1.35rem; color:var(--accent-color); }
+        .studio-guide-card h3 { margin:16px 0 6px; font-size:1.06rem; color:var(--text-primary); }
+        .studio-guide-card p { margin:0 0 12px; font-size:14px; color:var(--text-secondary); }
+        .guide-list { margin:0 0 14px 20px; color:var(--text-secondary); font-size:14px; }
+        .guide-list li { margin-bottom:6px; }
     </style>
 </head>
 <body class="light-theme">
@@ -158,10 +108,10 @@
                 </div>
 
                 <div class="sec-label">1. Select Image File</div>
-                <label class="upload-box" for="webpFileInput">
+                <label class="upload-box" id="dropBox" for="webpFileInput" tabindex="0">
                     <input type="file" id="webpFileInput" accept="image/*">
                     <div style="font-size:22px;color:var(--accent-color);margin-bottom:4px;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                    <div style="font-size:13px;font-weight:700;">Choose JPG, PNG, WEBP, or GIF</div>
+                    <div style="font-size:13px;font-weight:700;">Choose or drop JPG, PNG, WEBP, or GIF</div>
                     <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Starter studio sample active until you upload</div>
                 </label>
 
@@ -188,7 +138,7 @@
 
                 <div class="slider-box">
                     <div class="slider-top"><span>Encoding Quality (WEBP / JPG)</span><span class="slider-val" id="qVal">85%</span></div>
-                    <input type="range" id="qSlider" min="15" max="100" value="85">
+                    <input type="range" id="qSlider" min="15" max="100" value="85" aria-label="Encoding quality">
                 </div>
 
                 <div class="action-row">
@@ -202,22 +152,11 @@
                 <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
                     <i class="fa-solid fa-eye"></i> Live Conversion Preview &amp; Size Check
                 </h2>
-
                 <div class="compare-strip">
-                    <div class="compare-card">
-                        <span>Original Size</span>
-                        <strong id="origSizeTxt">Sample</strong>
-                    </div>
-                    <div class="compare-card highlight">
-                        <span>Converted Size</span>
-                        <strong id="convSizeTxt">-</strong>
-                    </div>
-                    <div class="compare-card">
-                        <span>Output Dimensions</span>
-                        <strong id="convDimsTxt">-</strong>
-                    </div>
+                    <div class="compare-card"><span>Original Size</span><strong id="origSizeTxt">Sample</strong></div>
+                    <div class="compare-card highlight"><span>Converted Size</span><strong id="convSizeTxt">-</strong></div>
+                    <div class="compare-card"><span>Output Dimensions</span><strong id="convDimsTxt">-</strong></div>
                 </div>
-
                 <div class="preview-stage">
                     <img id="webpPreviewImg" alt="Converted image preview">
                 </div>
@@ -226,8 +165,7 @@
 
         <article class="studio-guide-card">
             <h2>When to Use WEBP, PNG, or JPG in WEBP Converter Studio</h2>
-            <p>WEBP Converter Studio lets you convert images to and from WEBP directly inside your browser while checking output dimensions and approximate file size before downloading.</p>
-
+            <p>WEBP Converter Studio lets you convert images to and from WEBP directly inside your browser while checking output dimensions and file size before downloading.</p>
             <h3>Format Selection Tips</h3>
             <ul class="guide-list">
                 <li><strong>WEBP for web pages and fast loading:</strong> WEBP often delivers smaller files than JPEG and PNG at comparable visual quality, helping pages load faster.</li>
@@ -257,9 +195,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
+            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
         </div>
     </footer>
 
@@ -271,30 +207,79 @@
         const outFormat = $('outFormat');
         const maxWidthSel = $('maxWidthSel');
         const qSlider = $('qSlider');
-        const previewImg = $('webpPreviewImg');
-        const statusMsg = $('statusMsg');
+        const dlBtn = $('dlConvertedBtn');
+        const dropBox = $('dropBox');
+        const EXT = { 'image/webp':'webp', 'image/png':'png', 'image/jpeg':'jpg' };
 
-        let loadedImg = null;
+        let source = null;      // { el, w, h, name }
         let origBytes = 0;
-        let convertedDataUrl = '';
-        let convertedExt = 'webp';
+        let outBlob = null;
+        let outUrl = '';
+        let job = 0;
+        let loadJob = 0;
+        let timer = 0;
 
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
+        const setStatus = m => { $('statusMsg').textContent = m || ''; };
 
         function fmtBytes(b) {
-            if (!b || b <= 0) return '-';
+            if (!b) return '-';
             if (b < 1024) return `${b} B`;
-            if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} KB`;
-            return `${(b / (1024 * 1024)).toFixed(2)} MB`;
+            if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
+            return `${(b / 1048576).toFixed(2)} MB`;
         }
 
-        function estimateDataUrlBytes(dataUrl) {
-            const parts = String(dataUrl || '').split(',');
-            if (parts.length < 2) return 0;
-            const b64 = parts[1];
-            return Math.round((b64.length * 3) / 4);
+        // Wait a moment so dragging the slider does not freeze large images
+        function schedule() {
+            const png = outFormat.value === 'image/png';
+            qSlider.disabled = png;
+            $('qVal').textContent = png ? 'Lossless' : `${qSlider.value}%`;
+            clearTimeout(timer);
+            job++;
+            outBlob = null;
+            dlBtn.disabled = true;
+            timer = setTimeout(convert, 150);
+        }
+
+        function convert() {
+            if (!source) return;
+            const id = job;
+            const mime = outFormat.value;
+            const maxW = Number(maxWidthSel.value);
+            const w = maxW && source.w > maxW ? maxW : source.w;
+            const h = Math.max(1, Math.round(source.h * w / source.w));
+
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            if (mime === 'image/jpeg') {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+            }
+            ctx.drawImage(source.el, 0, 0, w, h);
+
+            c.toBlob(blob => {
+                if (id !== job) return;
+                if (!blob) {
+                    $('convSizeTxt').textContent = '-';
+                    setStatus('Image is too large. Choose a smaller Max Width.');
+                    return;
+                }
+                outBlob = blob;
+                if (outUrl) URL.revokeObjectURL(outUrl);
+                outUrl = URL.createObjectURL(blob);
+                $('webpPreviewImg').src = outUrl;
+                dlBtn.disabled = false;
+                $('convDimsTxt').textContent = `${w} × ${h} px`;
+
+                let label = fmtBytes(blob.size);
+                if (origBytes) {
+                    const diff = Math.round((blob.size - origBytes) / origBytes * 100);
+                    label += ` (${diff > 0 ? '+' : ''}${diff}%)`;
+                }
+                $('convSizeTxt').textContent = label;
+                if (blob.type !== mime) setStatus('This browser cannot create that format, so the file will be PNG.');
+            }, mime, Number(qSlider.value) / 100);
         }
 
         function createSample() {
@@ -308,99 +293,72 @@
             g.addColorStop(1, '#7c3aed');
             ctx.fillStyle = g;
             ctx.fillRect(0, 0, 900, 540);
-
+            ctx.textAlign = 'center';
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 42px Arial, sans-serif';
-            ctx.textAlign = 'center';
             ctx.fillText('WEBP CONVERTER STUDIO', 450, 250);
-
-            ctx.font = '600 20px Arial, sans-serif';
             ctx.fillStyle = '#e0f2fe';
+            ctx.font = '600 20px Arial, sans-serif';
             ctx.fillText('Upload any image to convert to/from WEBP', 450, 300);
 
+            loadJob++;
+            source = { el: c, w: 900, h: 540, name: 'omnikit' };
+            origBytes = 0;
+            $('origSizeTxt').textContent = 'Sample';
+            schedule();
+        }
+
+        function loadFile(f) {
+            if (!f) return;
+            if (!f.type.startsWith('image/')) { setStatus('Please choose an image file.'); return; }
+            const id = ++loadJob;
+            const url = URL.createObjectURL(f);
             const im = new Image();
             im.onload = () => {
-                loadedImg = im;
-                origBytes = 0;
-                $('origSizeTxt').textContent = 'Sample';
-                runConversion();
+                URL.revokeObjectURL(url);
+                if (id !== loadJob) return;
+                source = { el: im, w: im.naturalWidth || 900, h: im.naturalHeight || 540, name: f.name.replace(/\.[^.]+$/, '') };
+                origBytes = f.size;
+                $('origSizeTxt').textContent = fmtBytes(f.size);
+                setStatus(`Loaded "${f.name}" (${source.w} × ${source.h} px).${f.type === 'image/gif' ? ' GIF animation is not kept.' : ''}`);
+                schedule();
             };
-            im.src = c.toDataURL('image/png');
+            im.onerror = () => {
+                URL.revokeObjectURL(url);
+                setStatus('This image could not be opened.');
+            };
+            im.src = url;
         }
 
-        function runConversion() {
-            $('qVal').textContent = `${qSlider.value}%`;
-            if (!loadedImg) return;
-
-            const maxW = Number(maxWidthSel.value) || 0;
-            let tw = loadedImg.naturalWidth;
-            let th = loadedImg.naturalHeight;
-            if (maxW > 0 && tw > maxW) {
-                th = Math.round((th * maxW) / tw);
-                tw = maxW;
-            }
-
-            const c = document.createElement('canvas');
-            c.width = tw;
-            c.height = th;
-            const ctx = c.getContext('2d');
-            if (outFormat.value === 'image/jpeg') {
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, tw, th);
-            }
-            ctx.drawImage(loadedImg, 0, 0, tw, th);
-
-            const quality = Math.max(0.1, Math.min(1, Number(qSlider.value) / 100));
-            const mime = outFormat.value;
-            convertedExt = mime === 'image/png' ? 'png' : (mime === 'image/jpeg' ? 'jpg' : 'webp');
-            convertedDataUrl = c.toDataURL(mime, quality);
-
-            previewImg.src = convertedDataUrl;
-            $('convDimsTxt').textContent = `${tw} × ${th} px`;
-
-            const outBytes = estimateDataUrlBytes(convertedDataUrl);
-            let sizeLabel = fmtBytes(outBytes);
-            if (origBytes > 0 && outBytes > 0) {
-                const diffPct = Math.round(((origBytes - outBytes) / origBytes) * 100);
-                sizeLabel += diffPct > 0 ? ` (-${diffPct}%)` : ` (+${Math.abs(diffPct)}%)`;
-            }
-            $('convSizeTxt').textContent = sizeLabel;
-        }
-
-        fileInput.addEventListener('change', e => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            origBytes = f.size || 0;
-            $('origSizeTxt').textContent = fmtBytes(origBytes);
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const im = new Image();
-                im.onload = () => {
-                    loadedImg = im;
-                    runConversion();
-                    setStatus(`Loaded "${f.name}" (${im.naturalWidth} × ${im.naturalHeight} px).`);
-                };
-                im.src = ev.target.result;
-            };
-            reader.readAsDataURL(f);
+        fileInput.addEventListener('change', () => {
+            loadFile(fileInput.files[0]);
+            fileInput.value = '';
         });
-
-        [outFormat, maxWidthSel, qSlider].forEach(el => {
-            el.addEventListener('input', runConversion);
-            el.addEventListener('change', runConversion);
+        dropBox.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
         });
+        ['dragover', 'dragleave', 'drop'].forEach(type => dropBox.addEventListener(type, e => {
+            e.preventDefault();
+            dropBox.classList.toggle('drag', type === 'dragover');
+            if (type === 'drop') loadFile(e.dataTransfer.files[0]);
+        }));
 
-        $('dlConvertedBtn').addEventListener('click', () => {
-            if (!convertedDataUrl) return;
+        [outFormat, maxWidthSel].forEach(el => el.addEventListener('change', () => { setStatus(''); schedule(); }));
+        qSlider.addEventListener('input', schedule);
+
+        dlBtn.addEventListener('click', () => {
+            if (!outBlob) return;
+            const ext = EXT[outBlob.type] || 'png';
             const a = document.createElement('a');
-            a.download = `omnikit-converted.${convertedExt}`;
-            a.href = convertedDataUrl;
+            a.href = outUrl;
+            a.download = `${source.name}-converted.${ext}`;
+            document.body.appendChild(a);
             a.click();
-            setStatus(`Downloaded .${convertedExt.toUpperCase()} image.`);
+            a.remove();
+            setStatus(`Downloaded .${ext.toUpperCase()} image.`);
         });
 
         $('resetWebpBtn').addEventListener('click', () => {
-            fileInput.value = '';
             outFormat.value = 'image/webp';
             maxWidthSel.value = '0';
             qSlider.value = '85';
