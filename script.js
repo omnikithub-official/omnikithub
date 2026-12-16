@@ -529,14 +529,3 @@ function initRelatedTools() {
   var target = [document.documentElement, document.body].filter(Boolean).pop();
   if (target) target.appendChild(s);
 })();
-// Monetag Vignette Banner (Zone 12505240)
-(function () {
-  if (window.__omnikithubVignetteLoaded) return;
-  window.__omnikithubVignetteLoaded = true;
-
-  var s = document.createElement('script');
-  s.dataset.zone = '12505240';
-  s.src = 'https://n6wxm.com/vignette.min.js';
-  var target = [document.documentElement, document.body].filter(Boolean).pop();
-  if (target) target.appendChild(s);
-})();
