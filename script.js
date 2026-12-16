@@ -518,16 +518,6 @@ function initRelatedTools() {
     link.href = faviconUrl;
 })();
 
-// Monetag In-Page Push (Zone 12505083)
-// (function () {
-//   if (window.__omnikithubInPagePushLoaded) return;
-//   window.__omnikithubInPagePushLoaded = true;
-
-//   var s = document.createElement('script');
-//   s.dataset.zone = '12505083';
-//   s.src = 'https://nap5k.com/tag.min.js';
-//   var target = [document.documentElement, document.body].filter(Boolean).pop();
-//   if (target) target.appendChild(s);
-// })();
+// Monetag Vignette Ad (Zone 12505240)
 <script>(function(s){s.dataset.zone='12505240',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
