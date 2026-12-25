@@ -1,124 +1,238 @@
 <!DOCTYPE html>
-<html lang="bn"> 
+<html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BMI, BMR ও পানি ক্যালকুলেটর | OmniKitHub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary: #15803d; --dark: #0f172a; --muted: #64748b; --bg: #f0fdf4; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--dark); padding-bottom: 50px; }
-    .no-print-header { background: linear-gradient(135deg, #166534, #16a34a); color: #fff; padding: 28px 16px; text-align: center; }
-    .no-print-header h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .wrap { max-width: 980px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
-    .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--primary); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-    .fg label { font-size: .9rem; font-weight: 600; }
-    .fg input, .fg select { padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: .95rem; }
-    .btn { border: none; padding: 11px 16px; border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--dark); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI, BMR ও দৈনিক পানি ক্যালকুলেটর | OmniKitHub</title>
+<meta name="description" content="উচ্চতা, ওজন, বয়স ও লিঙ্গ অনুযায়ী BMI, BMR, TDEE ক্যালোরি এবং দৈনিক পানির চাহিদা হিসাব করে A4 প্রিন্ট রিপোর্ট তৈরি করুন।">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/health-bmi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:url" content="https://www.omnikithub.com/tools/health-bmi.html">
+<meta property="og:title" content="BMI, BMR ও দৈনিক পানি ক্যালকুলেটর – OmniKitHub">
+<meta property="og:description" content="Calculate BMI, BMR, daily calories, and water intake with an A4 printable report.">
 
-    .report-sheet { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .rep-head { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .rep-head h3 { font-size: 1.3rem; color: var(--primary); }
-    .rep-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .92rem; background: #f8fafc; padding: 12px; border-radius: 10px; margin-bottom: 14px; }
-    .rep-result { text-align: center; padding: 16px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; margin-bottom: 14px; }
-    .rep-result .big { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
-    .disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 16px; }
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body { background: #fff; padding: 0; }
-      .no-print, .no-print-header { display: none !important; }
-      .wrap { display: block; max-width: 100%; margin: 0; padding: 0; }
-      .report-sheet { border: none; padding: 0; }
-    }
-  </style>
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+<style>
+.h-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px;overflow-wrap:break-word}
+.h-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.h-crumbs a:hover{color:var(--accent-color)}
+.h-hero{margin:12px 0 16px}
+.h-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.3;font-weight:800}
+.h-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
+.h-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.h-layout{grid-template-columns:1fr}}
+.h-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
+.h-card h2{font-size:1.1rem;color:var(--accent-color);margin-bottom:12px}
+.h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.h-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
+.h-f input,.h-f select,.h-f textarea{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary);outline:none}
+.h-f input:focus,.h-f select:focus,.h-f textarea:focus{border-color:var(--accent-color)}
+.h-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.h-btn{border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--bg-primary);color:var(--text-primary);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.h-btn:hover{border-color:var(--accent-color)}
+.h-btn.pri{background:#15803d;color:#fff;border:none}
+.h-msg{margin-top:10px;font-weight:700;color:var(--accent-color);min-height:20px}
+
+#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
+.r-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #15803d;padding-bottom:10px;margin-bottom:12px}
+.r-head h3{color:#15803d;font-size:1.3rem}
+.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
+.r-box{text-align:center;padding:16px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;margin-bottom:12px}
+.r-big{font-size:2.3rem;font-weight:800;color:#15803d;line-height:1.1}
+.h-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:6px}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.danger{background:#fee2e2;color:#b91c1c}
+.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
+.h-rel a{display:inline-block;margin:4px 6px 4px 0;padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.9rem;font-weight:600}
+.h-rel a:hover{background:var(--accent-color);color:#fff}
+
+@media(max-width:650px){.h-wrap{padding:0 12px}.h-card{padding:16px}.r-meta{grid-template-columns:1fr}}
+@page{size:A4;margin:14mm}
+@media print{
+  .no-print,header,footer{display:none!important}
+  body{background:#fff!important;display:block!important}
+  .h-wrap{max-width:100%;margin:0;padding:0}
+  .h-layout{display:block}
+  #report{border:none;padding:0}
+}
+</style>
 </head>
-<body>
+<body class="light-theme">
 
-  <header class="no-print-header">
+<header class="navbar no-print"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
+
+<main class="h-wrap">
+  <nav class="h-crumbs no-print" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Health &amp; BMI</nav>
+
+  <section class="h-hero no-print">
     <h1>⚖️ BMI, BMR ও দৈনিক পানি ক্যালকুলেটর</h1>
-    <p>উচ্চতা, ওজন, বয়স ও লিঙ্গ অনুযায়ী স্বাস্থ্য সামারি এবং A4 প্রিন্ট রিপোর্ট তৈরি করুন।</p>
-  </header>
+    <p>উচ্চতা, ওজন, বয়স, লিঙ্গ ও সক্রিয়তার মাত্রা অনুযায়ী BMI, BMR, TDEE ক্যালোরি এবং আনুমানিক দৈনিক পানির হিসাব দেখে A4 রিপোর্ট প্রিন্ট করুন।</p>
+  </section>
 
-  <main class="wrap">
-    <section class="card no-print">
-      <h2>তথ্য দিন</h2>
-      <div class="fg"><label>পূর্ণ নাম</label><input type="text" id="p-name" placeholder="যেমন: মো. আলিমুল হাসান" oninput="updateReport()" /></div>
-      <div class="grid-2">
-        <div class="fg"><label>বয়স</label><input type="number" id="p-age" value="27" oninput="updateReport()" /></div>
-        <div class="fg"><label>লিঙ্গ</label><select id="p-gender" onchange="updateReport()"><option value="male">পুরুষ</option><option value="female">নারী</option></select></div>
+  <div class="h-layout">
+    <section class="h-card no-print" aria-label="তথ্য দিন">
+      <h2>১. তথ্য ও পরিমাপ দিন</h2>
+      <div class="h-grid">
+        <div class="h-f"><label for="p-name">পূর্ণ নাম</label><input type="text" id="p-name" maxlength="80" placeholder="যেমন: মো. আলিমুল হাসান"></div>
+        <div class="h-f"><label for="p-age">বয়স (বছর)</label><input type="number" id="p-age" min="5" max="120" value="27"></div>
+        <div class="h-f"><label for="p-gender">লিঙ্গ</label><select id="p-gender"><option value="male">পুরুষ</option><option value="female">নারী</option></select></div>
+        <div class="h-f"><label for="height">উচ্চতা (সেমি)</label><input type="number" id="height" min="80" max="250" value="170"></div>
+        <div class="h-f"><label for="weight">ওজন (কেজি)</label><input type="number" id="weight" min="20" max="300" value="68"></div>
+        <div class="h-f"><label for="activity">সক্রিয়তার মাত্রা</label>
+          <select id="activity">
+            <option value="1.2">কম সক্রিয় (Sedentary)</option>
+            <option value="1.375" selected>হালকা সক্রিয় (Light)</option>
+            <option value="1.55">মাঝারি সক্রিয় (Moderate)</option>
+            <option value="1.725">খুব সক্রিয় (Active)</option>
+          </select>
+        </div>
       </div>
-      <div class="grid-2">
-        <div class="fg"><label>উচ্চতা (সেমি)</label><input type="number" id="height" value="170" oninput="updateReport()" /></div>
-        <div class="fg"><label>ওজন (কেজি)</label><input type="number" id="weight" value="68" oninput="updateReport()" /></div>
+      <div class="h-f" style="margin-top:12px">
+        <label for="p-note">নোট (ঐচ্ছিক)</label>
+        <textarea id="p-note" rows="2" maxlength="180" placeholder="যেমন: সকালে খালি পেটে ওজন নেওয়া"></textarea>
       </div>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="window.print()">🖨️ A4 প্রিন্ট / PDF</button>
-        <a href="/" class="btn btn-outline">🏠 হোমপেজ</a>
+      <div class="h-row">
+        <button class="h-btn pri" type="button" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button>
+        <button class="h-btn" type="button" id="resetBtn">↺ রিসেট</button>
+        <a href="../index.html" class="h-btn">🏠 হোমপেজ</a>
       </div>
+      <div class="h-msg" id="msg" role="status" aria-live="polite"></div>
     </section>
 
-    <section class="report-sheet">
-      <div class="rep-head">
+    <section id="report" aria-label="A4 রিপোর্ট">
+      <div class="r-head">
         <div>
           <h3>OmniKitHub Health Report</h3>
-          <div style="font-size:.88rem;color:#64748b;">BMI, BMR ও হাইড্রেশন সামারি</div>
+          <div style="font-size:.88rem;color:#64748b">BMI, BMR ও হাইড্রেশন সামারি</div>
         </div>
-        <div style="text-align:right;font-size:.85rem;color:#64748b;" id="r-date"></div>
+        <div style="text-align:right;font-size:.85rem;color:#64748b" id="r-date"></div>
       </div>
-      <div class="rep-meta">
+      <div class="r-meta">
         <div><b>নাম:</b> <span id="r-name">—</span></div>
-        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
-        <div><b>BMR (বেসাল ক্যালোরি):</b> <span id="r-bmr">—</span></div>
-        <div><b>দৈনিক পানি (আনুমানিক):</b> <span id="r-water">—</span></div>
+        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
+        <div><b>BMR (বেসাল):</b> <span id="r-bmr">—</span></div>
+        <div><b>TDEE (দৈনিক ক্যালোরি):</b> <span id="r-tdee">—</span></div>
+        <div><b>আদর্শ ওজন রেঞ্জ:</b> <span id="r-ideal">—</span></div>
+        <div><b>দৈনিক পানি:</b> <span id="r-water">—</span></div>
       </div>
-      <div class="rep-result">
-        <div style="font-size:.9rem;color:#64748b;">আপনার BMI</div>
-        <div class="big" id="r-bmi">23.5</div>
-        <div style="font-weight:700;color:#166534;" id="r-cat">স্বাভাবিক (Normal)</div>
+      <div class="r-box">
+        <div style="font-size:.9rem;color:#64748b">আপনার BMI</div>
+        <div class="r-big" id="r-bmi">23.5</div>
+        <span class="h-badge ok" id="r-cat">স্বাভাবিক (Normal)</span>
+        <div style="margin-top:8px;font-size:.92rem;color:#334155" id="r-note">—</div>
       </div>
-      <div class="disclaimer">
-        <b>সতর্কবার্তা (Disclaimer):</b> এটি সাধারণ ফিটনেস ও পুষ্টি হিসাবের টুল; ব্যক্তিগত ডায়েট বা চিকিৎসার জন্য পুষ্টিবিদ বা ডাক্তারের পরামর্শ নিন।
+      <div class="r-disc">
+        <b>সতর্কবার্তা (Disclaimer):</b> এটি সাধারণ ফিটনেস ও পুষ্টি হিসাবের টুল; ব্যক্তিগত ডায়েট বা চিকিৎসার জন্য পুষ্টিবিদ বা রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।
       </div>
     </section>
-  </main>
+  </div>
 
-  <script>
-    function updateReport() {
-      const name = document.getElementById('p-name').value.trim() || '—';
-      const age = Number(document.getElementById('p-age').value) || 25;
-      const gender = document.getElementById('p-gender').value;
-      const h = Number(document.getElementById('height').value) || 170;
-      const w = Number(document.getElementById('weight').value) || 65;
+  <section class="h-card no-print" style="margin-top:16px">
+    <h2>Related Tools</h2>
+    <div class="h-rel">
+      <a href="heart-rate.html">Heart Rate</a>
+      <a href="blood-oxygen.html">Blood Oxygen (SpO2)</a>
+      <a href="ecg-viewer.html">ECG Viewer</a>
+      <a href="bp-tracker.html">Blood Pressure</a>
+      <a href="bmi-calorie-calculator.html">BMI &amp; Calorie</a>
+    </div>
+  </section>
+</main>
 
-      const bmi = (w / ((h / 100) ** 2)).toFixed(1);
-      const bmr = gender === 'male'
-        ? Math.round(10 * w + 6.25 * h - 5 * age + 5)
-        : Math.round(10 * w + 6.25 * h - 5 * age - 161);
-      const water = (w * 0.033).toFixed(1);
+<footer class="footer no-print">
+  <div class="container footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
 
-      let cat = 'স্বাভাবিক (Normal)';
-      if (bmi < 18.5) cat = 'ওজন কম (Underweight)';
-      else if (bmi >= 25 && bmi < 30) cat = 'অতিরিক্ত ওজন (Overweight)';
-      else if (bmi >= 30) cat = 'স্থূলতা (Obese)';
+<script src="../script.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
 
-      document.getElementById('r-name').textContent = name;
-      document.getElementById('r-age').textContent = `${age} বছর, ${gender === 'male' ? 'পুরুষ' : 'নারী'}`;
-      document.getElementById('r-bmi').textContent = bmi;
-      document.getElementById('r-cat').textContent = cat;
-      document.getElementById('r-bmr').textContent = bmr + ' kcal/day';
-      document.getElementById('r-water').textContent = water + ' লিটার/দিন';
-      document.getElementById('r-date').textContent = new Date().toLocaleString('bn-BD');
-    }
+  function fmtDate(t){
+    const d = new Date(t);
+    try{ return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }); }
+    catch(_){ return d.toLocaleString(); }
+  }
+
+  function updateReport(){
+    const name = $('p-name').value.trim() || '—';
+    const age = Math.max(5, Math.min(120, Number($('p-age').value) || 27));
+    const gender = $('p-gender').value;
+    const h = Math.max(80, Math.min(250, Number($('height').value) || 170));
+    const w = Math.max(20, Math.min(300, Number($('weight').value) || 68));
+    const act = Number($('activity').value) || 1.375;
+    const note = $('p-note').value.trim() || '—';
+
+    const hm = h / 100;
+    const bmi = (w / (hm * hm)).toFixed(1);
+    const bmr = gender === 'male'
+      ? Math.round(10 * w + 6.25 * h - 5 * age + 5)
+      : Math.round(10 * w + 6.25 * h - 5 * age - 161);
+    const tdee = Math.round(bmr * act);
+    const water = (w * 0.033).toFixed(1);
+    const minW = (18.5 * hm * hm).toFixed(1);
+    const maxW = (24.9 * hm * hm).toFixed(1);
+
+    let cat = 'স্বাভাবিক (Normal)', cls = 'ok';
+    if (bmi < 18.5){ cat = 'ওজন কম (Underweight)'; cls = 'warn'; }
+    else if (bmi >= 25 && bmi < 30){ cat = 'অতিরিক্ত ওজন (Overweight)'; cls = 'warn'; }
+    else if (bmi >= 30){ cat = 'স্থূলতা (Obese)'; cls = 'danger'; }
+
+    $('r-name').textContent = name;
+    $('r-age').textContent = `${age} বছর, ${gender === 'male' ? 'পুরুষ' : 'নারী'}`;
+    $('r-bmr').textContent = bmr + ' kcal/দিন';
+    $('r-tdee').textContent = tdee + ' kcal/দিন';
+    $('r-ideal').textContent = `${minW}–${maxW} কেজি`;
+    $('r-water').textContent = water + ' লিটার/দিন';
+    $('r-bmi').textContent = bmi;
+    $('r-cat').className = 'h-badge ' + cls;
+    $('r-cat').textContent = cat;
+    $('r-note').textContent = note;
+    $('r-date').textContent = fmtDate(Date.now());
+    $('msg').textContent = '';
+  }
+
+  ['p-name','p-age','p-gender','height','weight','activity','p-note'].forEach(id => {
+    $(id).addEventListener('input', updateReport);
+    $(id).addEventListener('change', updateReport);
+  });
+
+  $('printBtn').addEventListener('click', () => {
     updateReport();
-  </script>
+    window.print();
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    $('p-name').value = '';
+    $('p-age').value = 27;
+    $('p-gender').value = 'male';
+    $('height').value = 170;
+    $('weight').value = 68;
+    $('activity').value = '1.375';
+    $('p-note').value = '';
+    updateReport();
+    $('msg').textContent = 'রিসেট সম্পন্ন হয়েছে।';
+  });
+
+  updateReport();
+})();
+</script>
 </body>
 </html>
