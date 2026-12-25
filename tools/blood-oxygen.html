@@ -1,174 +1,119 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ব্লাড অক্সিজেন (SpO2) ট্র্যাকার ও A4 রিপোর্ট | OmniKitHub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary: #0284c7; --dark: #0f172a; --muted: #64748b; --bg: #f0f9ff; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--dark); padding-bottom: 50px; }
-    .no-print-header { background: linear-gradient(135deg, #0369a1, #0ea5e9); color: #fff; padding: 28px 16px; text-align: center; }
-    .no-print-header h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .wrap { max-width: 980px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
-    .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--primary); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-    .fg label { font-size: .9rem; font-weight: 600; }
-    .fg input, .fg select, .fg textarea { padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: .95rem; }
-    .btn { border: none; padding: 11px 16px; border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--dark); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-
-    /* Live Gauge */
-    .gauge-box { text-align: center; padding: 14px; background: #0f172a; border-radius: 12px; color: #fff; margin-bottom: 14px; }
-    .bar-bg { width: 100%; height: 16px; background: #334155; border-radius: 99px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; width: 98%; background: linear-gradient(90deg, #ef4444, #f59e0b, #22c55e); transition: width .35s ease; }
-
-    /* Report */
-    .report-sheet { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .rep-head { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .rep-head h3 { font-size: 1.3rem; color: var(--primary); }
-    .rep-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .92rem; background: #f8fafc; padding: 12px; border-radius: 10px; margin-bottom: 14px; }
-    .rep-result { text-align: center; padding: 16px; border-radius: 12px; background: #f0f9ff; border: 1px solid #bae6fd; margin-bottom: 14px; }
-    .rep-result .big { font-size: 2.3rem; font-weight: 700; color: var(--primary); }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: .9rem; margin-top: 4px; }
-    .ok { background: #dcfce7; color: #166534; }
-    .warn { background: #fef3c7; color: #92400e; }
-    .danger { background: #fee2e2; color: #b91c1c; }
-    .disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 16px; }
-
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body { background: #fff; padding: 0; }
-      .no-print, .no-print-header { display: none !important; }
-      .wrap { display: block; max-width: 100%; margin: 0; padding: 0; }
-      .report-sheet { border: none; padding: 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ব্লাড অক্সিজেন (SpO2) ট্র্যাকার ও A4 রিপোর্ট | OmniKitHub</title>
+<meta name="description" content="পালস অক্সিমিটারের SpO2 ও পালস রেট যাচাই করুন, রেঞ্জ দেখুন এবং A4 প্রিন্ট রিপোর্ট তৈরি করুন।">
+<link rel="canonical" href="https://www.omnikithub.com/tools/blood-oxygen.html">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<style>
+.h-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px}
+.h-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.h-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:800;margin:10px 0 6px}
+.h-emerg{margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:.92rem}
+.h-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
+.h-card h2{font-size:1.1rem;color:var(--accent-color);margin-bottom:12px}
+.h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.h-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
+.h-f input,.h-f select{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary)}
+.bar-bg{width:100%;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:12px 0}
+.bar-fill{height:100%;width:98%;background:linear-gradient(90deg,#ef4444,#f59e0b,#16a34a);transition:width .25s}
+.h-btn{border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--bg-primary);color:var(--text-primary)}
+.h-btn.pri{background:#0284c7;color:#fff;border:none}
+.h-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:6px}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.danger{background:#fee2e2;color:#b91c1c}
+#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
+.r-head{display:flex;justify-content:space-between;border-bottom:2px solid #0284c7;padding-bottom:10px;margin-bottom:12px}
+.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
+.r-box{text-align:center;padding:16px;border-radius:12px;background:#f0f9ff;border:1px solid #bae6fd;margin-bottom:12px}
+.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
+@page{size:A4;margin:14mm}
+@media print{.no-print,header,footer{display:none!important}body{background:#fff!important}#report{border:none;padding:0}}
+</style>
 </head>
-<body>
+<body class="light-theme">
+<header class="navbar no-print"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
 
-  <header class="no-print-header">
-    <h1>🫁 ব্লাড অক্সিজেন (SpO2) ট্র্যাকার ও A4 রিপোর্ট</h1>
-    <p>পালস অক্সিমিটারের SpO2 রিডিং যাচাই করুন এবং পরিষ্কার A4 রিপোর্ট প্রিন্ট/PDF করুন।</p>
-  </header>
+<main class="h-wrap">
+  <nav class="h-crumbs no-print"><a href="../index.html">Home</a> / Blood Oxygen (SpO2)</nav>
+  <section class="h-hero no-print">
+    <h1>🫁 ব্লাড অক্সিজেন (SpO2) ট্র্যাকার</h1>
+    <p>পালস অক্সিমিটারের SpO2 ও পালস রেট যাচাই করে A4 রিপোর্ট প্রিন্ট করুন।</p>
+  </section>
+  <div class="h-emerg no-print"><strong>🚨 জরুরি:</strong> SpO2 ৯২%-এর নিচে নামলে, ঠোঁট নীলচে হলে বা তীব্র শ্বাসকষ্ট হলে দ্রুত <strong>৯৯৯</strong>-এ কল করুন।</div>
 
-  <main class="wrap">
-    <section class="card no-print">
-      <h2>তথ্য ও SpO2 রিডিং</h2>
-      <div class="gauge-box">
-        <div style="font-size:.9rem;opacity:.85;">লাইভ অক্সিজেন লেভেল স্কেল</div>
-        <div style="font-size:2rem;font-weight:700;color:#38bdf8;" id="live-spo2">98%</div>
-        <div class="bar-bg"><div class="bar-fill" id="spo2-bar"></div></div>
-      </div>
-      <div class="fg">
-        <label>পূর্ণ নাম</label>
-        <input type="text" id="p-name" placeholder="যেমন: মো. আলিমুল হাসান" oninput="updateReport()" />
-      </div>
-      <div class="grid-2">
-        <div class="fg">
-          <label>বয়স</label>
-          <input type="number" id="p-age" value="27" min="1" max="120" oninput="updateReport()" />
-        </div>
-        <div class="fg">
-          <label>লিঙ্গ</label>
-          <select id="p-gender" onchange="updateReport()">
-            <option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="fg">
-          <label>SpO2 (%)</label>
-          <input type="number" id="p-spo2" value="98" min="50" max="100" oninput="updateReport()" />
-        </div>
-        <div class="fg">
-          <label>পালস রেট (BPM) - ঐচ্ছিক</label>
-          <input type="number" id="p-pr" value="76" min="30" max="220" oninput="updateReport()" />
-        </div>
-      </div>
-      <div class="fg">
-        <label>নোট (ঐচ্ছিক)</label>
-        <textarea id="p-note" rows="2" placeholder="যেমন: বিশ্রাম অবস্থায় ফিঙ্গার অক্সিমিটারে মাপা" oninput="updateReport()"></textarea>
-      </div>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="window.print()">🖨️ A4 প্রিন্ট / PDF</button>
-        <a href="/" class="btn btn-outline">🏠 হোমপেজ</a>
-      </div>
-    </section>
+  <section class="h-card no-print">
+    <h2>১. রিডিং ও রোগীর তথ্য</h2>
+    <div class="h-grid">
+      <div class="h-f"><label>পূর্ণ নাম</label><input id="pName" type="text" placeholder="যেমন: মো. আলিমুল হাসান"></div>
+      <div class="h-f"><label>বয়স</label><input id="pAge" type="number" min="1" max="120" value="27"></div>
+      <div class="h-f"><label>লিঙ্গ</label><select id="pGen"><option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option></select></div>
+      <div class="h-f"><label>SpO2 (%)</label><input id="spo2" type="number" min="50" max="100" value="98"></div>
+      <div class="h-f"><label>পালস (BPM)</label><input id="pr" type="number" min="30" max="220" value="76"></div>
+      <div class="h-f"><label>নোট</label><input id="pNote" type="text" placeholder="যেমন: বিশ্রামে অক্সিমিটারে মাপা"></div>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+    <button class="h-btn pri" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button>
+  </section>
 
-    <section class="report-sheet">
-      <div class="rep-head">
-        <div>
-          <h3>OmniKitHub Health Report</h3>
-          <div style="font-size:.88rem;color:#64748b;">ব্লাড অক্সিজেন (SpO2) সামারি শিট</div>
-        </div>
-        <div style="text-align:right;font-size:.85rem;color:#64748b;" id="r-date"></div>
-      </div>
+  <section id="report">
+    <div class="r-head">
+      <div><h3 style="color:#0284c7">OmniKitHub Health Report</h3><div style="font-size:.88rem;color:#64748b">Blood Oxygen (SpO2) সামারি</div></div>
+      <div style="font-size:.85rem;color:#64748b" id="rDate"></div>
+    </div>
+    <div class="r-meta">
+      <div><b>নাম:</b> <span id="rName">—</span></div>
+      <div><b>বয়স ও লিঙ্গ:</b> <span id="rAge">—</span></div>
+      <div><b>পালস রেট:</b> <span id="rPr">—</span></div>
+      <div><b>স্বাভাবিক রেঞ্জ:</b> ৯৫%–১০০%</div>
+    </div>
+    <div class="r-box">
+      <div style="font-size:2.3rem;font-weight:800;color:#0284c7"><span id="rSpo2">98</span>%</div>
+      <span class="h-badge ok" id="rBadge">স্বাভাবিক</span>
+      <div style="margin-top:8px;font-size:.93rem" id="rNote">—</div>
+    </div>
+    <div class="r-disc"><b>সতর্কবার্তা:</b> এটি ডিভাইসের প্রাপ্ত রিডিং নথিভুক্ত করার সহায়ক টুল; রোগ নির্ণয় বা জরুরি চিকিৎসার বিকল্প নয়।</div>
+  </section>
+</main>
 
-      <div class="rep-meta">
-        <div><b>নাম:</b> <span id="r-name">—</span></div>
-        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
-        <div><b>পালস রেট:</b> <span id="r-pr">76 BPM</span></div>
-        <div><b>স্বাভাবিক রেঞ্জ:</b> ৯৫% – ১০০%</div>
-      </div>
+<footer class="footer no-print">
+  <div class="container footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a><p>Your ultimate free online toolkit.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul><li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li><li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
 
-      <div class="rep-result">
-        <div style="font-size:.9rem;color:#64748b;">নথিভুক্ত অক্সিজেন স্যাচুরেশন (SpO2)</div>
-        <div class="big"><span id="r-spo2">98</span>%</div>
-        <span class="badge ok" id="r-status">স্বাভাবিক (Normal)</span>
-      </div>
-
-      <div style="font-size:.95rem;margin-bottom:10px;">
-        <b>পরামর্শ ও ব্যাখ্যা:</b>
-        <p id="r-advice" style="margin-top:4px;color:#334155;">৯৫% থেকে ১০০% অক্সিজেন লেভেল সাধারণত সুস্থ মানুষের জন্য স্বাভাবিক ধরা হয়।</p>
-      </div>
-
-      <div style="font-size:.92rem;color:#334155;"><b>নোট:</b> <span id="r-note">—</span></div>
-
-      <div class="disclaimer">
-        <b>সতর্কবার্তা (Disclaimer):</b> এটি পালস অক্সিমিটারের প্রাপ্ত রিডিং সংরক্ষণ ও প্রিন্ট করার সহায়ক টুল। SpO2 ৯২%-এর নিচে নামলে বা শ্বাসকষ্ট হলে দেরি না করে জরুরি চিকিৎসাসেবা নিন।
-      </div>
-    </section>
-  </main>
-
-  <script>
-    function updateReport() {
-      const name = document.getElementById('p-name').value.trim() || '—';
-      const age = document.getElementById('p-age').value || '—';
-      const gender = document.getElementById('p-gender').value;
-      const spo2 = Math.min(100, Math.max(0, Number(document.getElementById('p-spo2').value) || 0));
-      const pr = document.getElementById('p-pr').value || '—';
-      const note = document.getElementById('p-note').value.trim() || '—';
-
-      document.getElementById('live-spo2').textContent = spo2 + '%';
-      document.getElementById('spo2-bar').style.width = spo2 + '%';
-      document.getElementById('r-name').textContent = name;
-      document.getElementById('r-age').textContent = `${age} বছর, ${gender}`;
-      document.getElementById('r-spo2').textContent = spo2;
-      document.getElementById('r-pr').textContent = pr + (pr !== '—' ? ' BPM' : '');
-      document.getElementById('r-note').textContent = note;
-      document.getElementById('r-date').textContent = new Date().toLocaleString('bn-BD');
-
-      const st = document.getElementById('r-status');
-      const adv = document.getElementById('r-advice');
-      if (spo2 >= 95) {
-        st.className = 'badge ok'; st.textContent = 'স্বাভাবিক (Normal)';
-        adv.textContent = 'আপনার রক্তে অক্সিজেনের মাত্রা স্বাভাবিক রেঞ্জের (৯৫%–১০০%) মধ্যে আছে।';
-      } else if (spo2 >= 91) {
-        st.className = 'badge warn'; st.textContent = 'হালকা কম / সতর্কতা';
-        adv.textContent = 'অক্সিজেন লেভেল কিছুটা কম। হাত গরম করে পুনরায় মাপুন এবং শ্বাসকষ্ট থাকলে চিকিৎসকের পরামর্শ নিন।';
-      } else {
-        st.className = 'badge danger'; st.textContent = 'জরুরি সতর্কতা (Low SpO2)';
-        adv.textContent = '৯০% বা তার নিচে অক্সিজেন লেভেল ঝুঁকিপূর্ণ হতে পারে। দ্রুত ডাক্তারের শরণাপন্ন হোন বা নিকটস্থ হাসপাতালে যোগাযোগ করুন।';
-      }
-    }
-    updateReport();
-  </script>
+<script src="../script.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  function render(){
+    const v=Math.max(50,Math.min(100,parseInt($('spo2').value,10)||98));
+    $('bar').style.width=v+'%';
+    $('rSpo2').textContent=v;
+    $('rName').textContent=$('pName').value.trim()||'—';
+    $('rAge').textContent=($('pAge').value||'—')+' বছর, '+$('pGen').value;
+    $('rPr').textContent=($('pr').value||'—')+' BPM';
+    $('rNote').textContent=$('pNote').value.trim()||'—';
+    $('rDate').textContent=new Date().toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'});
+    const b=$('rBadge');
+    if(v>=95){b.className='h-badge ok';b.textContent='স্বাভাবিক (Normal)';}
+    else if(v>=91){b.className='h-badge warn';b.textContent='হালকা কম / সতর্কতা';}
+    else{b.className='h-badge danger';b.textContent='জরুরি সতর্কতা (Low SpO2)';}
+  }
+  ['pName','pAge','pGen','spo2','pr','pNote'].forEach(id=>$(id).addEventListener('input',render));
+  $('printBtn').addEventListener('click',()=>{render();window.print();});
+  render();
+})();
+</script>
 </body>
 </html>
