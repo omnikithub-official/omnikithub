@@ -1,232 +1,392 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>হার্ট রেট (Pulse) মনিটর ও A4 রিপোর্ট | OmniKitHub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary: #dc2626; --dark: #0f172a; --muted: #64748b; --bg: #f8fafc; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--dark); padding-bottom: 50px; }
-    .no-print-header {
-      background: linear-gradient(135deg, #991b1b, #dc2626); color: #fff;
-      padding: 28px 16px; text-align: center;
-    }
-    .no-print-header h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .wrap { max-width: 980px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
-    .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--primary); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-    .fg label { font-size: .9rem; font-weight: 600; }
-    .fg input, .fg select, .fg textarea { padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: .95rem; }
-    .btn { border: none; padding: 11px 16px; border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-dark { background: var(--dark); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--dark); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হার্ট রেট (পালস) মাপার নিয়ম ও BPM ক্যালকুলেটর | Heart Rate Calculator – OmniKitHub</title>
+<meta name="description" content="Measure your pulse by tapping with each beat, or count for 15 to 60 seconds. See your range and heart rate zones by age. আপনার পালস গুনে BPM বের করুন।">
+<meta name="keywords" content="heart rate calculator, pulse rate counter, BPM counter, tap bpm, heart rate zones, max heart rate, হার্ট রেট, পালস মাপার নিয়ম, হৃদস্পন্দন">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/heart-rate.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:url" content="https://www.omnikithub.com/tools/heart-rate.html">
+<meta property="og:title" content="হার্ট রেট (পালস) মনিটর | Heart Rate Calculator – OmniKitHub">
+<meta property="og:description" content="Tap with your pulse to find your BPM, and see your heart rate zones by age.">
 
-    /* Live Wave */
-    .wave-box { background: #0f172a; border-radius: 12px; padding: 12px; margin-bottom: 14px; text-align: center; }
-    canvas { width: 100%; height: 110px; display: block; }
-    .bpm-live { color: #f87171; font-size: 1.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
-    .heart-icon { display: inline-block; animation: beat 0.8s infinite; }
-    @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
-    /* Report Area (A4 Preview) */
-    .report-sheet { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .rep-head { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .rep-head h3 { font-size: 1.3rem; color: var(--primary); }
-    .rep-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .92rem; background: #f8fafc; padding: 12px; border-radius: 10px; margin-bottom: 14px; }
-    .rep-result { text-align: center; padding: 16px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; margin-bottom: 14px; }
-    .rep-result .big { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: .9rem; margin-top: 4px; }
-    .ok { background: #dcfce7; color: #166534; }
-    .warn { background: #fef3c7; color: #92400e; }
-    .danger { background: #fee2e2; color: #b91c1c; }
-    .disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 16px; }
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body { background: #fff; padding: 0; }
-      .no-print, .no-print-header { display: none !important; }
-      .wrap { display: block; max-width: 100%; margin: 0; padding: 0; }
-      .report-sheet { border: none; box-shadow: none; padding: 0; }
-    }
-  </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Heart Rate Calculator | হার্ট রেট ক্যালকুলেটর","url":"https://www.omnikithub.com/tools/heart-rate.html","applicationCategory":"HealthApplication","operatingSystem":"Any (Web Browser)","inLanguage":["bn","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"Heart Rate","item":"https://www.omnikithub.com/tools/heart-rate.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"পালস কীভাবে গুনব?","acceptedAnswer":{"@type":"Answer","text":"কবজির বুড়ো আঙুলের দিকের অংশে তর্জনী ও মধ্যমা আঙুল আলতো করে রাখুন। ৩০ সেকেন্ড ধরে স্পন্দন গুনে ২ দিয়ে গুণ করলে প্রতি মিনিটের পালস পাবেন। এই টুলের টাইমার মোডে প্রতিটি স্পন্দনে বাটনে ট্যাপ করুন।"}},
+{"@type":"Question","name":"What is a normal resting heart rate?","acceptedAnswer":{"@type":"Answer","text":"For most adults a normal resting heart rate is about 60 to 100 beats per minute. Well-trained athletes can have lower rates. Children have faster heart rates than adults."}},
+{"@type":"Question","name":"How is maximum heart rate calculated?","acceptedAnswer":{"@type":"Answer","text":"A common estimate is 220 minus your age. It is only a rough guide, and the real value differs from person to person."}},
+{"@type":"Question","name":"Is this a medical device?","acceptedAnswer":{"@type":"Answer","text":"No. This tool only helps you count your own pulse. It does not use a sensor and cannot diagnose any condition."}},
+{"@type":"Question","name":"হার্ট রেট কখন দেখানো দরকার?","acceptedAnswer":{"@type":"Answer","text":"বিশ্রামে বারবার পালস ১০০-এর বেশি বা ৫০-এর কম থাকলে, বিশেষ করে মাথা ঘোরা, অজ্ঞান হওয়ার ভাব, বুকে ব্যথা বা শ্বাসকষ্ট থাকলে ডাক্তার দেখান। বুকে তীব্র ব্যথা বা শ্বাসকষ্টে ৯৯৯-এ কল করুন।"}}
+]}]}
+</script>
+
+<style>
+.h-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px;overflow-wrap:break-word}
+.h-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.h-crumbs a:hover{color:var(--accent-color)}
+.h-hero{margin:12px 0 16px}
+.h-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.3;font-weight:800}
+.h-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
+.h-emerg{margin-bottom:16px;padding:12px 16px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:.92rem}
+.h-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
+.h-card h2{font-size:1.1rem;color:var(--accent-color);margin-bottom:12px}
+.h-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.h-tab{flex:1;min-width:130px;padding:10px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font-weight:700;cursor:pointer;font-size:.92rem}
+.h-tab.active{background:#dc2626;color:#fff;border-color:#dc2626}
+.h-tap{display:block;width:100%;max-width:340px;margin:10px auto;padding:34px 10px;border:none;border-radius:50%;aspect-ratio:1;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-size:1.25rem;font-weight:800;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 10px 26px rgba(220,38,38,.35);transition:transform .08s}
+.h-tap:active{transform:scale(.94)}
+.h-tap small{display:block;font-size:.8rem;font-weight:600;opacity:.9;margin-top:6px}
+.h-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;justify-content:center}
+.h-btn{border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--bg-primary);color:var(--text-primary)}
+.h-btn:hover{border-color:var(--accent-color)}
+.h-btn.pri{background:#dc2626;color:#fff;border:none}
+.h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.h-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
+.h-f input,.h-f select,.h-f textarea{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary);outline:none}
+.h-f input:focus,.h-f select:focus{border-color:var(--accent-color)}
+.h-res{text-align:center;padding:18px;border-radius:14px;background:var(--bg-primary);border:1px solid var(--card-border);margin-top:14px}
+.h-heart{display:inline-block;font-size:2rem;animation:hb 1s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.h-big{font-size:2.8rem;font-weight:800;color:#dc2626;line-height:1.1}
+.h-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:6px}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.danger{background:#fee2e2;color:#b91c1c}.info{background:#dbeafe;color:#1e40af}
+.h-small{font-size:.85rem;color:var(--text-secondary);margin-top:8px}
+.h-msg{margin-top:8px;font-weight:700;min-height:20px;color:var(--accent-color);text-align:center}
+.h-tw{overflow-x:auto}
+table.h-t{width:100%;border-collapse:collapse;font-size:.9rem}
+.h-t th,.h-t td{padding:8px 10px;border-bottom:1px solid var(--card-border);text-align:left;white-space:nowrap}
+.h-t th{background:var(--bg-primary);font-size:.8rem}
+.h-art{padding:26px;line-height:1.8}
+.h-art h2{font-size:1.35rem;color:var(--accent-color);margin:22px 0 10px}
+.h-art h2:first-child{margin-top:0}
+.h-art h3{font-size:1.06rem;margin:14px 0 6px}
+.h-art p,.h-art li{font-size:15px;color:var(--text-secondary);margin-bottom:8px}
+.h-art ul,.h-art ol{padding-left:22px}
+.h-art details{border:1px solid var(--card-border);border-radius:10px;padding:11px 14px;margin-bottom:9px;background:var(--bg-primary)}
+.h-art summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+.h-art details p{margin:8px 0 0}
+.h-rel a{display:inline-block;margin:4px 6px 4px 0;padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.9rem;font-weight:600}
+.h-rel a:hover{background:var(--accent-color);color:#fff}
+#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
+#report h3{color:#dc2626;font-size:1.3rem}
+.r-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #dc2626;padding-bottom:10px;margin-bottom:12px}
+.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
+.r-box{text-align:center;padding:14px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;margin-bottom:12px}
+#report .h-t th,#report .h-t td{border-bottom:1px solid #e2e8f0}
+.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
+@media(max-width:650px){.h-wrap{padding:0 12px}.h-card,.h-art{padding:16px}.r-meta{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.h-heart{animation:none}}
+@page{size:A4;margin:14mm}
+@media print{
+  .no-print,header,footer{display:none!important}
+  body{background:#fff!important;display:block!important}
+  .h-wrap{max-width:100%;margin:0;padding:0}
+  #report{border:none;padding:0}
+}
+</style>
 </head>
-<body>
+<body class="light-theme">
 
-  <header class="no-print-header">
-    <h1>❤️ হার্ট রেট (Pulse) মনিটর ও A4 রিপোর্ট</h1>
-    <p>লাইভ পালস ওয়েভ দেখুন, ডিভাইসের BPM রিডিং যাচাই করুন এবং A4 পেপারে প্রফেশনাল রিপোর্ট প্রিন্ট করুন।</p>
-  </header>
+<header class="navbar no-print"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
 
-  <main class="wrap">
-    <!-- Input Panel -->
-    <section class="card no-print">
-      <h2>রোগীর / ব্যবহারকারীর তথ্য ও রিডিং</h2>
-      <div class="wave-box">
-        <div class="bpm-live"><span class="heart-icon" id="heart-ico">❤️</span> <span id="live-bpm-txt">76</span> BPM</div>
-        <canvas id="pulseCanvas" width="420" height="110"></canvas>
+<main class="h-wrap">
+  <nav class="h-crumbs no-print" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Heart Rate</nav>
+
+  <section class="h-hero no-print">
+    <h1>💓 হার্ট রেট (পালস) মনিটর <span style="font-weight:600">| Heart Rate Calculator</span></h1>
+    <p>নিজের পালস ধরে প্রতিটি স্পন্দনে বাটনে ট্যাপ করুন, টুল BPM বের করে দেবে। অথবা ১৫, ৩০ বা ৬০ সেকেন্ড গুনে হিসাব করুন। Tap with every beat of your pulse to find your BPM.</p>
+  </section>
+
+  <div class="h-emerg no-print"><strong>🚨 জরুরি:</strong> বুকে তীব্র ব্যথা, শ্বাসকষ্ট, অজ্ঞান হয়ে যাওয়া বা হঠাৎ অস্বাভাবিক ধড়ফড়ানি হলে এই টুলের ওপর নির্ভর না করে সঙ্গে সঙ্গে <strong>৯৯৯</strong>-এ কল করুন বা হাসপাতালে যান।</div>
+
+  <section class="h-card no-print" aria-label="BPM মাপুন">
+    <h2>১. পালস ধরে BPM মাপুন</h2>
+    <div class="h-small" style="margin:0 0 12px">কবজির বুড়ো আঙুলের দিকে তর্জনী ও মধ্যমা আঙুল আলতো করে রেখে স্পন্দন অনুভব করুন। প্রতি স্পন্দনে নিচের বাটনে একবার ট্যাপ করুন।</div>
+    <div class="h-tabs" role="tablist">
+      <button class="h-tab active" id="tabTap" role="tab" aria-selected="true">👆 ট্যাপ মোড</button>
+      <button class="h-tab" id="tabTimer" role="tab" aria-selected="false">⏱️ টাইমার মোড</button>
+      <button class="h-tab" id="tabManual" role="tab" aria-selected="false">⌚ নিজে লিখুন</button>
+    </div>
+
+    <div id="panelTimer" style="display:none">
+      <div class="h-grid" style="max-width:340px;margin:0 auto">
+        <div class="h-f"><label for="secs">কত সেকেন্ড গুনবেন</label><select id="secs"><option value="15">১৫ সেকেন্ড (×৪)</option><option value="30">৩০ সেকেন্ড (×২)</option><option value="60">৬০ সেকেন্ড</option></select></div>
       </div>
+      <div class="h-row"><button class="h-btn pri" id="startBtn">▶️ শুরু করুন</button></div>
+      <div class="h-msg" id="timerMsg"></div>
+    </div>
 
-      <div class="fg">
-        <label>পূর্ণ নাম</label>
-        <input type="text" id="p-name" placeholder="যেমন: মো. আলিমুল হাসান" oninput="updateReport()" />
+    <div id="panelManual" style="display:none">
+      <div class="h-grid" style="max-width:340px;margin:0 auto">
+        <div class="h-f"><label for="manual">স্মার্টওয়াচ বা মেশিনের BPM</label><input type="number" id="manual" inputmode="numeric" min="30" max="220" placeholder="যেমন: 72"></div>
       </div>
-      <div class="grid-2">
-        <div class="fg">
-          <label>বয়স (বছর)</label>
-          <input type="number" id="p-age" value="27" min="1" max="120" oninput="updateReport()" />
-        </div>
-        <div class="fg">
-          <label>লিঙ্গ</label>
-          <select id="p-gender" onchange="updateReport()">
-            <option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="fg">
-          <label>হার্ট রেট (BPM)</label>
-          <input type="number" id="p-bpm" value="76" min="30" max="220" oninput="updateReport()" />
-        </div>
-        <div class="fg">
-          <label>শারীরিক অবস্থা</label>
-          <select id="p-state" onchange="updateReport()">
-            <option value="বিশ্রামে (Resting)">বিশ্রামে (Resting)</option>
-            <option value="হাঁটার পর">হাঁটার পর</option>
-            <option value="ব্যায়ামের পর">ব্যায়ামের পর</option>
-          </select>
-        </div>
-      </div>
-      <div class="fg">
-        <label>মন্তব্য / নোট (ঐচ্ছিক)</label>
-        <textarea id="p-note" rows="2" placeholder="যেমন: স্মার্টওয়াচ বা পালস অক্সিমিটার থেকে নেওয়া" oninput="updateReport()"></textarea>
-      </div>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="window.print()">🖨️ A4 প্রিন্ট / PDF</button>
-        <a href="/" class="btn btn-outline">🏠 হোমপেজ</a>
-      </div>
-    </section>
+    </div>
 
-    <!-- A4 Report Preview -->
-    <section class="report-sheet" id="print-area">
-      <div class="rep-head">
-        <div>
-          <h3>OmniKitHub Health Report</h3>
-          <div style="font-size:.88rem;color:#64748b;">হার্ট রেট (Pulse Rate) সামারি শিট</div>
-        </div>
-        <div style="text-align:right;font-size:.85rem;color:#64748b;" id="r-date"></div>
-      </div>
+    <button class="h-tap" id="tapBtn" aria-label="প্রতিটি স্পন্দনে ট্যাপ করুন">TAP<small id="tapHint">প্রতি স্পন্দনে ট্যাপ করুন</small></button>
+    <div class="h-row"><button class="h-btn" id="resetBtn">↺ রিসেট</button></div>
 
-      <div class="rep-meta">
-        <div><b>নাম:</b> <span id="r-name">—</span></div>
-        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
-        <div><b>পরিমাপের অবস্থা:</b> <span id="r-state">বিশ্রামে (Resting)</span></div>
-        <div><b>রেফারেন্স রেঞ্জ:</b> ৬০–১০০ BPM (বিশ্রামে)</div>
-      </div>
+    <div class="h-res" id="res" style="display:none">
+      <span class="h-heart" id="heart">❤️</span>
+      <div class="h-big"><span id="bpmOut">—</span> <span style="font-size:1.1rem">BPM</span></div>
+      <span class="h-badge" id="catOut"></span>
+      <div class="h-small" id="catNote"></div>
+    </div>
+    <div class="h-msg" id="msg" role="status" aria-live="polite"></div>
+  </section>
 
-      <div class="rep-result">
-        <div style="font-size:.9rem;color:#64748b;">নথিভুক্ত হার্ট রেট</div>
-        <div class="big"><span id="r-bpm">76</span> <span style="font-size:1.1rem;">BPM</span></div>
-        <span class="badge ok" id="r-status">স্বাভাবিক (Normal)</span>
-      </div>
+  <section class="h-card no-print" aria-label="বয়স অনুযায়ী জোন">
+    <h2>২. বয়স অনুযায়ী হার্ট রেট জোন</h2>
+    <div class="h-grid" style="max-width:420px">
+      <div class="h-f"><label for="age">আপনার বয়স</label><input type="number" id="age" inputmode="numeric" min="5" max="110" value="27"></div>
+      <div class="h-f"><label for="state">মাপার অবস্থা</label><select id="state"><option value="rest">বিশ্রামে</option><option value="walk">হাঁটার পর</option><option value="ex">ব্যায়ামের পর</option></select></div>
+    </div>
+    <div class="h-small">আনুমানিক সর্বোচ্চ হার্ট রেট = ২২০ − বয়স = <strong id="maxHr">—</strong> BPM। এটি মোটামুটি অনুমান, প্রকৃত মান ব্যক্তিভেদে আলাদা।</div>
+    <div class="h-tw" style="margin-top:10px"><table class="h-t"><thead><tr><th>জোন</th><th>সর্বোচ্চের %</th><th>BPM সীমা</th><th>কেমন লাগে</th></tr></thead><tbody id="zones"></tbody></table></div>
+  </section>
 
-      <div style="font-size:.95rem;margin-bottom:10px;">
-        <b>পরামর্শ ও ব্যাখ্যা:</b>
-        <p id="r-advice" style="margin-top:4px;color:#334155;">বিশ্রামে প্রাপ্তবয়স্কদের স্বাভাবিক হার্ট রেট সাধারণত প্রতি মিনিটে ৬০ থেকে ১০০ বিট।</p>
-      </div>
+  <section class="h-card no-print" aria-label="রিপোর্ট তথ্য">
+    <h2>৩. A4 রিপোর্টের জন্য তথ্য</h2>
+    <div class="h-grid">
+      <div class="h-f"><label for="pName">পূর্ণ নাম</label><input type="text" id="pName" maxlength="80"></div>
+      <div class="h-f"><label for="pGen">লিঙ্গ</label><select id="pGen"><option value="">—</option><option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option></select></div>
+    </div>
+    <div class="h-f" style="margin-top:12px"><label for="pNote">নোট (ঐচ্ছিক)</label><input type="text" id="pNote" maxlength="150" placeholder="যেমন: সকালে ঘুম থেকে উঠে"></div>
+    <div class="h-row" style="justify-content:flex-start"><button class="h-btn pri" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button></div>
+  </section>
 
-      <div style="font-size:.92rem;color:#334155;" id="r-note-wrap">
-        <b>নোট:</b> <span id="r-note">—</span>
-      </div>
+  <section id="report" aria-label="A4 রিপোর্ট">
+    <div class="r-head">
+      <div><h3>OmniKitHub Health Report</h3><div style="font-size:.88rem;color:#64748b">হার্ট রেট (Pulse) সামারি</div></div>
+      <div style="text-align:right;font-size:.85rem;color:#64748b" id="rDate"></div>
+    </div>
+    <div class="r-meta">
+      <div><b>নাম:</b> <span id="rName">—</span></div>
+      <div><b>বয়স ও লিঙ্গ:</b> <span id="rAge">—</span></div>
+      <div><b>মাপার অবস্থা:</b> <span id="rState">—</span></div>
+      <div><b>আনুমানিক সর্বোচ্চ রেট:</b> <span id="rMax">—</span></div>
+    </div>
+    <div class="r-box"><div style="font-size:.9rem;color:#64748b">নথিভুক্ত হার্ট রেট</div><div style="font-size:2.2rem;font-weight:800;color:#dc2626"><span id="rBpm">—</span> BPM</div><div id="rCat" style="font-weight:700"></div></div>
+    <div style="font-size:.92rem"><b>নোট:</b> <span id="rNote">—</span></div>
+    <div class="r-disc"><b>সতর্কবার্তা:</b> এটি ব্যবহারকারীর নিজের গোনা বা লেখা পালসের সারাংশ, কোনো মেডিক্যাল যন্ত্রের রিডিং বা রোগ নির্ণয় নয়। বিশ্রামে প্রাপ্তবয়স্কের স্বাভাবিক পালস সাধারণত ৬০–১০০ BPM। অস্বস্তি বা উপসর্গ থাকলে রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</div>
+  </section>
 
-      <div class="disclaimer">
-        <b>সতর্কবার্তা (Disclaimer):</b> এটি একটি সহায়ক ও শিক্ষামূলক রিপোর্ট জেনারেটর টুল। ব্রাউজারের লাইভ ওয়েভটি শুধুমাত্র ডেমো ভিজ্যুয়ালাইজেশন। এটি কোনো মেডিক্যাল ডিভাইস বা ডাক্তারের রোগ নির্ণয়ের বিকল্প নয়। বুকে ব্যথা, শ্বাসকষ্ট বা অস্বাভাবিক হৃদস্পন্দন মনে হলে দ্রুত বিশেষজ্ঞ ডাক্তারের পরামর্শ নিন।
-      </div>
-    </section>
-  </main>
+  <article class="h-card h-art no-print">
+    <h2>হার্ট রেট (পালস) কী?</h2>
+    <p>হার্ট রেট বা হৃদস্পন্দনের হার হলো এক মিনিটে হৃদপিণ্ড কতবার স্পন্দিত হয়, যা BPM (Beats Per Minute) এককে মাপা হয়। কবজি বা গলার পাশে আঙুল রাখলে যে স্পন্দন টের পাওয়া যায়, সেটিই পালস। বিশ্রামে থাকা অবস্থায় মাপা হার্ট রেট শরীরের সাধারণ অবস্থা সম্পর্কে একটি ধারণা দিতে পারে। এই টুলে আপনি নিজের পালস গুনে BPM বের করতে পারেন। টুলটি কোনো সেন্সর ব্যবহার করে না, তাই এটি আপনার নিজের ট্যাপের ওপর নির্ভরশীল। This tool helps you count your own pulse. It does not use a sensor.</p>
 
-  <script>
-    const canvas = document.getElementById('pulseCanvas');
-    const ctx = canvas.getContext('2d');
-    let t = 0, currentBpm = 76;
-    const pts = [];
+    <h2>পালস মাপার সঠিক নিয়ম</h2>
+    <ol>
+      <li><strong>বিশ্রাম নিন:</strong> ৫ মিনিট চুপচাপ বসুন। হাঁটাহাঁটি বা সিঁড়ি ভাঙার পরেই মাপবেন না।</li>
+      <li><strong>জায়গা বেছে নিন:</strong> কবজির ভেতরের দিকে বুড়ো আঙুলের গোড়ার কাছে তর্জনী ও মধ্যমা আঙুল আলতো করে রাখুন। বুড়ো আঙুল দিয়ে চেপে ধরবেন না, কারণ তাতে নিজের আঙুলের স্পন্দন টের পাওয়া যায়।</li>
+      <li><strong>গুনুন:</strong> ট্যাপ মোডে প্রতি স্পন্দনে ট্যাপ করুন। অন্তত ৫–৬ বার ট্যাপ করলে ফল ভালো আসে। অথবা টাইমার মোডে ৩০ সেকেন্ড গুনুন।</li>
+      <li><strong>আবার মাপুন:</strong> একবারের ফলের ওপর নির্ভর না করে দুই-তিনবার মেপে দেখুন।</li>
+    </ol>
+    <p>মাপার ঠিক আগে চা, কফি, ধূমপান, দুশ্চিন্তা, জ্বর বা পানিশূন্যতা পালস বাড়িয়ে দিতে পারে। কিছু ওষুধও পালস বাড়ায় বা কমায়।</p>
 
-    function drawWave() {
-      const speed = Math.max(0.06, currentBpm / 600);
-      t += speed;
-      const phase = t % 1;
-      let y = 55;
-      if (phase > 0.15 && phase < 0.2) y = 40;
-      else if (phase >= 0.2 && phase < 0.24) y = 65;
-      else if (phase >= 0.24 && phase < 0.28) y = 12;
-      else if (phase >= 0.28 && phase < 0.32) y = 88;
-      else if (phase >= 0.32 && phase < 0.38) y = 55;
-      else if (phase >= 0.48 && phase < 0.58) y = 42;
+    <h2>স্বাভাবিক হার্ট রেট কত?</h2>
+    <ul>
+      <li>বিশ্রামে প্রাপ্তবয়স্কের স্বাভাবিক পালস সাধারণত <strong>৬০ থেকে ১০০ BPM</strong>।</li>
+      <li>যাঁরা নিয়মিত কঠোর ব্যায়াম করেন, যেমন খেলোয়াড়দের, বিশ্রামের পালস ৬০-এর নিচেও হতে পারে এবং সেটি স্বাভাবিক হতে পারে।</li>
+      <li>শিশুদের হার্ট রেট প্রাপ্তবয়স্কের চেয়ে বেশি হয়। শিশুর ক্ষেত্রে এই রেঞ্জ প্রযোজ্য নয়, শিশুর জন্য চিকিৎসকের পরামর্শ নিন।</li>
+      <li>হাঁটা, দৌড়ানো বা ভয় পাওয়ার পর পালস বাড়াই স্বাভাবিক। ৫–১০ মিনিট বিশ্রাম নিয়ে আবার মাপুন।</li>
+    </ul>
 
-      pts.push(y);
-      if (pts.length > canvas.width / 2) pts.shift();
+    <h2>হার্ট রেট জোন কী?</h2>
+    <p>ব্যায়ামের সময় সর্বোচ্চ হার্ট রেটের কত শতাংশে আছেন, তা অনুযায়ী পরিশ্রমকে কয়েকটি জোনে ভাগ করা হয়। হালকা জোনে সহজে কথা বলা যায়, আর বেশি জোনে কথা বলা কঠিন হয়ে পড়ে। আনুমানিক সর্বোচ্চ রেট ধরা হয় ২২০ থেকে বয়স বিয়োগ করে। এটি একটি প্রচলিত সরল সূত্র, সবার জন্য নিখুঁত নয়। হৃদরোগ, উচ্চ রক্তচাপ বা অন্য কোনো সমস্যা থাকলে ব্যায়ামের তীব্রতা ঠিক করার আগে ডাক্তারের পরামর্শ নিন।</p>
 
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < canvas.width; x += 28) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 110); ctx.stroke(); }
+    <h2>কখন ডাক্তার দেখাবেন</h2>
+    <ul>
+      <li>বিশ্রামে বারবার পালস ১০০-এর বেশি বা ৫০-এর কম, বিশেষ করে উপসর্গসহ।</li>
+      <li>মাথা ঘোরা, অজ্ঞান হওয়ার ভাব, বুকে চাপ বা ব্যথা, শ্বাসকষ্ট অথবা অনিয়মিত স্পন্দন অনুভব হলে।</li>
+      <li>বুকে তীব্র ব্যথা, হঠাৎ শ্বাসকষ্ট বা অজ্ঞান হয়ে গেলে সঙ্গে সঙ্গে ৯৯৯।</li>
+    </ul>
 
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      pts.forEach((p, i) => { if (i === 0) ctx.moveTo(i * 2, p); else ctx.lineTo(i * 2, p); });
-      ctx.stroke();
+    <h2>সচরাচর জিজ্ঞাসা</h2>
+    <details><summary>পালস কীভাবে গুনব?</summary><p>কবজির বুড়ো আঙুলের দিকের অংশে তর্জনী ও মধ্যমা আঙুল আলতো করে রাখুন। ৩০ সেকেন্ড ধরে স্পন্দন গুনে ২ দিয়ে গুণ করলে প্রতি মিনিটের পালস পাবেন। এই টুলের টাইমার মোডে প্রতিটি স্পন্দনে বাটনে ট্যাপ করুন।</p></details>
+    <details><summary>What is a normal resting heart rate?</summary><p>For most adults a normal resting heart rate is about 60 to 100 beats per minute. Well-trained athletes can have lower rates. Children have faster heart rates than adults.</p></details>
+    <details><summary>How is maximum heart rate calculated?</summary><p>A common estimate is 220 minus your age. It is only a rough guide, and the real value differs from person to person.</p></details>
+    <details><summary>Is this a medical device?</summary><p>No. This tool only helps you count your own pulse. It does not use a sensor and cannot diagnose any condition.</p></details>
+    <details><summary>হার্ট রেট কখন দেখানো দরকার?</summary><p>বিশ্রামে বারবার পালস ১০০-এর বেশি বা ৫০-এর কম থাকলে, বিশেষ করে মাথা ঘোরা, অজ্ঞান হওয়ার ভাব, বুকে ব্যথা বা শ্বাসকষ্ট থাকলে ডাক্তার দেখান। বুকে তীব্র ব্যথা বা শ্বাসকষ্টে ৯৯৯-এ কল করুন।</p></details>
 
-      requestAnimationFrame(drawWave);
+    <p><strong>সতর্কতা:</strong> এই টুল চিকিৎসা যন্ত্র নয় এবং রোগ নির্ণয়ের বিকল্প নয়।</p>
+    <h3>Related Tools</h3>
+    <div class="h-rel"><a href="bp-tracker.html">Blood Pressure Tracker</a><a href="health-bmi.html">Health &amp; BMI</a><a href="bmi-calorie-calculator.html">BMI &amp; Calorie</a><a href="seba-directory.html">Health Directory</a><a href="age-calculator.html">Age Calculator</a></div>
+  </article>
+</main>
+
+<footer class="footer no-print">
+  <div class="container footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  let mode = 'tap', taps = [], bpm = null;
+  let timer = null, timerCount = 0, timerSecs = 15, timerEnd = 0;
+
+  function setMsg(m){ $('msg').textContent = m || ''; }
+
+  function category(b){
+    if ($('state').value !== 'rest') return { bn: 'সক্রিয় অবস্থা', cls: 'info', note: 'হাঁটা বা ব্যায়ামের পর পালস বাড়া স্বাভাবিক। ৫–১০ মিনিট বিশ্রাম নিয়ে বিশ্রামের পালস মাপুন।' };
+    if (b < 60) return { bn: 'বিশ্রামে কম (৬০-এর নিচে)', cls: 'warn', note: 'নিয়মিত ব্যায়ামকারীদের ক্ষেত্রে এটি স্বাভাবিক হতে পারে। মাথা ঘোরা, দুর্বলতা বা অজ্ঞান হওয়ার ভাব থাকলে ডাক্তার দেখান।' };
+    if (b <= 100) return { bn: 'স্বাভাবিক সীমার মধ্যে (৬০–১০০)', cls: 'ok', note: 'বিশ্রামে প্রাপ্তবয়স্কের স্বাভাবিক সীমার মধ্যে আছে।' };
+    return { bn: 'বিশ্রামে বেশি (১০০-এর ওপরে)', cls: 'danger', note: 'দুশ্চিন্তা, জ্বর, চা-কফি বা পানিশূন্যতায় পালস বাড়তে পারে। ৫ মিনিট বিশ্রাম নিয়ে আবার মাপুন। বারবার বেশি থাকলে ডাক্তার দেখান।' };
+  }
+
+  function show(){
+    const res = $('res');
+    if (bpm == null){ res.style.display = 'none'; renderReport(); return; }
+    if (bpm < 30 || bpm > 220){
+      res.style.display = 'none'; setMsg('ফল সঠিক মনে হচ্ছে না। শান্ত হয়ে বসে আবার চেষ্টা করুন।'); bpm = null; renderReport(); return;
     }
+    const c = category(bpm);
+    res.style.display = 'block';
+    $('bpmOut').textContent = bpm;
+    $('catOut').className = 'h-badge ' + c.cls; $('catOut').textContent = c.bn;
+    $('catNote').textContent = c.note;
+    $('heart').style.animationDuration = (60 / bpm).toFixed(2) + 's';
+    renderReport();
+  }
 
-    function updateReport() {
-      const name = document.getElementById('p-name').value.trim() || '—';
-      const age = document.getElementById('p-age').value || '—';
-      const gender = document.getElementById('p-gender').value;
-      const bpm = Number(document.getElementById('p-bpm').value) || 0;
-      const state = document.getElementById('p-state').value;
-      const note = document.getElementById('p-note').value.trim() || '—';
+  function tap(){
+    const now = performance.now();
+    if (mode === 'timer'){
+      if (!timer) return;
+      timerCount++;
+      $('timerMsg').textContent = 'গোনা হয়েছে: ' + timerCount + ' • বাকি: ' + Math.max(0, Math.ceil((timerEnd - now) / 1000)) + ' সেকেন্ড';
+      return;
+    }
+    if (mode !== 'tap') return;
+    if (taps.length && now - taps[taps.length - 1] > 3000) taps = [];
+    taps.push(now);
+    if (taps.length > 12) taps.shift();
+    if (taps.length >= 2){
+      const iv = [];
+      for (let i = 1; i < taps.length; i++) iv.push(taps[i] - taps[i - 1]);
+      bpm = Math.round(60000 / (iv.reduce((a, b) => a + b, 0) / iv.length));
+      $('tapHint').textContent = taps.length + 'টি ট্যাপ' + (taps.length < 5 ? ' • আরও কয়েকবার ট্যাপ করুন' : ' • এভাবে চালিয়ে যান');
+      show();
+    } else {
+      $('tapHint').textContent = '১টি ট্যাপ • চালিয়ে যান';
+    }
+  }
 
-      currentBpm = Math.max(30, Math.min(220, bpm || 76));
-      document.getElementById('live-bpm-txt').textContent = bpm || '--';
-      document.getElementById('heart-ico').style.animationDuration = (60 / currentBpm).toFixed(2) + 's';
-
-      document.getElementById('r-name').textContent = name;
-      document.getElementById('r-age').textContent = `${age} বছর, ${gender}`;
-      document.getElementById('r-state').textContent = state;
-      document.getElementById('r-bpm').textContent = bpm || '--';
-      document.getElementById('r-note').textContent = note;
-      document.getElementById('r-date').textContent = new Date().toLocaleString('bn-BD');
-
-      const st = document.getElementById('r-status');
-      const adv = document.getElementById('r-advice');
-      if (state.includes('বিশ্রামে')) {
-        if (bpm < 60) {
-          st.className = 'badge warn'; st.textContent = 'কম (Bradycardia / Low)';
-          adv.textContent = 'বিশ্রামে ৬০-এর নিচে হার্ট রেট সাধারণত নিয়মিত ব্যায়ামকারীদের হতে পারে। তবে মাথা ঘোরা বা দুর্বলতা লাগলে ডাক্তার দেখান।';
-        } else if (bpm <= 100) {
-          st.className = 'badge ok'; st.textContent = 'স্বাভাবিক (Normal)';
-          adv.textContent = 'আপনার বিশ্রামে হার্ট রেট স্বাভাবিক রেঞ্জের (৬০–১০০ BPM) মধ্যে রয়েছে।';
-        } else {
-          st.className = 'badge danger'; st.textContent = 'বেশি (Tachycardia / High)';
-          adv.textContent = 'বিশ্রামে ১০০-এর বেশি হার্ট রেট জ্বর, মানসিক চাপ, পানিশূন্যতা বা অন্য কোনো কারণে হতে পারে। নিয়মিত এমন থাকলে চিকিৎসকের পরামর্শ নিন।';
-        }
+  function startTimer(){
+    stopTimer();
+    timerSecs = parseInt($('secs').value, 10) || 15;
+    timerCount = 0; bpm = null; show(); setMsg('');
+    timerEnd = performance.now() + timerSecs * 1000;
+    $('timerMsg').textContent = 'শুরু! প্রতি স্পন্দনে ট্যাপ করুন। বাকি: ' + timerSecs + ' সেকেন্ড';
+    $('startBtn').disabled = true;
+    timer = setInterval(() => {
+      const left = timerEnd - performance.now();
+      if (left <= 0){
+        stopTimer();
+        bpm = Math.round(timerCount * 60 / timerSecs);
+        $('timerMsg').textContent = timerCount + 'টি স্পন্দন ' + timerSecs + ' সেকেন্ডে গোনা হয়েছে।';
+        show();
       } else {
-        st.className = 'badge warn'; st.textContent = 'সক্রিয় অবস্থা (Active)';
-        adv.textContent = 'হাঁটা বা ব্যায়ামের পর হার্ট রেট বাড়া স্বাভাবিক। ৫–১০ মিনিট বিশ্রাম নিয়ে পুনরায় মেপে দেখুন।';
+        $('timerMsg').textContent = 'গোনা হয়েছে: ' + timerCount + ' • বাকি: ' + Math.ceil(left / 1000) + ' সেকেন্ড';
       }
-    }
+    }, 150);
+  }
+  function stopTimer(){ if (timer){ clearInterval(timer); timer = null; } $('startBtn').disabled = false; }
 
-    updateReport();
-    drawWave();
-  </script>
+  function reset(){
+    stopTimer(); taps = []; timerCount = 0; bpm = null;
+    $('tapHint').textContent = 'প্রতি স্পন্দনে ট্যাপ করুন'; $('timerMsg').textContent = ''; $('manual').value = ''; setMsg(''); show();
+  }
+
+  function setMode(m){
+    mode = m; reset();
+    ['Tap', 'Timer', 'Manual'].forEach(n => { const on = m === n.toLowerCase(); $('tab' + n).classList.toggle('active', on); $('tab' + n).setAttribute('aria-selected', String(on)); });
+    $('panelTimer').style.display = m === 'timer' ? 'block' : 'none';
+    $('panelManual').style.display = m === 'manual' ? 'block' : 'none';
+    $('tapBtn').style.display = m === 'manual' ? 'none' : 'block';
+  }
+
+  // Tap input: pointerdown for touch/mouse, keydown for keyboard (no double firing)
+  $('tapBtn').addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
+  $('tapBtn').addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); tap(); } });
+  $('tapBtn').addEventListener('click', e => e.preventDefault());
+  $('tabTap').addEventListener('click', () => setMode('tap'));
+  $('tabTimer').addEventListener('click', () => setMode('timer'));
+  $('tabManual').addEventListener('click', () => setMode('manual'));
+  $('startBtn').addEventListener('click', startTimer);
+  $('resetBtn').addEventListener('click', reset);
+  $('manual').addEventListener('input', () => {
+    const v = parseInt($('manual').value, 10);
+    bpm = isFinite(v) ? v : null; setMsg(''); show();
+  });
+
+  // Zones
+  function zones(){
+    const age = parseInt($('age').value, 10);
+    if (!isFinite(age) || age < 5 || age > 110){ $('maxHr').textContent = '—'; $('zones').textContent = ''; return; }
+    const mx = 220 - age; $('maxHr').textContent = mx;
+    const rows = [
+      ['খুব হালকা', 50, 60, 'বিশ্রাম বা ধীরে হাঁটা'],
+      ['হালকা', 60, 70, 'সহজে কথা বলা যায়'],
+      ['মাঝারি', 70, 80, 'কথা বলা একটু কঠিন'],
+      ['কঠিন', 80, 90, 'হাঁপ ধরে, অল্প সময়ের জন্য'],
+      ['সর্বোচ্চ', 90, 100, 'খুব কঠিন, দীর্ঘ সময় নয়']
+    ];
+    const tb = $('zones'); tb.textContent = '';
+    rows.forEach(r => {
+      const tr = document.createElement('tr');
+      [r[0], r[1] + '–' + r[2] + '%', Math.round(mx * r[1] / 100) + '–' + Math.round(mx * r[2] / 100) + ' BPM', r[3]].forEach(t => { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    renderReport();
+  }
+
+  function fmtDate(t){ const d = new Date(t); try{ return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }); }catch(_){ return d.toLocaleString(); } }
+  function renderReport(){
+    $('rName').textContent = $('pName').value.trim() || '—';
+    const a = $('age').value, g = $('pGen').value;
+    $('rAge').textContent = (a ? a + ' বছর' : '—') + (g ? ', ' + g : '');
+    $('rState').textContent = $('state').options[$('state').selectedIndex].text;
+    $('rMax').textContent = $('maxHr').textContent === '—' ? '—' : $('maxHr').textContent + ' BPM';
+    $('rBpm').textContent = bpm != null ? bpm : '—';
+    $('rCat').textContent = bpm != null ? category(bpm).bn : '';
+    $('rNote').textContent = $('pNote').value.trim() || '—';
+    $('rDate').textContent = fmtDate(Date.now());
+  }
+
+  ['age', 'state'].forEach(id => { $(id).addEventListener('input', () => { zones(); show(); }); $(id).addEventListener('change', () => { zones(); show(); }); });
+  ['pName', 'pGen', 'pNote'].forEach(id => $(id).addEventListener('input', renderReport));
+  $('printBtn').addEventListener('click', () => {
+    if (bpm == null){ setMsg('প্রিন্ট করার আগে পালস মাপুন বা BPM লিখুন।'); return; }
+    renderReport(); window.print();
+  });
+
+  setMode('tap'); zones(); renderReport();
+})();
+</script>
 </body>
 </html>
