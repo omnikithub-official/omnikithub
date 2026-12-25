@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মানবিক সেবা ডিরেক্টরি — রক্তদাতা ও স্বেচ্ছাসেবী ডাক্তার | OmniKitHub</title>
+  <meta name="description" content="জরুরি রক্তদাতা ও গরিব/অসহায়দের জন্য ফ্রি ও স্বল্পমূল্যে চিকিৎসাসেবা দেওয়া স্বেচ্ছাসেবী ডাক্তারদের অনলাইন ডিরেক্টরি।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --primary: #dc2626;
+      --primary-dark: #b91c1c;
+      --secondary: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+
+    .header {
+      background: linear-gradient(135deg, #b91c1c, #0f766e);
+      color: #fff;
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+    .header h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 8px; }
+    .header p { font-size: 1rem; opacity: 0.95; max-width: 680px; margin: 0 auto 18px; }
+    .header-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .container { max-width: 1120px; margin: -18px auto 0; padding: 0 16px; }
+
+    .tabs {
+      display: flex;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 6px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      margin-bottom: 20px;
+      gap: 6px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-btn.active.doc-tab { background: var(--secondary); }
+
+    .btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .btn-white { background: #fff; color: #0f172a; }
+    .btn-white:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-sm { padding: 6px 12px; font-size: 0.85rem; border-radius: 8px; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .filter-bar input, .filter-bar select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+    .card-sub { font-size: 0.9rem; color: var(--muted); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-blood { background: #fee2e2; color: #b91c1c; font-size: 1rem; }
+    .badge-status-ok { background: #dcfce7; color: #166534; }
+    .badge-status-busy { background: #fef3c7; color: #92400e; }
+    .badge-doc { background: #ccfbf1; color: #0f766e; }
+
+    .meta-list { font-size: 0.92rem; color: #334155; margin: 10px 0 14px; display: flex; flex-direction: column; gap: 5px; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
+      border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-header h2 { font-size: 1.3rem; }
+    .close-btn { border: none; background: #f1f5f9; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.9rem; font-weight: 600; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.95rem;
+    }
+    .form-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .note-box {
+      background: #eff6ff; color: #1e40af; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <h1>মানবিক সেবা ডিরেক্টরি</h1>
+    <p>জরুরি প্রয়োজনে রক্তদাতা খুঁজুন অথবা অসহায় ও সুবিধাবঞ্চিত রোগীদের জন্য স্বেচ্ছাসেবী ডাক্তারের তথ্য জানুন।</p>
+    <div class="header-actions">
+      <button class="btn btn-white" onclick="openForm('donor')">➕ রক্তদাতা হিসেবে যুক্ত হোন</button>
+      <button class="btn btn-white" onclick="openForm('doctor')">🩺 ডাক্তার হিসেবে যুক্ত হোন</button>
+      <a href="/" class="btn btn-outline" style="background:rgba(255,255,255,0.15);color:#fff;border-color:rgba(255,255,255,0.35);">🏠 হোমপেজ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-donor" onclick="switchTab('donor')">🩸 রক্তদাতা তালিকা (<span id="count-donor">0</span>)</button>
+      <button class="tab-btn" id="tab-doctor" onclick="switchTab('doctor')">🩺 স্বেচ্ছাসেবী ডাক্তার (<span id="count-doctor">0</span>)</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar">
+      <input type="text" id="filter-search" placeholder="নাম, এলাকা বা ঠিকানা খুঁজুন..." oninput="renderList()" />
+      <select id="filter-group" onchange="renderList()">
+        <option value="">সকল রক্তের গ্রুপ</option>
+        <option value="A+">A+</option><option value="A-">A-</option>
+        <option value="B+">B+</option><option value="B-">B-</option>
+        <option value="O+">O+</option><option value="O-">O-</option>
+        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+      </select>
+      <input type="text" id="filter-specialty" placeholder="বিভাগ (যেমন: মেডিসিন, শিশু)" style="display:none;" oninput="renderList()" />
+      <select id="filter-division" onchange="renderList()">
+        <option value="">সকল বিভাগ</option>
+        <option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option>
+        <option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option>
+      </select>
+      <input type="text" id="filter-district" placeholder="জেলা (যেমন: ঢাকা, কুড়িগ্রাম)" oninput="renderList()" />
+      <select id="filter-status" onchange="renderList()">
+        <option value="">সকল স্ট্যাটাস</option>
+      </select>
+    </div>
+
+    <div class="grid" id="list-container">
+      <div class="empty-state">ডেটা লোড হচ্ছে...</div>
+    </div>
+  </main>
+
+  <!-- Donor Modal -->
+  <div class="modal-backdrop" id="modal-donor">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="donor-modal-title">🩸 রক্তদাতা হিসেবে নিবন্ধন</h2>
+        <button class="close-btn" onclick="closeModal('modal-donor')">✕</button>
+      </div>
+      <div class="note-box">আপনার দেওয়া ৪-৬ ডিজিটের <b>গোপন পিন (PIN)</b> মনে রাখুন। পরবর্তীতে তথ্য এডিট বা ডিলিট করতে এটি লাগবে।</div>
+      <form id="donor-form" onsubmit="saveDonor(event)">
+        <input type="hidden" id="d-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>পূর্ণ নাম *</label>
+            <input type="text" id="d-name" required />
+          </div>
+          <div class="form-group">
+            <label>রক্তের গ্রুপ *</label>
+            <select id="d-blood" required>
+              <option value="">নির্বাচন করুন</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>বয়স</label>
+            <input type="number" id="d-age" min="18" max="65" placeholder="যেমন: ২৫" />
+          </div>
+          <div class="form-group">
+            <label>লিঙ্গ</label>
+            <select id="d-gender">
+              <option value="">নির্বাচন করুন</option>
+              <option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>বিভাগ</label>
+            <select id="d-division">
+              <option value="">নির্বাচন করুন</option>
+              <option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option>
+              <option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>জেলা *</label>
+            <input type="text" id="d-district" required placeholder="যেমন: ঢাকা" />
+          </div>
+          <div class="form-group">
+            <label>থানা / উপজেলা</label>
+            <input type="text" id="d-upazila" placeholder="যেমন: সবুজবাগ / উলিপুর" />
+          </div>
+          <div class="form-group">
+            <label>মোবাইল নম্বর *</label>
+            <input type="tel" id="d-phone" required placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp নম্বর</label>
+            <input type="tel" id="d-whatsapp" placeholder="01XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>সর্বশেষ রক্তদানের তারিখ</label>
+            <input type="date" id="d-last-date" />
+          </div>
+          <div class="form-group">
+            <label>মোট কতবার রক্ত দিয়েছেন</label>
+            <input type="number" id="d-total" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label>বর্তমান স্ট্যাটাস</label>
+            <select id="d-status">
+              <option value="Available">Available (রক্তদানে প্রস্তুত)</option>
+              <option value="Unavailable">Unavailable (আপাতত বিরতিতে)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ইমেইল (ঐচ্ছিক)</label>
+            <input type="email" id="d-email" />
+          </div>
+          <div class="form-group">
+            <label>গোপন পিন (PIN) *</label>
+            <input type="password" id="d-pin" required placeholder="কমপক্ষে ৪ ডিজিট" minlength="4" />
+          </div>
+          <div class="form-group full">
+            <label>বিস্তারিত ঠিকানা</label>
+            <input type="text" id="d-address" placeholder="বাসা/এলাকা/ল্যান্ডমার্ক" />
+          </div>
+          <div class="form-group full">
+            <label>সংক্ষিপ্ত নোট / বায়ো</label>
+            <textarea id="d-bio" rows="2" placeholder="যেমন: জরুরি প্রয়োজনে রাতেও যোগাযোগ করতে পারবেন"></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-donor')">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Doctor Modal -->
+  <div class="modal-backdrop" id="modal-doctor">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="doctor-modal-title">🩺 স্বেচ্ছাসেবী ডাক্তার নিবন্ধন</h2>
+        <button class="close-btn" onclick="closeModal('modal-doctor')">✕</button>
+      </div>
+      <div class="note-box">আপনার দেওয়া <b>গোপন পিন (PIN)</b> মনে রাখুন। পরবর্তীতে তথ্য এডিট বা ডিলিট করতে এটি প্রয়োজন হবে।</div>
+      <form id="doctor-form" onsubmit="saveDoctor(event)">
+        <input type="hidden" id="doc-id" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ডাক্তারের নাম *</label>
+            <input type="text" id="doc-name" required placeholder="ডা. ..." />
+          </div>
+          <div class="form-group">
+            <label>লিঙ্গ</label>
+            <select id="doc-gender">
+              <option value="">নির্বাচন করুন</option>
+              <option>পুরুষ</option><option>নারী</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ডিগ্রি ও পদবি *</label>
+            <input type="text" id="doc-degree" required placeholder="যেমন: MBBS, FCPS" />
+          </div>
+          <div class="form-group">
+            <label>স্পেশালিটি / বিভাগ *</label>
+            <input type="text" id="doc-specialty" required placeholder="যেমন: মেডিসিন, শিশু, গাইনি" />
+          </div>
+          <div class="form-group">
+            <label>সেবার ধরন *</label>
+            <select id="doc-service" required>
+              <option value="সম্পূর্ণ ফ্রি সেবা">সম্পূর্ণ ফ্রি সেবা</option>
+              <option value="গরিবদের জন্য ফ্রি">গরিবদের জন্য ফ্রি</option>
+              <option value="ছাত্র ও অসহায়দের জন্য ছাড়">ছাত্র ও অসহায়দের জন্য ছাড়</option>
+              <option value="অনলাইনে ফ্রি পরামর্শ">অনলাইনে ফ্রি পরামর্শ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>ফি / ছাড়ের বিবরণ</label>
+            <input type="text" id="doc-fee" placeholder="যেমন: শুক্রবার ফ্রি, অন্যদিন ৫০% ছাড়" />
+          </div>
+          <div class="form-group">
+            <label>বিভাগ</label>
+            <select id="doc-division">
+              <option value="">নির্বাচন করুন</option>
+              <option>ঢাকা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>খুলনা</option>
+              <option>বরিশাল</option><option>সিলেট</option><option>রংপুর</option><option>ময়মনসিংহ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>জেলা *</label>
+            <input type="text" id="doc-district" required />
+          </div>
+          <div class="form-group">
+            <label>থানা / উপজেলা</label>
+            <input type="text" id="doc-upazila" />
+          </div>
+          <div class="form-group">
+            <label>মোবাইল নম্বর *</label>
+            <input type="tel" id="doc-phone" required />
+          </div>
+          <div class="form-group">
+            <label>WhatsApp নম্বর</label>
+            <input type="tel" id="doc-whatsapp" />
+          </div>
+          <div class="form-group">
+            <label>BMDC নম্বর</label>
+            <input type="text" id="doc-bmdc" />
+          </div>
+          <div class="form-group">
+            <label>ইমেইল</label>
+            <input type="email" id="doc-email" />
+          </div>
+          <div class="form-group">
+            <label>স্ট্যাটাস</label>
+            <select id="doc-status">
+              <option value="Active">Active (সক্রিয়)</option>
+              <option value="Inactive">Inactive (বিরতিতে)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>গোপন পিন (PIN) *</label>
+            <input type="password" id="doc-pin" required minlength="4" />
+          </div>
+          <div class="form-group full">
+            <label>চেম্বার / হাসপাতালের নাম</label>
+            <input type="text" id="doc-chamber" />
+          </div>
+          <div class="form-group full">
+            <label>রোগী দেখার সময়সূচি</label>
+            <input type="text" id="doc-schedule" placeholder="যেমন: শনি-বৃহঃ বিকাল ৫টা - রাত ৯টা" />
+          </div>
+          <div class="form-group full">
+            <label>অনলাইন কনসালটেশন / ফেসবুক লিংক</label>
+            <input type="url" id="doc-online" placeholder="https://..." />
+          </div>
+          <div class="form-group full">
+            <label>সংক্ষিপ্ত বিবরণ</label>
+            <textarea id="doc-bio" rows="2"></textarea>
+          </div>
+        </div>
+        <div class="form-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-doctor')">বাতিল</button>
+          <button type="submit" class="btn btn-secondary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ====== আপনার Supabase ক্রেডেনশিয়াল এখানে বসান ======
+    const SUPABASE_URL = 'https://fkkquwlyhxjmboqrptou.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_0po2z79AyLmHZ4SbJp9yZw_KIr5fsZ-'; // <-- এখানে sb_publishable_... বসান
+    // =====================================================
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let currentTab = 'donor';
+    let donors = [];
+    let doctors = [];
+
+    async function loadData() {
+      const [dRes, docRes] = await Promise.all([
+        db.from('blood_donors').select('*').order('created_at', { ascending: false }),
+        db.from('charity_doctors').select('*').order('created_at', { ascending: false })
+      ]);
+      donors = dRes.data || [];
+      doctors = docRes.data || [];
+      document.getElementById('count-donor').textContent = donors.length;
+      document.getElementById('count-doctor').textContent = doctors.length;
+      updateStatusFilter();
+      renderList();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tab-donor').className = 'tab-btn' + (tab === 'donor' ? ' active' : '');
+      document.getElementById('tab-doctor').className = 'tab-btn' + (tab === 'doctor' ? ' active doc-tab' : '');
+      document.getElementById('filter-group').style.display = tab === 'donor' ? 'block' : 'none';
+      document.getElementById('filter-specialty').style.display = tab === 'doctor' ? 'block' : 'none';
+      updateStatusFilter();
+      renderList();
+    }
+
+    function updateStatusFilter() {
+      const sel = document.getElementById('filter-status');
+      if (currentTab === 'donor') {
+        sel.innerHTML = `<option value="">সকল স্ট্যাটাস</option><option value="Available">Available</option><option value="Unavailable">Unavailable</option>`;
+      } else {
+        sel.innerHTML = `<option value="">সকল স্ট্যাটাস</option><option value="Active">Active</option><option value="Inactive">Inactive</option>`;
+      }
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderList() {
+      const container = document.getElementById('list-container');
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const div = document.getElementById('filter-division').value;
+      const dist = document.getElementById('filter-district').value.trim().toLowerCase();
+      const status = document.getElementById('filter-status').value;
+
+      if (currentTab === 'donor') {
+        const bg = document.getElementById('filter-group').value;
+        const list = donors.filter(d => {
+          const hay = `${d.name} ${d.district} ${d.upazila || ''} ${d.address || ''} ${d.bio || ''}`.toLowerCase();
+          return (!q || hay.includes(q)) && (!bg || d.blood_group === bg) && (!div || d.division === div)
+            && (!dist || (d.district || '').toLowerCase().includes(dist)) && (!status || d.availability_status === status);
+        });
+
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-state">কোনো রক্তদাতা পাওয়া যায়নি।</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(d => `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <div>
+                  <div class="card-title">${esc(d.name)}</div>
+                  <div class="card-sub">${d.gender ? esc(d.gender) : ''}${d.age ? ` • ${esc(d.age)} বছর` : ''}</div>
+                </div>
+                <span class="badge badge-blood">${esc(d.blood_group)}</span>
+              </div>
+              <span class="badge ${d.availability_status === 'Available' ? 'badge-status-ok' : 'badge-status-busy'}">
+                ${d.availability_status === 'Available' ? '✅ প্রস্তুত' : '⏸️ বিরতিতে'}
+              </span>
+              <div class="meta-list">
+                <div>📍 ${esc(d.upazila ? d.upazila + ', ' : '')}${esc(d.district)}${d.division ? ` (${esc(d.division)})` : ''}</div>
+                ${d.address ? `<div>🏠 ${esc(d.address)}</div>` : ''}
+                ${d.last_donation ? `<div>🗓️ সর্বশেষ দান: ${esc(d.last_donation)}</div>` : ''}
+                <div>🩸 মোট রক্তদান: ${esc(d.total_donations || 0)} বার</div>
+                ${d.bio ? `<div>ℹ️ ${esc(d.bio)}</div>` : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="tel:${esc(d.phone)}">📞 কল করুন</a>
+              ${d.whatsapp ? `<a class="btn btn-secondary btn-sm" target="_blank" href="https://wa.me/88${esc(d.whatsapp.replace(/\D/g,''))}">💬 WhatsApp</a>` : ''}
+              <button class="btn btn-outline btn-sm" onclick="editItem('donor', ${d.id})">✏️ এডিট</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem('donor', ${d.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        const spec = document.getElementById('filter-specialty').value.trim().toLowerCase();
+        const list = doctors.filter(d => {
+          const hay = `${d.name} ${d.degree} ${d.specialty} ${d.chamber || ''} ${d.district} ${d.upazila || ''}`.toLowerCase();
+          return (!q || hay.includes(q)) && (!spec || (d.specialty || '').toLowerCase().includes(spec))
+            && (!div || d.division === div) && (!dist || (d.district || '').toLowerCase().includes(dist))
+            && (!status || d.availability_status === status);
+        });
+
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-state">কোনো স্বেচ্ছাসেবী ডাক্তার পাওয়া যায়নি।</div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(d => `
+          <div class="card">
+            <div>
+              <div class="card-top">
+                <div>
+                  <div class="card-title">${esc(d.name)}</div>
+                  <div class="card-sub">${esc(d.degree)} • <b>${esc(d.specialty)}</b></div>
+                </div>
+                <span class="badge ${d.availability_status === 'Active' ? 'badge-status-ok' : 'badge-status-busy'}">
+                  ${d.availability_status === 'Active' ? 'সক্রিয়' : 'বিরতিতে'}
+                </span>
+              </div>
+              <span class="badge badge-doc">${esc(d.service_type)}</span>
+              <div class="meta-list">
+                ${d.fee_note ? `<div>💰 ${esc(d.fee_note)}</div>` : ''}
+                <div>📍 ${esc(d.upazila ? d.upazila + ', ' : '')}${esc(d.district)}${d.division ? ` (${esc(d.division)})` : ''}</div>
+                ${d.chamber ? `<div>🏥 ${esc(d.chamber)}</div>` : ''}
+                ${d.schedule ? `<div>🕒 ${esc(d.schedule)}</div>` : ''}
+                ${d.bmdc ? `<div>🆔 BMDC: ${esc(d.bmdc)}</div>` : ''}
+                ${d.bio ? `<div>ℹ️ ${esc(d.bio)}</div>` : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="tel:${esc(d.phone)}">📞 কল করুন</a>
+              ${d.whatsapp ? `<a class="btn btn-outline btn-sm" target="_blank" href="https://wa.me/88${esc(d.whatsapp.replace(/\D/g,''))}">💬 WhatsApp</a>` : ''}
+              ${d.online_link ? `<a class="btn btn-outline btn-sm" target="_blank" href="${esc(d.online_link)}">🌐 অনলাইন</a>` : ''}
+              <button class="btn btn-outline btn-sm" onclick="editItem('doctor', ${d.id})">✏️ এডিট</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem('doctor', ${d.id})">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openForm(type) {
+      if (type === 'donor') {
+        document.getElementById('donor-form').reset();
+        document.getElementById('d-id').value = '';
+        document.getElementById('donor-modal-title').textContent = '🩸 রক্তদাতা হিসেবে নিবন্ধন';
+        document.getElementById('modal-donor').classList.add('open');
+      } else {
+        document.getElementById('doctor-form').reset();
+        document.getElementById('doc-id').value = '';
+        document.getElementById('doctor-modal-title').textContent = '🩺 স্বেচ্ছাসেবী ডাক্তার নিবন্ধন';
+        document.getElementById('modal-doctor').classList.add('open');
+      }
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    async function saveDonor(e) {
+      e.preventDefault();
+      const id = document.getElementById('d-id').value;
+      const payload = {
+        name: document.getElementById('d-name').value.trim(),
+        blood_group: document.getElementById('d-blood').value,
+        age: document.getElementById('d-age').value ? Number(document.getElementById('d-age').value) : null,
+        gender: document.getElementById('d-gender').value || null,
+        division: document.getElementById('d-division').value || null,
+        district: document.getElementById('d-district').value.trim(),
+        upazila: document.getElementById('d-upazila').value.trim() || null,
+        address: document.getElementById('d-address').value.trim() || null,
+        phone: document.getElementById('d-phone').value.trim(),
+        whatsapp: document.getElementById('d-whatsapp').value.trim() || null,
+        email: document.getElementById('d-email').value.trim() || null,
+        last_donation: document.getElementById('d-last-date').value || null,
+        total_donations: Number(document.getElementById('d-total').value || 0),
+        availability_status: document.getElementById('d-status').value,
+        bio: document.getElementById('d-bio').value.trim() || null,
+        pin: document.getElementById('d-pin').value.trim()
+      };
+      const res = id
+        ? await db.from('blood_donors').update(payload).eq('id', id)
+        : await db.from('blood_donors').insert([payload]);
+      if (res.error) return alert('ত্রুটি: ' + res.error.message);
+      closeModal('modal-donor');
+      loadData();
+    }
+
+    async function saveDoctor(e) {
+      e.preventDefault();
+      const id = document.getElementById('doc-id').value;
+      const payload = {
+        name: document.getElementById('doc-name').value.trim(),
+        gender: document.getElementById('doc-gender').value || null,
+        degree: document.getElementById('doc-degree').value.trim(),
+        specialty: document.getElementById('doc-specialty').value.trim(),
+        service_type: document.getElementById('doc-service').value,
+        fee_note: document.getElementById('doc-fee').value.trim() || null,
+        division: document.getElementById('doc-division').value || null,
+        district: document.getElementById('doc-district').value.trim(),
+        upazila: document.getElementById('doc-upazila').value.trim() || null,
+        chamber: document.getElementById('doc-chamber').value.trim() || null,
+        schedule: document.getElementById('doc-schedule').value.trim() || null,
+        phone: document.getElementById('doc-phone').value.trim(),
+        whatsapp: document.getElementById('doc-whatsapp').value.trim() || null,
+        email: document.getElementById('doc-email').value.trim() || null,
+        online_link: document.getElementById('doc-online').value.trim() || null,
+        bmdc: document.getElementById('doc-bmdc').value.trim() || null,
+        availability_status: document.getElementById('doc-status').value,
+        bio: document.getElementById('doc-bio').value.trim() || null,
+        pin: document.getElementById('doc-pin').value.trim()
+      };
+      const res = id
+        ? await db.from('charity_doctors').update(payload).eq('id', id)
+        : await db.from('charity_doctors').insert([payload]);
+      if (res.error) return alert('ত্রুটি: ' + res.error.message);
+      closeModal('modal-doctor');
+      loadData();
+    }
+
+    function editItem(type, id) {
+      const list = type === 'donor' ? donors : doctors;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      const enteredPin = prompt('এডিট করার জন্য আপনার গোপন পিন (PIN) দিন:');
+      if (enteredPin === null) return;
+      if (enteredPin !== item.pin) return alert('পিন মেলেনি!');
+
+      if (type === 'donor') {
+        document.getElementById('d-id').value = item.id;
+        document.getElementById('d-name').value = item.name || '';
+        document.getElementById('d-blood').value = item.blood_group || '';
+        document.getElementById('d-age').value = item.age || '';
+        document.getElementById('d-gender').value = item.gender || '';
+        document.getElementById('d-division').value = item.division || '';
+        document.getElementById('d-district').value = item.district || '';
+        document.getElementById('d-upazila').value = item.upazila || '';
+        document.getElementById('d-address').value = item.address || '';
+        document.getElementById('d-phone').value = item.phone || '';
+        document.getElementById('d-whatsapp').value = item.whatsapp || '';
+        document.getElementById('d-email').value = item.email || '';
+        document.getElementById('d-last-date').value = item.last_donation || '';
+        document.getElementById('d-total').value = item.total_donations || 0;
+        document.getElementById('d-status').value = item.availability_status || 'Available';
+        document.getElementById('d-bio').value = item.bio || '';
+        document.getElementById('d-pin').value = item.pin || '';
+        document.getElementById('donor-modal-title').textContent = '✏️ রক্তদাতার তথ্য আপডেট';
+        document.getElementById('modal-donor').classList.add('open');
+      } else {
+        document.getElementById('doc-id').value = item.id;
+        document.getElementById('doc-name').value = item.name || '';
+        document.getElementById('doc-gender').value = item.gender || '';
+        document.getElementById('doc-degree').value = item.degree || '';
+        document.getElementById('doc-specialty').value = item.specialty || '';
+        document.getElementById('doc-service').value = item.service_type || '';
+        document.getElementById('doc-fee').value = item.fee_note || '';
+        document.getElementById('doc-division').value = item.division || '';
+        document.getElementById('doc-district').value = item.district || '';
+        document.getElementById('doc-upazila').value = item.upazila || '';
+        document.getElementById('doc-chamber').value = item.chamber || '';
+        document.getElementById('doc-schedule').value = item.schedule || '';
+        document.getElementById('doc-phone').value = item.phone || '';
+        document.getElementById('doc-whatsapp').value = item.whatsapp || '';
+        document.getElementById('doc-email').value = item.email || '';
+        document.getElementById('doc-online').value = item.online_link || '';
+        document.getElementById('doc-bmdc').value = item.bmdc || '';
+        document.getElementById('doc-status').value = item.availability_status || 'Active';
+        document.getElementById('doc-bio').value = item.bio || '';
+        document.getElementById('doc-pin').value = item.pin || '';
+        document.getElementById('doctor-modal-title').textContent = '✏️ ডাক্তারের তথ্য আপডেট';
+        document.getElementById('modal-doctor').classList.add('open');
+      }
+    }
+
+    async function deleteItem(type, id) {
+      const list = type === 'donor' ? donors : doctors;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      const enteredPin = prompt('ডিলিট করার জন্য আপনার গোপন পিন (PIN) দিন:');
+      if (enteredPin === null) return;
+      if (enteredPin !== item.pin) return alert('পিন মেলেনি!');
+      if (!confirm('আপনি কি নিশ্চিত যে এই প্রোফাইলটি ডিলিট করতে চান?')) return;
+
+      const table = type === 'donor' ? 'blood_donors' : 'charity_doctors';
+      const { error } = await db.from(table).delete().eq('id', id);
+      if (error) return alert('ত্রুটি: ' + error.message);
+      loadData();
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
