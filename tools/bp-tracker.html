@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রক্তচাপ (BP) ক্যালকুলেটর ও A4 রিপোর্ট | OmniKitHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary: #7c3aed; --dark: #0f172a; --muted: #64748b; --bg: #faf5ff; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--dark); padding-bottom: 50px; }
+    .no-print-header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 28px 16px; text-align: center; }
+    .no-print-header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .wrap { max-width: 980px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
+    .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--primary); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .fg label { font-size: .9rem; font-weight: 600; }
+    .fg input, .fg select, .fg textarea { padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: .95rem; }
+    .btn { border: none; padding: 11px 16px; border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--dark); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
+    .report-sheet { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .rep-head { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .rep-head h3 { font-size: 1.3rem; color: var(--primary); }
+    .rep-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .92rem; background: #f8fafc; padding: 12px; border-radius: 10px; margin-bottom: 14px; }
+    .rep-result { text-align: center; padding: 16px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; margin-bottom: 14px; }
+    .rep-result .big { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: .9rem; margin-top: 4px; }
+    .ok { background: #dcfce7; color: #166534; }
+    .warn { background: #fef3c7; color: #92400e; }
+    .danger { background: #fee2e2; color: #b91c1c; }
+    .disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 16px; }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff; padding: 0; }
+      .no-print, .no-print-header { display: none !important; }
+      .wrap { display: block; max-width: 100%; margin: 0; padding: 0; }
+      .report-sheet { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="no-print-header">
+    <h1>🩺 রক্তচাপ (BP) ও পালস প্রেসার ক্যালকুলেটর</h1>
+    <p>Systolic ও Diastolic বসিয়ে রক্তচাপের ক্যাটাগরি, MAP এবং A4 প্রিন্ট রিপোর্ট তৈরি করুন।</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card no-print">
+      <h2>তথ্য ও BP রিডিং</h2>
+      <div class="fg">
+        <label>পূর্ণ নাম</label>
+        <input type="text" id="p-name" placeholder="যেমন: মো. আলিমুল হাসান" oninput="updateReport()" />
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>বয়স</label><input type="number" id="p-age" value="27" oninput="updateReport()" /></div>
+        <div class="fg"><label>লিঙ্গ</label><select id="p-gender" onchange="updateReport()"><option>পুরুষ</option><option>নারী</option></select></div>
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>Systolic (উপরের - mmHg)</label><input type="number" id="sys" value="120" oninput="updateReport()" /></div>
+        <div class="fg"><label>Diastolic (নিচের - mmHg)</label><input type="number" id="dia" value="80" oninput="updateReport()" /></div>
+      </div>
+      <div class="fg"><label>পালস (BPM - ঐচ্ছিক)</label><input type="number" id="pulse" value="75" oninput="updateReport()" /></div>
+      <div class="fg"><label>নোট</label><textarea id="p-note" rows="2" oninput="updateReport()"></textarea></div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ A4 প্রিন্ট / PDF</button>
+        <a href="/" class="btn btn-outline">🏠 হোমপেজ</a>
+      </div>
+    </section>
+
+    <section class="report-sheet">
+      <div class="rep-head">
+        <div>
+          <h3>OmniKitHub Health Report</h3>
+          <div style="font-size:.88rem;color:#64748b;">রক্তচাপ (Blood Pressure) সামারি শিট</div>
+        </div>
+        <div style="text-align:right;font-size:.85rem;color:#64748b;" id="r-date"></div>
+      </div>
+      <div class="rep-meta">
+        <div><b>নাম:</b> <span id="r-name">—</span></div>
+        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
+        <div><b>Pulse Pressure:</b> <span id="r-pp">40 mmHg</span></div>
+        <div><b>MAP:</b> <span id="r-map">93 mmHg</span></div>
+      </div>
+      <div class="rep-result">
+        <div style="font-size:.9rem;color:#64748b;">নথিভুক্ত রক্তচাপ (পালস: <span id="r-pulse">75</span> BPM)</div>
+        <div class="big" id="r-bp">120 / 80</div>
+        <span class="badge ok" id="r-status">স্বাভাবিক (Normal)</span>
+      </div>
+      <p id="r-advice" style="font-size:.95rem;color:#334155;"></p>
+      <div style="font-size:.92rem;color:#334155;margin-top:10px;"><b>নোট:</b> <span id="r-note">—</span></div>
+      <div class="disclaimer">
+        <b>সতর্কবার্তা (Disclaimer):</b> এটি সহায়ক ক্যালকুলেটর। খুব বেশি বা খুব কম রক্তচাপ হলে দ্রুত চিকিৎসকের পরামর্শ নিন।
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function updateReport() {
+      const s = Number(document.getElementById('sys').value) || 0;
+      const d = Number(document.getElementById('dia').value) || 0;
+      const pulse = document.getElementById('pulse').value || '—';
+      const pp = Math.max(0, s - d);
+      const map = Math.round((s + 2 * d) / 3);
+
+      document.getElementById('r-name').textContent = document.getElementById('p-name').value.trim() || '—';
+      document.getElementById('r-age').textContent = `${document.getElementById('p-age').value || '—'} বছর, ${document.getElementById('p-gender').value}`;
+      document.getElementById('r-bp').textContent = `${s} / ${d}`;
+      document.getElementById('r-pulse').textContent = pulse;
+      document.getElementById('r-pp').textContent = pp + ' mmHg';
+      document.getElementById('r-map').textContent = map + ' mmHg';
+      document.getElementById('r-note').textContent = document.getElementById('p-note').value.trim() || '—';
+      document.getElementById('r-date').textContent = new Date().toLocaleString('bn-BD');
+
+      const st = document.getElementById('r-status');
+      const adv = document.getElementById('r-advice');
+      if (s < 90 || d < 60) {
+        st.className = 'badge warn'; st.textContent = 'নিম্ন রক্তচাপ (Low BP)';
+        adv.textContent = 'রক্তচাপ স্বাভাবিকের চেয়ে কম। পানি/স্যালাইন ও বিশ্রাম নিয়ে প্রয়োজনে ডাক্তার দেখান।';
+      } else if (s < 120 && d < 80) {
+        st.className = 'badge ok'; st.textContent = 'স্বাভাবিক (Normal)';
+        adv.textContent = 'আপনার রক্তচাপ স্বাভাবিক সীমার মধ্যে রয়েছে।';
+      } else if (s < 130 && d < 80) {
+        st.className = 'badge warn'; st.textContent = 'Elevated (সতর্কতা)';
+        adv.textContent = 'রক্তচাপ সামান্য বাড়তির দিকে। লবণ কমান, নিয়মিত হাঁটুন ও পর্যবেক্ষণে রাখুন।';
+      } else {
+        st.className = 'badge danger'; st.textContent = 'উচ্চ রক্তচাপ (High BP)';
+        adv.textContent = 'রক্তচাপ উচ্চ পর্যায়ে আছে। দ্রুত রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।';
+      }
+    }
+    updateReport();
+  </script>
+</body>
+</html>
