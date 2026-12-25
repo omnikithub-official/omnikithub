@@ -1,141 +1,426 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>রক্তচাপ (BP) ক্যালকুলেটর ও A4 রিপোর্ট | OmniKitHub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary: #7c3aed; --dark: #0f172a; --muted: #64748b; --bg: #faf5ff; --border: #e2e8f0; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
-    body { background: var(--bg); color: var(--dark); padding-bottom: 50px; }
-    .no-print-header { background: linear-gradient(135deg, #5b21b6, #7c3aed); color: #fff; padding: 28px 16px; text-align: center; }
-    .no-print-header h1 { font-size: 1.7rem; margin-bottom: 6px; }
-    .wrap { max-width: 980px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
-    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,.05); }
-    .card h2 { font-size: 1.2rem; margin-bottom: 14px; color: var(--primary); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fg { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
-    .fg label { font-size: .9rem; font-weight: 600; }
-    .fg input, .fg select, .fg textarea { padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: .95rem; }
-    .btn { border: none; padding: 11px 16px; border-radius: 10px; font-size: .95rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--dark); }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রক্তচাপ ট্র্যাকার ও BP ক্যালকুলেটর | Blood Pressure Tracker – OmniKitHub</title>
+<meta name="description" content="Log your blood pressure, see a trend graph and category (AHA), and print an A4 report. রক্তচাপ মেপে লিখে রাখুন, গ্রাফ দেখুন এবং A4 রিপোর্ট প্রিন্ট করুন।">
+<meta name="keywords" content="blood pressure tracker, bp calculator, bp log, blood pressure chart, রক্তচাপ ক্যালকুলেটর, বিপি মাপার নিয়ম, উচ্চ রক্তচাপ, নিম্ন রক্তচাপ">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/bp-tracker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:url" content="https://www.omnikithub.com/tools/bp-tracker.html">
+<meta property="og:title" content="রক্তচাপ ট্র্যাকার | Blood Pressure Tracker – OmniKitHub">
+<meta property="og:description" content="Log readings, see your trend and print a report. Free and private.">
 
-    .report-sheet { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .rep-head { border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .rep-head h3 { font-size: 1.3rem; color: var(--primary); }
-    .rep-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: .92rem; background: #f8fafc; padding: 12px; border-radius: 10px; margin-bottom: 14px; }
-    .rep-result { text-align: center; padding: 16px; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe; margin-bottom: 14px; }
-    .rep-result .big { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-weight: 700; font-size: .9rem; margin-top: 4px; }
-    .ok { background: #dcfce7; color: #166534; }
-    .warn { background: #fef3c7; color: #92400e; }
-    .danger { background: #fee2e2; color: #b91c1c; }
-    .disclaimer { font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 16px; }
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
-    @media print {
-      @page { size: A4; margin: 14mm; }
-      body { background: #fff; padding: 0; }
-      .no-print, .no-print-header { display: none !important; }
-      .wrap { display: block; max-width: 100%; margin: 0; padding: 0; }
-      .report-sheet { border: none; padding: 0; }
-    }
-  </style>
+<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Blood Pressure Tracker | রক্তচাপ ট্র্যাকার","url":"https://www.omnikithub.com/tools/bp-tracker.html","applicationCategory":"HealthApplication","operatingSystem":"Any (Web Browser)","inLanguage":["bn","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"Blood Pressure Tracker","item":"https://www.omnikithub.com/tools/bp-tracker.html"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"সঠিকভাবে বিপি মাপার নিয়ম কী?","acceptedAnswer":{"@type":"Answer","text":"৫ মিনিট চেয়ারে হেলান দিয়ে বসে বিশ্রাম নিন, পা মাটিতে রাখুন, হাত হৃদয়ের সমান উচ্চতায় টেবিলে রাখুন, মাপার আগে ৩০ মিনিট চা-কফি, ধূমপান ও ব্যায়াম এড়ান। ১ মিনিট পর আবার মেপে দুটি রিডিং লিখে রাখুন।"}},
+{"@type":"Question","name":"What is a normal blood pressure?","acceptedAnswer":{"@type":"Answer","text":"Under the American Heart Association categories, normal is below 120 over 80 mmHg. Other guidelines, such as those used by WHO and ESC, define high blood pressure as 140 over 90 or above. Your doctor decides what is right for you."}},
+{"@type":"Question","name":"আমার রিডিং কি কোথাও জমা হয়?","acceptedAnswer":{"@type":"Answer","text":"না। রিডিংগুলো শুধু আপনার নিজের ফোন বা কম্পিউটারের ব্রাউজারে থাকে। আমরা সার্ভারে পাঠাই না। ব্রাউজারের ডেটা মুছলে রিডিংও মুছে যাবে, তাই CSV ডাউনলোড করে রাখুন।"}},
+{"@type":"Question","name":"When should I see a doctor?","acceptedAnswer":{"@type":"Answer","text":"See a doctor if your readings are often high or very low, or if you feel dizzy or unwell. If a reading is above 180 over 120 with chest pain, shortness of breath, weakness, vision change or trouble speaking, call 999 or go to a hospital at once."}}
+]}]}
+</script>
+
+<style>
+.p-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px;overflow-wrap:break-word}
+.p-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
+.p-crumbs a:hover{color:var(--accent-color)}
+.p-hero{margin:12px 0 16px}
+.p-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.3;font-weight:800}
+.p-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
+.p-emerg{margin-bottom:16px;padding:12px 16px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:.92rem}
+.p-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
+.p-card h2{font-size:1.1rem;color:var(--accent-color);margin-bottom:12px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.p-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
+.p-f input,.p-f select,.p-f textarea{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary);outline:none}
+.p-f input:focus,.p-f select:focus,.p-f textarea:focus{border-color:var(--accent-color)}
+.p-btn{border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--bg-primary);color:var(--text-primary);display:inline-flex;align-items:center;gap:6px}
+.p-btn:hover{border-color:var(--accent-color)}
+.p-btn.pri{background:#7c3aed;color:#fff;border:none}
+.p-btn.dng{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.p-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.p-msg{margin-top:10px;font-weight:700;font-size:.9rem;min-height:20px;color:var(--accent-color)}
+.p-msg.bad{color:#dc2626}
+.p-result{text-align:center;padding:16px;border-radius:14px;background:var(--bg-primary);border:1px solid var(--card-border);margin-top:14px}
+.p-big{font-size:2.3rem;font-weight:800;color:var(--accent-color);line-height:1.2}
+.p-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:6px}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.danger{background:#fee2e2;color:#b91c1c}.low{background:#dbeafe;color:#1e40af}
+.p-small{font-size:.85rem;color:var(--text-secondary);margin-top:8px}
+.p-crisis{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fee2e2;color:#7f1d1d;font-weight:700;border:1px solid #fecaca;display:none}
+.p-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.p-stat{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:12px;text-align:center}
+.p-stat b{display:block;font-size:1.3rem;color:var(--accent-color)}
+.p-stat span{font-size:.8rem;color:var(--text-secondary)}
+#chart{width:100%;height:auto;color:var(--text-secondary);display:none}
+.p-leg{display:flex;gap:16px;font-size:.82rem;margin-top:6px;color:var(--text-secondary)}
+.p-leg i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.p-tw{overflow-x:auto}
+table.p-t{width:100%;border-collapse:collapse;font-size:.9rem}
+.p-t th,.p-t td{padding:8px 10px;border-bottom:1px solid var(--card-border);text-align:left;white-space:nowrap}
+.p-t td.n{white-space:normal;min-width:120px}
+.p-t th{background:var(--bg-primary);font-size:.8rem}
+.p-x{border:none;background:none;color:#b91c1c;cursor:pointer;font-weight:800}
+.p-warn{display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:.88rem}
+.p-art{padding:26px;line-height:1.8}
+.p-art h2{font-size:1.35rem;color:var(--accent-color);margin:22px 0 10px}
+.p-art h2:first-child{margin-top:0}
+.p-art h3{font-size:1.06rem;margin:14px 0 6px}
+.p-art p,.p-art li{font-size:15px;color:var(--text-secondary);margin-bottom:8px}
+.p-art ul,.p-art ol{padding-left:22px}
+.p-art details{border:1px solid var(--card-border);border-radius:10px;padding:11px 14px;margin-bottom:9px;background:var(--bg-primary)}
+.p-art summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
+.p-art details p{margin:8px 0 0}
+.p-rel a{display:inline-block;margin:4px 6px 4px 0;padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.9rem;font-weight:600}
+.p-rel a:hover{background:var(--accent-color);color:#fff}
+#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
+#report h3{color:#7c3aed;font-size:1.3rem}
+.r-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #7c3aed;padding-bottom:10px;margin-bottom:12px}
+.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
+#report .p-t th,#report .p-t td{border-bottom:1px solid #e2e8f0}
+.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
+@media(max-width:650px){.p-wrap{padding:0 12px}.p-card,.p-art{padding:16px}.r-meta{grid-template-columns:1fr}}
+@page{size:A4;margin:14mm}
+@media print{
+  .no-print,header,footer{display:none!important}
+  body{background:#fff!important;display:block!important}
+  .p-wrap{max-width:100%;margin:0;padding:0}
+  #report{border:none;padding:0}
+  .p-t th,.p-t td{white-space:normal}
+}
+</style>
 </head>
-<body>
+<body class="light-theme">
 
-  <header class="no-print-header">
-    <h1>🩺 রক্তচাপ (BP) ও পালস প্রেসার ক্যালকুলেটর</h1>
-    <p>Systolic ও Diastolic বসিয়ে রক্তচাপের ক্যাটাগরি, MAP এবং A4 প্রিন্ট রিপোর্ট তৈরি করুন।</p>
-  </header>
+<header class="navbar no-print"><div class="container nav-container">
+  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
 
-  <main class="wrap">
-    <section class="card no-print">
-      <h2>তথ্য ও BP রিডিং</h2>
-      <div class="fg">
-        <label>পূর্ণ নাম</label>
-        <input type="text" id="p-name" placeholder="যেমন: মো. আলিমুল হাসান" oninput="updateReport()" />
-      </div>
-      <div class="grid-2">
-        <div class="fg"><label>বয়স</label><input type="number" id="p-age" value="27" oninput="updateReport()" /></div>
-        <div class="fg"><label>লিঙ্গ</label><select id="p-gender" onchange="updateReport()"><option>পুরুষ</option><option>নারী</option></select></div>
-      </div>
-      <div class="grid-2">
-        <div class="fg"><label>Systolic (উপরের - mmHg)</label><input type="number" id="sys" value="120" oninput="updateReport()" /></div>
-        <div class="fg"><label>Diastolic (নিচের - mmHg)</label><input type="number" id="dia" value="80" oninput="updateReport()" /></div>
-      </div>
-      <div class="fg"><label>পালস (BPM - ঐচ্ছিক)</label><input type="number" id="pulse" value="75" oninput="updateReport()" /></div>
-      <div class="fg"><label>নোট</label><textarea id="p-note" rows="2" oninput="updateReport()"></textarea></div>
-      <div class="actions">
-        <button class="btn btn-primary" onclick="window.print()">🖨️ A4 প্রিন্ট / PDF</button>
-        <a href="/" class="btn btn-outline">🏠 হোমপেজ</a>
-      </div>
-    </section>
+<main class="p-wrap">
+  <nav class="p-crumbs no-print" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Blood Pressure Tracker</nav>
 
-    <section class="report-sheet">
-      <div class="rep-head">
-        <div>
-          <h3>OmniKitHub Health Report</h3>
-          <div style="font-size:.88rem;color:#64748b;">রক্তচাপ (Blood Pressure) সামারি শিট</div>
-        </div>
-        <div style="text-align:right;font-size:.85rem;color:#64748b;" id="r-date"></div>
-      </div>
-      <div class="rep-meta">
-        <div><b>নাম:</b> <span id="r-name">—</span></div>
-        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
-        <div><b>Pulse Pressure:</b> <span id="r-pp">40 mmHg</span></div>
-        <div><b>MAP:</b> <span id="r-map">93 mmHg</span></div>
-      </div>
-      <div class="rep-result">
-        <div style="font-size:.9rem;color:#64748b;">নথিভুক্ত রক্তচাপ (পালস: <span id="r-pulse">75</span> BPM)</div>
-        <div class="big" id="r-bp">120 / 80</div>
-        <span class="badge ok" id="r-status">স্বাভাবিক (Normal)</span>
-      </div>
-      <p id="r-advice" style="font-size:.95rem;color:#334155;"></p>
-      <div style="font-size:.92rem;color:#334155;margin-top:10px;"><b>নোট:</b> <span id="r-note">—</span></div>
-      <div class="disclaimer">
-        <b>সতর্কবার্তা (Disclaimer):</b> এটি সহায়ক ক্যালকুলেটর। খুব বেশি বা খুব কম রক্তচাপ হলে দ্রুত চিকিৎসকের পরামর্শ নিন।
-      </div>
-    </section>
-  </main>
+  <section class="p-hero no-print">
+    <h1>🩺 রক্তচাপ ট্র্যাকার <span style="font-weight:600">| Blood Pressure Tracker</span></h1>
+    <p>প্রতিদিনের বিপি রিডিং লিখে রাখুন, ক্যাটাগরি ও গ্রাফ দেখুন এবং ডাক্তারকে দেখানোর জন্য A4 রিপোর্ট প্রিন্ট করুন। Log your readings and see your trend.</p>
+  </section>
 
-  <script>
-    function updateReport() {
-      const s = Number(document.getElementById('sys').value) || 0;
-      const d = Number(document.getElementById('dia').value) || 0;
-      const pulse = document.getElementById('pulse').value || '—';
-      const pp = Math.max(0, s - d);
-      const map = Math.round((s + 2 * d) / 3);
+  <div class="p-emerg no-print"><strong>🚨 জরুরি:</strong> রক্তচাপ ১৮০/১২০-এর বেশি হয়ে বুকে ব্যথা, শ্বাসকষ্ট, দুর্বলতা, চোখে ঝাপসা বা কথা জড়িয়ে গেলে দেরি না করে <strong>৯৯৯</strong>-এ কল করুন বা হাসপাতালে যান।</div>
 
-      document.getElementById('r-name').textContent = document.getElementById('p-name').value.trim() || '—';
-      document.getElementById('r-age').textContent = `${document.getElementById('p-age').value || '—'} বছর, ${document.getElementById('p-gender').value}`;
-      document.getElementById('r-bp').textContent = `${s} / ${d}`;
-      document.getElementById('r-pulse').textContent = pulse;
-      document.getElementById('r-pp').textContent = pp + ' mmHg';
-      document.getElementById('r-map').textContent = map + ' mmHg';
-      document.getElementById('r-note').textContent = document.getElementById('p-note').value.trim() || '—';
-      document.getElementById('r-date').textContent = new Date().toLocaleString('bn-BD');
+  <section class="p-card no-print" aria-label="নতুন রিডিং">
+    <h2>১. নতুন রিডিং যোগ করুন</h2>
+    <div class="p-grid">
+      <div class="p-f"><label for="sys">Systolic (উপরের) mmHg</label><input type="number" id="sys" inputmode="numeric" min="50" max="300" placeholder="120"></div>
+      <div class="p-f"><label for="dia">Diastolic (নিচের) mmHg</label><input type="number" id="dia" inputmode="numeric" min="30" max="200" placeholder="80"></div>
+      <div class="p-f"><label for="pul">পালস BPM (ঐচ্ছিক)</label><input type="number" id="pul" inputmode="numeric" min="30" max="220" placeholder="72"></div>
+      <div class="p-f"><label for="when">তারিখ ও সময়</label><input type="datetime-local" id="when"></div>
+    </div>
+    <div class="p-f" style="margin-top:12px"><label for="note">নোট (ঐচ্ছিক, যেমন: সকালে, ওষুধের পর)</label><input type="text" id="note" maxlength="120"></div>
+    <div class="p-row"><button class="p-btn pri" id="addBtn">➕ রিডিং সংরক্ষণ করুন</button></div>
+    <div class="p-msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="p-result" id="result" style="display:none">
+      <div class="p-small">সর্বশেষ রিডিং</div>
+      <div class="p-big" id="rBp">—</div>
+      <span class="p-badge" id="rCat"></span>
+      <div class="p-small" id="rExtra"></div>
+    </div>
+    <div class="p-crisis" id="crisis">⚠️ এই রিডিং খুব বেশি। ৫ মিনিট বসে বিশ্রাম নিয়ে আবার মাপুন। রিডিং একই থাকলে, বিশেষ করে উপসর্গ থাকলে, এখনই ৯৯৯-এ কল করুন বা হাসপাতালে যান।</div>
+  </section>
 
-      const st = document.getElementById('r-status');
-      const adv = document.getElementById('r-advice');
-      if (s < 90 || d < 60) {
-        st.className = 'badge warn'; st.textContent = 'নিম্ন রক্তচাপ (Low BP)';
-        adv.textContent = 'রক্তচাপ স্বাভাবিকের চেয়ে কম। পানি/স্যালাইন ও বিশ্রাম নিয়ে প্রয়োজনে ডাক্তার দেখান।';
-      } else if (s < 120 && d < 80) {
-        st.className = 'badge ok'; st.textContent = 'স্বাভাবিক (Normal)';
-        adv.textContent = 'আপনার রক্তচাপ স্বাভাবিক সীমার মধ্যে রয়েছে।';
-      } else if (s < 130 && d < 80) {
-        st.className = 'badge warn'; st.textContent = 'Elevated (সতর্কতা)';
-        adv.textContent = 'রক্তচাপ সামান্য বাড়তির দিকে। লবণ কমান, নিয়মিত হাঁটুন ও পর্যবেক্ষণে রাখুন।';
-      } else {
-        st.className = 'badge danger'; st.textContent = 'উচ্চ রক্তচাপ (High BP)';
-        adv.textContent = 'রক্তচাপ উচ্চ পর্যায়ে আছে। দ্রুত রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।';
-      }
+  <section class="p-card no-print" aria-label="গ্রাফ ও গড়">
+    <h2>২. গড় ও গ্রাফ</h2>
+    <div class="p-stats">
+      <div class="p-stat"><b id="sCount">0</b><span>মোট রিডিং</span></div>
+      <div class="p-stat"><b id="sAvg">—</b><span>সব রিডিংয়ের গড়</span></div>
+      <div class="p-stat"><b id="sAvg7">—</b><span>শেষ ৭টির গড়</span></div>
+      <div class="p-stat"><b id="sMax">—</b><span>সর্বোচ্চ রিডিং</span></div>
+    </div>
+    <div class="p-msg" id="chartMsg" style="color:var(--text-muted)"></div>
+    <svg id="chart" viewBox="0 0 600 230" role="img" aria-label="রক্তচাপের গ্রাফ"></svg>
+    <div class="p-leg"><span><i style="background:#ef4444"></i>Systolic</span><span><i style="background:#3b82f6"></i>Diastolic</span></div>
+  </section>
+
+  <section class="p-card no-print" aria-label="রিডিংয়ের তালিকা">
+    <h2>৩. আপনার রিডিংয়ের তালিকা</h2>
+    <div class="p-warn" id="storeWarn">আপনার ব্রাউজার ডেটা সংরক্ষণ করতে দিচ্ছে না। পাতা বন্ধ করলে রিডিং হারিয়ে যাবে। CSV ডাউনলোড করে রাখুন।</div>
+    <div class="p-tw"><table class="p-t"><thead><tr><th>তারিখ</th><th>BP</th><th>পালস</th><th>ক্যাটাগরি</th><th>নোট</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+    <div class="p-small" id="emptyMsg">এখনো কোনো রিডিং নেই।</div>
+    <div class="p-row">
+      <button class="p-btn" id="csvBtn">⬇️ CSV ডাউনলোড</button>
+      <button class="p-btn dng" id="clearBtn">🗑️ সব মুছুন</button>
+    </div>
+    <div class="p-small">রিডিংগুলো শুধু আপনার এই ডিভাইসের ব্রাউজারে থাকে, আমাদের সার্ভারে যায় না।</div>
+  </section>
+
+  <section class="p-card no-print" aria-label="রিপোর্টের তথ্য">
+    <h2>৪. A4 রিপোর্টের জন্য তথ্য</h2>
+    <div class="p-grid">
+      <div class="p-f"><label for="pName">পূর্ণ নাম</label><input type="text" id="pName" maxlength="80"></div>
+      <div class="p-f"><label for="pAge">বয়স</label><input type="number" id="pAge" min="1" max="120"></div>
+      <div class="p-f"><label for="pGen">লিঙ্গ</label><select id="pGen"><option value="">—</option><option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option></select></div>
+    </div>
+    <div class="p-row"><button class="p-btn pri" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button></div>
+  </section>
+
+  <section id="report" aria-label="A4 রিপোর্ট">
+    <div class="r-head">
+      <div><h3>OmniKitHub Health Report</h3><div style="font-size:.88rem;color:#64748b">রক্তচাপ (Blood Pressure) লগ</div></div>
+      <div style="text-align:right;font-size:.85rem;color:#64748b" id="rDate"></div>
+    </div>
+    <div class="r-meta">
+      <div><b>নাম:</b> <span id="rName">—</span></div>
+      <div><b>বয়স ও লিঙ্গ:</b> <span id="rAge">—</span></div>
+      <div><b>মোট রিডিং:</b> <span id="rCount">0</span></div>
+      <div><b>গড় BP:</b> <span id="rAvg">—</span></div>
+      <div><b>সর্বোচ্চ:</b> <span id="rMax">—</span></div>
+      <div><b>সর্বনিম্ন:</b> <span id="rMin">—</span></div>
+    </div>
+    <table class="p-t"><thead><tr><th>তারিখ</th><th>BP (mmHg)</th><th>পালস</th><th>ক্যাটাগরি</th><th>নোট</th></tr></thead><tbody id="rBody"></tbody></table>
+    <div class="r-disc"><b>সতর্কবার্তা:</b> এটি ব্যবহারকারীর নিজের লেখা রিডিংয়ের তালিকা, রোগ নির্ণয় নয়। ক্যাটাগরিগুলো AHA (২০১৭) সংজ্ঞা অনুযায়ী এবং বিভিন্ন গাইডলাইনে ভিন্ন হতে পারে। চিকিৎসা সংক্রান্ত সিদ্ধান্তের জন্য রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</div>
+  </section>
+
+  <article class="p-card p-art no-print">
+    <h2>রক্তচাপ ট্র্যাকার সম্পর্কে</h2>
+    <p>এই ফ্রি টুলে আপনি ঘরে মাপা রক্তচাপের রিডিং তারিখসহ লিখে রাখতে পারেন। টুলটি প্রতিটি রিডিংয়ের ক্যাটাগরি দেখায়, গড় বের করে এবং সময়ের সঙ্গে রক্তচাপ কেমন ওঠানামা করছে তা গ্রাফে দেখায়। ডাক্তারের কাছে যাওয়ার আগে কয়েক সপ্তাহের রিডিং ছাপিয়ে নিয়ে গেলে ডাক্তারের বুঝতে সুবিধা হয়, কারণ চেম্বারে একবারের রিডিংয়ের চেয়ে ঘরের নিয়মিত রিডিং অনেক সময় বেশি তথ্য দেয়। This free tool lets you keep a log of your home blood pressure readings, with category, averages and a trend chart.</p>
+
+    <h2>সঠিকভাবে বিপি মাপার নিয়ম</h2>
+    <ol>
+      <li><strong>বিশ্রাম:</strong> মাপার আগে অন্তত ৫ মিনিট চেয়ারে হেলান দিয়ে চুপচাপ বসুন।</li>
+      <li><strong>এড়িয়ে চলুন:</strong> মাপার ৩০ মিনিট আগে চা, কফি, ধূমপান ও ব্যায়াম নয়। প্রস্রাবের চাপ থাকলে আগে সেরে নিন।</li>
+      <li><strong>বসার ধরন:</strong> পিঠ সোজা, পা মাটিতে, পা ক্রস না করে বসুন।</li>
+      <li><strong>হাত:</strong> হাত টেবিলে রাখুন যাতে কাফ হৃদয়ের উচ্চতায় থাকে। কাফ খালি চামড়ার ওপর বাঁধুন, জামার হাতার ওপর নয়।</li>
+      <li><strong>কথা নয়:</strong> মাপার সময় কথা বলবেন না বা নড়বেন না।</li>
+      <li><strong>দুবার মাপুন:</strong> ১ মিনিটের ব্যবধানে দুটি রিডিং নিন এবং দুটিই লিখে রাখুন।</li>
+      <li><strong>নিয়মিত সময়:</strong> প্রতিদিন একই সময়ে, যেমন সকালে ও রাতে, মাপলে তুলনা সহজ হয়।</li>
+    </ol>
+    <p>কাফের মাপ হাতের ঘেরের সঙ্গে মানানসই না হলে রিডিং ভুল আসতে পারে। কবজিতে পরার যন্ত্রের চেয়ে বাহুতে বাঁধার যন্ত্র সাধারণত বেশি নির্ভরযোগ্য ধরা হয়।</p>
+
+    <h2>রক্তচাপের ক্যাটাগরি (AHA ২০১৭)</h2>
+    <div class="p-tw"><table class="p-t"><thead><tr><th>ক্যাটাগরি</th><th>Systolic</th><th></th><th>Diastolic</th></tr></thead><tbody>
+      <tr><td>স্বাভাবিক (Normal)</td><td>১২০-এর কম</td><td>এবং</td><td>৮০-এর কম</td></tr>
+      <tr><td>Elevated (সামান্য বেশি)</td><td>১২০–১২৯</td><td>এবং</td><td>৮০-এর কম</td></tr>
+      <tr><td>Stage 1 উচ্চ রক্তচাপ</td><td>১৩০–১৩৯</td><td>অথবা</td><td>৮০–৮৯</td></tr>
+      <tr><td>Stage 2 উচ্চ রক্তচাপ</td><td>১৪০ বা বেশি</td><td>অথবা</td><td>৯০ বা বেশি</td></tr>
+      <tr><td>জরুরি অবস্থা (Crisis)</td><td>১৮০-এর বেশি</td><td>এবং/অথবা</td><td>১২০-এর বেশি</td></tr>
+    </tbody></table></div>
+    <p>এই টুল ১৮০/১২০-এর কম একটি রিডিং দেখালে নিম্ন রক্তচাপ হিসেবে (Low) দেখায় যদি Systolic ৯০-এর নিচে বা Diastolic ৬০-এর নিচে থাকে। নিম্ন রক্তচাপের সঙ্গে মাথা ঘোরা, অজ্ঞান হওয়ার ভাব বা দুর্বলতা থাকলে ডাক্তার দেখান। মনে রাখবেন, সব গাইডলাইন একরকম নয়। WHO ও ইউরোপীয় গাইডলাইনে সাধারণত ১৪০/৯০ বা তার বেশিকে উচ্চ রক্তচাপ ধরা হয়। আপনার ক্ষেত্রে কোনটি প্রযোজ্য তা ডাক্তার ঠিক করবেন।</p>
+
+    <h2>Pulse Pressure ও MAP কী?</h2>
+    <p><strong>Pulse Pressure</strong> হলো Systolic ও Diastolic-এর পার্থক্য (যেমন ১২০/৮০ হলে ৪০)। <strong>MAP (Mean Arterial Pressure)</strong> হলো একটি হিসাব করা গড় চাপ, সূত্র: (Systolic + ২ × Diastolic) ÷ ৩। এই দুটি সংখ্যা সাধারণ তথ্য হিসেবে দেখানো হয়, এর ওপর ভিত্তি করে নিজে কোনো সিদ্ধান্ত নেবেন না।</p>
+
+    <h2>কখন ডাক্তারের কাছে যাবেন</h2>
+    <ul>
+      <li>বারবার রিডিং ১৩০/৮০ বা তার বেশি আসছে, অথবা খুব কম আসছে।</li>
+      <li>মাথাব্যথা, মাথা ঘোরা, ঝাপসা দেখা, বুক ধড়ফড় বা অস্বাভাবিক ক্লান্তি আছে।</li>
+      <li>আপনি আগে থেকে ওষুধ খান এবং রিডিং আগের চেয়ে বদলে গেছে। নিজে ওষুধ বন্ধ বা কমানোর সিদ্ধান্ত নেবেন না।</li>
+      <li>রিডিং ১৮০/১২০-এর বেশি এবং বুকে ব্যথা, শ্বাসকষ্ট, দুর্বলতা বা কথা জড়িয়ে যাচ্ছে: সঙ্গে সঙ্গে ৯৯৯।</li>
+    </ul>
+
+    <h2>সচরাচর জিজ্ঞাসা</h2>
+    <details><summary>সঠিকভাবে বিপি মাপার নিয়ম কী?</summary><p>৫ মিনিট চেয়ারে হেলান দিয়ে বসে বিশ্রাম নিন, পা মাটিতে রাখুন, হাত হৃদয়ের সমান উচ্চতায় টেবিলে রাখুন, মাপার আগে ৩০ মিনিট চা-কফি, ধূমপান ও ব্যায়াম এড়ান। ১ মিনিট পর আবার মেপে দুটি রিডিং লিখে রাখুন।</p></details>
+    <details><summary>What is a normal blood pressure?</summary><p>Under the American Heart Association categories, normal is below 120 over 80 mmHg. Other guidelines, such as those used by WHO and ESC, define high blood pressure as 140 over 90 or above. Your doctor decides what is right for you.</p></details>
+    <details><summary>আমার রিডিং কি কোথাও জমা হয়?</summary><p>না। রিডিংগুলো শুধু আপনার নিজের ফোন বা কম্পিউটারের ব্রাউজারে থাকে। আমরা সার্ভারে পাঠাই না। ব্রাউজারের ডেটা মুছলে রিডিংও মুছে যাবে, তাই CSV ডাউনলোড করে রাখুন।</p></details>
+    <details><summary>When should I see a doctor?</summary><p>See a doctor if your readings are often high or very low, or if you feel dizzy or unwell. If a reading is above 180 over 120 with chest pain, shortness of breath, weakness, vision change or trouble speaking, call 999 or go to a hospital at once.</p></details>
+
+    <p><strong>সতর্কতা:</strong> এই টুল চিকিৎসা যন্ত্র নয় এবং রোগ নির্ণয় বা চিকিৎসার বিকল্প নয়। এটি শুধু সাধারণ তথ্যের জন্য।</p>
+
+    <h3>Related Tools</h3>
+    <div class="p-rel"><a href="heart-rate.html">Heart Rate</a><a href="health-bmi.html">Health &amp; BMI</a><a href="bmi-calorie-calculator.html">BMI &amp; Calorie</a><a href="seba-directory.html">Health Directory</a><a href="age-calculator.html">Age Calculator</a></div>
+  </article>
+</main>
+
+<footer class="footer no-print">
+  <div class="container footer-container">
+    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
+    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'omnikit_bp_log_v1', INFO = 'omnikit_bp_info_v1', MAXN = 500;
+  let log = [];
+
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(log)); $('storeWarn').style.display = 'none'; }catch(_){ $('storeWarn').style.display = 'block'; } }
+  function load(){
+    try{
+      const a = JSON.parse(lsGet(KEY) || '[]');
+      if (Array.isArray(a)) log = a.filter(r => r && isFinite(r.s) && isFinite(r.d) && isFinite(r.t) && r.id);
+    }catch(_){ log = []; }
+    log.sort((a, b) => a.t - b.t);
+  }
+
+  function cat(s, d){
+    if (s > 180 || d > 120) return { bn: 'জরুরি (Crisis)', cls: 'danger', crisis: true };
+    if (s >= 140 || d >= 90) return { bn: 'উচ্চ – Stage 2', cls: 'danger' };
+    if (s >= 130 || d >= 80) return { bn: 'উচ্চ – Stage 1', cls: 'warn' };
+    if (s >= 120) return { bn: 'Elevated (সামান্য বেশি)', cls: 'warn' };
+    if (s < 90 || d < 60) return { bn: 'নিম্ন (Low)', cls: 'low' };
+    return { bn: 'স্বাভাবিক (Normal)', cls: 'ok' };
+  }
+  function fmtDate(t){
+    const d = new Date(t);
+    try{ return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }); }catch(_){ return d.toLocaleString(); }
+  }
+  function nowLocal(){ return new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
+  const avg = a => a.length ? [Math.round(a.reduce((x, r) => x + r.s, 0) / a.length), Math.round(a.reduce((x, r) => x + r.d, 0) / a.length)] : null;
+  function say(m, bad){ const e = $('msg'); e.textContent = m || ''; e.className = 'p-msg' + (bad ? ' bad' : ''); }
+
+  function mkBadge(c){ const s = document.createElement('span'); s.className = 'p-badge ' + c.cls; s.style.marginTop = '0'; s.textContent = c.bn; return s; }
+  function cell(tr, text, cls){ const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
+
+  function renderResult(){
+    const last = log[log.length - 1];
+    if (!last){ $('result').style.display = 'none'; $('crisis').style.display = 'none'; return; }
+    const c = cat(last.s, last.d);
+    $('result').style.display = 'block';
+    $('rBp').textContent = last.s + ' / ' + last.d + ' mmHg';
+    $('rCat').className = 'p-badge ' + c.cls; $('rCat').textContent = c.bn;
+    $('rExtra').textContent = 'Pulse Pressure: ' + (last.s - last.d) + ' mmHg • MAP: ' + Math.round((last.s + 2 * last.d) / 3) + ' mmHg' + (last.p ? ' • পালস: ' + last.p + ' BPM' : '');
+    $('crisis').style.display = c.crisis ? 'block' : 'none';
+  }
+
+  function renderStats(){
+    $('sCount').textContent = log.length;
+    const all = avg(log), l7 = avg(log.slice(-7));
+    $('sAvg').textContent = all ? all[0] + '/' + all[1] : '—';
+    $('sAvg7').textContent = l7 ? l7[0] + '/' + l7[1] : '—';
+    if (log.length){ const m = log.reduce((a, r) => r.s > a.s ? r : a, log[0]); $('sMax').textContent = m.s + '/' + m.d; } else $('sMax').textContent = '—';
+  }
+
+  function renderChart(){
+    const svg = $('chart'); svg.textContent = '';
+    const data = log.slice(-30);
+    if (data.length < 2){ $('chartMsg').textContent = 'গ্রাফ দেখতে কমপক্ষে ২টি রিডিং যোগ করুন।'; svg.style.display = 'none'; return; }
+    $('chartMsg').textContent = ''; svg.style.display = 'block';
+    const W = 600, H = 230, L = 38, R = 12, T = 12, B = 26;
+    const ys = data.flatMap(r => [r.s, r.d]);
+    const lo = Math.min(40, Math.min(...ys) - 5), hi = Math.max(160, Math.max(...ys) + 5);
+    const X = i => L + (W - L - R) * (i / (data.length - 1));
+    const Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+    const ns = 'http://www.w3.org/2000/svg';
+    const mk = (n, a, t) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; };
+    for (let v = Math.ceil(lo / 20) * 20; v <= hi; v += 20){
+      mk('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': .12 });
+      mk('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: 'currentColor', 'fill-opacity': .7 }, v);
     }
-    updateReport();
-  </script>
+    [140, 90].forEach(v => { if (v > lo && v < hi) mk('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#f59e0b', 'stroke-dasharray': '5 4', 'stroke-opacity': .7 }); });
+    const line = (key, color) => {
+      mk('polyline', { points: data.map((r, i) => X(i).toFixed(1) + ',' + Y(r[key]).toFixed(1)).join(' '), fill: 'none', stroke: color, 'stroke-width': 2.2 });
+      data.forEach((r, i) => { const c = mk('circle', { cx: X(i), cy: Y(r[key]), r: 3.2, fill: color }); const t = document.createElementNS(ns, 'title'); t.textContent = fmtDate(r.t) + ': ' + r.s + '/' + r.d; c.appendChild(t); });
+    };
+    line('s', '#ef4444'); line('d', '#3b82f6');
+    const short = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
+    mk('text', { x: L, y: H - 6, 'font-size': 10, fill: 'currentColor', 'fill-opacity': .7 }, short(data[0].t));
+    mk('text', { x: W - R, y: H - 6, 'text-anchor': 'end', 'font-size': 10, fill: 'currentColor', 'fill-opacity': .7 }, short(data[data.length - 1].t));
+  }
+
+  function renderTable(){
+    const tb = $('tbody'); tb.textContent = '';
+    $('emptyMsg').style.display = log.length ? 'none' : 'block';
+    log.slice().reverse().forEach(r => {
+      const tr = document.createElement('tr');
+      cell(tr, fmtDate(r.t));
+      cell(tr, r.s + '/' + r.d);
+      cell(tr, r.p ? String(r.p) : '—');
+      const td = document.createElement('td'); td.appendChild(mkBadge(cat(r.s, r.d))); tr.appendChild(td);
+      cell(tr, r.n || '—', 'n');
+      const x = document.createElement('td'); const b = document.createElement('button');
+      b.type = 'button'; b.className = 'p-x'; b.textContent = '✕'; b.title = 'মুছুন'; b.setAttribute('aria-label', 'এই রিডিং মুছুন');
+      b.addEventListener('click', () => { log = log.filter(z => z.id !== r.id); save(); renderAll(); });
+      x.appendChild(b); tr.appendChild(x); tb.appendChild(tr);
+    });
+  }
+
+  function renderReport(){
+    const age = $('pAge').value, gen = $('pGen').value;
+    $('rName').textContent = $('pName').value.trim() || '—';
+    $('rAge').textContent = (age ? age + ' বছর' : '—') + (gen ? ', ' + gen : '');
+    $('rDate').textContent = fmtDate(Date.now());
+    $('rCount').textContent = log.length;
+    const a = avg(log);
+    $('rAvg').textContent = a ? a[0] + '/' + a[1] + ' mmHg' : '—';
+    if (log.length){
+      const mx = log.reduce((x, r) => r.s > x.s ? r : x, log[0]), mn = log.reduce((x, r) => r.s < x.s ? r : x, log[0]);
+      $('rMax').textContent = mx.s + '/' + mx.d; $('rMin').textContent = mn.s + '/' + mn.d;
+    } else { $('rMax').textContent = '—'; $('rMin').textContent = '—'; }
+    const tb = $('rBody'); tb.textContent = '';
+    log.slice().reverse().forEach(r => {
+      const tr = document.createElement('tr');
+      cell(tr, fmtDate(r.t)); cell(tr, r.s + '/' + r.d); cell(tr, r.p ? String(r.p) : '—'); cell(tr, cat(r.s, r.d).bn); cell(tr, r.n || '—', 'n');
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderAll(){ renderResult(); renderStats(); renderChart(); renderTable(); renderReport(); }
+
+  $('addBtn').addEventListener('click', () => {
+    const s = parseInt($('sys').value, 10), d = parseInt($('dia').value, 10);
+    const pRaw = $('pul').value.trim(), p = pRaw ? parseInt(pRaw, 10) : null;
+    const t = new Date($('when').value).getTime();
+    if (!isFinite(s) || !isFinite(d)){ say('Systolic ও Diastolic দুটোই লিখুন।', true); return; }
+    if (s < 50 || s > 300 || d < 30 || d > 200){ say('সংখ্যাগুলো সঠিক মনে হচ্ছে না। আবার দেখুন।', true); return; }
+    if (s <= d){ say('Systolic (উপরের) সংখ্যা Diastolic (নিচের) থেকে বড় হতে হবে।', true); return; }
+    if (p != null && (!isFinite(p) || p < 30 || p > 220)){ say('পালস ৩০–২২০ এর মধ্যে লিখুন।', true); return; }
+    if (!isFinite(t)){ say('তারিখ ও সময় দিন।', true); return; }
+    if (t > Date.now() + 36e5){ say('ভবিষ্যতের তারিখ দেওয়া যাবে না।', true); return; }
+    log.push({ id: t + '-' + Math.random().toString(36).slice(2, 7), t, s, d, p, n: $('note').value.trim().slice(0, 120) });
+    log.sort((a, b) => a.t - b.t);
+    if (log.length > MAXN) log = log.slice(-MAXN);
+    save(); renderAll();
+    $('sys').value = ''; $('dia').value = ''; $('pul').value = ''; $('note').value = ''; $('when').value = nowLocal();
+    say('✓ রিডিং সংরক্ষণ হয়েছে।');
+  });
+
+  $('clearBtn').addEventListener('click', () => {
+    if (!log.length) return;
+    if (!window.confirm('সব রিডিং মুছে ফেলবেন? এটি ফেরানো যাবে না।')) return;
+    log = []; save(); renderAll(); say('সব রিডিং মুছে ফেলা হয়েছে।');
+  });
+
+  $('csvBtn').addEventListener('click', () => {
+    if (!log.length){ say('ডাউনলোড করার মতো রিডিং নেই।', true); return; }
+    const q = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const rows = ['Date,Systolic,Diastolic,Pulse,Category,Note'].concat(log.map(r => [new Date(r.t).toISOString(), r.s, r.d, r.p || '', cat(r.s, r.d).bn, r.n].map(q).join(',')));
+    const blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = 'bp-log.csv'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  });
+
+  $('printBtn').addEventListener('click', () => { renderReport(); window.print(); });
+
+  try{
+    const i = JSON.parse(lsGet(INFO) || '{}');
+    if (i.n) $('pName').value = i.n; if (i.a) $('pAge').value = i.a; if (i.g) $('pGen').value = i.g;
+  }catch(_){}
+  ['pName', 'pAge', 'pGen'].forEach(id => $(id).addEventListener('input', () => {
+    try{ localStorage.setItem(INFO, JSON.stringify({ n: $('pName').value, a: $('pAge').value, g: $('pGen').value })); }catch(_){}
+    renderReport();
+  }));
+
+  $('when').value = nowLocal();
+  load(); renderAll();
+})();
+</script>
 </body>
 </html>
