@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <title>Free Online Tools: PDF, Image, Calculator &amp; Text | ফ্রি অনলাইন টুলস – OmniKitHub</title>
-<meta name="description" content="42 free online tools in one place: image to PDF, PDF merger, photo resizer, age calculator, QR code, resume builder and more. No signup. ৪২টি ফ্রি অনলাইন টুল, কোনো সাইন-আপ লাগে না।">
-<meta name="keywords" content="free online tools, image to PDF, PDF merger, photo resizer, age calculator, QR code generator, resume builder, ফ্রি অনলাইন টুলস, ইমেজ থেকে পিডিএফ, বয়স ক্যালকুলেটর, omnikithub">
+<meta name="description" content="48 free online tools in one place: image to PDF, PDF merger, photo resizer, age calculator, QR code, resume builder, health tools and more. No signup. ৪৮টি ফ্রি অনলাইন টুল, কোনো সাইন-আপ লাগে না।">
+<meta name="keywords" content="free online tools, image to PDF, PDF merger, photo resizer, age calculator, QR code generator, resume builder, health tools, BMI calculator, BP tracker, heart rate, ফ্রি অনলাইন টুলস, ইমেজ থেকে পিডিএফ, বয়স ক্যালকুলেটর, omnikithub">
 <meta name="author" content="OmniKitHub">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="anZQJ4qVf4AR0Him312YC7apktu8qpeurMBukTvjFNc">  
@@ -18,8 +18,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><polygon points=%2250,5 95,27 95,73 50,95 5,73 5,27%22 fill=%22%230f172a%22 stroke=%22%2338bdf8%22 stroke-width=%226%22/><text x=%2250%22 y=%2262%22 font-size=%2240%22 font-weight=%22bold%22 fill=%22%2338bdf8%22 text-anchor=%22middle%22 font-family=%22sans-serif%22>OK</text></svg>">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.omnikithub.com/">
-<meta property="og:title" content="OmniKitHub – 42 Free Online Tools | ফ্রি অনলাইন টুলস">
-<meta property="og:description" content="PDF, image, calculator, text and design tools. Free, no signup, works on mobile.">
+<meta property="og:title" content="OmniKitHub – 48 Free Online Tools | ফ্রি অনলাইন টুলস">
+<meta property="og:description" content="PDF, image, calculator, text, health and design tools. Free, no signup, works on mobile.">
 <link rel="canonical" href="https://www.omnikithub.com/">
 <link rel="stylesheet" href="style.css?v=2">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -60,6 +60,49 @@
 .rgb-studio-text h3{margin:0;font-size:17px;font-weight:900;color:#fff}
 .rgb-studio-text p{margin:4px 0 0;font-size:12.5px;color:#f1f5f9;line-height:1.4}
 .rgb-open-pill{flex-shrink:0;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28)}
+/* ===== Header menu (hover dropdowns) ===== */
+.nav-container{position:relative}
+.main-nav{display:flex;align-items:center;gap:2px;margin:0 auto}
+.nav-item{position:relative}
+.nav-top{display:flex;align-items:center;gap:7px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--text-primary);font-family:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.nav-top .ni{font-size:14px;color:var(--accent-color)}
+.nav-top .chev{font-size:9px;opacity:.55;transition:transform .2s}
+.nav-item:hover>.nav-top,.nav-item:focus-within>.nav-top,.nav-top:hover{background:var(--badge-bg);color:var(--accent-color)}
+.nav-item:hover>.nav-top .chev,.nav-item:focus-within>.nav-top .chev{transform:rotate(180deg)}
+.nav-top:focus-visible,.dropdown a:focus-visible,.nav-toggle:focus-visible{outline:2px solid var(--accent-color);outline-offset:2px}
+.dropdown{position:absolute;top:100%;left:0;min-width:270px;padding:8px;background:var(--bg-surface);border:1px solid var(--card-border);border-radius:14px;box-shadow:0 18px 40px rgba(15,23,42,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s,visibility .18s;z-index:1000}
+.dropdown.right{left:auto;right:0}
+.dropdown.wide{min-width:540px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.nav-item:hover>.dropdown,.nav-item:focus-within>.dropdown{opacity:1;visibility:visible;transform:none}
+.dropdown a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:var(--text-primary);text-decoration:none;font-size:13.5px;font-weight:600}
+.dropdown a .di{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:var(--badge-bg);flex-shrink:0}
+.dropdown a:hover{background:var(--badge-bg);color:var(--accent-color)}
+.nav-toggle{display:none}
+@media(max-width:1100px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px;background:var(--bg-surface);border:1px solid var(--card-border);border-radius:0 0 16px 16px;box-shadow:0 18px 40px rgba(15,23,42,.2);max-height:75vh;overflow-y:auto;z-index:1000}
+  .main-nav.open{display:flex}
+  .nav-top{width:100%;justify-content:flex-start;padding:13px 12px}
+  .nav-top .chev{margin-left:auto}
+  .dropdown,.dropdown.right,.dropdown.wide{position:static;display:none;min-width:0;padding:0 0 6px 12px;border:0;box-shadow:none;background:transparent;opacity:1;visibility:visible;transform:none}
+  .nav-item.expanded>.dropdown{display:block}
+  .nav-item.expanded>.dropdown.wide{display:grid;grid-template-columns:1fr}
+  .nav-item.expanded>.nav-top .chev{transform:rotate(180deg)}
+}
+
+/* ===== Health & Wellness section ===== */
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.health-hub{margin:40px auto 32px;padding:30px 26px;border-radius:24px;background:linear-gradient(135deg,rgba(244,63,94,.10),rgba(236,72,153,.07) 50%,rgba(59,130,246,.10));border:1px solid rgba(244,63,94,.28)}
+.health-head{max-width:760px;margin-bottom:22px}
+.health-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#f43f5e,#ec4899);margin-bottom:12px}
+.health-eyebrow .pulse{display:inline-block;animation:beat 1.2s ease-in-out infinite}
+.health-head h2{margin:0 0 8px;font-size:clamp(1.5rem,3.2vw,2.1rem);font-weight:900;color:var(--text-primary)}
+.health-head p{margin:0;color:var(--text-secondary);line-height:1.6;font-size:15px}
+.health-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.health-card{position:relative;overflow:hidden}
+.health-card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--hc,#f43f5e)}
+.health-note{display:flex;gap:8px;margin:20px 0 0;font-size:12.5px;line-height:1.55;color:var(--text-secondary)}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -67,7 +110,98 @@
 
 <header class="navbar"><div class="container nav-container">
   <a href="index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+  <nav class="main-nav" id="main-nav" aria-label="Main menu">
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-robot ni"></i>AI &amp; Text<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown">
+        <a href="tools/speech-to-text.html"><span class="di">🎙️</span>Speech to Text</a>
+        <a href="tools/text-to-handwriting.html"><span class="di">✒️</span>Text to Handwriting</a>
+        <a href="tools/ai-assistant.html"><span class="di">🤖</span>AI Assistant &amp; Humanizer</a>
+        <a href="tools/word-counter.html"><span class="di">🔢</span>Word Counter</a>
+        <a href="tools/fancy-text-generator.html"><span class="di">🔤</span>Fancy Text Generator</a>
+        <a href="tools/text-case-converter.html"><span class="di">🔠</span>Text Case Converter</a>
+        <a href="tools/plagiarism-ai-detector.html"><span class="di">🛡️</span>Plagiarism &amp; AI Detector</a>
+        <a href="tools/text-diff-checker.html"><span class="di">🆚</span>Text Diff &amp; Compare</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-lines ni"></i>Docs<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown">
+        <a href="tools/resume-builder.html"><span class="di">📄</span>CV &amp; Resume Builder</a>
+        <a href="tools/document-formatter.html"><span class="di">📝</span>Document Formatter</a>
+        <a href="tools/policy-generator.html"><span class="di">⚖️</span>Privacy Policy Generator</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-file-pdf ni"></i>PDF &amp; Image<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown">
+        <a href="tools/photo-signature-resizer.html"><span class="di">🪪</span>Photo &amp; Signature Resizer</a>
+        <a href="tools/image-compressor.html"><span class="di">🗜️</span>Image Compressor</a>
+        <a href="tools/background-remover.html"><span class="di">✨</span>Background Remover</a>
+        <a href="tools/image-upscaler.html"><span class="di">🔍</span>AI Image Upscaler</a>
+        <a href="tools/image-to-pdf.html"><span class="di">🖼️</span>Image to PDF</a>
+        <a href="tools/pdf-merger.html"><span class="di">📎</span>PDF Merger</a>
+        <a href="tools/pdf-word-converter.html"><span class="di">🔁</span>PDF ↔ Word Converter</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-photo-film ni"></i>Media<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown">
+        <a href="tools/video-to-mp3.html"><span class="di">🎵</span>Video to MP3</a>
+        <a href="tools/screen-voice-recorder.html"><span class="di">🖥️</span>Screen &amp; Voice Recorder</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-calculator ni"></i>Calculators<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown">
+        <a href="tools/qr-generator.html"><span class="di">🔳</span>QR Code Generator</a>
+        <a href="tools/unit-currency-converter.html"><span class="di">🪙</span>Unit &amp; Currency Converter</a>
+        <a href="tools/age-calculator.html"><span class="di">📅</span>Age Calculator</a>
+        <a href="tools/emi-loan-calculator.html"><span class="di">📊</span>EMI &amp; Loan Calculator</a>
+        <a href="tools/percentage-calculator.html"><span class="di">％</span>Percentage Calculator</a>
+        <a href="tools/bmi-calorie-calculator.html"><span class="di">❤️</span>BMI &amp; Calorie Calculator</a>
+        <a href="tools/internet-speed-test.html"><span class="di">🚀</span>Internet Speed Test</a>
+        <a href="tools/page-speed-ping-tester.html"><span class="di">🛰️</span>Page Speed &amp; Ping Tester</a>
+        <a href="tools/speed-test.html"><span class="di">🔎</span>Meta &amp; Source Inspector</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-heart-pulse ni"></i>Health<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown right">
+        <a href="tools/seba-directory.html"><span class="di">🏥</span>Health Service Directory</a>
+        <a href="tools/heart-rate.html"><span class="di">💓</span>Heart Rate Monitor</a>
+        <a href="tools/blood-oxygen.html"><span class="di">🫁</span>Blood Oxygen (SpO₂)</a>
+        <a href="tools/ecg-viewer.html"><span class="di">📈</span>ECG Viewer</a>
+        <a href="tools/bp-tracker.html"><span class="di">🩺</span>Blood Pressure Tracker</a>
+        <a href="tools/health-bmi.html"><span class="di">⚖️</span>Health &amp; BMI Checker</a>
+      </div>
+    </div>
+    <div class="nav-item">
+      <a class="nav-top" href="tools/json-formatter.html"><i class="fa-solid fa-code ni"></i>Developer</a>
+    </div>
+    <div class="nav-item">
+      <button class="nav-top" type="button" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-palette ni"></i>Studios<i class="fa-solid fa-chevron-down chev"></i></button>
+      <div class="dropdown right wide">
+        <a href="tools/invoice-studio.html"><span class="di">🧾</span>Invoice Studio</a>
+        <a href="tools/photo-editor-studio.html"><span class="di">🎨</span>Photo Editor Studio</a>
+        <a href="tools/poster-design-studio.html"><span class="di">📣</span>Poster Design Studio</a>
+        <a href="tools/logo-design-studio.html"><span class="di">💎</span>Logo Design Studio</a>
+        <a href="tools/business-card-studio.html"><span class="di">💳</span>Business Card Studio</a>
+        <a href="tools/magic-tool-studio.html"><span class="di">🪄</span>Magic Tool Studio</a>
+        <a href="tools/image-art-studio.html"><span class="di">🖼️</span>Image Art Studio</a>
+        <a href="tools/presentation-studio.html"><span class="di">📽️</span>Presentation Studio</a>
+        <a href="tools/template-studio.html"><span class="di">🧩</span>Template Studio</a>
+        <a href="tools/video-info-studio.html"><span class="di">🎬</span>Video Info Studio</a>
+        <a href="tools/webp-converter-studio.html"><span class="di">🔄</span>WEBP Converter Studio</a>
+        <a href="tools/banner-thumbnail-studio.html"><span class="di">🖼️</span>Banner &amp; Thumbnail Studio</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="nav-actions">
+    <button id="nav-toggle" class="icon-btn nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars"></i></button>
+    <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+  </div>
 </div></header>
 
 <section class="hero-section">
@@ -79,7 +213,7 @@
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input type="text" id="tool-search" placeholder="Search tools (e.g., PDF Merger, Age Calculator, Logo)..." onkeyup="filterTools()" aria-label="Search tools">
     </div>
-    <div class="stats"><span>⚡ 42 Free Tools</span><span>🔒 No Signup</span><span>📱 Mobile Friendly</span></div>
+    <div class="stats"><span>⚡ 48 Free Tools</span><span>🔒 No Signup</span><span>📱 Mobile Friendly</span></div>
   </div>
 </section>
 <!-- Ad Space 1 (Top Banner Placeholder) -->
@@ -87,12 +221,13 @@
   <div class="section-header">
     <h2>Explore Tools</h2>
     <div class="category-filter">
-      <button class="filter-btn active" data-cat="all" onclick="filterCategory('all')">All (42)</button>
+      <button class="filter-btn active" data-cat="all" onclick="filterCategory('all')">All (48)</button>
       <button class="filter-btn" data-cat="ai-text" onclick="filterCategory('ai-text')">AI & Text</button>
       <button class="filter-btn" data-cat="doc-career" onclick="filterCategory('doc-career')">Document & Career</button>
       <button class="filter-btn" data-cat="pdf-image" onclick="filterCategory('pdf-image')">PDF & Image</button>
       <button class="filter-btn" data-cat="media" onclick="filterCategory('media')">Media & Audio</button>
       <button class="filter-btn" data-cat="calc-utilities" onclick="filterCategory('calc-utilities')">Calculators & Utilities</button>
+      <button class="filter-btn" data-cat="health" onclick="filterCategory('health')">Health (6)</button>
       <button class="filter-btn" data-cat="developer" onclick="filterCategory('developer')">Developer</button>
       <button class="filter-btn" data-cat="studios" onclick="filterCategory('studios')">Studios (12)</button>
     </div>
@@ -132,10 +267,30 @@
   </div>
   <p id="no-results" class="hidden">No tools found. Try a different keyword. | কিছু পাওয়া যায়নি।</p>
 </main>
+
+<section class="container" id="health-section" aria-label="Health and Wellness Tools">
+  <div class="health-hub">
+    <div class="health-head">
+      <div class="health-eyebrow"><span class="pulse">❤️</span> 6 FREE HEALTH &amp; WELLNESS TOOLS</div>
+      <h2>Health &amp; Wellness Tools</h2>
+      <p>Check your pulse, blood pressure, oxygen level and BMI, view ECG data, or find health services. Simple, free and private.</p>
+    </div>
+    <div class="health-grid">
+      <a href="tools/seba-directory.html" class="tool-card health-card" data-category="health" style="--hc:#f59e0b"><div class="card-icon">🏥</div><div class="card-badge">Health</div><h3>Health Service Directory (সেবা ডিরেক্টরি)</h3><p>Find hospitals, clinics, emergency numbers and health services in one place.</p></a>
+      <a href="tools/heart-rate.html" class="tool-card health-card" data-category="health" style="--hc:#f43f5e"><div class="card-icon">💓</div><div class="card-badge">Health</div><h3>Heart Rate Monitor</h3><p>Check your pulse in beats per minute (BPM) and see which range it falls in.</p></a>
+      <a href="tools/blood-oxygen.html" class="tool-card health-card" data-category="health" style="--hc:#0ea5e9"><div class="card-icon">🫁</div><div class="card-badge">Health</div><h3>Blood Oxygen (SpO₂) Checker</h3><p>Check blood oxygen readings and understand what the levels mean.</p></a>
+      <a href="tools/ecg-viewer.html" class="tool-card health-card" data-category="health" style="--hc:#8b5cf6"><div class="card-icon">📈</div><div class="card-badge">Health</div><h3>ECG Viewer</h3><p>View and explore ECG waveforms and heart rhythm data in your browser.</p></a>
+      <a href="tools/bp-tracker.html" class="tool-card health-card" data-category="health" style="--hc:#ef4444"><div class="card-icon">🩺</div><div class="card-badge">Health</div><h3>Blood Pressure Tracker</h3><p>Log your blood pressure readings and follow your trend over time.</p></a>
+      <a href="tools/health-bmi.html" class="tool-card health-card" data-category="health" style="--hc:#10b981"><div class="card-icon">⚖️</div><div class="card-badge">Health</div><h3>Health &amp; BMI Checker</h3><p>Check your BMI and see your healthy weight range.</p></a>
+    </div>
+    <p class="health-note"><span aria-hidden="true">⚠️</span><span>These tools are for general information only. They are not medical devices and do not replace advice from a doctor. In an emergency, contact your local emergency service right away.</span></p>
+  </div>
+</section>
+
 <!-- Ad Space 2 -->
 <section class="container seo-info-section">
   <h2>Why Use OmniKitHub for Daily Professional Tasks?</h2>
-  <p>OmniKitHub is an all-in-one suite of 42 free online utilities for everyday digital tasks: PDF and image tools, calculators, text helpers and design studios. Most tools run directly in your browser, so you can use them without installing software or creating an account. ফ্রি অনলাইন টুলস দিয়ে পিডিএফ, ছবি, ক্যালকুলেটর ও ডিজাইনের কাজ সহজে করুন।</p>
+  <p>OmniKitHub is an all-in-one suite of 48 free online utilities for everyday digital tasks: PDF and image tools, calculators, health tools, text helpers and design studios. Most tools run directly in your browser, so you can use them without installing software or creating an account. ফ্রি অনলাইন টুলস দিয়ে পিডিএফ, ছবি, ক্যালকুলেটর ও ডিজাইনের কাজ সহজে করুন।</p>
   <div class="features-list">
     <div class="feature-item"><span>⚡</span><div><h4>Lightning Fast & Browser-Based</h4><p>Run conversions and calculations straight in your web browser, with no software to install.</p></div></div>
     <div class="feature-item"><span>🔒</span><div><h4>No Signup Needed</h4><p>Open a tool and start using it. We do not ask you to create an account.</p></div></div>
@@ -201,17 +356,18 @@
 
 <script src="script.js"></script>
 <script>
-// Search + category filter (covers all 30 tools and all 12 studios)
+// Search + category filter (covers all 36 tools and all 12 studios)
 let activeCat='all';
 function applyFilters(){
   const q=document.getElementById('tool-search').value.trim().toLowerCase();
-  let shown=0,studios=0;
+  let shown=0,studios=0,health=0;
   document.querySelectorAll('.tool-card,.rgb-studio-item').forEach(c=>{
     const ok=(activeCat==='all'||c.dataset.category===activeCat)&&(!q||c.textContent.toLowerCase().includes(q));
     c.classList.toggle('hidden',!ok);
-    if(ok){shown++;if(c.classList.contains('rgb-studio-item'))studios++;}
+    if(ok){shown++;if(c.classList.contains('rgb-studio-item'))studios++;if(c.classList.contains('health-card'))health++;}
   });
   document.getElementById('studios-section').classList.toggle('hidden',studios===0);
+  document.getElementById('health-section').classList.toggle('hidden',health===0);
   document.getElementById('no-results').classList.toggle('hidden',shown>0);
 }
 function filterTools(){applyFilters();}
@@ -220,12 +376,37 @@ function filterCategory(cat){
   document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active',b.dataset.cat===cat));
   applyFilters();
   if(cat==='studios')document.getElementById('studios-section').scrollIntoView({behavior:'smooth'});
+  if(cat==='health')document.getElementById('health-section').scrollIntoView({behavior:'smooth'});
 }
+
+// Header menu: mobile toggle + tap-to-expand submenus (desktop uses hover/focus via CSS)
+(function(){
+  const nav=document.getElementById('main-nav'),tg=document.getElementById('nav-toggle');
+  if(!nav||!tg)return;
+  const mobile=()=>window.innerWidth<=1100;
+  tg.addEventListener('click',()=>{
+    const o=nav.classList.toggle('open');
+    tg.setAttribute('aria-expanded',o);
+    tg.setAttribute('aria-label',o?'Close menu':'Open menu');
+    tg.innerHTML=o?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+  });
+  nav.querySelectorAll('button.nav-top').forEach(b=>b.addEventListener('click',()=>{
+    if(!mobile())return;
+    const it=b.parentElement,open=it.classList.toggle('expanded');
+    b.setAttribute('aria-expanded',open);
+  }));
+  document.addEventListener('click',e=>{
+    if(!nav.contains(e.target)&&!tg.contains(e.target)&&nav.classList.contains('open')){tg.click();}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){document.activeElement&&document.activeElement.blur();if(nav.classList.contains('open'))tg.click();}
+  });
+})();
 
 // Hero typed subtitle
 (function(){
   const el=document.getElementById('typed-text');if(!el)return;
-  const lines=['PDF, image and text tools that work right in your browser.','Calculators, resume builder, QR codes and design studios.','Free to use, no signup, works on mobile.'];
+  const lines=['PDF, image and text tools that work right in your browser.','Calculators, health tools, resume builder, QR codes and design studios.','Free to use, no signup, works on mobile.'];
   let li=0,ci=0,del=false;
   (function run(){
     const cur=lines[li];
