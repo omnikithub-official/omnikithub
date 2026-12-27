@@ -631,7 +631,7 @@
                 const limit = (Number($("targetKb").value) || 0) * 1024;
                 const unchanged = out.width === img.width && out.height === img.height && !rotation && !flip && !$("grayscale").checked;
                 const useOriginal = $("keepSmaller").checked && unchanged && out.blob.type === item.file.type && out.blob.size >= item.file.size && (!limit || item.file.size <= limit);
-                Object.assign(item, out, { blob: useOriginal ? item.file : out.blob, error: "" });
+                Object.assign(item, out, { blob: useOriginal ? item.file : out.blob, met: useOriginal || out.met, error: "" });
                 img.close();
             } catch (err) {
                 if (id !== run) return;
@@ -764,58 +764,5 @@
     restore();
 })();
     </script>
-</body></html>`);
-            win.document.close();
-            setTimeout(() => {
-                try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 200); }
-            }, 250);
-        });
-
-        shareBtn.addEventListener("click", async () => {
-            const shareUrl = window.location.href;
-            if (navigator.share) {
-                try {
-                    await navigator.share({ title: document.title, url: shareUrl });
-                    return;
-                } catch (_) {}
-            }
-            try {
-                await navigator.clipboard.writeText(shareUrl);
-                showStatus("Tool link copied to clipboard.", "success");
-            } catch (_) {
-                showStatus("Copy link from address bar: " + shareUrl, "info");
-            }
-        });
-
-        clearBtn.addEventListener("click", () => {
-            ++processingId;
-            clearTimeout(processingTimer);
-            releaseOutputURL();
-            outputBlob = null;
-            originalFile = null;
-            originalWidth = 0;
-            originalHeight = 0;
-            imageInput.value = "";
-            qualityRange.value = "80";
-            qualityVal.textContent = "80%";
-            formatSelect.value = "image/webp";
-            maxDimension.value = "1920";
-            origSize.textContent = "0 KB";
-            compSize.textContent = "0 KB";
-            savedSize.textContent = "0%";
-            fileInfo.style.display = "none";
-            fileName.textContent = "No image selected";
-            fileDetails.textContent = "";
-            outputImg.removeAttribute("src");
-            previewArea.style.display = "none";
-            previewMeta.textContent = "";
-            setDownloadReady(false);
-            hideStatus();
-        });
-
-        bumpUsage();
-        initFeedback();
-    })();
-    </script>   
 </body>
 </html>
