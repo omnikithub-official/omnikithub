@@ -3,72 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image Upscaler &amp; Enlarger 2x 3x 4x | ছবির রেজোলিউশন বাড়ান | फोटो बड़ा करें | OmniKitHub</title>
-<meta name="description" content="Enlarge a photo 2x, 3x or 4x with sharpening and a before/after zoom. ছবির সাইজ ও রেজোলিউশন বাড়ান · फोटो का साइज़ बढ़ाएं · chobi boro korar niyom. Free and private.">
-<meta name="keywords" content="image upscaler, image enlarger online, increase image resolution, upscale photo, make image bigger, sharpen image online, ছবির রেজোলিউশন বাড়ানোর টুল, ছবি বড় করার নিয়ম, ঘোলা ছবি, फोटो बड़ा करें, इमेज अपस्केलर, chobi boro korar niyom, ghola chobi">
+<title>Free Image Upscaler 2x-4x: No Signup, No Watermark</title>
+<meta name="description" content="Upscale images 2x, 3x or 4x in your browser. Sharpen, batch process and compare before and after. Private, free, no signup and no watermark.">
+<meta name="keywords" content="image upscaler, free image upscaler no signup, upscale image 4x, increase image resolution, image enlarger, batch image upscaler">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.omnikithub.com/tools/image-upscaler.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OmniKitHub">
-<meta property="og:title" content="Image Upscaler & Enlarger (2x / 3x / 4x)">
+<meta property="og:title" content="Free Image Upscaler 2x-4x: No Signup, No Watermark">
+<meta property="og:description" content="Upscale images 2x, 3x or 4x in your browser. Sharpen, batch process and compare before and after. Private, free, no signup and no watermark.">
 <meta property="og:url" content="https://www.omnikithub.com/tools/image-upscaler.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Image Upscaler 2x-4x: No Signup, No Watermark">
+<meta name="twitter:description" content="Upscale images 2x, 3x or 4x in your browser. Sharpen, batch process and compare before and after. Private, free, no signup and no watermark.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Image Upscaler & Enlarger","alternateName":["ছবির রেজোলিউশন বাড়ানোর টুল","इमेज अपस्केलर"],"url":"https://www.omnikithub.com/tools/image-upscaler.html","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Web Browser)","inLanguage":["en","bn","hi"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"Image Upscaler","item":"https://www.omnikithub.com/tools/image-upscaler.html"}]},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does this tool use AI to add detail?","acceptedAnswer":{"@type":"Answer","text":"No. It enlarges the image with high-quality smoothing and then sharpens edges. It does not invent new detail, so a very small photo will still look soft when enlarged."}},
-{"@type":"Question","name":"Can it fix a blurry photo?","acceptedAnswer":{"@type":"Answer","text":"Only slightly. Sharpening can make a mildly soft photo look crisper, but it cannot recover detail that was never captured."}},
-{"@type":"Question","name":"What is the largest size I can create?","acceptedAnswer":{"@type":"Answer","text":"The output is limited to about 16 million pixels, for example 4000 by 4000, so that phones do not run out of memory."}},
-{"@type":"Question","name":"Which output format should I choose?","acceptedAnswer":{"@type":"Answer","text":"JPG is smallest for photos, PNG keeps transparency and exact pixels, and WebP is compact for websites."}},
-{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs in your browser and the photo never leaves your device."}},
-{"@type":"Question","name":"ছবি বড় করলে কেন ঝাপসা লাগে? Chobi boro korle keno jhapsha lage?","acceptedAnswer":{"@type":"Answer","text":"কারণ ছোট ছবিতে পিক্সেল কম থাকে, বড় করলে একই তথ্য ছড়িয়ে যায়। Fewer pixels are stretched over a larger area, so detail looks soft."}}
-]}]}
-</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OmniKitHub Image Upscaler", "url": "https://www.omnikithub.com/tools/image-upscaler.html", "description": "Upscale images 2x, 3x or 4x in your browser. Sharpen, batch process and compare before and after. Private, free, no signup and no watermark.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this image upscaler use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It enlarges in smooth steps and sharpens edges. It does not invent new detail."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Images are processed inside your browser."}}, {"@type": "Question", "name": "Is there a watermark?", "acceptedAnswer": {"@type": "Answer", "text": "No watermark is added."}}, {"@type": "Question", "name": "What is the maximum output size?", "acceptedAnswer": {"@type": "Answer", "text": "About 16 million pixels per image, for example 4000 by 4000."}}, {"@type": "Question", "name": "Can I upscale several images at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add multiple files and download them together as a ZIP."}}, {"@type": "Question", "name": "Can it fix a blurry photo?", "acceptedAnswer": {"@type": "Answer", "text": "Only slightly. Lost detail cannot be recovered by sharpening."}}, {"@type": "Question", "name": "Which format is best?", "acceptedAnswer": {"@type": "Answer", "text": "PNG for graphics and transparency, JPG or WebP for smaller photo files."}}]}]}</script>
 <style>
-.crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
-.crumbs a:hover{color:var(--accent-color)}
-.t-hero{padding:18px 0 8px}
-.t-hero h1{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:800;letter-spacing:-.5px;line-height:1.2}
-.t-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
-.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;margin:18px 0;box-shadow:var(--card-shadow)}
-.note{font-size:.85rem;color:var(--text-secondary);background:var(--accent-light);border-radius:10px;padding:10px 14px;margin-bottom:14px}
-.drop{border:2px dashed var(--accent-color);border-radius:14px;padding:28px 14px;text-align:center;cursor:pointer;background:var(--accent-light);margin-bottom:14px}
-.drop.over{background:var(--card-border)}.drop strong{display:block}.drop span{font-size:.85rem;color:var(--text-secondary)}
-.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:16px;margin-bottom:12px}
-.ctl label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--text-primary)}
-.ctl label b{color:var(--accent-color)}
-.ctl select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary)}
-.ctl input[type=range]{width:100%;accent-color:var(--accent-color)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
-.chip{padding:7px 13px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.8rem;font-weight:700;cursor:pointer}
-.chip:hover{border-color:var(--accent-color);color:var(--accent-color)}
-.chk{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text-secondary)}
-.pv{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:14px;text-align:center;min-height:240px;display:grid;place-items:center;margin-bottom:14px}
-#cv{max-width:100%;height:auto;border-radius:8px;display:none}
-.cb{display:none;align-items:center;gap:10px;width:100%;max-width:780px;margin:10px auto 0;font-size:.82rem;font-weight:700;color:var(--text-secondary)}
-.cb input{flex:1;accent-color:var(--accent-color)}
-#info{font-size:.88rem;font-weight:700;margin-top:8px}
-#st{font-size:.85rem;font-weight:600;color:var(--accent-color);min-height:18px}#st.err{color:#dc2626}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{padding:11px 20px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-surface);color:var(--text-primary);font-weight:700;cursor:pointer}
-.btn.p{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn:focus-visible,.chip:focus-visible,.drop:focus-visible,select:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
-.fb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--text-secondary);margin-top:14px}
-.article{max-width:820px;padding-bottom:20px}
-.article h2{font-size:1.4rem;margin:30px 0 10px}
-.article p,.article li{color:var(--text-secondary);margin-bottom:10px}
-.article ol,.article ul{padding-left:22px}
-.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface)}
-.article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
-.article details p{margin:8px 0 0}
-@media(max-width:600px){.bar .btn{flex:1 1 100%}}
+.up{max-width:1120px;margin:auto;padding:0 16px}
+.hero{text-align:center;padding:28px 0 4px}.hero h1{font-size:clamp(1.9rem,5vw,3rem);letter-spacing:-.03em;line-height:1.1}.hero p{color:var(--text-secondary);margin-top:8px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin:18px 0}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:20px;padding:16px;box-shadow:var(--card-shadow)}
+.drop{display:block;width:100%;border:2px dashed var(--accent-color);border-radius:14px;padding:22px;background:var(--accent-light);color:var(--text-primary);cursor:pointer;font-weight:700}
+.over{filter:brightness(.92)}
+.stage{margin-top:12px;min-height:260px;display:grid;place-items:center;background:var(--bg-primary);border-radius:14px;overflow:hidden}
+#cv{max-width:100%;max-height:70vh;touch-action:none;cursor:ew-resize}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.btn,.up select,.up input[type=number]{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-weight:600}
+.btn{cursor:pointer;transition:transform .15s,border-color .15s}.btn:hover{border-color:var(--accent-color);transform:translateY(-1px)}
+.btn.p{background:var(--accent-color);color:#fff;width:100%}.btn:disabled{opacity:.45}
+.side label{display:block;font-size:.85rem;font-weight:700;margin-top:10px}.side label b{float:right;color:var(--accent-color)}
+.side input[type=range],.side select,.side input[type=number]{width:100%;accent-color:var(--accent-color)}
+.btn.on{border-color:var(--accent-color);color:var(--accent-color)}
+#st,#info{font-size:.9rem;font-weight:600;margin-top:8px}
+.art{max-width:780px;margin:30px auto;line-height:1.75}.art h2{margin:28px 0 8px}.art p{color:var(--text-secondary);margin-bottom:10px}
+.art details{border:1px solid var(--card-border);border-radius:12px;padding:12px;margin-bottom:8px}.art summary{font-weight:700;cursor:pointer}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{border:1px solid var(--card-border);padding:8px;text-align:left}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .related{max-width:1100px;margin:36px auto 10px}
 .related h2{font-size:1.3rem;margin-bottom:14px}
 .rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
@@ -79,117 +56,39 @@
 </style>
 </head>
 <body class="light-theme">
-
 <header class="navbar"><div class="container nav-container">
   <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
   <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
 </div></header>
-
-<main class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Image Upscaler</nav>
-  <section class="t-hero">
-    <h1>Image Upscaler &amp; Enlarger (2x / 3x / 4x)</h1>
-    <p>Make a photo bigger with clean smoothing and edge sharpening, and compare before and after. Also known as ছবির রেজোলিউশন বাড়ানোর টুল, इमेज अपस्केलर and chobi boro korar tool. Free and private.</p>
-  </section>
-
-  <section class="panel" aria-label="Image upscaler">
-    <p class="note">This tool <strong>enlarges and sharpens</strong>. It does not use AI to invent missing detail, so it cannot fully fix a very small or very blurry photo.</p>
-    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a photo">
-      <strong>Choose a photo or drop it here</strong><span>JPG, PNG, WebP · ছবি সিলেক্ট করুন</span>
-      <input type="file" id="fi" accept="image/*" hidden>
-    </div>
-    <div class="ctl">
-      <div><label for="sc">Scale</label><select id="sc"><option value="2" selected>2x</option><option value="3">3x</option><option value="4">4x</option></select></div>
-      <div><label for="sh">Sharpening <b id="shv">30%</b></label><input type="range" id="sh" min="0" max="100" value="30"></div>
-      <div><label for="dn">Soften / denoise <b id="dnv">0%</b></label><input type="range" id="dn" min="0" max="100" value="0"></div>
-      <div><label for="ct">Contrast <b id="ctv">105%</b></label><input type="range" id="ct" min="80" max="140" value="105"></div>
-      <div><label for="br">Brightness <b id="brv">100%</b></label><input type="range" id="br" min="80" max="130" value="100"></div>
-      <div><label for="fm">Output format</label><select id="fm"><option value="image/jpeg">JPG (95%)</option><option value="image/png">PNG (lossless)</option><option value="image/webp">WebP</option></select></div>
-    </div>
-    <div class="chips">
-      <button class="chip" id="p1" type="button">Clarity preset</button>
-      <button class="chip" id="p2" type="button">Smooth grain preset</button>
-      <button class="chip" id="p0" type="button">Reset sliders</button>
-      <label class="chk"><input type="checkbox" id="zm"> Zoom 100% (center)</label>
-    </div>
-    <div class="pv">
-      <div id="ph" style="color:var(--text-muted)">No photo yet. Choose one above to see the before and after.</div>
-      <canvas id="cv" aria-label="Before and after preview"></canvas>
-    </div>
-    <div class="cb" id="cb"><span>Original</span><input type="range" id="sp" min="0" max="100" value="50" aria-label="Before and after split"><span>Upscaled</span></div>
-    <div id="info"></div><div id="st" role="status" aria-live="polite"></div>
-    <div class="bar" style="margin-top:12px">
-      <button class="btn p" id="dl" type="button" disabled>Download upscaled image</button>
-      <button class="btn" id="clr" type="button">Clear photo</button>
-    </div>
-    <div class="fb">Was this tool helpful? <button class="btn" id="up" type="button" aria-label="Helpful">👍</button><button class="btn" id="dnb" type="button" aria-label="Not helpful">👎</button><span id="fbm"></span></div>
-    <div class="omnikit-auto-buttons" hidden></div>
-  </section>
-
-  <article class="article">
-    <h2>What this image upscaler does</h2>
-    <p>This tool makes a picture larger. You choose 2x, 3x or 4x, and the width and height are multiplied by that number. The enlargement uses your browser's high-quality smoothing, then an optional sharpening step brings back some crispness at the edges. You can also adjust contrast and brightness, and, in browsers that support it, soften grain. A before and after slider lets you check the result before you download it. Everything runs on your device, so your photo is never uploaded.</p>
-
-    <h2>How to enlarge a photo</h2>
-    <ol>
-      <li>Choose a JPG, PNG or WebP photo.</li>
-      <li>Pick the scale. Start with 2x, because bigger is not always better.</li>
-      <li>Adjust sharpening. Around 30 to 45 percent suits most photos.</li>
-      <li>Tick Zoom 100% to inspect the actual pixels, and drag the slider to compare.</li>
-      <li>Select the output format and press Download.</li>
-    </ol>
-
-    <h2>What upscaling can and cannot do</h2>
-    <p>A photo is a grid of pixels. When you enlarge it, there are not enough original pixels to fill the bigger grid, so the software has to estimate the new ones. This tool estimates them by blending neighbouring pixels, which keeps edges smooth and avoids a blocky look. It does not know what is in the picture, so it cannot add real hair, text or skin detail. Some modern services use artificial intelligence that has been trained on millions of images to guess plausible detail. That is a different technique, and this tool does not do it.</p>
-    <p>The practical result is simple. Upscaling is good for making a decent photo bigger for a banner, a slide or a print. It cannot rescue a tiny thumbnail, and it cannot truly unblur a photo that was out of focus or moved when it was taken. Sharpening can make a slightly soft photo look better, but it cannot recover information that was never recorded. In Bangla, ঘোলা ছবি পুরোপুরি পরিষ্কার করা সম্ভব নয়, তবে সামান্য ঝাপসা ছবি কিছুটা স্পষ্ট করা যায়।</p>
-
-    <h2>What the sliders do</h2>
-    <ul>
-      <li><strong>Sharpening:</strong> raises the contrast along edges. Too much creates bright halos and a harsh, crunchy look.</li>
-      <li><strong>Soften / denoise:</strong> applies a light blur that hides grain and compression speckles. Use a little before sharpening noisy photos. This control needs a browser that supports canvas filters, and it is turned off in browsers that do not.</li>
-      <li><strong>Contrast and brightness:</strong> small changes can make a flat photo look cleaner. Large changes can clip highlights and shadows.</li>
-    </ul>
-
-    <h2>Pixels, DPI and print size</h2>
-    <p>Print size depends on pixels. Divide the width in pixels by the print resolution to get inches. At 300 DPI, which is a common standard for good prints, a 1200 pixel wide photo prints about 4 inches wide, and a 3000 by 2000 pixel photo prints about 10 by 6.7 inches. If you enlarge the 1200 pixel photo 3x, you get 3600 pixels, enough for about 12 inches at 300 DPI. The numbers are bigger, but the picture still contains the same real detail, so it will look softer than a photo that was originally taken at that size. For posters viewed from a distance, 150 DPI is often acceptable.</p>
-
-    <h2>Tips for the best results</h2>
-    <ul>
-      <li>Start with the largest, least compressed original you have, not a screenshot or a chat-app copy.</li>
-      <li>Enlarge once. Upscaling an already upscaled photo multiplies the softness.</li>
-      <li>Use the smallest scale that meets your need.</li>
-      <li>Keep sharpening moderate and check at 100% zoom.</li>
-      <li>Save as PNG if you will edit the picture again, and JPG for the final file.</li>
-    </ul>
-
-    <h2>Choosing a format</h2>
-    <p>JPG gives the smallest files for photos and is accepted everywhere. PNG keeps exact pixels and transparency, which suits graphics, logos and screenshots, but the files are larger. WebP is compact and good for websites. If your photo has a transparent background and you save as JPG, the transparent area becomes white.</p>
-
-    <h2>When to upscale and when not to</h2>
-    <p>Upscaling helps when a photo is good but slightly too small for a requirement, such as a profile picture that must be at least a certain width, a slide background, a blog header or a modest print. It helps less with tiny icons, heavily compressed images and screenshots of text, because the missing detail cannot be rebuilt. If a website only asks for a minimum size, enlarging to that size is usually fine. If you need real quality for a large print or a professional job, the best fix is always a larger original from the camera or the source.</p>
-
-    <h2>Size limits and memory</h2>
-    <p>Large images use a lot of memory, especially on phones. To keep the tool stable, the output is limited to about 16 million pixels, for example 4000 by 4000. If your photo is too big for 4x, the tool will tell you which scale is possible. For a very large photo, you may not need to enlarge it at all.</p>
-
-    <h2>Troubleshooting</h2>
-    <ul>
-      <li><strong>Output looks harsh:</strong> reduce sharpening and avoid very high contrast.</li>
-      <li><strong>Output still looks soft:</strong> the source has too little detail. A higher scale will not fix it.</li>
-      <li><strong>The page is slow:</strong> choose a lower scale. Sharpening a large image takes a few seconds.</li>
-      <li><strong>The photo will not open:</strong> use JPG, PNG or WebP. Some phone formats such as HEIC are not supported by every browser.</li>
-    </ul>
-
-    <h2>Frequently asked questions</h2>
-    <details><summary>Does this tool use AI to add detail?</summary><p>No. It enlarges the image with high-quality smoothing and then sharpens edges. It does not invent new detail, so a very small photo will still look soft when enlarged.</p></details>
-    <details><summary>Can it fix a blurry photo?</summary><p>Only slightly. Sharpening can make a mildly soft photo look crisper, but it cannot recover detail that was never captured.</p></details>
-    <details><summary>What is the largest size I can create?</summary><p>The output is limited to about 16 million pixels, for example 4000 by 4000, so that phones do not run out of memory.</p></details>
-    <details><summary>Which output format should I choose?</summary><p>JPG is smallest for photos, PNG keeps transparency and exact pixels, and WebP is compact for websites.</p></details>
-    <details><summary>Are my photos uploaded?</summary><p>No. Everything runs in your browser and the photo never leaves your device.</p></details>
-    <details><summary>ছবি বড় করলে কেন ঝাপসা লাগে? Chobi boro korle keno jhapsha lage?</summary><p>কারণ ছোট ছবিতে পিক্সেল কম থাকে, বড় করলে একই তথ্য ছড়িয়ে যায়। Fewer pixels are stretched over a larger area, so detail looks soft.</p></details>
-  </article>
+<main class="up">
+<section class="hero"><h1>Free Image Upscaler</h1><p>Enlarge, sharpen and compare. Your photos stay on your device.</p></section>
+<div class="app">
+<section class="box">
+<button type="button" class="drop" id="drop">Drop images, click to choose, or paste with Ctrl+V</button>
+<input type="file" id="fi" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="row" id="list"></div>
+<div class="stage"><span id="ph">Your before and after preview appears here.</span><canvas id="cv" hidden></canvas></div>
+<div class="row"><label>Compare <input type="range" id="sp" min="0" max="100" value="50"></label>
+<select id="zm" aria-label="Zoom"><option value="0">Fit</option><option value="1">100%</option><option value="2">200%</option></select>
+<button class="btn" type="button" id="hold">Hold to view original</button></div>
+<div id="info"></div><div id="st" role="status"></div>
+</section>
+<aside class="box side">
+<div class="row"><button class="btn" type="button" data-pre="45,10,108,100,105">Photo</button><button class="btn" type="button" data-pre="60,0,105,100,100">Graphic</button><button class="btn" type="button" data-pre="55,20,130,108,0">Scan</button><button class="btn" type="button" data-pre="30,0,100,100,100">Reset</button></div>
+<label>Scale<select id="sc"><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="w">Custom width</option></select></label>
+<label id="cwL" hidden>Width in pixels<input type="number" id="cw" min="1" max="12000" value="2000"></label>
+<label>Sharpening <b id="shv">30</b><input type="range" id="sh" min="0" max="100" value="30"></label><label>Noise smoothing <b id="dnv">0</b><input type="range" id="dn" min="0" max="100" value="0"></label><label>Contrast <b id="ctv">100</b><input type="range" id="ct" min="60" max="150" value="100"></label><label>Brightness <b id="brv">100</b><input type="range" id="br" min="70" max="130" value="100"></label><label>Colour <b id="sav">100</b><input type="range" id="sa" min="0" max="180" value="100"></label>
+<div class="row"><button class="btn" type="button" id="rot">Rotate</button><button class="btn" type="button" id="flip">Flip</button></div>
+<label>Format<select id="fm"><option value="jpeg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option></select></label>
+<label>Quality <b id="qv">92</b><input type="range" id="q" min="60" max="100" value="92"></label>
+<div class="row"><button class="btn p" type="button" id="dl" disabled>Download image</button><button class="btn p" type="button" id="all" disabled>Download all as ZIP</button><button class="btn" type="button" id="copy" disabled>Copy image</button><button class="btn" type="button" id="clr">Clear images</button></div>
+<div class="row">Helpful? <button class="btn" type="button" data-vote="helpful" aria-label="Helpful">👍</button><button class="btn" type="button" data-vote="not_helpful" aria-label="Not helpful">👎</button></div>
+<details><summary>Recent downloads</summary><div id="hist"></div><button class="btn" type="button" id="hc">Clear history</button></details>
+</aside>
+</div>
+<article class="art"><h2>Free online image upscaler for everyday photos</h2><p>An image that is slightly too small can hold up a job application, a product listing or a presentation. This free image upscaler lets you increase image resolution 2x, 3x, 4x or to an exact width without creating an account. You can sharpen the result, adjust colour, compare it with the original and download it with no watermark.</p><p>It is designed as a quick, private image enlarger. The work happens on your own phone or computer, so there is no upload queue. It does not use artificial intelligence and cannot create detail that was never captured. It gives you a clean, controllable enlargement of the picture you already have.</p><h2>How to use the image upscaler</h2><p><strong>Step 1: Add images.</strong> Click the drop area, drag files onto it or paste a copied picture with Ctrl+V. You can add several JPG, PNG or WebP files.</p><p><strong>Step 2: Choose a size.</strong> Pick 2x, 3x, 4x or a custom width. The height follows automatically, so the picture is not stretched.</p><p><strong>Step 3: Tune the result.</strong> Start with the Photo, Graphic or Scan preset. Then adjust sharpening, noise smoothing, brightness, contrast and colour. Rotate or flip the picture if needed.</p><p><strong>Step 4: Compare and download.</strong> Drag the comparison line, zoom to 100 percent and pan around important areas. Choose a format and download one image, or export the whole batch as a ZIP file.</p><h2>Key features</h2><h3>Control over quality</h3><p>Stepwise enlargement keeps edges smooth. Adjustable sharpening restores some crispness, while noise smoothing calms light grain. The before and after view shows exactly what changed, and the Hold to view original button makes small differences easier to spot.</p><h3>Built for repeat use</h3><p>Your slider settings and a short download history are remembered on your device. Batch mode applies the same settings to a set of pictures. Paste support, drag and drop and light or dark theme keep the workflow short.</p><h3>Practical output choices</h3><p>Save as JPG, PNG or WebP and set the quality for compressed formats. The tool shows the new pixel dimensions and the approximate print size at 300 DPI before you download.</p><h2>Our tool compared with paid alternatives</h2><p>Paid services differ, so check the provider you are considering. This table describes the usual trade-off.</p><div class="tw"><table><tr><th>Feature</th><th>OmniKitHub</th><th>Typical paid AI upscaler</th></tr><tr><td>Price</td><td>Free</td><td>Subscription or credits</td></tr><tr><td>Account</td><td>Not needed</td><td>Often required</td></tr><tr><td>Where photos are processed</td><td>Your device</td><td>Often a remote server</td></tr><tr><td>Watermark</td><td>None</td><td>Depends on the plan</td></tr><tr><td>Creates new detail</td><td>No</td><td>AI may estimate detail</td></tr><tr><td>Manual controls</td><td>Yes</td><td>Varies</td></tr><tr><td>Best for</td><td>Quick, faithful enlargements</td><td>Very small or damaged photos</td></tr></table></div><h2>Real-world use cases</h2><p><strong>Online sellers</strong> can bring product pictures up to a marketplace minimum size. <strong>Students and applicants</strong> can enlarge a clear image before resizing it for a form. <strong>Designers and teachers</strong> can prepare slide backgrounds and handouts. <strong>Bloggers</strong> can make a header fit a wider layout.</p><p>For printing, divide the pixel width by 300 to estimate the width in inches. A 3000 pixel wide image prints about 10 inches wide at 300 DPI. More pixels do not guarantee a sharp print, so inspect the result at 100 percent first. Posters viewed from farther away can often use a lower print resolution.</p><h2>Getting the best results</h2><p>Begin with the original file rather than a screenshot or a copy saved from a chat app. Compression marks become more visible when enlarged. Use the smallest scale that meets your need, and avoid upscaling the same picture repeatedly.</p><p>Keep sharpening moderate. Bright outlines around objects mean it is too strong. For grainy photos, add a little noise smoothing before increasing sharpness. For logos or screenshots, choose PNG to avoid new compression marks. If the picture is severely blurred, a better source file will help more than any slider.</p><h2>Privacy and security</h2><p>Your images are processed with the canvas features of your browser and are not sent to our server by this tool. The website uses Google Analytics to measure visits and helpful or unhelpful votes; image data is not part of those votes. Settings and file names in your history are stored only in your browser. Use Clear history on a shared computer.</p><p>Saving creates a new image file, so camera details such as location metadata are generally not carried over. Your original file is never changed. Keep it in a safe place in case you want to try different settings later.</p><h2>Size limits and performance</h2><p>Large pictures need a lot of memory. Each output is limited to about 16 million pixels to keep common devices responsive. When a chosen scale is larger than that, the tool reduces it and tells you. For big batches on a phone, process a few pictures at a time and keep the tab open until the download begins.</p><h2>When should you upscale an image?</h2><p>Enlargement works well when the photo is already clear and only a little too small, such as for a website banner, a profile picture or a modest print. It works less well for tiny thumbnails, heavily compressed pictures and screenshots containing very small text. In those cases the missing detail cannot be rebuilt by smoothing or sharpening. Ask the sender for the original file, scan the document again at a higher resolution or export the design at a larger size. Those options give better results than any enlargement. If you only need to meet a minimum dimension, use the custom width box and avoid making the file larger than necessary. This saves storage space and keeps uploads quick.</p><h2>Frequently asked questions</h2><details><summary>Does this image upscaler use AI?</summary><p>No. It enlarges in smooth steps and sharpens edges. It does not invent new detail.</p></details><details><summary>Are my photos uploaded?</summary><p>No. Images are processed inside your browser.</p></details><details><summary>Is there a watermark?</summary><p>No watermark is added.</p></details><details><summary>What is the maximum output size?</summary><p>About 16 million pixels per image, for example 4000 by 4000.</p></details><details><summary>Can I upscale several images at once?</summary><p>Yes. Add multiple files and download them together as a ZIP.</p></details><details><summary>Can it fix a blurry photo?</summary><p>Only slightly. Lost detail cannot be recovered by sharpening.</p></details><details><summary>Which format is best?</summary><p>PNG for graphics and transparency, JPG or WebP for smaller photo files.</p></details></article>
 <section class="container related" aria-label="Related tools"><h2>Related tools</h2><div class="rel-grid"><a class="rel-card" href="image-compressor.html"><span>🗜️</span><b>Image Compressor</b><small>Reduce image file size</small></a><a class="rel-card" href="background-remover.html"><span>✨</span><b>Background Remover</b><small>Plain backgrounds to transparent PNG</small></a><a class="rel-card" href="photo-signature-resizer.html"><span>🪪</span><b>Photo & Signature Resizer</b><small>Exact sizes for forms and exams</small></a><a class="rel-card" href="image-to-pdf.html"><span>🖼️</span><b>Image to PDF</b><small>Turn photos into one PDF</small></a></div></section>
 </main>
-
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
@@ -203,79 +102,203 @@
 
 <script src="../script.js"></script>
 <script>
-(function(){
-  var $=function(i){return document.getElementById(i)},MAXPX=16e6,img=null,orig=null,up=null,sc=2,name='image',timer=0,seq=0,cv=$('cv'),cx=cv.getContext('2d');
-  var hasF=(function(){try{return 'filter' in document.createElement('canvas').getContext('2d')}catch(e){return false}})();
-  if(!hasF){$('dn').disabled=true;$('dn').title='Not supported in this browser'}
-  function say(t,e){var s=$('st');s.textContent=t;s.className=e?'err':''}
-  function labels(){$('shv').textContent=$('sh').value+'%';$('dnv').textContent=$('dn').value+'%';$('ctv').textContent=$('ct').value+'%';$('brv').textContent=$('br').value+'%'}
-  function sharpen(ctx,w,h,k){
-    var id=ctx.getImageData(0,0,w,h),d=id.data,c=1+4*k,s=-k,rw=w*4,prev=new Uint8ClampedArray(rw),cur=new Uint8ClampedArray(rw);
-    for(var y=0;y<h;y++){
-      cur.set(d.subarray(y*rw,(y+1)*rw));
-      var u=y>0?prev:cur,dn=y<h-1?d.subarray((y+1)*rw,(y+2)*rw):cur,o=y*rw;
-      for(var x=0;x<w;x++){var i=x*4,l=(x>0?x-1:x)*4,r=(x<w-1?x+1:x)*4;
-        for(var ch=0;ch<3;ch++)d[o+i+ch]=cur[i+ch]*c+(u[i+ch]+dn[i+ch]+cur[l+ch]+cur[r+ch])*s}
-      prev.set(cur)}
-    ctx.putImageData(id,0,0)}
-  function lut(ctx,w,h,b,c){
-    var t=new Uint8ClampedArray(256);for(var i=0;i<256;i++)t[i]=(i*b/100-128)*c/100+128;
-    var id=ctx.getImageData(0,0,w,h),d=id.data;for(var j=0;j<d.length;j+=4){d[j]=t[d[j]];d[j+1]=t[d[j+1]];d[j+2]=t[d[j+2]]}ctx.putImageData(id,0,0)}
-  function run(){
-    labels();if(!img)return;
-    sc=+$('sc').value;var W=img.naturalWidth*sc,H=img.naturalHeight*sc;
-    if(W*H>MAXPX){var ms=Math.floor(Math.sqrt(MAXPX/(img.naturalWidth*img.naturalHeight)));
-      say(ms>=2?'Too large for browser memory at '+sc+'x. Try '+ms+'x or lower.':'This photo is already large. Try a smaller photo.',1);$('dl').disabled=true;return}
-    say('Processing…');var tok=++seq;
-    setTimeout(function(){
-      if(tok!==seq)return;
-      var o=document.createElement('canvas');o.width=W;o.height=H;var c=o.getContext('2d',{willReadFrequently:true});
-      c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-      var b=+$('br').value,ct=+$('ct').value,dn=+$('dn').value;
-      if(hasF){var f=[];if(dn>0)f.push('blur('+(dn/100*1.4).toFixed(2)+'px)');f.push('brightness('+b+'%)','contrast('+ct+'%)');c.filter=f.join(' ');c.drawImage(img,0,0,W,H);c.filter='none'}
-      else{c.drawImage(img,0,0,W,H);if(b!==100||ct!==100)lut(c,W,H,b,ct)}
-      var s=+$('sh').value/100;if(s>0)sharpen(c,W,H,s*1.35);
-      up=o;cmp();
-      $('info').textContent='Original '+img.naturalWidth+' × '+img.naturalHeight+' px  →  Upscaled '+W+' × '+H+' px ('+sc+'x)';
-      say('Ready to compare or download.');$('dl').disabled=false;
-    },30)}
-  function cmp(){
-    if(!up||!orig)return;
-    var zoom=$('zm').checked,sp=+$('sp').value/100,pw,ph,x0=0,y0=0,cw,ch;
-    if(zoom){cw=Math.min(up.width,900);ch=Math.min(up.height,520);x0=Math.floor((up.width-cw)/2);y0=Math.floor((up.height-ch)/2);pw=cw;ph=ch;cv.width=pw;cv.height=ph;cx.drawImage(up,x0,y0,cw,ch,0,0,pw,ph)}
-    else{pw=Math.min(1100,up.width);ph=Math.round(up.height*pw/up.width);cv.width=pw;cv.height=ph;cx.drawImage(up,0,0,pw,ph)}
-    var sx=Math.round(pw*sp);
-    if(sx>0){cx.save();cx.beginPath();cx.rect(0,0,sx,ph);cx.clip();cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
-      if(zoom)cx.drawImage(orig,x0/sc,y0/sc,pw/sc,ph/sc,0,0,pw,ph);else cx.drawImage(orig,0,0,pw,ph);cx.restore()}
-    cx.strokeStyle='#fff';cx.lineWidth=Math.max(2,Math.round(pw/320));cx.beginPath();cx.moveTo(sx,0);cx.lineTo(sx,ph);cx.stroke();
-    cv.style.display='block';$('ph').style.display='none';$('cb').style.display='flex'}
-  function load(f){
-    if(!f||!/^image\//.test(f.type)){say('Please choose an image file (JPG, PNG or WebP).',1);return}
-    name=(f.name||'image').replace(/\.[^.]+$/,'');say('Loading…');
-    var u=URL.createObjectURL(f),im=new Image();
-    im.onload=function(){URL.revokeObjectURL(u);img=im;orig=document.createElement('canvas');orig.width=im.naturalWidth;orig.height=im.naturalHeight;orig.getContext('2d').drawImage(im,0,0);run()};
-    im.onerror=function(){URL.revokeObjectURL(u);say('This image could not be opened. HEIC files are not supported by every browser.',1)};
-    im.src=u}
-  var dr=$('drop'),fi=$('fi');
-  dr.onclick=function(){fi.click()};dr.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
-  fi.onchange=function(){load(fi.files[0]);fi.value=''};
-  ['dragenter','dragover'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.add('over')})});
-  ['dragleave','drop'].forEach(function(t){dr.addEventListener(t,function(e){e.preventDefault();dr.classList.remove('over')})});
-  dr.addEventListener('drop',function(e){load(e.dataTransfer.files[0])});
-  ['sc','sh','dn','ct','br'].forEach(function(i){$(i).addEventListener('input',function(){labels();clearTimeout(timer);timer=setTimeout(run,120)});$(i).addEventListener('change',function(){clearTimeout(timer);timer=setTimeout(run,120)})});
-  $('sp').addEventListener('input',cmp);$('zm').addEventListener('change',cmp);
-  function pre(a,b,c,d){$('sh').value=a;$('dn').value=b;$('ct').value=c;$('br').value=d;run()}
-  $('p1').onclick=function(){pre(42,10,110,103)};$('p2').onclick=function(){pre(15,35,104,102)};$('p0').onclick=function(){pre(30,0,105,100)};
-  $('dl').onclick=function(){
-    if(!up)return;var mime=$('fm').value,ext=mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg',src=up;
-    if(mime==='image/jpeg'){src=document.createElement('canvas');src.width=up.width;src.height=up.height;var x=src.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,src.width,src.height);x.drawImage(up,0,0)}
-    src.toBlob(function(b){if(!b){say('Could not create the file. Try a lower scale or PNG.',1);return}
-      var u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name+'_'+sc+'x_OmniKitHub.'+ext;document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(u)},1500);say('Downloaded '+a.download+' ('+Math.max(1,Math.round(b.size/1024))+' KB).')},mime,mime==='image/png'?undefined:0.95)};
-  $('clr').onclick=function(){img=orig=up=null;seq++;cv.style.display='none';$('cb').style.display='none';$('ph').style.display='block';$('info').textContent='';say('');$('dl').disabled=true};
-  function vote(v){if(window.gtag)gtag('event','tool_feedback',{tool:'image_upscaler',value:v});$('fbm').textContent='Thank you for your feedback!'}
-  $('up').onclick=function(){vote('helpful')};$('dnb').onclick=function(){vote('not_helpful')};
-  labels();
+(() => {
+'use strict';
+const $ = id => document.getElementById(id), MAX = 16e6, cv = $('cv'), cx = cv.getContext('2d');
+const keys = ['sc','cw','sh','dn','ct','br','sa','fm','q','zm'];
+let files = [], cur = -1, img = null, out = null, rot = 0, flip = false, seq = 0, timer, pan = [.5,.5], last = null, holding = false, busy = false;
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const say = t => $('st').textContent = t;
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+// Pixel effects. Self-contained so it can also run inside a Web Worker.
+function fx(d, w, h, o) {
+  const row = w * 4;
+  const pass = f => {
+    let prev = d.slice(0, row), now = d.slice(0, row);
+    for (let y = 0; y < h; y++) {
+      now.set(d.subarray(y * row, (y + 1) * row));
+      const next = y < h - 1 ? d.subarray((y + 1) * row, (y + 2) * row) : now;
+      for (let i = 0; i < row; i += 4) {
+        const l = i ? i - 4 : i, r = i < row - 4 ? i + 4 : i;
+        for (let c = i; c < i + 3; c++) d[y * row + c] = f(now[c], prev[c] + next[c] + now[l + c - i] + now[r + c - i]);
+      }
+      [prev, now] = [now, prev];
+    }
+  };
+  if (o.dn) pass((v, n) => v + (n / 4 - v) * o.dn);
+  if (o.sh) pass((v, n) => { const e = v * 4 - n; return Math.abs(e) > 6 ? v + e * o.sh : v; });
+  for (let i = 0; i < d.length; i += 4) {
+    const g = .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2];
+    for (let c = i; c < i + 3; c++) d[c] = ((g + (d[c] - g) * o.sa) * o.br - 128) * o.ct + 128;
+  }
+  return d;
+}
+function runFx(data, w, h, o) {
+  const local = () => fx(data, w, h, o);
+  return new Promise(done => {
+    try {
+      const url = URL.createObjectURL(new Blob([`const fx=${fx};onmessage=e=>{const [d,w,h,o]=e.data;postMessage(fx(d,w,h,o),[d.buffer])}`], { type: 'text/javascript' }));
+      const wk = new Worker(url);
+      const end = r => { wk.terminate(); URL.revokeObjectURL(url); done(r); };
+      wk.onmessage = e => end(e.data);
+      wk.onerror = () => end(local());
+      wk.postMessage([data, w, h, o]);
+    } catch { done(local()); }
+  });
+}
+const decode = file => new Promise((ok, no) => {
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { URL.revokeObjectURL(url); ok(im); };
+  im.onerror = () => { URL.revokeObjectURL(url); no(new Error('Could not open ' + file.name)); };
+  im.src = url;
+});
+function oriented(im) {
+  const turn = rot % 2, w = im.naturalWidth, h = im.naturalHeight, c = canvas(turn ? h : w, turn ? w : h), x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 2); if (flip) x.scale(-1, 1);
+  x.drawImage(im, -w / 2, -h / 2);
+  return c;
+}
+async function upscale(src) {
+  let s = $('sc').value === 'w' ? (+$('cw').value || src.width) / src.width : +$('sc').value;
+  const limit = Math.sqrt(MAX / (src.width * src.height)), capped = s > limit;
+  s = Math.min(s, limit);
+  const W = Math.max(1, Math.floor(src.width * s)), H = Math.max(1, Math.floor(src.height * s));
+  let c = src;
+  do {
+    const w = Math.min(W, c.width * 2), h = Math.min(H, c.height * 2), n = canvas(w, h), x = n.getContext('2d');
+    x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, w, h); c = n;
+  } while (c.width !== W || c.height !== H);
+  const x = c.getContext('2d'), d = x.getImageData(0, 0, W, H);
+  const res = await runFx(d.data, W, H, { sh: $('sh').value / 100, dn: $('dn').value / 100, ct: $('ct').value / 100, br: $('br').value / 100, sa: $('sa').value / 100 });
+  x.putImageData(new ImageData(res, W, H), 0, 0);
+  return { c, capped, src };
+}
+function draw() {
+  if (!out) return;
+  const { c, src } = out, z = +$('zm').value;
+  const vw = z ? Math.min(c.width, 900 / z) : c.width, vh = z ? Math.min(c.height, 600 / z) : c.height;
+  const x = (c.width - vw) * pan[0], y = (c.height - vh) * pan[1], k = z || Math.min(1, 1200 / c.width);
+  cv.width = Math.round(vw * k); cv.height = Math.round(vh * k); cv.style.cursor = z ? 'grab' : 'ew-resize';
+  cx.imageSmoothingQuality = 'high';
+  cx.drawImage(c, x, y, vw, vh, 0, 0, cv.width, cv.height);
+  const split = holding ? cv.width : cv.width * $('sp').value / 100, r = src.width / c.width;
+  cx.save(); cx.beginPath(); cx.rect(0, 0, split, cv.height); cx.clip();
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.drawImage(src, x * r, y * r, vw * r, vh * r, 0, 0, cv.width, cv.height); cx.restore();
+  cx.fillStyle = '#fff'; cx.fillRect(split - 1, 0, 2, cv.height);
+}
+function enable() {
+  $('dl').disabled = $('copy').disabled = busy || !out;
+  $('all').disabled = busy || files.length < 2;
+}
+function refresh() {
+  keys.concat('sh').forEach(k => { const b = $(k + 'v'); if (b) b.textContent = $(k).value; });
+  $('cwL').hidden = $('sc').value !== 'w';
+  keep('omnikit_upscale_settings', Object.fromEntries(keys.map(k => [k, $(k).value])));
+  const id = ++seq; out = null; enable(); clearTimeout(timer);
+  if (!img) return;
+  say('Processing…');
+  timer = setTimeout(async () => {
+    try {
+      const res = await upscale(oriented(img));
+      if (id !== seq) return;
+      out = res; cv.hidden = false; $('ph').hidden = true; draw(); enable();
+      const { c, src, capped } = res;
+      $('info').textContent = `${src.width} × ${src.height} → ${c.width} × ${c.height} px. Print at 300 DPI: ${(c.width / 300).toFixed(1)} × ${(c.height / 300).toFixed(1)} in.`;
+      say(capped ? 'Size reduced to stay within the 16 megapixel limit.' : 'Ready to download.');
+    } catch { say('This image is too large for your device. Try a smaller size.'); }
+  }, 200);
+}
+async function select(i) {
+  cur = i; rot = 0; flip = false; pan = [.5,.5];
+  [...$('list').children].forEach((b, n) => b.classList.toggle('on', n === i));
+  img = null; refresh();
+  try { const im = await decode(files[i]); if (cur !== i) return; img = im; refresh(); } catch (e) { say(e.message); }
+}
+function add(list) {
+  const good = [...list].filter(f => /^image\/(jpeg|png|webp)$/.test(f.type));
+  if (!good.length) return say('Please choose JPG, PNG or WebP images.');
+  const first = files.length;
+  good.forEach(f => {
+    const n = files.push(f) - 1, b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = f.name.slice(0, 22); b.onclick = () => select(n);
+    $('list').append(b);
+  });
+  select(first);
+}
+function toBlob(c, type) {
+  let s = c;
+  if (type === 'jpeg') { s = canvas(c.width, c.height); const x = s.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, s.width, s.height); x.drawImage(c, 0, 0); }
+  return new Promise((ok, no) => s.toBlob(b => b ? ok(b) : no(new Error('Export failed')), 'image/' + type, $('q').value / 100));
+}
+const ext = b => b.type.split('/')[1].replace('jpeg', 'jpg');
+const nameOf = (f, b) => `${f.name.replace(/\.[^.]+$/, '')}_upscaled.${ext(b)}`;
+function save(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  keep('omnikit_upscale_history', [`${new Date().toLocaleDateString('en')} – ${name}`, ...load('omnikit_upscale_history', [])].slice(0, 8));
+  history(); say('Downloaded ' + name);
+}
+function history() {
+  $('hist').replaceChildren(...load('omnikit_upscale_history', []).map(t => Object.assign(document.createElement('p'), { textContent: t })));
+}
+$('dl').onclick = async () => { try { const b = await toBlob(out.c, $('fm').value); save(b, nameOf(files[cur], b)); } catch (e) { say(e.message); } };
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': toBlob(out.c, 'png') })]); say('Image copied.'); }
+  catch { say('Copying images is not supported here. Please download instead.'); }
+};
+$('all').onclick = async () => {
+  if (!window.JSZip) return say('ZIP library did not load. Download images one by one.');
+  busy = true; enable(); const zip = new JSZip(), turn = [rot, flip]; let failed = 0;
+  for (let i = 0; i < files.length; i++) {
+    say(`Processing ${i + 1} of ${files.length}…`);
+    try {
+      [rot, flip] = i === cur ? turn : [0, false];
+      const b = await toBlob((await upscale(oriented(await decode(files[i])))).c, $('fm').value);
+      zip.file(`${i + 1}_${nameOf(files[i], b)}`, b);
+    } catch { failed++; }
+  }
+  [rot, flip] = turn;
+  if (failed < files.length) save(await zip.generateAsync({ type: 'blob' }), 'upscaled-images.zip');
+  if (failed) say(`${failed} image(s) could not be processed.`);
+  busy = false; enable();
+};
+$('drop').onclick = () => $('fi').click();
+$('fi').onchange = e => { add(e.target.files); e.target.value = ''; };
+['dragover','drop'].forEach(t => window.addEventListener(t, e => {
+  e.preventDefault(); $('drop').classList.toggle('over', t === 'dragover');
+  if (t === 'drop') add(e.dataTransfer.files);
+}));
+window.addEventListener('paste', e => { if (e.clipboardData.files.length) add(e.clipboardData.files); });
+keys.filter(k => k !== 'zm').forEach(k => $(k).addEventListener('input', refresh));
+$('sp').oninput = draw; $('zm').onchange = draw;
+document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { b.dataset.pre.split(',').forEach((v, i) => $(['sh','dn','ct','br','sa'][i]).value = v); refresh(); });
+$('rot').onclick = () => { rot = (rot + 1) % 4; refresh(); };
+$('flip').onclick = () => { if (rot % 2) rot = (rot + 2) % 4; flip = !flip; refresh(); };
+const hold = v => () => { holding = v; draw(); };
+$('hold').onpointerdown = hold(true);
+['pointerup','pointerleave','pointercancel','blur'].forEach(t => $('hold').addEventListener(t, hold(false)));
+$('hold').onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') hold(true)(); };
+$('hold').onkeyup = hold(false);
+const move = e => {
+  if (!last) return;
+  const box = cv.getBoundingClientRect();
+  if (+$('zm').value) {
+    pan = [[e.clientX - last[0], box.width, 0], [e.clientY - last[1], box.height, 1]].map(([d, s, i]) => Math.max(0, Math.min(1, pan[i] - d / s)));
+  } else $('sp').value = (e.clientX - box.left) / box.width * 100;
+  last = [e.clientX, e.clientY]; draw();
+};
+cv.onpointerdown = e => { last = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); move(e); };
+cv.onpointermove = move;
+cv.onpointerup = cv.onpointercancel = () => last = null;
+$('clr').onclick = () => { if (busy) return; files = []; cur = -1; img = null; $('list').replaceChildren(); cv.hidden = true; $('ph').hidden = false; $('info').textContent = ''; say(''); refresh(); };
+$('hc').onclick = () => { keep('omnikit_upscale_history', []); history(); };
+document.querySelectorAll('[data-vote]').forEach(b => b.onclick = () => { window.gtag?.('event', 'tool_feedback', { tool: 'image_upscaler', value: b.dataset.vote }); say('Thank you for your feedback!'); });
+const saved = load('omnikit_upscale_settings', {});
+keys.forEach(k => { if (saved[k] !== undefined) $(k).value = saved[k]; });
+history(); refresh();
 })();
 </script>
 </body>
