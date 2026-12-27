@@ -23,6 +23,7 @@
     <meta property="og:url" content="https://www.omnikithub.com/tools/resume-builder.html">
 
     <link rel="stylesheet" href="../style.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;700&family=Inter:wght@400;700&family=Lato:wght@400;700&family=Merriweather:wght@400;700&family=Open+Sans:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
@@ -206,6 +207,26 @@
         .seo-content-card th,.seo-content-card td{border:1px solid var(--card-border);padding:8px 10px;text-align:left;font-size:14px}
         @media(min-width:941px){.preview-card{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
         @media print{.preview-card{position:static!important;max-height:none!important;overflow:visible!important}}
+        #cvPaper .cv-photo{width:var(--ps,92px);height:var(--ps,92px);clip-path:var(--clip,none)}
+        #cvPaper .cv-text{line-height:var(--lh,1.6)}
+        #cvPaper .cv-section-heading{text-transform:var(--hc,uppercase)}
+        .tpl-centered .cv-top{flex-direction:column-reverse;text-align:center}
+        .tpl-centered .cv-section-heading{text-align:center}
+        .tpl-minimal .cv-top{border:0}
+        .tpl-minimal .cv-section-heading{border:0;color:var(--cv-accent);margin-top:20px}
+        .tpl-elegant .cv-top{border-bottom:4px double var(--cv-accent)}
+        .tpl-elegant .cv-section-heading{text-align:center;border-top:1px solid var(--cv-accent);border-bottom:1px solid var(--cv-accent);padding:4px 0}
+        .tpl-timeline .cv-right-col .cv-text{border-left:2px solid var(--cv-accent);padding-left:14px;margin-left:4px}
+        .tpl-timeline .cv-section-heading{border:0;color:var(--cv-accent)}
+        #cvPaper.tpl-stripe{border-left:12px solid var(--cv-accent)!important;padding-left:24px!important}
+        .tpl-ribbon .cv-section-heading{background:var(--cv-accent);color:#fff;padding:5px 10px;border:0}
+        .tpl-boxed .cv-section-heading{border:1.5px solid var(--cv-accent);color:var(--cv-accent);padding:4px 10px;border-radius:6px}
+        #cvPaper.tpl-frame{border:3px solid var(--cv-accent)!important;padding:28px!important}
+        @media(min-width:641px){.cv-paper.tpl-right .cv-layout-wrap{grid-template-columns:1fr 225px}.tpl-right .cv-left-col{order:2}}
+        .cv-paper.tpl-soft .cv-left-col{background:#f1f5f9}
+        .cv-paper.tpl-soft .cv-left-col .cv-name,.cv-paper.tpl-soft .cv-left-col .cv-contact{color:#0f172a}
+        .cv-paper.tpl-soft .cv-left-col .cv-role{color:var(--cv-accent)}
+        .cv-paper *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     </style>
 </head>
 <body class="light-theme">
@@ -239,6 +260,16 @@
                             <option value="classic" selected>Classic Top</option>
                             <option value="sidebar">Modern Sidebar</option>
                             <option value="executive">Executive Banner</option>
+                            <option value="centered">Centered</option>
+                            <option value="minimal">Minimal</option>
+                            <option value="elegant">Elegant Serif Lines</option>
+                            <option value="timeline">Timeline</option>
+                            <option value="stripe">Side Stripe</option>
+                            <option value="ribbon">Ribbon Headings</option>
+                            <option value="boxed">Boxed Headings</option>
+                            <option value="frame">Framed Page</option>
+                            <option value="right">Right Sidebar</option>
+                            <option value="soft">Soft Sidebar</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -249,6 +280,16 @@
                             <option value="#059669">Emerald Green</option>
                             <option value="#7c3aed">Royal Purple</option>
                             <option value="#dc2626">Crimson Red</option>
+                            <option value="#1e3a8a">Navy</option>
+                            <option value="#0f766e">Teal</option>
+                            <option value="#0369a1">Sky Blue</option>
+                            <option value="#4338ca">Indigo</option>
+                            <option value="#86198f">Plum</option>
+                            <option value="#be123c">Rose</option>
+                            <option value="#c2410c">Burnt Orange</option>
+                            <option value="#4d7c0f">Olive</option>
+                            <option value="#78350f">Coffee</option>
+                            <option value="#000000">Black</option>
                             <option value="custom">Custom Color...</option>
                         </select>
                     </div>
@@ -266,6 +307,17 @@
                             <option value="Georgia, serif">Georgia</option>
                             <option value="'Times New Roman', serif">Times New Roman</option>
                             <option value="'Courier New', monospace">Courier New</option>
+                            <option value="Calibri, Carlito, sans-serif">Calibri</option>
+                            <option value="Verdana, sans-serif">Verdana</option>
+                            <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+                            <option value="Garamond, 'EB Garamond', serif">Garamond</option>
+                            <option value="'Inter', sans-serif">Inter</option>
+                            <option value="'Roboto', sans-serif">Roboto</option>
+                            <option value="'Lato', sans-serif">Lato</option>
+                            <option value="'Open Sans', sans-serif">Open Sans</option>
+                            <option value="'Poppins', sans-serif">Poppins</option>
+                            <option value="'Merriweather', serif">Merriweather</option>
+                            <option value="'Playfair Display', serif">Playfair Display</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -283,8 +335,33 @@
                             <option value="50%" selected>Circle</option>
                             <option value="8px">Rounded Square</option>
                             <option value="0px">Sharp Square</option>
+                            <option value="24%">Soft Square</option>
+                            <option value="50% 50% 8px 8px">Arch</option>
+                            <option value="50% 0">Leaf</option>
+                            <option value="50% 50% 50% 0">Drop</option>
+                            <option value="30% 70% 70% 30% / 30% 30% 70% 70%">Blob</option>
+                            <option value="0px|polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)">Hexagon</option>
+                            <option value="0px|polygon(50% 0,100% 50%,50% 100%,0 50%)">Diamond</option>
+                            <option value="0px|polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)">Octagon</option>
                         </select>
                     </div>
+                    <div class="form-group">
+                        <label for="photoSize">Photo Size:</label>
+                        <select id="photoSize"><option value="72px">Small</option><option value="92px" selected>Medium</option><option value="116px">Large</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="lineSpace">Line Spacing:</label>
+                        <select id="lineSpace"><option value="1.4">Tight</option><option value="1.6" selected>Normal</option><option value="1.85">Relaxed</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="headCase">Heading Style:</label>
+                        <select id="headCase"><option value="uppercase" selected>UPPERCASE</option><option value="none">Title Case</option></select>
+                    </div>
+                </div>
+
+                <div class="action-bar" style="margin:4px 0 0">
+                    <button type="button" id="nextTplBtn" class="btn">Next Template</button>
+                    <button type="button" id="shuffleBtn" class="btn">Surprise Me</button>
                 </div>
 
                 <div class="section-title">2. Personal &amp; Contact Information</div>
@@ -452,13 +529,13 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
 </ol>
 <h2>Key features</h2>
 <h3>Live preview and flexible design</h3>
-<p>Every change appears at once. Pick from three layouts, adjust colors and fonts, and add an optional photo or signature image. Empty sections are hidden automatically, so your page never shows a heading with nothing under it.</p>
+<p>Every change appears at once. Pick from 13 layouts, adjust colors and fonts, and add an optional photo or signature image. Empty sections are hidden automatically, so your page never shows a heading with nothing under it.</p>
 <h3>Job keyword match</h3>
 <p>Employers often describe the same skill in a particular way. The match box compares words in the job advert with words in your resume and lists frequent terms you have not used. Add a term only when it is true. Stuffing a resume with keywords reads badly and can cost you the interview.</p>
 <h3>Drafts that stay with you</h3>
 <p>Your text is saved in your browser as you type. Export Draft creates a small backup file that you can keep for each kind of job, and Import Draft restores it later.</p>
 <h2>Free tool and paid builders compared</h2>
-<div class="table-wrap"><table><tr><th>Feature</th><th>This tool</th><th>Typical paid builders</th></tr><tr><td>Price</td><td>Free</td><td>Often a subscription</td></tr><tr><td>Account</td><td>Not needed</td><td>Often required</td></tr><tr><td>Watermark</td><td>None</td><td>Varies</td></tr><tr><td>Template choice</td><td>Three layouts</td><td>Usually many more</td></tr><tr><td>Writing assistance</td><td>Keyword match</td><td>Often guided or AI suggestions</td></tr><tr><td>Cloud sync</td><td>No, export a file</td><td>Often included</td></tr></table></div>
+<div class="table-wrap"><table><tr><th>Feature</th><th>This tool</th><th>Typical paid builders</th></tr><tr><td>Price</td><td>Free</td><td>Often a subscription</td></tr><tr><td>Account</td><td>Not needed</td><td>Often required</td></tr><tr><td>Watermark</td><td>None</td><td>Varies</td></tr><tr><td>Template choice</td><td>13 layouts</td><td>Varies</td></tr><tr><td>Writing assistance</td><td>Keyword match</td><td>Often guided or AI suggestions</td></tr><tr><td>Cloud sync</td><td>No, export a file</td><td>Often included</td></tr></table></div>
 <p>Paid services can be worth it if you want many designs or guided writing. Check their current terms before you decide, because features and prices change.</p>
 <h2>Real world use cases</h2>
 <h3>Students and graduates</h3>
@@ -603,7 +680,7 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
                     summary: summaryInput.value,
                     exp: expInput.value,
                     edu: eduInput.value,
-                    ref: refInput.value, more: $('moreInput').value, job: $('jobInput').value
+                    ref: refInput.value, more: $('moreInput').value, ps: $('photoSize').value, lh: $('lineSpace').value, hc: $('headCase').value, job: $('jobInput').value
                 }));
             } catch (_) {}
         }
@@ -642,11 +719,18 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
             document.documentElement.style.setProperty('--cv-bg', bgColorPicker.value);
             document.documentElement.style.setProperty('--cv-font', fontPicker.value);
             document.documentElement.style.setProperty('--cv-font-size', fontSizePicker.value);
-            document.documentElement.style.setProperty('--photo-radius', shapePicker.value);
 
-            cvPaper.classList.remove('tpl-sidebar', 'tpl-executive');
-            if (templatePicker.value === 'sidebar') cvPaper.classList.add('tpl-sidebar');
-            if (templatePicker.value === 'executive') cvPaper.classList.add('tpl-executive');
+            [...cvPaper.classList].filter(c => c.startsWith('tpl-')).forEach(c => cvPaper.classList.remove(c));
+            const tpl = templatePicker.value;
+            if (tpl === 'right' || tpl === 'soft') cvPaper.classList.add('tpl-sidebar');
+            if (tpl !== 'classic') cvPaper.classList.add('tpl-' + tpl);
+            const [radius, clip] = shapePicker.value.split('|');
+            const root = document.documentElement.style;
+            root.setProperty('--photo-radius', radius);
+            root.setProperty('--clip', clip || 'none');
+            root.setProperty('--ps', $('photoSize').value);
+            root.setProperty('--lh', $('lineSpace').value);
+            root.setProperty('--hc', $('headCase').value);
 
             prevName.textContent = (nameInput.value || 'YOUR NAME').toUpperCase();
             prevRole.textContent = roleInput.value || '';
@@ -812,6 +896,11 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
         });
 
         function applyExtra(d) {
+            if (d.ps) $('photoSize').value = d.ps;
+            if (d.lh) $('lineSpace').value = d.lh;
+            if (d.hc) $('headCase').value = d.hc;
+            if (!templatePicker.value) templatePicker.value = 'classic';
+            if (!shapePicker.value) shapePicker.value = '50%';
             $('moreInput').value = typeof d.more === 'string' ? d.more : '';
             $('jobInput').value = typeof d.job === 'string' ? d.job : '';
             if (!fontPicker.value) fontPicker.value = 'Arial, sans-serif';
@@ -829,6 +918,20 @@ Skills: HTML5, CSS3, JavaScript, WordPress, SEO, Logic Simulation</textarea>
             const missing = top.filter(w => !own.has(w));
             $('matchOut').textContent = `${top.length - missing.length} of ${top.length} frequent words found.` + (missing.length ? ` Missing: ${missing.join(', ')}` : '');
         }
+
+        ['photoSize', 'lineSpace', 'headCase'].forEach(id => $(id).addEventListener('change', renderCv));
+        $('nextTplBtn').addEventListener('click', () => {
+            templatePicker.selectedIndex = (templatePicker.selectedIndex + 1) % templatePicker.options.length;
+            renderCv();
+            setStatus('Template: ' + templatePicker.options[templatePicker.selectedIndex].text);
+        });
+        $('shuffleBtn').addEventListener('click', () => {
+            [templatePicker, colorPicker, fontPicker].forEach(el => {
+                const count = el === colorPicker ? el.options.length - 1 : el.options.length;
+                el.selectedIndex = Math.floor(Math.random() * count);
+            });
+            renderCv();
+        });
 
         ['moreInput', 'jobInput'].forEach(id => $(id).addEventListener('input', renderCv));
         $('atsPdfBtn').addEventListener('click', () => $('printBtn').click());
