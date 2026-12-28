@@ -41,7 +41,7 @@ button{cursor:pointer}button:hover{border-color:var(--accent)}.primary{backgroun
 label{display:block;font-size:13px;margin-bottom:9px}label>*{width:100%;margin-top:3px}
 .ol{display:flex;gap:4px;margin-bottom:5px}.ol input{flex:1;min-width:0}.ol button{padding:4px 8px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,5vw,52px);margin-bottom:18px}
-.card.sel{border-color:var(--accent)}.card h2{font-size:clamp(1.4rem,3vw,2rem)}.lead{font-size:1.1rem}
+.card.sel{outline:2px solid var(--accent);outline-offset:3px}@media print{.card.sel{outline:0}}.card h2{font-size:clamp(1.4rem,3vw,2rem)}.lead{font-size:1.1rem}
 .hero{text-align:center;padding-block:80px}.hero h2{font-size:clamp(2rem,5vw,3.3rem)}.hero ul{list-style:none;padding:0}
 .split-media .body{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .visual{border:1px dashed var(--accent);border-radius:var(--radius);padding:24px;display:grid;place-content:center;text-align:center;font-size:13px}
@@ -57,7 +57,10 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 article{max-width:760px;margin:40px auto}
 @media(max-width:800px){.layout,.split-media .body{grid-template-columns:1fr}}
 @media print{.navbar,.footer,.tools,h1,aside,article,#show{display:none!important}.layout{display:block}main{padding:0}.card{break-inside:avoid;page-break-after:always;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card:last-child{page-break-after:auto}}
+.card img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:var(--radius);margin-top:16px}
+@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes left{from{opacity:0;transform:translateX(60px)}}@keyframes right{from{opacity:0;transform:translateX(-60px)}}@keyframes zoom{from{opacity:0;transform:scale(.85)}}@keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(35deg)}}@keyframes blur{from{opacity:0;filter:blur(12px)}}
 </style>
+<style id="look"></style>
 </head>
 <body>
 <header class="navbar">
@@ -85,6 +88,13 @@ article{max-width:760px;margin:40px auto}
 <button id="gen" class="primary">Create outline</button>
 <div id="outline"></div>
 </div>
+<div class="panel"><h3>Design</h3>
+<label>Slide design<select id="design"></select></label><label>Font<select id="font"></select></label>
+<label>Animation<select id="anim"></select></label><label>Text align<select id="align"></select></label>
+<label>Text size (%)<input id="size" type="range" min="85" max="130" step="5"></label>
+<label>Card background color<input id="cbg" type="color"></label><label>Text color<input id="ctx" type="color"></label>
+<button id="clr">Use theme colors</button>
+<label>Image for selected card<input id="img" type="file" accept="image/*"></label><button id="noimg">Remove image</button></div>
 <div class="panel"><h3>Copilot</h3>
 <label>Apply to<select id="scope"><option value="one">Selected card</option><option value="all">Whole deck</option></select></label>
 <div class="row" id="ai"></div>
@@ -163,17 +173,43 @@ function cardHTML(c,i,edit){
  const e=k=>edit?`contenteditable data-i="${i}" data-k="${k}"`:'';
  const it=c.content.items;
  let body=c.table?`<table>${it.map((x,j)=>`<tr><th>${j+1}</th><td ${e(j)}>${esc(x)}</td></tr>`).join('')}</table>`:`<ul>${it.map((x,j)=>`<li ${e(j)}>${esc(x)}</li>`).join('')}</ul>`;
- if(c.layoutType=='split-media')body=`<div class="body">${body}<div class="visual">Visual idea<br>${esc(c.visualPrompt)}</div></div>`;
+ const pic=c.image?`<img src="${esc(c.image)}" alt="${esc(c.title)}">`:'';
+ if(c.layoutType=='split-media')body=`<div class="body">${body}${pic?`<div>${pic}</div>`:`<div class="visual">Visual idea<br>${esc(c.visualPrompt)}</div>`}</div>`;else body+=pic;
  return `<div class="card ${c.layoutType} ${edit&&i==sel?'sel':''}" data-c="${i}"><h2 ${e('title')}>${esc(c.title)}</h2><p class="lead" ${e('head')}>${esc(c.content.headline)}</p>${body}</div>`;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='Browser storage is full. Download JSON to keep this deck.'}}
 function render(){
  $('deck').innerHTML=S.cards.map((c,i)=>cardHTML(c,i,true)).join('');
  $('layout').value=LAY.indexOf(S.cards[sel].layoutType);
  $('hist').innerHTML='<option value="">Restore a saved deck</option>'+S.history.map((h,i)=>`<option value="${i}">${esc(h.name)}</option>`).join('');
  theme();save();
 }
+const A='var(--accent)',M=n=>`color-mix(in srgb,${A} ${n}%,transparent)`;
+const DES={Clean:'',Outline:`border:2px solid ${A}`,'Top bar':`border-top:10px solid ${A}`,'Side bar':`border-left:12px solid ${A}`,'Bottom bar':`border-bottom:10px solid ${A}`,
+'Soft gradient':`background-image:linear-gradient(135deg,${M(18)},transparent 60%)`,Sunrise:`background-image:linear-gradient(0deg,${M(24)},transparent 70%)`,Spotlight:`background-image:radial-gradient(circle at 50% 0,${M(30)},transparent 65%)`,
+'Corner glow':`background-image:radial-gradient(circle at 100% 0,${M(35)},transparent 45%)`,'Two corners':`background-image:radial-gradient(circle at 0 0,${M(25)},transparent 35%),radial-gradient(circle at 100% 100%,${M(25)},transparent 35%)`,
+Dots:`background-image:radial-gradient(${M(25)} 1.5px,transparent 2px);background-size:22px 22px`,Grid:`background-image:linear-gradient(${M(12)} 1px,transparent 1px),linear-gradient(90deg,${M(12)} 1px,transparent 1px);background-size:28px 28px`,
+Lines:`background-image:repeating-linear-gradient(0deg,${M(12)} 0 1px,transparent 1px 30px)`,Stripes:`background-image:repeating-linear-gradient(45deg,${M(7)} 0 12px,transparent 12px 26px)`,
+'Split color':`background-image:linear-gradient(90deg,${M(16)} 32%,transparent 32%)`,'Header band':`background-image:linear-gradient(${M(20)} 110px,transparent 110px)`,
+'Double frame':`border:6px double ${A}`,Dashed:`border:2px dashed ${A}`,Shadow:`box-shadow:0 18px 40px ${M(28)}`,Offset:`box-shadow:10px 10px 0 ${M(45)}`,Sharp:`border-radius:0;border-top:4px solid ${A}`,Rounded:'border-radius:40px'};
+const FONT={Theme:'',Modern:'system-ui,sans-serif',Classic:'Georgia,serif',Book:'"Palatino Linotype",Palatino,serif',Elegant:'Garamond,"Times New Roman",serif',Friendly:'"Trebuchet MS",sans-serif',Wide:'Verdana,sans-serif',Narrow:'"Arial Narrow",sans-serif',Mono:'"Courier New",monospace'};
+const ANIM={None:'',Fade:'fade','Slide up':'up','Slide left':'left','Slide right':'right',Zoom:'zoom',Flip:'flip',Blur:'blur'};
+const ALIGN=['Default','Left','Center','Right'];
+function look(){
+ const L=S.look||(S.look={design:0,font:0,anim:1,align:0,size:100,bg:'',tx:''}), f=Object.values(FONT)[L.font], a=Object.values(ANIM)[L.anim];
+ let css=`.card{${Object.values(DES)[L.design]}}`;
+ if(L.bg)css+=`.card{--surface:${L.bg};background-color:${L.bg}}.grid-3 li,.comparison li{background:transparent}`;
+ if(L.tx)css+=`.card{--text:${L.tx};color:${L.tx}}`;
+ if(f)css+=`.card,.card h2{font-family:${f}}`;
+ if(L.align)css+=`.card{text-align:${ALIGN[L.align].toLowerCase()}}`;
+ css+=`.card{zoom:${L.size/100}}`;
+ if(a)css+=`@media (prefers-reduced-motion:no-preference){#stage .card{animation:${a} .6s ease both}}`;
+ $('look').textContent=css;
+ for(const k of ['design','font','anim','align','size'])$(k).value=L[k];
+ $('cbg').value=L.bg||(S.dark?'#191c24':'#ffffff');$('ctx').value=L.tx||(S.dark?'#eef0f5':'#15171c');
+}
 function theme(){
+ look();
  const r=document.documentElement.style,d=S.dark,c='#'+PC[S.palette];
  const v={'--bg':`color-mix(in srgb,${c} 8%,${d?'#101218':'#fff'})`,'--surface':d?'#191c24':'#fff','--text':d?'#eef0f5':'#15171c','--accent':d?`color-mix(in srgb,${c} 60%,#fff)`:c,'--radius':[8,14,20][S.palette%3]+'px','--fh':S.palette%4==3?'Georgia,serif':'system-ui,sans-serif','--fb':'system-ui,sans-serif'};
  for(const k in v)r.setProperty(k,v[k]);
@@ -202,7 +238,7 @@ function down(t,n){const a=document.createElement('a');a.href=URL.createObjectUR
 function slide(n){pos=Math.max(0,Math.min(n,S.cards.length-1));$('stage').innerHTML=cardHTML(S.cards[pos],pos,false);$('notes').textContent=S.cards[pos].speakerNotes;$('pos').textContent=`${pos+1} / ${S.cards.length}`;$('show').scrollTop=0}
 function exit(){$('show').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen()}
 
-fill('tpl',TPL);fill('aud',AUD);fill('tone',TONE);fill('palette',PN);fill('layout',LAY);
+fill('design',Object.keys(DES));fill('font',Object.keys(FONT));fill('anim',Object.keys(ANIM));fill('align',ALIGN);fill('tpl',TPL);fill('aud',AUD);fill('tone',TONE);fill('palette',PN);fill('layout',LAY);
 $('ai').innerHTML=Object.keys(AI).map(k=>`<button data-ai="${k}">${k}</button>`).join('');
 function sample(){
  $('tpl').value=0;$('aud').value=0;$('tone').value=0;$('count').value=6;$('topic').value='Nova Notes launch';
@@ -212,7 +248,7 @@ sample();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.cards?.length)S=v}catch(e){}
 draft=S.cards.map(c=>c.title);outline();render();
 
-function rebuild(){keep();const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);S.cards=draft.map((t,i)=>makeCard(t,i,n));sel=0;outline();render();$('msg').textContent='Deck updated. Use Undo to go back.'}
+function rebuild(){keep();const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);S.cards=draft.map((t,i)=>({...makeCard(t,i,n),image:S.cards[i]?.image}));sel=0;outline();render();$('msg').textContent='Deck updated. Use Undo to go back.'}
 $('tpl').onchange=()=>{$('topic').value=TPL[$('tpl').value];rebuild()};
 ['topic','aud','tone','count'].forEach(id=>$(id).onchange=rebuild);
 document.addEventListener('click',e=>{if(!e.target.closest('#theme-toggle'))return;e.stopPropagation();$('mode').click()},true);
@@ -224,7 +260,7 @@ $('outline').onclick=e=>{const{a,n}=e.target.dataset,i=+n;if(!a)return;
  if(a=='del'){if(draft.length>5)draft.splice(i,1);else $('msg').textContent='A deck needs at least 5 cards.'}
  if(a=='add'){if(draft.length<12)draft.push('New card');else $('msg').textContent='A deck can have up to 12 cards.'}
  if(a=='build'){keep();S.history.unshift({name:`${S.cards[0].title} (${new Date().toLocaleString()})`,cards:S.cards});S.history=S.history.slice(0,10);
-  S.cards=draft.map((t,j)=>makeCard(t||'Untitled',j,draft.length));sel=0;render()}
+  S.cards=draft.map((t,j)=>({...makeCard(t||'Untitled',j,draft.length),image:S.cards[j]?.image}));sel=0;render()}
  outline()};
 $('deck').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;sel=+c.dataset.c;document.querySelectorAll('#deck .card').forEach((x,i)=>x.classList.toggle('sel',i==sel));$('layout').value=LAY.indexOf(S.cards[sel].layoutType)};
 $('deck').addEventListener('focusout',e=>{const{i,k}=e.target.dataset;if(k==null)return;const c=S.cards[i],v=e.target.textContent.trim();
@@ -234,6 +270,16 @@ $('ai').onclick=e=>{const k=e.target.dataset.ai;if(!k)return;keep();S.cards.forE
 $('layout').onchange=()=>{const t=LAY[$('layout').value];if([S.cards[sel-1],S.cards[sel+1]].some(c=>c?.layoutType==t)){$('msg').textContent='A neighbor already uses that layout.'}else{keep();S.cards[sel].layoutType=t}render()};
 $('undo').onclick=()=>{if(!undoStack.length)return;S.cards=JSON.parse(undoStack.pop());sel=0;draft=S.cards.map(c=>c.title);outline();render()};
 $('hist').onchange=()=>{const h=S.history[$('hist').value];if(!h)return;keep();S.cards=JSON.parse(JSON.stringify(h.cards));sel=0;draft=S.cards.map(c=>c.title);outline();render()};
+['design','font','anim','align','size'].forEach(k=>$(k).onchange=()=>{S.look[k]=+$(k).value;look();save();
+ if(k=='anim'){const a=Object.values(ANIM)[S.look.anim],el=document.querySelectorAll('#deck .card')[sel];if(a&&el?.animate){el.style.animation='none';el.offsetWidth;el.style.animation=a+' .6s ease'}}});
+$('cbg').oninput=()=>{S.look.bg=$('cbg').value;look();save()};
+$('ctx').oninput=()=>{S.look.tx=$('ctx').value;look();save()};
+$('clr').onclick=()=>{S.look.bg=S.look.tx='';look();save()};
+$('img').onchange=()=>{const f=$('img').files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image(),target=S.cards[sel];
+ im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+  keep();target.image=cv.toDataURL('image/webp',.82);URL.revokeObjectURL(url);$('img').value='';$('msg').textContent='Image added.';render()};
+ im.onerror=()=>{$('msg').textContent='That file is not a readable image.'};im.src=url};
+$('noimg').onclick=()=>{if(!S.cards[sel].image){$('msg').textContent='The selected card has no image.';return}keep();delete S.cards[sel].image;render()};
 $('palette').onchange=()=>{S.palette=+$('palette').value;theme();save()};
 $('mode').onclick=()=>{S.dark=!S.dark;theme();save()};
 $('cj').onclick=()=>copy(json());$('cm').onclick=()=>copy(md());
