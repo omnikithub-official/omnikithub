@@ -10,7 +10,6 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://www.omnikithub.com/tools/logo-design-studio.html">
 
-    <!-- Open Graph / Social Meta -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:url" content="https://www.omnikithub.com/tools/logo-design-studio.html">
@@ -20,7 +19,6 @@
     <meta name="twitter:title" content="Free Online Logo Maker & SVG Logo Studio | OmniKitHub">
     <meta name="twitter:description" content="Design clean brand logos, monograms, and vector emblems right in your browser with instant SVG and high-res PNG downloads.">
 
-    <!-- JSON-LD Schema: WebApplication & FAQPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -37,7 +35,7 @@
             "price": "0",
             "priceCurrency": "USD"
           },
-          "description": "Free browser-based logo maker and SVG brand mark studio with 24+ presets, custom vector icons, typography controls, and instant PNG/SVG export."
+          "description": "Free browser-based logo maker and SVG brand mark studio with 24 presets, custom vector icons, typography controls, and instant PNG/SVG export."
         },
         {
           "@type": "FAQPage",
@@ -72,13 +70,18 @@
     }
     </script>
 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Lora:wght@600;700&family=DM+Sans:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
     <script>
         try {
-            if (localStorage.getItem('omni_logo_theme') === 'dark') {
+            if (localStorage.getItem('omnikithub_theme') === 'dark' || localStorage.getItem('omni_logo_theme') === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
         } catch (e) {}
@@ -86,176 +89,111 @@
 
     <style>
         :root {
-            --bg: #f6f7f9;
-            --surface: #ffffff;
-            --surface-2: #f1f3f5;
-            --border: #e5e7eb;
-            --text: #0f172a;
-            --text-muted: #64748b;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --accent-soft: #eff6ff;
-            --danger: #ef4444;
-            --radius: 14px;
-            --radius-sm: 9px;
-            --shadow: 0 1px 3px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .04);
+            --studio-surface: var(--bg-surface, #ffffff);
+            --studio-surface-2: var(--bg-primary, #f1f5f9);
+            --studio-border: var(--card-border, #e2e8f0);
+            --studio-text: var(--text-primary, #0f172a);
+            --studio-muted: var(--text-secondary, #64748b);
+            --studio-accent: var(--accent-color, #2563eb);
+            --studio-accent-hover: var(--accent-hover, #1d4ed8);
+            --studio-accent-soft: var(--accent-light, rgba(37, 99, 235, 0.1));
         }
 
-        [data-theme="dark"] {
-            --bg: #0a0c10;
-            --surface: #12151c;
-            --surface-2: #1a1f29;
-            --border: #252b38;
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #3b82f6;
-            --accent-hover: #60a5fa;
-            --accent-soft: rgba(59, 130, 246, .14);
-            --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 10px 28px rgba(0, 0, 0, .28);
-        }
+        .crumbs { font-size: .85rem; color: var(--studio-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--studio-accent); }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Header */
-        .topbar {
-            position: sticky; top: 0; z-index: 40;
-            background: rgba(255,255,255,.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-        [data-theme="dark"] .topbar { background: rgba(18,21,28,.82); }
-        .topbar-inner {
-            max-width: 1400px; margin: 0 auto; padding: 12px 20px;
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        }
-        .brand {
-            display: inline-flex; align-items: center; gap: 9px;
-            text-decoration: none; color: var(--text); font-weight: 800; font-size: 15px; letter-spacing: -.02em;
-        }
-        .brand-mark {
-            width: 28px; height: 28px; border-radius: 8px;
-            background: var(--accent); color: #fff;
-            display: inline-flex; align-items: center; justify-content: center; font-size: 13px;
-        }
-        .brand span { color: var(--accent); }
-        .topbar-actions { display: flex; align-items: center; gap: 8px; }
-
-        .btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            padding: 8px 13px; border-radius: var(--radius-sm);
-            border: 1px solid var(--border); background: var(--surface);
-            color: var(--text); font-size: 12.5px; font-weight: 600;
-            cursor: pointer; transition: all .15s ease; white-space: nowrap;
-        }
-        .btn:hover { border-color: var(--accent); color: var(--accent); }
-        .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-        .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-        .btn-ghost { background: transparent; border-color: transparent; color: var(--text-muted); }
-        .btn-ghost:hover { background: var(--surface-2); color: var(--text); border-color: transparent; }
-
-        /* Layout */
-        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-        .workspace {
-            display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start;
-        }
+        .main-wrapper { flex: 1; max-width: 1380px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .workspace { display: grid; grid-template-columns: 420px 1fr; gap: 22px; align-items: start; }
         @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
 
         .card {
-            background: var(--surface); border: 1px solid var(--border);
-            border-radius: var(--radius); box-shadow: var(--shadow);
+            background: var(--studio-surface);
+            border: 1px solid var(--studio-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow, 0 8px 24px rgba(15, 23, 42, .05));
         }
 
-        /* Sidebar Controls */
-        .sidebar { padding: 18px; max-height: calc(100vh - 96px); overflow-y: auto; }
+        .sidebar { padding: 18px; max-height: calc(100vh - 110px); overflow-y: auto; }
         @media (max-width: 1024px) { .sidebar { max-height: none; } }
 
         .tabs {
             display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-            background: var(--surface-2); padding: 4px; border-radius: 10px; margin-bottom: 16px;
+            background: var(--studio-surface-2); padding: 4px; border-radius: 10px; margin-bottom: 16px;
         }
         .tab-btn {
-            border: none; background: transparent; color: var(--text-muted);
-            font-size: 12px; font-weight: 600; padding: 7px 6px; border-radius: 7px;
+            border: none; background: transparent; color: var(--studio-muted);
+            font-size: 12px; font-weight: 700; padding: 8px 6px; border-radius: 7px;
             cursor: pointer; transition: all .15s ease;
         }
-        .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .tab-btn.active { background: var(--studio-surface); color: var(--studio-text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
         .tab-pane { display: none; }
         .tab-pane.active { display: block; }
 
         .sec-title {
-            font-size: 11px; font-weight: 700; text-transform: uppercase;
-            letter-spacing: .06em; color: var(--text-muted); margin: 14px 0 8px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: .06em; color: var(--studio-muted); margin: 14px 0 8px;
             display: flex; justify-content: space-between; align-items: center;
         }
         .sec-title:first-child { margin-top: 0; }
 
         .field { margin-bottom: 11px; }
-        .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
-        .field label span { color: var(--text-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+        .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--studio-text); }
+        .field label span { color: var(--studio-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
         input[type="text"], select {
-            width: 100%; padding: 8px 10px; border: 1px solid var(--border);
-            border-radius: var(--radius-sm); background: var(--surface-2);
-            color: var(--text); font-size: 13px; font-family: inherit; outline: none;
+            width: 100%; padding: 8px 10px; border: 1px solid var(--studio-border);
+            border-radius: 9px; background: var(--studio-surface-2);
+            color: var(--studio-text); font-size: 13px; font-family: inherit; outline: none;
         }
-        input[type="text"]:focus, select:focus { border-color: var(--accent); background: var(--surface); }
-        input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+        input[type="text"]:focus, select:focus { border-color: var(--studio-accent); }
+        input[type="range"] { width: 100%; accent-color: var(--studio-accent); cursor: pointer; }
         input[type="color"] {
-            width: 100%; height: 34px; padding: 2px; border: 1px solid var(--border);
-            border-radius: 8px; background: var(--surface-2); cursor: pointer;
+            width: 100%; height: 34px; padding: 2px; border: 1px solid var(--studio-border);
+            border-radius: 8px; background: var(--studio-surface-2); cursor: pointer;
         }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-        /* Presets Grid (24) */
         .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
         .preset-btn {
             display: flex; align-items: center; gap: 8px; padding: 8px 9px;
-            border: 1px solid var(--border); border-radius: 9px;
-            background: var(--surface); color: var(--text); font-size: 11.5px;
+            border: 1px solid var(--studio-border); border-radius: 9px;
+            background: var(--studio-surface); color: var(--studio-text); font-size: 11.5px;
             font-weight: 600; cursor: pointer; text-align: left; transition: all .15s;
         }
-        .preset-btn:hover, .preset-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-        .preset-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; border: 1px solid rgba(0,0,0,.08); }
+        .preset-btn:hover, .preset-btn.active { border-color: var(--studio-accent); background: var(--studio-accent-soft); color: var(--studio-accent); }
+        .preset-dot { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; border: 1px solid rgba(0,0,0,.1); }
 
-        /* Icon Grid (24) */
         .icon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
         .icon-btn {
-            aspect-ratio: 1; border: 1px solid var(--border); border-radius: 8px;
-            background: var(--surface-2); color: var(--text); cursor: pointer;
+            aspect-ratio: 1; border: 1px solid var(--studio-border); border-radius: 8px;
+            background: var(--studio-surface-2); color: var(--studio-text); cursor: pointer;
             display: flex; align-items: center; justify-content: center; transition: all .15s;
         }
         .icon-btn svg { width: 18px; height: 18px; }
-        .icon-btn:hover, .icon-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .icon-btn:hover, .icon-btn.active { background: var(--studio-accent); border-color: var(--studio-accent); color: #fff; }
 
-        /* Palette Swatches (20) */
         .palette-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
         .pal-btn {
-            height: 28px; border-radius: 7px; border: 1px solid var(--border);
+            height: 28px; border-radius: 7px; border: 1px solid var(--studio-border);
             cursor: pointer; display: flex; overflow: hidden; padding: 0; transition: transform .12s;
         }
-        .pal-btn:hover { transform: scale(1.04); border-color: var(--accent); }
+        .pal-btn:hover { transform: scale(1.04); border-color: var(--studio-accent); }
         .pal-btn span { flex: 1; height: 100%; }
 
-        /* Preview Stage */
-        .stage-card { padding: 20px; position: sticky; top: 76px; }
+        .stage-card { padding: 20px; position: sticky; top: 90px; }
         .stage-header {
             display: flex; justify-content: space-between; align-items: center;
             flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
         }
-        .stage-header h1 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+        .stage-header h1 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 800; color: var(--studio-accent); margin: 0; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg, var(--studio-accent-soft)); color: var(--badge-text, var(--studio-accent)); }
+
         .stage {
-            min-height: 460px; border-radius: 12px; border: 1px solid var(--border);
-            background-image: linear-gradient(45deg, var(--surface-2) 25%, transparent 25%),
-                linear-gradient(-45deg, var(--surface-2) 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, var(--surface-2) 75%),
-                linear-gradient(-45deg, transparent 75%, var(--surface-2) 75%);
+            min-height: 450px; border-radius: 14px; border: 1px solid var(--studio-border);
+            background-image: linear-gradient(45deg, var(--studio-surface-2) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--studio-surface-2) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--studio-surface-2) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--studio-surface-2) 75%);
             background-size: 20px 20px;
             background-position: 0 0, 0 10px, 10px -10px, -10px 0;
             display: flex; align-items: center; justify-content: center; padding: 24px;
@@ -264,618 +202,621 @@
         #svgPreview { max-width: 100%; height: auto; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.12); }
 
         .export-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
-        .status { font-size: 12px; font-weight: 600; color: var(--accent); margin-left: auto; min-height: 18px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 9px 13px; border-radius: 10px;
+            border: 1px solid var(--studio-border); background: var(--studio-surface);
+            color: var(--studio-text); font-size: 12.5px; font-weight: 700;
+            cursor: pointer; transition: all .15s ease;
+        }
+        .btn:hover { border-color: var(--studio-accent); color: var(--studio-accent); }
+        .btn-primary { background: var(--studio-accent); border-color: var(--studio-accent); color: #fff; }
+        .btn-primary:hover { background: var(--studio-accent-hover); border-color: var(--studio-accent-hover); color: #fff; }
+        .status { font-size: 12px; font-weight: 700; color: var(--studio-accent); margin-left: auto; min-height: 18px; }
 
-        /* History */
         .history-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
         .hist-item {
             display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
-            background: var(--surface-2); font-size: 12px;
+            padding: 8px 10px; border-radius: 8px; border: 1px solid var(--studio-border);
+            background: var(--studio-surface-2); font-size: 12px;
         }
         .hist-meta { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; font-weight: 600; }
-        .hist-del { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 14px; padding: 0 4px; }
-        .hist-del:hover { color: var(--danger); }
+        .hist-del { background: none; border: none; color: var(--studio-muted); cursor: pointer; font-size: 15px; padding: 0 4px; }
+        .hist-del:hover { color: #ef4444; }
 
-        /* SEO Article Section */
-        .article { margin-top: 28px; padding: 32px; line-height: 1.75; }
-        .article h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; margin: 26px 0 10px; }
+        .article { margin-top: 26px; padding: 30px; line-height: 1.75; }
+        .article h2 { font-size: 1.4rem; font-weight: 800; color: var(--studio-accent); margin: 24px 0 10px; }
         .article h2:first-child { margin-top: 0; }
-        .article h3 { font-size: 1.1rem; font-weight: 700; margin: 18px 0 8px; }
-        .article p, .article li { color: var(--text-muted); font-size: 14.5px; margin-bottom: 10px; }
+        .article h3 { font-size: 1.08rem; font-weight: 700; margin: 16px 0 6px; color: var(--studio-text); }
+        .article p, .article li { color: var(--studio-muted); font-size: 14.5px; margin-bottom: 10px; }
         .article ul { padding-left: 20px; margin-bottom: 14px; }
         .article table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13.5px; }
-        .article th, .article td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
-        .article th { background: var(--surface-2); color: var(--text); font-weight: 700; }
-
-        footer { text-align: center; padding: 24px 20px 36px; font-size: 12.5px; color: var(--text-muted); }
+        .article th, .article td { border: 1px solid var(--studio-border); padding: 10px 12px; text-align: left; }
+        .article th { background: var(--studio-surface-2); color: var(--studio-text); font-weight: 700; }
     </style>
 </head>
-<body>
-
-<header class="topbar">
-    <div class="topbar-inner">
-        <a href="../index.html" class="brand">
-            <span class="brand-mark">◆</span>
-            OmniKit<span>Hub</span> &middot; Logo Studio
-        </a>
-        <div class="topbar-actions">
-            <button class="btn" id="saveHistoryBtn" type="button">Save Draft</button>
-            <button class="btn" id="themeToggle" type="button" aria-label="Toggle Theme">Dark Mode</button>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="saveHistoryBtn" class="btn" type="button"><i class="fa-solid fa-bookmark"></i> Save Draft</button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
         </div>
-    </div>
-</header>
+    </header>
 
-<main class="container">
-    <div class="workspace">
-        <!-- Sidebar Controls -->
-        <aside class="card sidebar">
-            <div class="tabs" role="tablist">
-                <button class="tab-btn active" data-tab="presets" type="button">Presets (24)</button>
-                <button class="tab-btn" data-tab="brand" type="button">Brand</button>
-                <button class="tab-btn" data-tab="icon" type="button">Icon (24)</button>
-                <button class="tab-btn" data-tab="color" type="button">Colors (20)</button>
-            </div>
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Logo Design Studio
+        </nav>
 
-            <!-- TAB 1: 24 Presets -->
-            <div class="tab-pane active" id="tab-presets">
-                <div class="sec-title">Curated SaaS &amp; Brand Presets</div>
-                <div class="preset-grid" id="presetGrid"></div>
-            </div>
-
-            <!-- TAB 2: Brand & Typography -->
-            <div class="tab-pane" id="tab-brand">
-                <div class="sec-title">Text Content</div>
-                <div class="field">
-                    <label for="lName">Brand Name</label>
-                    <input type="text" id="lName" value="Linearis" maxlength="32">
-                </div>
-                <div class="field">
-                    <label for="lTag">Tagline (Optional)</label>
-                    <input type="text" id="lTag" value="DESIGN SYSTEMS" maxlength="48">
+        <div class="workspace" style="margin-top:12px;">
+            <aside class="card sidebar">
+                <div class="tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="presets" type="button">Presets (24)</button>
+                    <button class="tab-btn" data-tab="brand" type="button">Brand</button>
+                    <button class="tab-btn" data-tab="icon" type="button">Icon (24)</button>
+                    <button class="tab-btn" data-tab="color" type="button">Colors (20)</button>
                 </div>
 
-                <div class="sec-title">Layout &amp; Typography</div>
-                <div class="grid-2">
+                <div class="tab-pane active" id="tab-presets">
+                    <div class="sec-title">Curated SaaS &amp; Brand Presets</div>
+                    <div class="preset-grid" id="presetGrid"></div>
+                </div>
+
+                <div class="tab-pane" id="tab-brand">
+                    <div class="sec-title">Text Content</div>
                     <div class="field">
-                        <label for="lLayout">Layout</label>
-                        <select id="lLayout">
-                            <option value="stacked">Stacked Vertical</option>
-                            <option value="horizontal">Horizontal Left</option>
-                            <option value="icon-only">Icon Mark Only</option>
-                            <option value="wordmark">Wordmark Only</option>
-                        </select>
+                        <label for="lName">Brand Name</label>
+                        <input type="text" id="lName" value="Linearis" maxlength="32">
                     </div>
                     <div class="field">
-                        <label for="lFont">Font Family</label>
-                        <select id="lFont">
-                            <option value="Inter, sans-serif">Inter</option>
-                            <option value="Poppins, sans-serif">Poppins</option>
-                            <option value="Montserrat, sans-serif">Montserrat</option>
-                            <option value="Space Grotesk, sans-serif">Space Grotesk</option>
-                            <option value="DM Sans, sans-serif">DM Sans</option>
-                            <option value="Syne, sans-serif">Syne</option>
-                            <option value="Playfair Display, serif">Playfair Display</option>
-                            <option value="Lora, serif">Lora</option>
-                            <option value="JetBrains Mono, monospace">JetBrains Mono</option>
-                        </select>
+                        <label for="lTag">Tagline (Optional)</label>
+                        <input type="text" id="lTag" value="DESIGN SYSTEMS" maxlength="48">
                     </div>
-                </div>
 
-                <div class="field">
-                    <label for="lNameSize">Brand Font Size <span id="vNameSize">54px</span></label>
-                    <input type="range" id="lNameSize" min="28" max="80" value="54">
-                </div>
-                <div class="field">
-                    <label for="lTracking">Letter Spacing <span id="vTracking">-1px</span></label>
-                    <input type="range" id="lTracking" min="-4" max="12" step="0.5" value="-1">
-                </div>
-                <div class="field">
-                    <label for="lTagSize">Tagline Size <span id="vTagSize">15px</span></label>
-                    <input type="range" id="lTagSize" min="10" max="26" value="15">
-                </div>
-            </div>
+                    <div class="sec-title">Layout &amp; Typography</div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="lLayout">Layout</label>
+                            <select id="lLayout">
+                                <option value="stacked">Stacked Vertical</option>
+                                <option value="horizontal">Horizontal Left</option>
+                                <option value="icon-only">Icon Mark Only</option>
+                                <option value="wordmark">Wordmark Only</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="lFont">Font Family</label>
+                            <select id="lFont">
+                                <option value="Inter, sans-serif">Inter</option>
+                                <option value="Poppins, sans-serif">Poppins</option>
+                                <option value="Montserrat, sans-serif">Montserrat</option>
+                                <option value="Space Grotesk, sans-serif">Space Grotesk</option>
+                                <option value="DM Sans, sans-serif">DM Sans</option>
+                                <option value="Syne, sans-serif">Syne</option>
+                                <option value="Playfair Display, serif">Playfair Display</option>
+                                <option value="Lora, serif">Lora</option>
+                                <option value="JetBrains Mono, monospace">JetBrains Mono</option>
+                            </select>
+                        </div>
+                    </div>
 
-            <!-- TAB 3: 24 Vector Icons -->
-            <div class="tab-pane" id="tab-icon">
-                <div class="sec-title">Vector Symbol Library (24 Icons)</div>
-                <div class="icon-grid" id="iconGrid"></div>
-
-                <div class="sec-title">Badge Geometry</div>
-                <div class="grid-2">
                     <div class="field">
-                        <label for="lShape">Container Shape</label>
-                        <select id="lShape">
-                            <option value="rounded">Rounded Square</option>
-                            <option value="circle">Circle</option>
-                            <option value="square">Sharp Square</option>
-                            <option value="outline">Outline Ring</option>
-                            <option value="none">Icon Only</option>
-                        </select>
+                        <label for="lNameSize">Brand Font Size <span id="vNameSize">54px</span></label>
+                        <input type="range" id="lNameSize" min="28" max="80" value="54">
                     </div>
                     <div class="field">
-                        <label for="lBgStyle">Canvas Fill</label>
-                        <select id="lBgStyle">
-                            <option value="solid">Solid Color</option>
-                            <option value="transparent">Transparent</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="lIconSize">Mark Size <span id="vIconSize">112px</span></label>
-                    <input type="range" id="lIconSize" min="64" max="180" value="112">
-                </div>
-                <div class="field">
-                    <label for="lRadius">Card Corner Radius <span id="vRadius">28px</span></label>
-                    <input type="range" id="lRadius" min="0" max="64" value="28">
-                </div>
-            </div>
-
-            <!-- TAB 4: Colors (20 Palettes) & History -->
-            <div class="tab-pane" id="tab-color">
-                <div class="sec-title">Custom Colors</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="cAccent">Mark / Accent</label>
-                        <input type="color" id="cAccent" value="#2563eb">
+                        <label for="lTracking">Letter Spacing <span id="vTracking">-1px</span></label>
+                        <input type="range" id="lTracking" min="-4" max="12" step="0.5" value="-1">
                     </div>
                     <div class="field">
-                        <label for="cText">Text</label>
-                        <input type="color" id="cText" value="#0f172a">
-                    </div>
-                    <div class="field">
-                        <label for="cBg">Background</label>
-                        <input type="color" id="cBg" value="#ffffff">
+                        <label for="lTagSize">Tagline Size <span id="vTagSize">15px</span></label>
+                        <input type="range" id="lTagSize" min="10" max="26" value="15">
                     </div>
                 </div>
 
-                <div class="sec-title">20 Designer Color Palettes</div>
-                <div class="palette-grid" id="paletteGrid"></div>
+                <div class="tab-pane" id="tab-icon">
+                    <div class="sec-title">Vector Symbol Library (24 Icons)</div>
+                    <div class="icon-grid" id="iconGrid"></div>
 
-                <div class="sec-title">Saved History (LocalStorage) <button class="btn-ghost" id="clearHistoryBtn" type="button" style="font-size:11px;cursor:pointer;">Clear</button></div>
-                <div class="history-list" id="historyList"></div>
+                    <div class="sec-title">Badge Geometry</div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="lShape">Container Shape</label>
+                            <select id="lShape">
+                                <option value="rounded">Rounded Square</option>
+                                <option value="circle">Circle</option>
+                                <option value="square">Sharp Square</option>
+                                <option value="outline">Outline Ring</option>
+                                <option value="none">Icon Only</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="lBgStyle">Canvas Fill</label>
+                            <select id="lBgStyle">
+                                <option value="solid">Solid Color</option>
+                                <option value="transparent">Transparent</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="lIconSize">Mark Size <span id="vIconSize">112px</span></label>
+                        <input type="range" id="lIconSize" min="64" max="180" value="112">
+                    </div>
+                    <div class="field">
+                        <label for="lRadius">Card Corner Radius <span id="vRadius">28px</span></label>
+                        <input type="range" id="lRadius" min="0" max="64" value="28">
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="tab-color">
+                    <div class="sec-title">Custom Colors</div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="cAccent">Mark / Accent</label>
+                            <input type="color" id="cAccent" value="#2563eb">
+                        </div>
+                        <div class="field">
+                            <label for="cText">Text</label>
+                            <input type="color" id="cText" value="#0f172a">
+                        </div>
+                        <div class="field">
+                            <label for="cBg">Background</label>
+                            <input type="color" id="cBg" value="#ffffff">
+                        </div>
+                    </div>
+
+                    <div class="sec-title">20 Designer Color Palettes</div>
+                    <div class="palette-grid" id="paletteGrid"></div>
+
+                    <div class="sec-title">
+                        Saved History (LocalStorage)
+                        <button class="btn" id="clearHistoryBtn" type="button" style="padding:3px 8px;font-size:11px;">Clear</button>
+                    </div>
+                    <div class="history-list" id="historyList"></div>
+                </div>
+            </aside>
+
+            <section class="card stage-card">
+                <div class="stage-header">
+                    <h1><i class="fa-solid fa-gem"></i> Logo Design Studio</h1>
+                    <span class="studio-badge">Studio #04 &bull; Free SVG &amp; PNG</span>
+                </div>
+
+                <div class="stage" id="stageContainer"></div>
+
+                <div class="export-bar">
+                    <button class="btn btn-primary" id="dlPngBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button>
+                    <button class="btn" id="dlSvgBtn" type="button"><i class="fa-solid fa-code"></i> Download SVG</button>
+                    <button class="btn" id="copySvgBtn" type="button"><i class="fa-regular fa-copy"></i> Copy SVG</button>
+                    <button class="btn" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    <span class="status" id="statusMsg" role="status" aria-live="polite"></span>
+                </div>
+            </section>
+        </div>
+
+        <article class="card article">
+            <h2>Free Online Logo Design Studio: Create Scalable Brand Marks in Seconds</h2>
+            <p>Your logo is the visual anchor of your brand. Whether you are launching a SaaS startup, building an independent developer tool, opening an e-commerce store, or rebranding a newsletter, OmniKitHub Logo Design Studio lets you craft minimalist logos directly in your browser with zero signup, zero watermarks, and real inline SVG vector exports.</p>
+
+            <h2>How to Use the Logo Maker</h2>
+            <ul>
+                <li><strong>Step 1: Pick a Preset.</strong> Start from 24 curated brand presets across SaaS, fintech, AI, editorial studios, wellness, and developer tools.</li>
+                <li><strong>Step 2: Customize Brand Copy.</strong> Enter your brand name and optional tagline, then switch between Stacked, Horizontal, Icon-Only, or Wordmark layouts.</li>
+                <li><strong>Step 3: Choose a Vector Icon.</strong> Pick from 24 built-in geometric vector icons and adjust container shapes (Rounded Square, Circle, Sharp Square, Outline Ring, or Icon Only).</li>
+                <li><strong>Step 4: Fine-Tune Typography &amp; Colors.</strong> Select Google Fonts, adjust letter-spacing, apply one of 20 designer palettes, or set custom hex colors.</li>
+                <li><strong>Step 5: Export Instantly.</strong> Download a scalable SVG, export a 1600&times;1000px PNG, or copy raw SVG markup directly into your codebase.</li>
+            </ul>
+
+            <h2>Feature Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>OmniKitHub Logo Studio</th>
+                        <th>Typical Free Logo Makers</th>
+                        <th>Paid Design Platforms</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>True Vector SVG Export</td>
+                        <td>Free, instant</td>
+                        <td>Locked behind paywall</td>
+                        <td>Paid plan required</td>
+                    </tr>
+                    <tr>
+                        <td>Watermarks</td>
+                        <td>None</td>
+                        <td>Often applied</td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td>Account / Signup</td>
+                        <td>Not required</td>
+                        <td>Required to download</td>
+                        <td>Required</td>
+                    </tr>
+                    <tr>
+                        <td>Transparent Background PNG</td>
+                        <td>Included (1600&times;1000px)</td>
+                        <td>Usually paid</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>Privacy (Local Processing)</td>
+                        <td>100% browser-side</td>
+                        <td>Uploaded to cloud</td>
+                        <td>Uploaded to cloud</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Use Cases &amp; Privacy</h2>
+            <p>Use the studio for SaaS landing pages, GitHub README badges, social avatars, pitch decks, and brand prototypes. All processing happens locally inside your browser—nothing is uploaded to external servers, and saved drafts remain in your device's LocalStorage.</p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Can I use exported logos commercially?</h3>
+            <p>Yes. You are free to use logos created in this studio for websites, apps, social channels, and client projects.</p>
+            <h3>Why export SVG instead of PNG?</h3>
+            <p>SVG scales infinitely without pixelation for web and print, while PNG is ideal for quick social uploads and previews.</p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
             </div>
-        </aside>
-
-        <!-- Live Preview Stage -->
-        <section class="card stage-card">
-            <div class="stage-header">
-                <h1>Logo Design Studio</h1>
-                <span style="font-size:12px;color:var(--text-muted);font-weight:500;">Live Vector SVG &middot; 800&times;500px Export</span>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
             </div>
-
-            <div class="stage" id="stageContainer"></div>
-
-            <div class="export-bar">
-                <button class="btn btn-primary" id="dlPngBtn" type="button">Download PNG</button>
-                <button class="btn" id="dlSvgBtn" type="button">Download SVG</button>
-                <button class="btn" id="copySvgBtn" type="button">Copy SVG Code</button>
-                <button class="btn" id="resetBtn" type="button">Reset</button>
-                <span class="status" id="statusMsg" role="status" aria-live="polite"></span>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
             </div>
-        </section>
-    </div>
+        </div>
+    </footer>
 
-    <!-- SEO Article -->
-    <article class="card article">
-        <h2>Free Online Logo Design Studio: Create Scalable Brand Marks in Seconds</h2>
-        <p>Your logo is the visual anchor of your brand. Whether you are launching a SaaS startup, building an independent developer tool, opening an e-commerce store, or rebranding a newsletter, you need a clean, scalable mark that looks sharp on both a 16-pixel favicon and a 4K presentation slide. OmniKitHub Logo Design Studio lets you design minimalist, modern logos directly in your browser—with zero signup, zero watermarks, and true vector SVG exports.</p>
+    <script src="../script.js"></script>
+    <script>
+    (function () {
+        const STORAGE_KEY = 'omni_logo_state_v2';
+        const HIST_KEY = 'omni_logo_history_v2';
+        const THEME_KEY = 'omni_logo_theme';
 
-        <h2>How to Use the Logo Maker</h2>
-        <ul>
-            <li><strong>Step 1: Pick a Preset.</strong> Start from 24 curated brand presets spanning SaaS, fintech, AI, editorial studios, wellness, and developer tools.</li>
-            <li><strong>Step 2: Customize Brand Copy.</strong> Enter your brand name and optional tagline, then switch between Stacked, Horizontal, Icon-Only, or Wordmark layouts.</li>
-            <li><strong>Step 3: Choose a Vector Icon.</strong> Select from 24 built-in geometric vector icons and adjust container shapes (Rounded Square, Circle, Sharp Square, Outline Ring, or Icon Only).</li>
-            <li><strong>Step 4: Fine-Tune Typography &amp; Colors.</strong> Pick from modern Google Fonts, dial in letter-spacing, apply one of 20 designer color palettes, or use custom hex pickers.</li>
-            <li><strong>Step 5: Export Instantly.</strong> Download a crisp vector SVG, export a high-resolution PNG (1600&times;1000px), or copy the raw SVG markup directly into your HTML/React project.</li>
-        </ul>
+        const ICONS = {
+            bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+            rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+            cube: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polyline points="3.27 6.96 12 12.01 20.73 6.96" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>',
+            gem: '<polygon points="6 3 18 3 22 9 12 22 2 9 6 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="2" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="2"/>',
+            shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            compass: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            crown: '<path d="M2 18L4 7l5 4 3-6 3 6 5-4 2 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" fill="none" stroke="currentColor" stroke-width="2"/>',
+            layers: '<polygon points="12 2 2 7 12 12 22 7 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polyline points="2 17 12 22 22 17" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="2 12 12 17 22 12" fill="none" stroke="currentColor" stroke-width="2"/>',
+            sparkle: '<path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            code: '<polyline points="16 18 22 12 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><polyline points="8 6 2 12 8 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+            terminal: '<polyline points="4 17 10 11 4 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="12" y1="19" x2="20" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+            globe: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/>',
+            flame: '<path d="M12 2c.5 4-2 6-2 9a4 4 0 0 0 8 0c0-3-1.5-5.5-3-7 0 2-1 3-1 3s-2-2-2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22a7 7 0 0 1-7-7c0-4 3-7 5-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+            heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="currentColor" stroke-width="2"/>',
+            sun: '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+            moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            target: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+            hexagon: '<polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+            aperture: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="14.31" y1="8" x2="20.05" y2="17.94" stroke="currentColor" stroke-width="2"/><line x1="9.69" y1="8" x2="21.17" y2="8" stroke="currentColor" stroke-width="2"/><line x1="7.38" y1="12" x2="13.12" y2="2.06" stroke="currentColor" stroke-width="2"/>',
+            anchor: '<circle cx="12" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="22" x2="12" y2="8" stroke="currentColor" stroke-width="2"/><path d="M5 12H2a10 10 0 0 0 20 0h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+            coffee: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="6" y1="1" x2="6" y2="4" stroke="currentColor" stroke-width="2"/><line x1="10" y1="1" x2="10" y2="4" stroke="currentColor" stroke-width="2"/>',
+            music: '<path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/>'
+        };
 
-        <h2>Core Features Built for Founders &amp; Creators</h2>
-        <p>Unlike bloated design suites that lock vector downloads behind monthly subscriptions, this studio focuses on speed and precision. Every icon is rendered as real inline SVG path geometry rather than icon-font glyphs, ensuring your exported SVG renders identically in Figma, Illustrator, browsers, and mobile apps. Built-in LocalStorage persistence automatically saves your latest draft and lets you store multiple logo concepts in your local history.</p>
+        const PRESETS = [
+            { id: 'linearis', label: 'Linearis SaaS', name: 'Linearis', tag: 'DESIGN SYSTEMS', icon: 'layers', shape: 'rounded', layout: 'stacked', font: 'Inter, sans-serif', accent: '#2563eb', text: '#0f172a', bg: '#ffffff' },
+            { id: 'novai', label: 'Nova AI', name: 'NovaAI', tag: 'INTELLIGENT WORKFLOWS', icon: 'sparkle', shape: 'circle', layout: 'stacked', font: 'Space Grotesk, sans-serif', accent: '#7c3aed', text: '#f8fafc', bg: '#0b0f19' },
+            { id: 'aurelia', label: 'Aurelia Serif', name: 'Aurelia', tag: 'ATELIER & STUDIO', icon: 'gem', shape: 'none', layout: 'stacked', font: 'Playfair Display, serif', accent: '#b45309', text: '#1c1917', bg: '#fffbeb' },
+            { id: 'verdant', label: 'Verdant Eco', name: 'Verdant', tag: 'SUSTAINABLE LIVING', icon: 'leaf', shape: 'circle', layout: 'stacked', font: 'Poppins, sans-serif', accent: '#059669', text: '#064e3b', bg: '#ecfdf5' },
+            { id: 'vortex', label: 'Vortex Cloud', name: 'Vortex', tag: 'EDGE INFRASTRUCTURE', icon: 'cube', shape: 'square', layout: 'horizontal', font: 'Montserrat, sans-serif', accent: '#0284c7', text: '#f8fafc', bg: '#0f172a' },
+            { id: 'shieldpay', label: 'ShieldPay', name: 'ShieldPay', tag: 'ENTERPRISE FINTECH', icon: 'shield', shape: 'rounded', layout: 'horizontal', font: 'DM Sans, sans-serif', accent: '#10b981', text: '#0f172a', bg: '#ffffff' },
+            { id: 'devpulse', label: 'DevPulse', name: 'devpulse', tag: 'API MONITORING', icon: 'terminal', shape: 'square', layout: 'horizontal', font: 'JetBrains Mono, monospace', accent: '#22c55e', text: '#f1f5f9', bg: '#0a0c10' },
+            { id: 'solstice', label: 'Solstice', name: 'Solstice', tag: 'CREATIVE COLLECTIVE', icon: 'sun', shape: 'circle', layout: 'stacked', font: 'Syne, sans-serif', accent: '#ea580c', text: '#431407', bg: '#fff7ed' },
+            { id: 'monarch', label: 'Monarch', name: 'MONARCH', tag: 'PRIVATE ADVISORY', icon: 'crown', shape: 'outline', layout: 'stacked', font: 'Lora, serif', accent: '#ca8a04', text: '#fafaf9', bg: '#18181b' },
+            { id: 'orbit', label: 'Orbit HQ', name: 'Orbit', tag: 'REMOTE TEAMS', icon: 'globe', shape: 'circle', layout: 'horizontal', font: 'Inter, sans-serif', accent: '#4f46e5', text: '#1e1b4b', bg: '#eef2ff' },
+            { id: 'ignite', label: 'Ignite Lab', name: 'IGNITE', tag: 'GROWTH ACCELERATOR', icon: 'flame', shape: 'rounded', layout: 'stacked', font: 'Montserrat, sans-serif', accent: '#e11d48', text: '#0f172a', bg: '#fff1f2' },
+            { id: 'northstar', label: 'NorthStar', name: 'NorthStar', tag: 'PRODUCT STRATEGY', icon: 'compass', shape: 'outline', layout: 'horizontal', font: 'Space Grotesk, sans-serif', accent: '#0f766e', text: '#134e4a', bg: '#f0fdfa' },
+            { id: 'pulsemed', label: 'CarePulse', name: 'CarePulse', tag: 'MODERN HEALTH', icon: 'heart', shape: 'circle', layout: 'horizontal', font: 'Poppins, sans-serif', accent: '#0ea5e9', text: '#0c4a6e', bg: '#f0f9ff' },
+            { id: 'nightowl', label: 'NightOwl', name: 'NightOwl', tag: 'AUDIO STUDIO', icon: 'moon', shape: 'circle', layout: 'stacked', font: 'DM Sans, sans-serif', accent: '#818cf8', text: '#e2e8f0', bg: '#111827' },
+            { id: 'apex', label: 'Apex Bolt', name: 'APEX', tag: 'PERFORMANCE LABS', icon: 'bolt', shape: 'square', layout: 'horizontal', font: 'Montserrat, sans-serif', accent: '#f59e0b', text: '#ffffff', bg: '#09090b' },
+            { id: 'prism', label: 'Prism Dev', name: 'Prism', tag: 'FRONTEND TOOLKIT', icon: 'code', shape: 'rounded', layout: 'horizontal', font: 'Space Grotesk, sans-serif', accent: '#d946ef', text: '#f8fafc', bg: '#1e1b4b' },
+            { id: 'roastery', label: 'Roast Co', name: 'Roast & Co', tag: 'ARTISAN COFFEE', icon: 'coffee', shape: 'outline', layout: 'stacked', font: 'Lora, serif', accent: '#92400e', text: '#451a03', bg: '#fef3c7' },
+            { id: 'bulls', label: 'Bullseye', name: 'Bullseye', tag: 'B2B ANALYTICS', icon: 'target', shape: 'circle', layout: 'horizontal', font: 'Inter, sans-serif', accent: '#dc2626', text: '#0f172a', bg: '#ffffff' },
+            { id: 'hexacore', label: 'HexaCore', name: 'HexaCore', tag: 'SECURITY SUITE', icon: 'hexagon', shape: 'none', layout: 'horizontal', font: 'Space Grotesk, sans-serif', accent: '#06b6d4', text: '#ecfeff', bg: '#083344' },
+            { id: 'shutter', label: 'Shutter', name: 'Shutter', tag: 'VISUAL STORIES', icon: 'aperture', shape: 'circle', layout: 'stacked', font: 'Poppins, sans-serif', accent: '#111827', text: '#111827', bg: '#f4f4f5' },
+            { id: 'harbor', label: 'Harbor', name: 'Harbor', tag: 'LOGISTICS CLOUD', icon: 'anchor', shape: 'rounded', layout: 'horizontal', font: 'DM Sans, sans-serif', accent: '#1d4ed8', text: '#172554', bg: '#eff6ff' },
+            { id: 'soniq', label: 'Soniq', name: 'SONIQ', tag: 'MUSIC DISTRIBUTION', icon: 'music', shape: 'rounded', layout: 'stacked', font: 'Syne, sans-serif', accent: '#ec4899', text: '#fdf2f8', bg: '#1f1024' },
+            { id: 'launch', label: 'LaunchKit', name: 'LaunchKit', tag: 'SHIP FASTER', icon: 'rocket', shape: 'rounded', layout: 'horizontal', font: 'Inter, sans-serif', accent: '#f97316', text: '#0f172a', bg: '#ffffff' },
+            { id: 'polaris', label: 'Polaris', name: 'Polaris', tag: 'CREATOR ECONOMY', icon: 'star', shape: 'none', layout: 'stacked', font: 'Playfair Display, serif', accent: '#3b82f6', text: '#f8fafc', bg: '#0f172a' }
+        ];
 
-        <h2>Feature Comparison</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Feature</th>
-                    <th>OmniKitHub Logo Studio</th>
-                    <th>Typical Free Logo Makers</th>
-                    <th>Paid Design Platforms</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>True Vector SVG Export</td>
-                    <td>Free, instant</td>
-                    <td>Locked behind paywall</td>
-                    <td>Paid plan required</td>
-                </tr>
-                <tr>
-                    <td>Watermarks</td>
-                    <td>None</td>
-                    <td>Often applied</td>
-                    <td>None</td>
-                </tr>
-                <tr>
-                    <td>Account / Signup</td>
-                    <td>Not required</td>
-                    <td>Required to download</td>
-                    <td>Required</td>
-                </tr>
-                <tr>
-                    <td>Transparent Background PNG</td>
-                    <td>Included (1600&times;1000px)</td>
-                    <td>Usually paid</td>
-                    <td>Included</td>
-                </tr>
-                <tr>
-                    <td>Privacy (Local Processing)</td>
-                    <td>100% browser-side</td>
-                    <td>Uploaded to cloud</td>
-                    <td>Uploaded to cloud</td>
-                </tr>
-            </tbody>
-        </table>
+        const PALETTES = [
+            ['#2563eb', '#0f172a', '#ffffff'], ['#7c3aed', '#f8fafc', '#0b0f19'], ['#059669', '#064e3b', '#ecfdf5'], ['#ea580c', '#431407', '#fff7ed'],
+            ['#e11d48', '#0f172a', '#fff1f2'], ['#0284c7', '#f8fafc', '#0f172a'], ['#ca8a04', '#fafaf9', '#18181b'], ['#0f766e', '#134e4a', '#f0fdfa'],
+            ['#4f46e5', '#1e1b4b', '#eef2ff'], ['#22c55e', '#f1f5f9', '#0a0c10'], ['#f59e0b', '#ffffff', '#09090b'], ['#d946ef', '#f8fafc', '#1e1b4b'],
+            ['#b45309', '#1c1917', '#fffbeb'], ['#111827', '#111827', '#f4f4f5'], ['#06b6d4', '#ecfeff', '#083344'], ['#ec4899', '#fdf2f8', '#1f1024'],
+            ['#dc2626', '#0f172a', '#ffffff'], ['#1d4ed8', '#172554', '#eff6ff'], ['#64748b', '#0f172a', '#f8fafc'], ['#10b981', '#ecfdf5', '#022c22']
+        ];
 
-        <h2>Popular Use Cases</h2>
-        <ul>
-            <li><strong>SaaS &amp; Web Apps:</strong> Export lightweight inline SVG logos and square app icons directly into your codebase.</li>
-            <li><strong>Open-Source &amp; GitHub Repos:</strong> Generate crisp badges and horizontal wordmarks for README headers and documentation sites.</li>
-            <li><strong>Social Media &amp; Newsletters:</strong> Use Icon-Only or Circle badge shapes for sharp profile avatars on X, LinkedIn, YouTube, and Substack.</li>
-            <li><strong>Pitch Decks &amp; Prototypes:</strong> Quickly test multiple color palettes and typography pairings before investing in a full agency rebrand.</li>
-        </ul>
+        const defaultState = {
+            name: 'Linearis', tag: 'DESIGN SYSTEMS', icon: 'layers', shape: 'rounded',
+            layout: 'stacked', font: 'Inter, sans-serif', nameSize: 54, tracking: -1,
+            tagSize: 15, iconSize: 112, radius: 28, bgStyle: 'solid',
+            accent: '#2563eb', text: '#0f172a', bg: '#ffffff'
+        };
 
-        <h2>Privacy &amp; Client-Side Security</h2>
-        <p>Your unreleased startup names, product ideas, and brand assets stay strictly on your machine. OmniKitHub Logo Design Studio runs 100% client-side using standard HTML5 Canvas and SVG APIs. Nothing is uploaded, logged, or tracked on any external server. Saved drafts and theme preferences reside solely in your browser's LocalStorage and can be cleared with a single click.</p>
+        let state = { ...defaultState };
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
+        } catch (e) {}
 
-        <h2>Frequently Asked Questions</h2>
-        <h3>Can I use the logos for commercial projects?</h3>
-        <p>Yes. Every logo you compose and export from this studio is yours to use freely in commercial websites, apps, merchandise, and client deliverables.</p>
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        const setStatus = msg => { $('statusMsg').textContent = msg; setTimeout(() => { if ($('statusMsg').textContent === msg) $('statusMsg').textContent = ''; }, 3000); };
 
-        <h3>Why should I download SVG instead of PNG?</h3>
-        <p>SVG files use mathematical vector paths instead of pixels, meaning they scale infinitely without ever becoming blurry. Use SVG for websites, apps, and print production; use PNG for social media uploads and email signatures.</p>
-
-        <h3>Does transparent background work for both SVG and PNG?</h3>
-        <p>Yes. Under the <strong>Icon</strong> tab, switch <strong>Canvas Fill</strong> to <em>Transparent</em> before downloading. Your preview stage displays a checkerboard grid so you can verify transparency immediately.</p>
-    </article>
-</main>
-
-<footer>
-    &copy; 2026 OmniKitHub.com &mdash; Free, privacy-first browser utilities.
-</footer>
-
-<script>
-(function () {
-    const STORAGE_KEY = 'omni_logo_state_v2';
-    const HIST_KEY = 'omni_logo_history_v2';
-    const THEME_KEY = 'omni_logo_theme';
-
-    // 24 real inline SVG vector icons (24x24 viewBox)
-    const ICONS = {
-        bolt: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
-        rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-        cube: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polyline points="3.27 6.96 12 12.01 20.73 6.96" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="2"/>',
-        gem: '<polygon points="6 3 18 3 22 9 12 22 2 9 6 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="2" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="2"/>',
-        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        compass: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        crown: '<path d="M2 18L4 7l5 4 3-6 3 6 5-4 2 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" fill="none" stroke="currentColor" stroke-width="2"/>',
-        layers: '<polygon points="12 2 2 7 12 12 22 7 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><polyline points="2 17 12 22 22 17" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="2 12 12 17 22 12" fill="none" stroke="currentColor" stroke-width="2"/>',
-        sparkle: '<path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        code: '<polyline points="16 18 22 12 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><polyline points="8 6 2 12 8 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-        terminal: '<polyline points="4 17 10 11 4 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="12" y1="19" x2="20" y2="19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-        globe: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4" ry="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2"/>',
-        flame: '<path d="M12 2c.5 4-2 6-2 9a4 4 0 0 0 8 0c0-3-1.5-5.5-3-7 0 2-1 3-1 3s-2-2-2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22a7 7 0 0 1-7-7c0-4 3-7 5-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-        heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="currentColor" stroke-width="2"/>',
-        sun: '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-        moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        target: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
-        hexagon: '<polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
-        aperture: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><line x1="14.31" y1="8" x2="20.05" y2="17.94" stroke="currentColor" stroke-width="2"/><line x1="9.69" y1="8" x2="21.17" y2="8" stroke="currentColor" stroke-width="2"/><line x1="7.38" y1="12" x2="13.12" y2="2.06" stroke="currentColor" stroke-width="2"/>',
-        anchor: '<circle cx="12" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="22" x2="12" y2="8" stroke="currentColor" stroke-width="2"/><path d="M5 12H2a10 10 0 0 0 20 0h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
-        coffee: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="6" y1="1" x2="6" y2="4" stroke="currentColor" stroke-width="2"/><line x1="10" y1="1" x2="10" y2="4" stroke="currentColor" stroke-width="2"/>',
-        music: '<path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/>'
-    };
-
-    // 24 real presets
-    const PRESETS = [
-        { id: 'linearis', label: 'Linearis SaaS', name: 'Linearis', tag: 'DESIGN SYSTEMS', icon: 'layers', shape: 'rounded', layout: 'stacked', font: 'Inter, sans-serif', accent: '#2563eb', text: '#0f172a', bg: '#ffffff' },
-        { id: 'novai', label: 'Nova AI', name: 'NovaAI', tag: 'INTELLIGENT WORKFLOWS', icon: 'sparkle', shape: 'circle', layout: 'stacked', font: 'Space Grotesk, sans-serif', accent: '#7c3aed', text: '#f8fafc', bg: '#0b0f19' },
-        { id: 'aurelia', label: 'Aurelia Serif', name: 'Aurelia', tag: 'ATELIER & STUDIO', icon: 'gem', shape: 'none', layout: 'stacked', font: 'Playfair Display, serif', accent: '#b45309', text: '#1c1917', bg: '#fffbeb' },
-        { id: 'verdant', label: 'Verdant Eco', name: 'Verdant', tag: 'SUSTAINABLE LIVING', icon: 'leaf', shape: 'circle', layout: 'stacked', font: 'Poppins, sans-serif', accent: '#059669', text: '#064e3b', bg: '#ecfdf5' },
-        { id: 'vortex', label: 'Vortex Cloud', name: 'Vortex', tag: 'EDGE INFRASTRUCTURE', icon: 'cube', shape: 'square', layout: 'horizontal', font: 'Montserrat, sans-serif', accent: '#0284c7', text: '#f8fafc', bg: '#0f172a' },
-        { id: 'shieldpay', label: 'ShieldPay', name: 'ShieldPay', tag: 'ENTERPRISE FINTECH', icon: 'shield', shape: 'rounded', layout: 'horizontal', font: 'DM Sans, sans-serif', accent: '#10b981', text: '#0f172a', bg: '#ffffff' },
-        { id: 'devpulse', label: 'DevPulse', name: 'devpulse', tag: 'API MONITORING', icon: 'terminal', shape: 'square', layout: 'horizontal', font: 'JetBrains Mono, monospace', accent: '#22c55e', text: '#f1f5f9', bg: '#0a0c10' },
-        { id: 'solstice', label: 'Solstice', name: 'Solstice', tag: 'CREATIVE COLLECTIVE', icon: 'sun', shape: 'circle', layout: 'stacked', font: 'Syne, sans-serif', accent: '#ea580c', text: '#431407', bg: '#fff7ed' },
-        { id: 'monarch', label: 'Monarch', name: 'MONARCH', tag: 'PRIVATE ADVISORY', icon: 'crown', shape: 'outline', layout: 'stacked', font: 'Lora, serif', accent: '#ca8a04', text: '#fafaf9', bg: '#18181b' },
-        { id: 'orbit', label: 'Orbit HQ', name: 'Orbit', tag: 'REMOTE TEAMS', icon: 'globe', shape: 'circle', layout: 'horizontal', font: 'Inter, sans-serif', accent: '#4f46e5', text: '#1e1b4b', bg: '#eef2ff' },
-        { id: 'ignite', label: 'Ignite Lab', name: 'IGNITE', tag: 'GROWTH ACCELERATOR', icon: 'flame', shape: 'rounded', layout: 'stacked', font: 'Montserrat, sans-serif', accent: '#e11d48', text: '#0f172a', bg: '#fff1f2' },
-        { id: 'northstar', label: 'NorthStar', name: 'NorthStar', tag: 'PRODUCT STRATEGY', icon: 'compass', shape: 'outline', layout: 'horizontal', font: 'Space Grotesk, sans-serif', accent: '#0f766e', text: '#134e4a', bg: '#f0fdfa' },
-        { id: 'pulsemed', label: 'CarePulse', name: 'CarePulse', tag: 'MODERN HEALTH', icon: 'heart', shape: 'circle', layout: 'horizontal', font: 'Poppins, sans-serif', accent: '#0ea5e9', text: '#0c4a6e', bg: '#f0f9ff' },
-        { id: 'nightowl', label: 'NightOwl', name: 'NightOwl', tag: 'AUDIO STUDIO', icon: 'moon', shape: 'circle', layout: 'stacked', font: 'DM Sans, sans-serif', accent: '#818cf8', text: '#e2e8f0', bg: '#111827' },
-        { id: 'apex', label: 'Apex Bolt', name: 'APEX', tag: 'PERFORMANCE LABS', icon: 'bolt', shape: 'square', layout: 'horizontal', font: 'Montserrat, sans-serif', accent: '#f59e0b', text: '#ffffff', bg: '#09090b' },
-        { id: 'prism', label: 'Prism Dev', name: 'Prism', tag: 'FRONTEND TOOLKIT', icon: 'code', shape: 'rounded', layout: 'horizontal', font: 'Space Grotesk, sans-serif', accent: '#d946ef', text: '#f8fafc', bg: '#1e1b4b' },
-        { id: 'roastery', label: 'Roast Co', name: 'Roast & Co', tag: 'ARTISAN COFFEE', icon: 'coffee', shape: 'outline', layout: 'stacked', font: 'Lora, serif', accent: '#92400e', text: '#451a03', bg: '#fef3c7' },
-        { id: 'bulls', label: 'Bullseye', name: 'Bullseye', tag: 'B2B ANALYTICS', icon: 'target', shape: 'circle', layout: 'horizontal', font: 'Inter, sans-serif', accent: '#dc2626', text: '#0f172a', bg: '#ffffff' },
-        { id: 'hexacore', label: 'HexaCore', name: 'HexaCore', tag: 'SECURITY SUITE', icon: 'hexagon', shape: 'none', layout: 'horizontal', font: 'Space Grotesk, sans-serif', accent: '#06b6d4', text: '#ecfeff', bg: '#083344' },
-        { id: 'shutter', label: 'Shutter', name: 'Shutter', tag: 'VISUAL STORIES', icon: 'aperture', shape: 'circle', layout: 'stacked', font: 'Poppins, sans-serif', accent: '#111827', text: '#111827', bg: '#f4f4f5' },
-        { id: 'harbor', label: 'Harbor', name: 'Harbor', tag: 'LOGISTICS CLOUD', icon: 'anchor', shape: 'rounded', layout: 'horizontal', font: 'DM Sans, sans-serif', accent: '#1d4ed8', text: '#172554', bg: '#eff6ff' },
-        { id: 'soniq', label: 'Soniq', name: 'SONIQ', tag: 'MUSIC DISTRIBUTION', icon: 'music', shape: 'rounded', layout: 'stacked', font: 'Syne, sans-serif', accent: '#ec4899', text: '#fdf2f8', bg: '#1f1024' },
-        { id: 'launch', label: 'LaunchKit', name: 'LaunchKit', tag: 'SHIP FASTER', icon: 'rocket', shape: 'rounded', layout: 'horizontal', font: 'Inter, sans-serif', accent: '#f97316', text: '#0f172a', bg: '#ffffff' },
-        { id: 'polaris', label: 'Polaris', name: 'Polaris', tag: 'CREATOR ECONOMY', icon: 'star', shape: 'none', layout: 'stacked', font: 'Playfair Display, serif', accent: '#3b82f6', text: '#f8fafc', bg: '#0f172a' }
-    ];
-
-    // 20 designer color palettes: [accent, text, bg]
-    const PALETTES = [
-        ['#2563eb', '#0f172a', '#ffffff'], ['#7c3aed', '#f8fafc', '#0b0f19'], ['#059669', '#064e3b', '#ecfdf5'], ['#ea580c', '#431407', '#fff7ed'],
-        ['#e11d48', '#0f172a', '#fff1f2'], ['#0284c7', '#f8fafc', '#0f172a'], ['#ca8a04', '#fafaf9', '#18181b'], ['#0f766e', '#134e4a', '#f0fdfa'],
-        ['#4f46e5', '#1e1b4b', '#eef2ff'], ['#22c55e', '#f1f5f9', '#0a0c10'], ['#f59e0b', '#ffffff', '#09090b'], ['#d946ef', '#f8fafc', '#1e1b4b'],
-        ['#b45309', '#1c1917', '#fffbeb'], ['#111827', '#111827', '#f4f4f5'], ['#06b6d4', '#ecfeff', '#083344'], ['#ec4899', '#fdf2f8', '#1f1024'],
-        ['#dc2626', '#0f172a', '#ffffff'], ['#1d4ed8', '#172554', '#eff6ff'], ['#64748b', '#0f172a', '#f8fafc'], ['#10b981', '#ecfdf5', '#022c22']
-    ];
-
-    const defaultState = {
-        name: 'Linearis', tag: 'DESIGN SYSTEMS', icon: 'layers', shape: 'rounded',
-        layout: 'stacked', font: 'Inter, sans-serif', nameSize: 54, tracking: -1,
-        tagSize: 15, iconSize: 112, radius: 28, bgStyle: 'solid',
-        accent: '#2563eb', text: '#0f172a', bg: '#ffffff'
-    };
-
-    let state = { ...defaultState };
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
-    } catch (e) {}
-
-    const $ = id => document.getElementById(id);
-    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const setStatus = msg => { $('statusMsg').textContent = msg; setTimeout(() => { if ($('statusMsg').textContent === msg) $('statusMsg').textContent = ''; }, 3000); };
-
-    function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-
-    function syncInputs() {
-        $('lName').value = state.name;
-        $('lTag').value = state.tag;
-        $('lLayout').value = state.layout;
-        $('lFont').value = state.font;
-        $('lNameSize').value = state.nameSize;
-        $('lTracking').value = state.tracking;
-        $('lTagSize').value = state.tagSize;
-        $('lShape').value = state.shape;
-        $('lBgStyle').value = state.bgStyle;
-        $('lIconSize').value = state.iconSize;
-        $('lRadius').value = state.radius;
-        $('cAccent').value = state.accent;
-        $('cText').value = state.text;
-        $('cBg').value = state.bg;
-        $('vNameSize').textContent = state.nameSize + 'px';
-        $('vTracking').textContent = state.tracking + 'px';
-        $('vTagSize').textContent = state.tagSize + 'px';
-        $('vIconSize').textContent = state.iconSize + 'px';
-        $('vRadius').textContent = state.radius + 'px';
-        document.querySelectorAll('.icon-btn').forEach(b => b.classList.toggle('active', b.dataset.icon === state.icon));
-    }
-
-    function buildSVG(width = 800, height = 500) {
-        const bgFill = state.bgStyle === 'transparent' ? 'none' : state.bg;
-        const iconMarkup = ICONS[state.icon] || ICONS.bolt;
-        const s = Number(state.iconSize);
-        const iconInner = s * 0.52;
-        const safeName = esc(state.name || 'Brand');
-        const safeTag = esc(state.tag || '');
-
-        function renderMark(cx, cy) {
-            let box = '';
-            let iconColor = '#ffffff';
-            if (state.shape === 'circle') {
-                box = `<circle cx="${cx}" cy="${cy}" r="${s/2}" fill="${state.accent}"/>`;
-            } else if (state.shape === 'rounded') {
-                box = `<rect x="${cx - s/2}" y="${cy - s/2}" width="${s}" height="${s}" rx="${Math.round(s*0.24)}" fill="${state.accent}"/>`;
-            } else if (state.shape === 'square') {
-                box = `<rect x="${cx - s/2}" y="${cy - s/2}" width="${s}" height="${s}" rx="6" fill="${state.accent}"/>`;
-            } else if (state.shape === 'outline') {
-                box = `<circle cx="${cx}" cy="${cy}" r="${s/2 - 3}" fill="none" stroke="${state.accent}" stroke-width="5"/>`;
-                iconColor = state.accent;
-            } else {
-                iconColor = state.accent;
-            }
-            const scale = iconInner / 24;
-            const tx = cx - iconInner / 2;
-            const ty = cy - iconInner / 2;
-            return `${box}<g transform="translate(${tx},${ty}) scale(${scale})" style="color:${iconColor}">${iconMarkup}</g>`;
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         }
 
-        let content = '';
-        if (state.layout === 'stacked') {
-            const markY = safeTag ? height / 2 - 58 : height / 2 - 42;
-            const nameY = markY + s / 2 + state.nameSize + 10;
-            content = `${renderMark(width / 2, markY)}
+        function syncInputs() {
+            $('lName').value = state.name;
+            $('lTag').value = state.tag;
+            $('lLayout').value = state.layout;
+            $('lFont').value = state.font;
+            $('lNameSize').value = state.nameSize;
+            $('lTracking').value = state.tracking;
+            $('lTagSize').value = state.tagSize;
+            $('lShape').value = state.shape;
+            $('lBgStyle').value = state.bgStyle;
+            $('lIconSize').value = state.iconSize;
+            $('lRadius').value = state.radius;
+            $('cAccent').value = state.accent;
+            $('cText').value = state.text;
+            $('cBg').value = state.bg;
+            $('vNameSize').textContent = state.nameSize + 'px';
+            $('vTracking').textContent = state.tracking + 'px';
+            $('vTagSize').textContent = state.tagSize + 'px';
+            $('vIconSize').textContent = state.iconSize + 'px';
+            $('vRadius').textContent = state.radius + 'px';
+            document.querySelectorAll('.icon-btn').forEach(b => b.classList.toggle('active', b.dataset.icon === state.icon));
+        }
+
+        function buildSVG(width = 800, height = 500) {
+            const bgFill = state.bgStyle === 'transparent' ? 'none' : state.bg;
+            const iconMarkup = ICONS[state.icon] || ICONS.bolt;
+            const s = Number(state.iconSize);
+            const iconInner = s * 0.52;
+            const safeName = esc(state.name || 'Brand');
+            const safeTag = esc(state.tag || '');
+
+            function renderMark(cx, cy) {
+                let box = '';
+                let iconColor = '#ffffff';
+                if (state.shape === 'circle') {
+                    box = `<circle cx="${cx}" cy="${cy}" r="${s/2}" fill="${state.accent}"/>`;
+                } else if (state.shape === 'rounded') {
+                    box = `<rect x="${cx - s/2}" y="${cy - s/2}" width="${s}" height="${s}" rx="${Math.round(s*0.24)}" fill="${state.accent}"/>`;
+                } else if (state.shape === 'square') {
+                    box = `<rect x="${cx - s/2}" y="${cy - s/2}" width="${s}" height="${s}" rx="6" fill="${state.accent}"/>`;
+                } else if (state.shape === 'outline') {
+                    box = `<circle cx="${cx}" cy="${cy}" r="${s/2 - 3}" fill="none" stroke="${state.accent}" stroke-width="5"/>`;
+                    iconColor = state.accent;
+                } else {
+                    iconColor = state.accent;
+                }
+                const scale = iconInner / 24;
+                const tx = cx - iconInner / 2;
+                const ty = cy - iconInner / 2;
+                return `${box}<g transform="translate(${tx},${ty}) scale(${scale})" style="color:${iconColor}">${iconMarkup}</g>`;
+            }
+
+            let content = '';
+            if (state.layout === 'stacked') {
+                const markY = safeTag ? height / 2 - 58 : height / 2 - 42;
+                const nameY = markY + s / 2 + state.nameSize + 10;
+                content = `${renderMark(width / 2, markY)}
   <text x="${width / 2}" y="${nameY}" text-anchor="middle" font-family="${state.font}" font-size="${state.nameSize}" font-weight="800" letter-spacing="${state.tracking}" fill="${state.text}">${safeName}</text>
   ${safeTag ? `<text x="${width / 2}" y="${nameY + state.tagSize + 18}" text-anchor="middle" font-family="${state.font}" font-size="${state.tagSize}" font-weight="600" letter-spacing="3.5" fill="${state.text}" opacity="0.72">${safeTag}</text>` : ''}`;
-        } else if (state.layout === 'horizontal') {
-            const markX = width / 2 - Math.max(150, safeName.length * state.nameSize * 0.24) - s * 0.22;
-            const textX = markX + s / 2 + 28;
-            const cy = height / 2;
-            content = `${renderMark(markX, cy)}
+            } else if (state.layout === 'horizontal') {
+                const markX = width / 2 - Math.max(150, safeName.length * state.nameSize * 0.24) - s * 0.22;
+                const textX = markX + s / 2 + 28;
+                const cy = height / 2;
+                content = `${renderMark(markX, cy)}
   <text x="${textX}" y="${safeTag ? cy + 4 : cy + state.nameSize * 0.33}" text-anchor="start" font-family="${state.font}" font-size="${state.nameSize}" font-weight="800" letter-spacing="${state.tracking}" fill="${state.text}">${safeName}</text>
   ${safeTag ? `<text x="${textX + 2}" y="${cy + state.tagSize + 18}" text-anchor="start" font-family="${state.font}" font-size="${state.tagSize}" font-weight="600" letter-spacing="3" fill="${state.text}" opacity="0.72">${safeTag}</text>` : ''}`;
-        } else if (state.layout === 'icon-only') {
-            content = renderMark(width / 2, height / 2);
-        } else {
-            const nameY = safeTag ? height / 2 + 4 : height / 2 + state.nameSize * 0.34;
-            content = `<text x="${width / 2}" y="${nameY}" text-anchor="middle" font-family="${state.font}" font-size="${state.nameSize}" font-weight="800" letter-spacing="${state.tracking}" fill="${state.text}">${safeName}</text>
+            } else if (state.layout === 'icon-only') {
+                content = renderMark(width / 2, height / 2);
+            } else {
+                const nameY = safeTag ? height / 2 + 4 : height / 2 + state.nameSize * 0.34;
+                content = `<text x="${width / 2}" y="${nameY}" text-anchor="middle" font-family="${state.font}" font-size="${state.nameSize}" font-weight="800" letter-spacing="${state.tracking}" fill="${state.text}">${safeName}</text>
   ${safeTag ? `<text x="${width / 2}" y="${nameY + state.tagSize + 20}" text-anchor="middle" font-family="${state.font}" font-size="${state.tagSize}" font-weight="600" letter-spacing="4" fill="${state.text}" opacity="0.72">${safeTag}</text>` : ''}`;
-        }
+            }
 
-        return `<svg id="svgPreview" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+            return `<svg id="svgPreview" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <rect width="${width}" height="${height}" rx="${state.radius}" fill="${bgFill}"/>
   ${content}
 </svg>`;
-    }
-
-    function render() {
-        $('stageContainer').innerHTML = buildSVG();
-        saveState();
-    }
-
-    function renderHistory() {
-        const list = $('historyList');
-        let hist = [];
-        try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
-        if (!hist.length) {
-            list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No saved drafts yet. Click "Save Draft" above.</div>';
-            return;
         }
-        list.innerHTML = hist.map((item, idx) => `
-            <div class="hist-item">
-                <div class="hist-meta" data-load="${idx}">
-                    <span class="preset-dot" style="background:${item.accent}"></span>
-                    <span>${esc(item.name)}</span>
-                </div>
-                <button class="hist-del" data-del="${idx}" title="Delete">&times;</button>
-            </div>`).join('');
-        list.querySelectorAll('[data-load]').forEach(el => el.addEventListener('click', () => {
-            state = { ...defaultState, ...hist[Number(el.dataset.load)] };
-            syncInputs(); render(); setStatus('Loaded saved draft.');
+
+        function render() {
+            $('stageContainer').innerHTML = buildSVG();
+            saveState();
+        }
+
+        function renderHistory() {
+            const list = $('historyList');
+            let hist = [];
+            try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+            if (!hist.length) {
+                list.innerHTML = '<div style="font-size:12px;color:var(--studio-muted);">No saved drafts yet. Click "Save Draft" in the header.</div>';
+                return;
+            }
+            list.innerHTML = hist.map((item, idx) => `
+                <div class="hist-item">
+                    <div class="hist-meta" data-load="${idx}">
+                        <span class="preset-dot" style="background:${item.accent}"></span>
+                        <span>${esc(item.name)}</span>
+                    </div>
+                    <button class="hist-del" data-del="${idx}" title="Delete">&times;</button>
+                </div>`).join('');
+            list.querySelectorAll('[data-load]').forEach(el => el.addEventListener('click', () => {
+                state = { ...defaultState, ...hist[Number(el.dataset.load)] };
+                syncInputs(); render(); setStatus('Loaded saved draft.');
+            }));
+            list.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => {
+                hist.splice(Number(el.dataset.del), 1);
+                localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+                renderHistory();
+            }));
+        }
+
+        $('presetGrid').innerHTML = PRESETS.map(p =>
+            `<button class="preset-btn" type="button" data-preset="${p.id}"><span class="preset-dot" style="background:${p.accent}"></span>${esc(p.label)}</button>`
+        ).join('');
+
+        $('iconGrid').innerHTML = Object.entries(ICONS).map(([key, path]) =>
+            `<button class="icon-btn" type="button" data-icon="${key}" title="${key}"><svg viewBox="0 0 24 24">${path}</svg></button>`
+        ).join('');
+
+        $('paletteGrid').innerHTML = PALETTES.map((pal, i) =>
+            `<button class="pal-btn" type="button" data-pal="${i}" title="Apply palette ${i + 1}"><span style="background:${pal[0]}"></span><span style="background:${pal[1]}"></span><span style="background:${pal[2]}"></span></button>`
+        ).join('');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            $('tab-' + btn.dataset.tab).classList.add('active');
         }));
-        list.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => {
-            hist.splice(Number(el.dataset.del), 1);
-            localStorage.setItem(HIST_KEY, JSON.stringify(hist));
-            renderHistory();
+
+        document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            const p = PRESETS.find(x => x.id === btn.dataset.preset);
+            if (!p) return;
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            state = { ...state, name: p.name, tag: p.tag, icon: p.icon, shape: p.shape, layout: p.layout, font: p.font, accent: p.accent, text: p.text, bg: p.bg, bgStyle: 'solid' };
+            syncInputs(); render(); setStatus(`Applied "${p.label}" preset.`);
         }));
-    }
 
-    // Build UI grids
-    $('presetGrid').innerHTML = PRESETS.map(p =>
-        `<button class="preset-btn" type="button" data-preset="${p.id}"><span class="preset-dot" style="background:${p.accent}"></span>${esc(p.label)}</button>`
-    ).join('');
-
-    $('iconGrid').innerHTML = Object.entries(ICONS).map(([key, path]) =>
-        `<button class="icon-btn" type="button" data-icon="${key}" title="${key}"><svg viewBox="0 0 24 24">${path}</svg></button>`
-    ).join('');
-
-    $('paletteGrid').innerHTML = PALETTES.map((pal, i) =>
-        `<button class="pal-btn" type="button" data-pal="${i}" title="Apply palette ${i + 1}"><span style="background:${pal[0]}"></span><span style="background:${pal[1]}"></span><span style="background:${pal[2]}"></span></button>`
-    ).join('');
-
-    // Events
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        $('tab-' + btn.dataset.tab).classList.add('active');
-    }));
-
-    document.querySelectorAll('.preset-btn').forEach(btn => btn.addEventListener('click', () => {
-        const p = PRESETS.find(x => x.id === btn.dataset.preset);
-        if (!p) return;
-        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state = { ...state, name: p.name, tag: p.tag, icon: p.icon, shape: p.shape, layout: p.layout, font: p.font, accent: p.accent, text: p.text, bg: p.bg, bgStyle: 'solid' };
-        syncInputs(); render(); setStatus(`Applied "${p.label}" preset.`);
-    }));
-
-    document.querySelectorAll('.icon-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.icon = btn.dataset.icon;
-        syncInputs(); render();
-    }));
-
-    document.querySelectorAll('.pal-btn').forEach(btn => btn.addEventListener('click', () => {
-        const [accent, text, bg] = PALETTES[Number(btn.dataset.pal)];
-        state.accent = accent; state.text = text; state.bg = bg; state.bgStyle = 'solid';
-        syncInputs(); render(); setStatus('Color palette applied.');
-    }));
-
-    const bind = (id, key, num = false) => {
-        $(id).addEventListener('input', e => {
-            state[key] = num ? Number(e.target.value) : e.target.value;
+        document.querySelectorAll('.icon-btn[data-icon]').forEach(btn => btn.addEventListener('click', () => {
+            state.icon = btn.dataset.icon;
             syncInputs(); render();
-        });
-    };
-    bind('lName', 'name'); bind('lTag', 'tag'); bind('lLayout', 'layout');
-    bind('lFont', 'font'); bind('lNameSize', 'nameSize', true); bind('lTracking', 'tracking', true);
-    bind('lTagSize', 'tagSize', true); bind('lShape', 'shape'); bind('lBgStyle', 'bgStyle');
-    bind('lIconSize', 'iconSize', true); bind('lRadius', 'radius', true);
-    bind('cAccent', 'accent'); bind('cText', 'text'); bind('cBg', 'bg');
+        }));
 
-    // Exports
-    $('dlSvgBtn').addEventListener('click', () => {
-        const blob = new Blob([buildSVG()], { type: 'image/svg+xml;charset=utf-8' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `${(state.name || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.svg`;
-        a.click(); URL.revokeObjectURL(a.href);
-        setStatus('Downloaded SVG logo.');
-    });
+        document.querySelectorAll('.pal-btn').forEach(btn => btn.addEventListener('click', () => {
+            const [accent, text, bg] = PALETTES[Number(btn.dataset.pal)];
+            state.accent = accent; state.text = text; state.bg = bg; state.bgStyle = 'solid';
+            syncInputs(); render(); setStatus('Color palette applied.');
+        }));
 
-    $('dlPngBtn').addEventListener('click', () => {
-        const blob = new Blob([buildSVG(800, 500)], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-            const c = document.createElement('canvas');
-            c.width = 1600; c.height = 1000;
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            URL.revokeObjectURL(url);
-            const a = document.createElement('a');
-            a.download = `${(state.name || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
-            a.href = c.toDataURL('image/png');
-            a.click();
-            setStatus('Downloaded 1600x1000 PNG.');
+        const bind = (id, key, num = false) => {
+            $(id).addEventListener('input', e => {
+                state[key] = num ? Number(e.target.value) : e.target.value;
+                syncInputs(); render();
+            });
         };
-        img.src = url;
-    });
+        bind('lName', 'name'); bind('lTag', 'tag'); bind('lLayout', 'layout');
+        bind('lFont', 'font'); bind('lNameSize', 'nameSize', true); bind('lTracking', 'tracking', true);
+        bind('lTagSize', 'tagSize', true); bind('lShape', 'shape'); bind('lBgStyle', 'bgStyle');
+        bind('lIconSize', 'iconSize', true); bind('lRadius', 'radius', true);
+        bind('cAccent', 'accent'); bind('cText', 'text'); bind('cBg', 'bg');
 
-    $('copySvgBtn').addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(buildSVG());
-            setStatus('SVG code copied to clipboard.');
-        } catch (e) { setStatus('Clipboard blocked by browser.'); }
-    });
+        $('dlSvgBtn').addEventListener('click', () => {
+            const blob = new Blob([buildSVG()], { type: 'image/svg+xml;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${(state.name || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.svg`;
+            a.click(); URL.revokeObjectURL(a.href);
+            setStatus('Downloaded SVG logo.');
+        });
 
-    $('saveHistoryBtn').addEventListener('click', () => {
-        let hist = [];
-        try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
-        hist.unshift({ ...state });
-        hist = hist.slice(0, 10);
-        localStorage.setItem(HIST_KEY, JSON.stringify(hist));
-        renderHistory(); setStatus('Draft saved to LocalStorage.');
-    });
+        $('dlPngBtn').addEventListener('click', () => {
+            const blob = new Blob([buildSVG(800, 500)], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const img = new Image();
+            img.onload = () => {
+                const c = document.createElement('canvas');
+                c.width = 1600; c.height = 1000;
+                c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.download = `${(state.name || 'logo').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+                a.href = c.toDataURL('image/png');
+                a.click();
+                setStatus('Downloaded 1600x1000 PNG.');
+            };
+            img.src = url;
+        });
 
-    $('clearHistoryBtn').addEventListener('click', () => {
-        localStorage.removeItem(HIST_KEY);
-        renderHistory(); setStatus('History cleared.');
-    });
+        $('copySvgBtn').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(buildSVG());
+                setStatus('SVG code copied to clipboard.');
+            } catch (e) { setStatus('Clipboard blocked by browser.'); }
+        });
 
-    $('resetBtn').addEventListener('click', () => {
-        state = { ...defaultState };
-        syncInputs(); render(); setStatus('Reset to default.');
-    });
+        $('saveHistoryBtn').addEventListener('click', () => {
+            let hist = [];
+            try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+            hist.unshift({ ...state });
+            hist = hist.slice(0, 10);
+            localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+            renderHistory(); setStatus('Draft saved to LocalStorage.');
+        });
 
-    $('themeToggle').addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-            document.documentElement.removeAttribute('data-theme');
-            localStorage.setItem(THEME_KEY, 'light');
-            $('themeToggle').textContent = 'Dark Mode';
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem(THEME_KEY, 'dark');
-            $('themeToggle').textContent = 'Light Mode';
-        }
-    });
+        $('clearHistoryBtn').addEventListener('click', () => {
+            localStorage.removeItem(HIST_KEY);
+            renderHistory(); setStatus('History cleared.');
+        });
 
-    if (document.documentElement.getAttribute('data-theme') === 'dark') {
-        $('themeToggle').textContent = 'Light Mode';
-    }
+        $('resetBtn').addEventListener('click', () => {
+            state = { ...defaultState };
+            syncInputs(); render(); setStatus('Reset to default.');
+        });
 
-    syncInputs();
-    render();
-    renderHistory();
-})();
-</script>
+        $('theme-toggle').addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem(THEME_KEY, 'light');
+                localStorage.setItem('omnikithub_theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem(THEME_KEY, 'dark');
+                localStorage.setItem('omnikithub_theme', 'dark');
+            }
+        });
+
+        syncInputs();
+        render();
+        renderHistory();
+    })();
+    </script>
 </body>
 </html>
