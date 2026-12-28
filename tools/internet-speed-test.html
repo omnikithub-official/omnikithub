@@ -1,175 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Internet Speed Test Online | ইন্টারনেট স্পিড টেস্ট | Speed Test Korar Niyom | OmniKitHub</title>
-    <meta name="description" content="Test your internet speed online in real time. Measure download Mbps, upload speed, ping latency, and jitter. ইন্টারনেট স্পিড টেস্ট ও ওয়াইফাই গতি চেক করার টুল।">
-    <meta name="keywords" content="internet speed test, test wifi speed, mbps speed tester, check ping latency, upload download speed test, online network speed checker, speed test korar niyom, ইন্টারনেট স্পিড টেস্ট, ওয়াইফাই স্পিড চেক, নেট স্পিড টেস্ট">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/internet-speed-test.html">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internet Speed Test - Check Download, Upload and Ping</title>
+<meta name="description" content="Free internet speed test for Wi-Fi, fiber and mobile data. Check download and upload Mbps, ping, jitter and latency under load. No app or sign-up.">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/internet-speed-test.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:url" content="https://www.omnikithub.com/tools/internet-speed-test.html">
+<meta property="og:title" content="Internet Speed Test - Check Download, Upload and Ping">
+<meta property="og:description" content="Free internet speed test for Wi-Fi, fiber and mobile data. Check download and upload Mbps, ping, jitter and latency under load. No app or sign-up.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Internet Speed Test - Check Download, Upload and Ping">
+<meta name="twitter:description" content="Free internet speed test for Wi-Fi, fiber and mobile data. Check download and upload Mbps, ping, jitter and latency under load. No app or sign-up.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Internet Speed Test", "url": "https://www.omnikithub.com/tools/internet-speed-test.html", "description": "Free internet speed test for Wi-Fi, fiber and mobile data. Check download and upload Mbps, ping, jitter and latency under load. No app or sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good internet speed?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on use. About 5 Mbps can handle one HD video stream and 25 Mbps one 4K stream, though services differ. Households with several users need more."}}, {"@type": "Question", "name": "What is the difference between Mbps and MB/s?", "acceptedAnswer": {"@type": "Answer", "text": "Mbps means megabits per second and MB/s means megabytes per second. Divide Mbps by 8 to get MB/s."}}, {"@type": "Question", "name": "What are ping and jitter?", "acceptedAnswer": {"@type": "Answer", "text": "Ping is the time for a request to travel to a server and back. Jitter is how much that time varies. Lower is better for both."}}, {"@type": "Question", "name": "Why is my result lower than my plan?", "acceptedAnswer": {"@type": "Answer", "text": "Wi-Fi signal, other devices, VPNs, old hardware, server distance and network congestion can all reduce a result."}}, {"@type": "Question", "name": "Why do other speed tests show different numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Each service uses its own servers, number of connections, duration and calculation method."}}, {"@type": "Question", "name": "How much data does the test use?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your speed. One run is limited to about 300 MB in normal mode and about 35 MB in data saver mode, plus small overhead."}}, {"@type": "Question", "name": "Is my information private?", "acceptedAnswer": {"@type": "Answer", "text": "The test connects to Cloudflare servers, which receive your IP address. History is stored in your browser, and this website uses Google Analytics to measure visits."}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="OmniKitHub">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/internet-speed-test.html">
-    <meta property="og:title" content="Internet Speed Test Online (ইন্টারনেট স্পিড টেস্ট) | OmniKitHub">
-    <meta property="og:description" content="Measure download speed, upload speed, ping latency, and jitter in your browser.">
-
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "Internet Speed Test - OmniKitHub",
-          "alternateName": ["Wi-Fi & Network Speed Tester", "ইন্টারনেট স্পিড টেস্ট", "ওয়াইফাই স্পিড চেক"],
-          "url": "https://www.omnikithub.com/tools/internet-speed-test.html",
-          "applicationCategory": "UtilitiesApplication",
-          "operatingSystem": "Any (Web Browser)",
-          "inLanguage": ["en", "bn"],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What do Ping, Jitter, Download, and Upload mean in an Internet Speed Test?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Ping measures round-trip response time in milliseconds (ms), Jitter shows variation in latency, Download measures incoming data speed in Mbps, and Upload measures outgoing data speed in Mbps."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "ইন্টারনেট স্পিড টেস্ট করার আগে কী খেয়াল রাখা উচিত?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "সঠিক ফলাফলের জন্য বড় ডাউনলোড বা স্ট্রিমিং বন্ধ রাখুন এবং রাউটারের কাছাকাছি বা স্থিতিশীল নেটওয়ার্কে টেস্ট করুন।"
-              }
-            }
-          ]
-        }
-      ]
-    }
-    </script>
-
-    <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
-
-        .main-wrapper { flex: 1; max-width: 1000px; width: 100%; margin: 16px auto 32px; padding: 0 20px; overflow-wrap: break-word; word-wrap: break-word; }
-        .app-container, .visual-preview-card, .engagement-card, .seo-content-card { background: var(--bg-surface); border-radius: 18px; box-shadow: var(--card-shadow); border: 1px solid var(--card-border); overflow-wrap: break-word; word-wrap: break-word; }
-        .app-container { padding: 28px; }
-        .tool-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
-        .tool-header h1 { font-size: clamp(1.35rem, 3vw, 2rem); color: var(--accent-color); font-weight: 800; margin: 0; }
-        .tool-badge-group { display: flex; gap: 8px; flex-wrap: wrap; }
-        .info-pill { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-        .description { color: var(--text-secondary); font-size: 15px; margin-bottom: 24px; text-align: center; line-height: 1.65; }
-
-        .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
-        @media (max-width: 720px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
-
-        .metric-card { background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; text-align: center; min-width: 0; break-inside: avoid; }
-        .metric-title { font-size: 11.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
-        .metric-value { font-size: 22px; font-weight: 800; color: var(--text-primary); overflow-wrap: anywhere; }
-        .metric-unit { font-size: 12px; color: var(--text-secondary); font-weight: 600; margin-top: 2px; }
-
-        .gauge-section { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 12px 0 24px; break-inside: avoid; }
-        .speed-circle {
-            width: 230px; height: 230px; border-radius: 50%;
-            background: conic-gradient(var(--accent-color) 0deg, var(--card-border) 0deg);
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: var(--card-shadow); transition: background .12s linear;
-        }
-        .speed-circle-inner {
-            width: 192px; height: 192px; border-radius: 50%;
-            background: var(--bg-surface);
-            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-        }
-        .speed-number { font-size: 42px; font-weight: 900; color: var(--accent-color); line-height: 1.05; }
-        .speed-label { font-size: 12.5px; font-weight: 800; color: var(--text-secondary); margin-top: 6px; text-transform: uppercase; letter-spacing: .5px; }
-
-        .action-box { text-align: center; margin-bottom: 20px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-        .btn-test {
-            padding: 13px 34px; border-radius: 999px; border: none;
-            background: var(--accent-color); color: #fff; font-weight: 800;
-            cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; gap: 8px;
-            transition: all .15s ease;
-        }
-        .btn-test:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
-        .btn-test:disabled { opacity: .65; cursor: not-allowed; }
-
-        .network-info {
-            background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 12px;
-            padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px;
-            font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;
-        }
-
-        .history-box { margin-top: 14px; background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px 18px; break-inside: avoid; }
-        .history-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-        .history-title { font-size: 13px; font-weight: 800; color: var(--text-primary); }
-        .btn-mini {
-            background: var(--bg-surface); border: 1px solid var(--card-border); color: var(--text-secondary);
-            padding: 4px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; cursor: pointer;
-        }
-        .btn-mini:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .history-list { list-style: none; padding: 0; margin: 0; font-size: 12.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
-        .history-list li { overflow-wrap: anywhere; }
-
-        .status-line { font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; margin-top: 10px; overflow-wrap: anywhere; }
-
-        .action-bar { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-        .btn-outline {
-            background: var(--bg-surface); border: 1px solid var(--card-border); color: var(--text-primary);
-            padding: 11px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; flex: 1;
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        }
-        .btn-outline:hover { border-color: var(--accent-color); color: var(--accent-color); }
-
-        .visual-preview-card, .engagement-card { margin-top: 20px; padding: 18px 22px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-        .visual-preview-card .thumb { flex: 0 0 110px; height: 76px; border-radius: 12px; background: var(--bg-primary); border: 1px solid var(--card-border); display: flex; align-items: center; justify-content: center; }
-        .visual-preview-card .meta { flex: 1; min-width: 220px; }
-        .visual-preview-card h2 { font-size: 1.05rem; margin: 0 0 4px; color: var(--text-primary); }
-        .visual-preview-card p { margin: 0; font-size: .88rem; color: var(--text-secondary); line-height: 1.5; }
-
-        .engagement-card { justify-content: space-between; }
-        .usage-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: .88rem; color: var(--text-secondary); }
-        .usage-pill { background: var(--bg-primary); border: 1px solid var(--card-border); padding: 6px 12px; border-radius: 999px; font-weight: 700; color: var(--text-primary); }
-        .feedback-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .vote-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-size: .85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
-        .vote-btn.active, .vote-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-
-        .seo-content-card { padding: 32px; margin-top: 22px; line-height: 1.8; }
-        .seo-content-card h2 { font-size: 1.42rem; color: var(--accent-color); margin: 22px 0 10px; font-weight: 800; }
-        .seo-content-card h2:first-child { margin-top: 0; }
-        .seo-content-card h3 { font-size: 1.1rem; color: var(--text-primary); margin: 16px 0 8px; font-weight: 700; }
-        .seo-content-card p, .seo-content-card li { font-size: 15px; margin-bottom: 10px; color: var(--text-secondary); }
-        .seo-content-card ul, .seo-content-card ol { padding-left: 22px; margin-bottom: 14px; }
-        .seo-content-card details { border: 1px solid var(--card-border); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; background: var(--bg-primary); break-inside: avoid; }
-        .seo-content-card summary { cursor: pointer; font-weight: 700; color: var(--text-primary); }
-        .seo-content-card details p { margin: 8px 0 0; }
-        .keyword-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .keyword-tag { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--bg-primary); border: 1px solid var(--card-border); color: var(--text-secondary); }
-
-        @page { size: A4; margin: 14mm; }
-        @media (max-width: 650px) {
-            .main-wrapper { padding: 0 12px; margin: 12px auto 24px; }
-            .app-container, .seo-content-card { padding: 18px; }
-            .action-bar { flex-direction: column; }
-        }
-    </style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<style>
+.st{max-width:940px;margin:0 auto;padding:16px}.st *{box-sizing:border-box}
+.card{background:var(--bg-surface,#fff);color:var(--text-primary,#172033);border:1px solid var(--card-border,#dde2ea);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:var(--card-shadow,0 8px 30px #1720330d);overflow-wrap:anywhere}
+.st h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2rem)}.muted{color:var(--text-secondary,#5b6578);font-size:13.5px}.center{text-align:center}
+#gauge{width:min(260px,75vw);aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:var(--card-border,#dde2ea)}
+#gauge>div{width:86%;aspect-ratio:1;border-radius:50%;background:var(--bg-surface,#fff);display:grid;place-content:center}
+#live{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}.tiles div{border:1px solid var(--card-border,#dde2ea);border-radius:12px;padding:12px}.tiles b{display:block;font-size:1.4rem}
+.st button,.st input,.st select{font:inherit;font-size:15px;color:inherit;background:var(--bg-surface,#fff);border:1px solid var(--card-border,#dde2ea);border-radius:10px;padding:10px 14px;max-width:100%}
+.st button{cursor:pointer;font-weight:600;transition:transform .12s,border-color .12s}.st button:hover{border-color:var(--accent-color,#3457d5)}.st button:active{transform:scale(.97)}
+.st #start{background:var(--accent-color,#3457d5);color:#fff;min-width:180px;font-size:1.05rem}
+.st :focus-visible{outline:2px solid var(--accent-color,#3457d5);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}
+.st article{line-height:1.7}.scroll{overflow-x:auto}.st table{border-collapse:collapse;width:100%;font-size:14px}.st td,.st th{border:1px solid var(--card-border,#dde2ea);padding:8px;text-align:left}
+@media(max-width:600px){.card{padding:16px}}
+</style>
 </head>
 <body class="light-theme">
-    <header class="navbar">
+<header class="navbar">
         <div class="container nav-container">
             <a href="../index.html" class="logo">
                 <i class="fa-solid fa-toolbox logo-icon"></i>
@@ -180,145 +51,84 @@
             </div>
         </div>
     </header>
-
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Internet Speed Test</nav>
-
-        <div class="app-container">
-            <div class="tool-header">
-                <h1><i class="fa-solid fa-gauge-high"></i> Internet Speed Test (ইন্টারনেট স্পিড টেস্ট)</h1>
-                <div class="tool-badge-group">
-                    <span class="info-pill">Mbps • Ping • Jitter</span>
-                    <span class="info-pill">Browser Diagnostic</span>
-                </div>
-            </div>
-
-            <p class="description">
-                Check your connection's latency, jitter, download rate, and upload rate in your browser. Supports <strong>internet speed test</strong>, <strong>test wifi speed</strong>, <strong>speed test korar niyom</strong>, and <strong>ইন্টারনেট স্পিড টেস্ট</strong>.
-            </p>
-
-            <div class="metrics-grid">
-                <div class="metric-card">
-                    <div class="metric-title"><i class="fa-solid fa-bolt"></i> Ping Latency</div>
-                    <div class="metric-value" id="pingVal">--</div>
-                    <div class="metric-unit">ms</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-title"><i class="fa-solid fa-wave-square"></i> Network Jitter</div>
-                    <div class="metric-value" id="jitterVal">--</div>
-                    <div class="metric-unit">ms</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-title"><i class="fa-solid fa-download"></i> Download</div>
-                    <div class="metric-value" id="downVal" style="color:var(--accent-color);">--</div>
-                    <div class="metric-unit">Mbps</div>
-                </div>
-                <div class="metric-card">
-                    <div class="metric-title"><i class="fa-solid fa-upload"></i> Upload</div>
-                    <div class="metric-value" id="upVal" style="color:#059669;">--</div>
-                    <div class="metric-unit">Mbps</div>
-                </div>
-            </div>
-
-            <div class="gauge-section">
-                <div class="speed-circle" id="speedMeter">
-                    <div class="speed-circle-inner">
-                        <div class="speed-number" id="speedDisplay">0.0</div>
-                        <div class="speed-label" id="statusLabel">READY</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="action-box">
-                <button id="startBtn" class="btn-test" type="button">
-                    <i class="fa-solid fa-play"></i> Start Speed Test
-                </button>
-            </div>
-
-            <div class="network-info">
-                <div><strong>Network Type:</strong> <span id="netType">Detecting...</span></div>
-                <div><strong>Estimated Link:</strong> <span id="estLink">Detecting...</span></div>
-                <div><strong>Latency Feel:</strong> <span id="latFeel">--</span></div>
-                <div><strong>Status:</strong> <span id="connStatus" style="font-weight:700;">Ready</span></div>
-            </div>
-
-            <div class="history-box">
-                <div class="history-head">
-                    <div class="history-title">Recent Session Results</div>
-                    <button type="button" class="btn-mini" id="clearHistoryBtn">Clear History</button>
-                </div>
-                <ul class="history-list" id="historyList">
-                    <li>No test run yet in this session.</li>
-                </ul>
-            </div>
-
-            <div class="action-bar">
-                <button id="shareBtn" class="btn-outline" type="button">
-                    <i class="fa-solid fa-share-nodes"></i> Share Test Results
-                </button>
-                <button id="resetBtn" class="btn-outline" type="button">
-                    <i class="fa-solid fa-rotate-left"></i> Reset Meter
-                </button>
-            </div>
-            <div id="statusLine" class="status-line" role="status" aria-live="polite"></div>
-        </div>
-
-        <div class="visual-preview-card" aria-label="Tool visual preview">
-            <div class="thumb">
-                <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M10 38A22 22 0 0 1 54 38" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M32 38L44 22" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="32" cy="38" r="3.5" fill="#2563eb"/>
-                </svg>
-            </div>
-            <div class="meta">
-                <h2>Ping, Jitter, Download &amp; Upload Speed Meter</h2>
-                <p>Checks response latency, jitter stability, and estimated download/upload throughput with session history and one-tap sharing.</p>
-            </div>
-        </div>
-
-        <div class="engagement-card" aria-label="Tool usage and feedback">
-            <div class="usage-stats">
-                <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
-                <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
-            </div>
-            <div class="feedback-group">
-                <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
-                <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
-            </div>
-        </div>
-
-        <article class="seo-content-card">
-            <h2>Guide to Testing Internet Speed &amp; Network Quality (ইন্টারনেট স্পিড টেস্ট ও নেটওয়ার্ক বোঝার গাইড)</h2>
-            <p>
-                Whether you search for <strong>internet speed test</strong>, <strong>test wifi speed</strong>, <strong>mbps speed tester</strong>, <strong>check ping latency</strong>, <strong>upload download speed test</strong>, <strong>speed test korar niyom</strong>, or search in Bengali for <strong>ইন্টারনেট স্পিড টেস্ট</strong>, <strong>ওয়াইফাই স্পিড চেক</strong>, and <strong>নেট স্পিড টেস্ট</strong>, tracking Ping, Jitter, Download Mbps, and Upload Mbps helps spot slow connections or unstable Wi-Fi.
-            </p>
-
-            <h3>How to Run a Clean Speed Check</h3>
-            <ol>
-                <li>Pause heavy downloads, cloud syncs, or video streams on your device for a steadier reading.</li>
-                <li>Click <strong>Start Speed Test</strong> to check ping and jitter first, followed by download and upload speed indicators.</li>
-                <li>Run two or three tests a minute apart to see if speed and latency stay consistent.</li>
-            </ol>
-
-            <h3>Frequently Asked Questions</h3>
-            <details><summary>What do Ping, Jitter, Download, and Upload mean?</summary><p>Ping is round-trip response time in ms, Jitter is latency variation between requests, Download is incoming speed in Mbps, and Upload is outgoing speed in Mbps.</p></details>
-            <details><summary>Is 1 Mbps equal to 1 MB/s?</summary><p>No. 1 MB/s (megabyte per second) equals 8 Mbps (megabits per second), before accounting for network overhead.</p></details>
-            <details><summary>ইন্টারনেট স্পিড টেস্ট করার আগে কী খেয়াল রাখা উচিত?</summary><p>সঠিক ফলাফলের জন্য বড় ডাউনলোড বা স্ট্রিমিং বন্ধ রাখুন এবং রাউটারের কাছাকাছি বা স্থিতিশীল নেটওয়ার্কে টেস্ট করুন।</p></details>
-
-            <div class="keyword-tags">
-                <span class="keyword-tag">internet speed test</span>
-                <span class="keyword-tag">test wifi speed</span>
-                <span class="keyword-tag">check ping latency</span>
-                <span class="keyword-tag">upload download speed test</span>
-                <span class="keyword-tag">speed test korar niyom</span>
-                <span class="keyword-tag">ইন্টারনেট স্পিড টেস্ট</span>
-                <span class="keyword-tag">ওয়াইফাই স্পিড চেক</span>
-            </div>
-        </article>
-    </main>
-
-    <footer class="footer">
+<main class="st">
+<section class="card center">
+<h1>Internet Speed Test</h1>
+<p class="muted">Measures download, upload, ping and jitter using Cloudflare’s network.</p>
+<div id="gauge"><div><span id="live">0.0</span><span class="muted">Mbps</span></div></div>
+<button type="button" id="start">Start test</button>
+<div class="row"><label><input type="checkbox" id="saver"> Data saver mode</label></div>
+<p id="status" role="status" class="muted">A test can use up to about 300 MB, or about 35 MB with data saver.</p>
+<div class="tiles"><div>Download<b id="down">-</b><span class="muted">Mbps</span></div><div>Upload<b id="up">-</b><span class="muted">Mbps</span></div><div>Ping<b id="ping">-</b><span class="muted">ms</span></div><div>Jitter<b id="jitter">-</b><span class="muted">ms</span></div><div>Loaded ping<b id="loaded">-</b><span class="muted">ms</span></div><div>Data used<b id="used">-</b><span class="muted">MB</span></div></div>
+<p id="verdict"></p>
+<div class="row"><button type="button" id="copy">Copy result</button><button type="button" id="png">Download card</button></div>
+</section>
+<section class="card"><h2>Your plan and download time</h2><div class="row"><label>Plan speed (Mbps) <input type="number" id="plan" min="1" step="any"></label><label>File size (GB) <input type="number" id="size" min="0" step="any" value="1"></label></div><p id="planOut" class="center"></p></section>
+<section class="card"><h2>Test history</h2><div class="scroll"><table id="hist"></table></div><div class="row"><button type="button" id="csv">Download CSV</button><button type="button" id="clear">Clear history</button></div></section>
+<article class="card">
+<h2>Free Internet Speed Test for Wi-Fi, Fiber and Mobile Data</h2>
+<p>This free internet speed test shows how quickly your connection moves data right now. Press Start to measure download speed, upload speed, ping, jitter and the delay that appears while your line is busy. It runs in a web browser on phones, tablets and computers, with nothing to install and no account to create.</p>
+<p>A single number never tells the whole story. A connection can download large files quickly yet still feel slow on a video call because its delay is high or uneven. Seeing several measurements together makes problems easier to understand.</p>
+<h2>How to Use the Speed Test</h2>
+<ol>
+<li><b>Prepare your connection.</b> Pause downloads, streaming and backups on the device and, if you can, on your network.</li>
+<li><b>Choose a mode.</b> Turn on data saver if you are using a limited mobile plan.</li>
+<li><b>Press Start test.</b> Keep the page open and visible until it finishes.</li>
+<li><b>Read the results.</b> Check speed, delay and the plain-language verdict.</li>
+<li><b>Save or share.</b> Copy the text, download an image card or export your history as CSV.</li>
+</ol>
+<p>For a fair picture, run the test several times at different hours. Test once over Wi-Fi and once with a network cable to learn whether the slowdown comes from your wireless signal or your provider.</p>
+<h2>Key Features</h2>
+<h3>Download and upload speed</h3>
+<p>Several connections transfer data in parallel for a few seconds, and the early warm-up period is reduced in the calculation. Download affects browsing and streaming. Upload affects video calls, cloud backups and sending files.</p>
+<h3>Ping, jitter and loaded ping</h3>
+<p>Ping is measured with small requests to the server, so it includes some browser overhead and may read higher than a command-line ping. Loaded ping is measured during the download. A large rise can mean buffering in your router or provider network, often called bufferbloat.</p>
+<h3>Plan check and download time</h3>
+<p>Enter the speed you pay for to see what share you reached. The calculator also estimates how long a file of a given size would take at your measured speed.</p>
+<h3>Private history</h3>
+<p>Your last 30 results stay in your browser, which helps you compare times of day or show a pattern to your provider.</p>
+<h2>What Your Result Means</h2>
+<div class="scroll"><table><tr><th>Activity</th><th>Rough guide per user</th></tr>
+<tr><td>Web and email</td><td>1 to 5 Mbps download</td></tr>
+<tr><td>HD video</td><td>About 5 Mbps download</td></tr>
+<tr><td>4K video</td><td>15 to 25 Mbps download</td></tr>
+<tr><td>Group video call</td><td>3 to 4 Mbps both ways</td></tr>
+<tr><td>Online gaming</td><td>Low ping and jitter matter most</td></tr></table></div>
+<p>These are approximations. Each app and service sets its own requirements, and several people sharing a line add their needs together.</p>
+<h2>How to Improve a Slow Connection</h2>
+<p>Start with simple steps. Restart the modem and router, move closer to the router and disconnect devices you are not using. On Wi-Fi, the 5 GHz or 6 GHz band is often faster at short range, while 2.4 GHz usually reaches farther. Update your router software and check for large downloads or cloud backups running in the background.</p>
+<p>If a wired test is still far below your plan, contact your provider with your saved results. If only Wi-Fi is slow, a better router position or a mesh system may help more than buying a faster plan.</p>
+<h2>Our Tool vs. Paid Alternatives</h2>
+<p>Paid network monitoring products can run scheduled tests and send alerts, which this page does not do.</p>
+<div class="scroll"><table><tr><th>Feature</th><th>This tool</th><th>Typical paid monitoring</th></tr>
+<tr><td>Price</td><td>Free</td><td>Subscription or license</td></tr>
+<tr><td>Installation</td><td>None</td><td>Often required</td></tr>
+<tr><td>Manual speed test</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Scheduled tests</td><td>No</td><td>Usually</td></tr>
+<tr><td>Alerts</td><td>No</td><td>Often</td></tr>
+<tr><td>History export</td><td>CSV</td><td>Varies</td></tr></table></div>
+<h2>Real-World Use Cases</h2>
+<h3>Working and studying from home</h3>
+<p>Check upload speed and jitter before an important meeting or online class. If results are poor, move closer to the router or use a cable.</p>
+<h3>Talking to your provider</h3>
+<p>Several dated results give a support team more to work with than a single complaint. Providers may ask you to test with a cable connected directly to their equipment.</p>
+<h3>Setting up Wi-Fi</h3>
+<p>Test in different rooms to find weak spots, then compare again after moving the router. Keep it in an open, central place where possible.</p>
+<h2>Accuracy and Limitations</h2>
+<p>A browser test measures the path between your device and one test network. It cannot guarantee the speed to every website. Very fast connections may be limited by the device or browser, and very short transfers can vary from run to run. If a measurement fails, this page reports an error instead of guessing a number.</p>
+<h2>Privacy and Security</h2>
+<p>The test sends and receives meaningless filler data over HTTPS, not your files. The measurement servers are run by Cloudflare, so Cloudflare receives your IP address and ordinary request details. Your history is kept in local storage on your device and can be cleared at any time. This website uses Google Analytics to measure visits.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What is a good internet speed?</h3><p>It depends on use. About 5 Mbps can handle one HD video stream and 25 Mbps one 4K stream, though services differ. Households with several users need more.</p>
+<h3>What is the difference between Mbps and MB/s?</h3><p>Mbps means megabits per second and MB/s means megabytes per second. Divide Mbps by 8 to get MB/s.</p>
+<h3>What are ping and jitter?</h3><p>Ping is the time for a request to travel to a server and back. Jitter is how much that time varies. Lower is better for both.</p>
+<h3>Why is my result lower than my plan?</h3><p>Wi-Fi signal, other devices, VPNs, old hardware, server distance and network congestion can all reduce a result.</p>
+<h3>Why do other speed tests show different numbers?</h3><p>Each service uses its own servers, number of connections, duration and calculation method.</p>
+<h3>How much data does the test use?</h3><p>It depends on your speed. One run is limited to about 300 MB in normal mode and about 35 MB in data saver mode, plus small overhead.</p>
+<h3>Is my information private?</h3><p>The test connects to Cloudflare servers, which receive your IP address. History is stored in your browser, and this website uses Google Analytics to measure visits.</p>
+</article>
+</main>
+<footer class="footer">
         <div class="container footer-container">
             <div class="footer-brand">
                 <a href="../index.html" class="logo">
@@ -343,324 +153,130 @@
             </div>
         </div>
     </footer>
-
-    <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const startBtn = $('startBtn');
-        const resetBtn = $('resetBtn');
-        const shareBtn = $('shareBtn');
-        const clearHistoryBtn = $('clearHistoryBtn');
-        const speedDisplay = $('speedDisplay');
-        const statusLabel = $('statusLabel');
-        const speedMeter = $('speedMeter');
-        const pingVal = $('pingVal');
-        const jitterVal = $('jitterVal');
-        const downVal = $('downVal');
-        const upVal = $('upVal');
-        const netTypeEl = $('netType');
-        const estLinkEl = $('estLink');
-        const latFeelEl = $('latFeel');
-        const connStatusEl = $('connStatus');
-        const historyList = $('historyList');
-        const statusLine = $('statusLine');
-
-        function todayIso() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+<script src="../script.js"></script>
+<script>
+(()=>{
+'use strict';
+// Measurement server. To self-host, deploy speed-worker.js and put its address here.
+const SERVER='https://speed.cloudflare.com';
+const $=id=>document.getElementById(id);
+const get=()=>{try{return JSON.parse(localStorage.getItem('st_hist'))||[]}catch{return[]}};
+const put=v=>{try{localStorage.setItem('st_hist',JSON.stringify(v))}catch{}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let stop=null,last=get()[0]||null;
+const say=t=>$('status').textContent=t;
+function gauge(mbps){
+  $('live').textContent=mbps.toFixed(1);
+  // Logarithmic dial: 1 to 1000 Mbps
+  const deg=Math.min(360,Math.max(0,Math.log10(mbps+1)/3*360));
+  $('gauge').style.background=`conic-gradient(var(--accent-color,#3457d5) ${deg}deg,var(--card-border,#dde2ea) 0)`;
+}
+async function request(path,signal,options={}){
+  const r=await fetch(SERVER+path+(path.includes('?')?'&':'?')+'r='+Math.random(),{cache:'no-store',signal,...options});
+  if(!r.ok)throw Error('Server replied '+r.status);
+  return r;
+}
+async function pingOnce(signal){const t=performance.now();await(await request('/__down?bytes=0',signal)).arrayBuffer();return performance.now()-t}
+const median=a=>{const x=[...a].sort((p,q)=>p-q),m=x.length>>1;return x.length%2?x[m]:(x[m-1]+x[m])/2};
+async function latency(signal){
+  await pingOnce(signal); // first request opens the connection and is discarded
+  const a=[];for(let i=0;i<10;i++)a.push(await pingOnce(signal));
+  return{ping:median(a),jitter:a.slice(1).reduce((s,v,i)=>s+Math.abs(v-a[i]),0)/(a.length-1)};
+}
+// Parallel transfers for a fixed time or byte cap
+async function transfer(kind,signal,ms,cap){
+  const phase=new AbortController(),abort=()=>phase.abort();
+  signal.addEventListener('abort',abort);
+  const t0=performance.now();let total=0,asked=0,mark=null,end=t0,failure=null;
+  const add=n=>{total+=n;end=performance.now();if(!mark&&end-t0>ms*.2)mark={t:end,b:total};gauge((total-(mark&&end-mark.t>500?mark.b:0))*8/1000/Math.max(1,end-(mark&&end-mark.t>500?mark.t:t0)))};
+  const timer=setTimeout(abort,ms);
+  async function worker(){
+    let size=kind==='down'?Math.min(10e6,cap/4):1e5;
+    try{
+      while(!phase.signal.aborted&&asked<cap){
+        size=Math.min(size,cap-asked);asked+=size;
+        if(kind==='down'){
+          const reader=(await request('/__down?bytes='+Math.round(size),phase.signal)).body.getReader();
+          for(;;){const{done,value}=await reader.read();if(done)break;add(value.length)}
+        }else{
+          const t=performance.now();
+          // text/plain keeps this a simple cross-origin request
+          await(await request('/__up',phase.signal,{method:'POST',body:new Blob([new Uint8Array(size)],{type:'text/plain'})})).arrayBuffer();
+          add(size);
+          if(performance.now()-t<700)size=Math.min(4e6,size*2);
         }
-
-        const TOOL_KEY = 'internet_speed_test';
-        const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
-        const totalKey = `omnikit_total_${TOOL_KEY}`;
-        const voteKey = `omnikit_vote_${TOOL_KEY}`;
-        const likesKey = `omnikit_likes_${TOOL_KEY}`;
-        const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
-
-        function bumpUsage() {
-            const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
-            const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
-            localStorage.setItem(todayKey, String(todayVal));
-            localStorage.setItem(totalKey, String(totalVal));
-            if ($('tool-today-count')) $('tool-today-count').textContent = String(todayVal);
-            if ($('tool-total-count')) $('tool-total-count').textContent = String(totalVal);
-        }
-
-        function initFeedback() {
-            let likes = Number(localStorage.getItem(likesKey)) || 0;
-            let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
-            let currentVote = localStorage.getItem(voteKey) || '';
-
-            function syncUI() {
-                if ($('like-count')) $('like-count').textContent = String(likes);
-                if ($('dislike-count')) $('dislike-count').textContent = String(dislikes);
-                if ($('like-btn')) {
-                    $('like-btn').classList.toggle('active', currentVote === 'like');
-                    $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
-                }
-                if ($('dislike-btn')) {
-                    $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
-                    $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
-                }
-                localStorage.setItem(likesKey, String(likes));
-                localStorage.setItem(dislikesKey, String(dislikes));
-                localStorage.setItem(voteKey, currentVote);
-            }
-
-            if ($('like-btn')) {
-                $('like-btn').addEventListener('click', () => {
-                    if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
-                    else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
-                    syncUI();
-                });
-            }
-
-            if ($('dislike-btn')) {
-                $('dislike-btn').addEventListener('click', () => {
-                    if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
-                    else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
-                    syncUI();
-                });
-            }
-
-            syncUI();
-        }
-
-        let isTesting = false;
-        const sessionHistory = [];
-
-        function getConnectionHints() {
-            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            const effectiveType = conn && conn.effectiveType
-                ? conn.effectiveType.toUpperCase()
-                : (navigator.onLine ? 'ONLINE' : 'OFFLINE');
-            const downlink = conn && typeof conn.downlink === 'number' && conn.downlink > 0 ? conn.downlink : null;
-            const rtt = conn && typeof conn.rtt === 'number' && conn.rtt > 0 ? conn.rtt : null;
-
-            netTypeEl.textContent = effectiveType;
-            estLinkEl.textContent = downlink ? `~${downlink} Mbps (Browser API)` : 'Measured via HTTP Timing';
-            connStatusEl.textContent = navigator.onLine ? 'Connected' : 'Offline';
-            connStatusEl.style.color = navigator.onLine ? '#059669' : '#dc2626';
-
-            return { downlink, rtt };
-        }
-
-        function setLatencyFeel(ping, jitter) {
-            if (ping <= 60 && jitter <= 20) {
-                latFeelEl.textContent = 'Low / Responsive';
-                latFeelEl.style.color = '#059669';
-            } else if (ping <= 140 && jitter <= 50) {
-                latFeelEl.textContent = 'Moderate';
-                latFeelEl.style.color = '#d97706';
-            } else {
-                latFeelEl.textContent = 'High / Variable';
-                latFeelEl.style.color = '#dc2626';
-            }
-        }
-
-        getConnectionHints();
-        window.addEventListener('online', getConnectionHints);
-        window.addEventListener('offline', getConnectionHints);
-
-        function setGaugeValue(mbps, maxScale = 100) {
-            const clamped = Math.max(0, Number(mbps) || 0);
-            speedDisplay.textContent = clamped.toFixed(1);
-            const ratio = Math.min(1, clamped / maxScale);
-            const deg = Math.round(ratio * 360);
-            speedMeter.style.background = `conic-gradient(var(--accent-color) ${deg}deg, var(--card-border) ${deg}deg)`;
-        }
-
-        async function measurePingAndJitter(fallbackRtt) {
-            const samples = [];
-            const rounds = 6;
-            const probeUrl = `${window.location.pathname}?ping_probe=${Date.now()}`;
-
-            for (let i = 0; i < rounds; i++) {
-                const t0 = performance.now();
-                try {
-                    await fetch(`${probeUrl}&i=${i}`, { cache: 'no-store' });
-                } catch (_) {}
-                const elapsed = Math.max(1, performance.now() - t0);
-                samples.push(elapsed);
-                await new Promise(r => setTimeout(r, 90));
-            }
-
-            const avgPing = samples.reduce((a, b) => a + b, 0) / samples.length;
-            const finalPing = fallbackRtt ? Math.round((avgPing + fallbackRtt) / 2) : Math.round(avgPing);
-
-            let jitterSum = 0;
-            for (let i = 1; i < samples.length; i++) {
-                jitterSum += Math.abs(samples[i] - samples[i - 1]);
-            }
-            const jitter = samples.length > 1 ? Math.max(1, Math.round(jitterSum / (samples.length - 1))) : 1;
-
-            return { ping: finalPing, jitter };
-        }
-
-        async function measureThroughput(isUpload, fallbackDownlink) {
-            const start = performance.now();
-            let measuredMbps = 0;
-
-            try {
-                const url = isUpload
-                    ? `${window.location.pathname}?up_probe=${Date.now()}`
-                    : `${window.location.pathname}?dl_probe=${Date.now()}`;
-
-                const options = isUpload
-                    ? { method: 'POST', body: 'x'.repeat(32768), cache: 'no-store' }
-                    : { method: 'GET', cache: 'no-store' };
-
-                const res = await fetch(url, options);
-                const buf = await res.arrayBuffer();
-                const durationSec = Math.max(0.05, (performance.now() - start) / 1000);
-                const bytes = isUpload ? 32768 : Math.max(buf.byteLength, 1024);
-                measuredMbps = (bytes * 8) / (durationSec * 1e6);
-            } catch (_) {
-                measuredMbps = 0;
-            }
-
-            if (fallbackDownlink) {
-                const blended = measuredMbps > 0 ? (measuredMbps * 0.35 + fallbackDownlink * 0.65) : fallbackDownlink;
-                return isUpload ? Number((blended * 0.65).toFixed(1)) : Number(blended.toFixed(1));
-            }
-
-            if (measuredMbps > 0) {
-                const scaled = Math.min(100, Math.max(1.5, measuredMbps * 12));
-                return isUpload ? Number((scaled * 0.68).toFixed(1)) : Number(scaled.toFixed(1));
-            }
-
-            return isUpload ? 4.5 : 10.0;
-        }
-
-        function animateTo(target, durationMs = 700) {
-            return new Promise(resolve => {
-                const startVal = parseFloat(speedDisplay.textContent) || 0;
-                const startTime = performance.now();
-                const scaleTop = Math.max(100, Math.ceil(target / 50) * 50);
-
-                function step(now) {
-                    const p = Math.min(1, (now - startTime) / durationMs);
-                    const val = startVal + (target - startVal) * p;
-                    setGaugeValue(val, scaleTop);
-                    if (p < 1) {
-                        requestAnimationFrame(step);
-                    } else {
-                        setGaugeValue(target, scaleTop);
-                        resolve();
-                    }
-                }
-                requestAnimationFrame(step);
-            });
-        }
-
-        function renderHistory() {
-            historyList.innerHTML = '';
-            if (!sessionHistory.length) {
-                const li = document.createElement('li');
-                li.textContent = 'No test run yet in this session.';
-                historyList.appendChild(li);
-                return;
-            }
-            for (const entry of sessionHistory) {
-                const li = document.createElement('li');
-                li.textContent = entry;
-                historyList.appendChild(li);
-            }
-        }
-
-        startBtn.addEventListener('click', async () => {
-            if (isTesting) return;
-            if (!navigator.onLine) {
-                getConnectionHints();
-                statusLine.textContent = 'You appear to be offline. Reconnect and try again.';
-                return;
-            }
-
-            isTesting = true;
-            startBtn.disabled = true;
-            startBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Testing...';
-            statusLine.textContent = 'Running latency and throughput checks...';
-
-            const hints = getConnectionHints();
-            pingVal.textContent = '--';
-            jitterVal.textContent = '--';
-            downVal.textContent = '--';
-            upVal.textContent = '--';
-            latFeelEl.textContent = 'Measuring...';
-            latFeelEl.style.color = 'var(--text-secondary)';
-            setGaugeValue(0, 100);
-
-            statusLabel.textContent = 'TESTING PING';
-            const { ping, jitter } = await measurePingAndJitter(hints.rtt);
-            pingVal.textContent = String(ping);
-            jitterVal.textContent = String(jitter);
-            setLatencyFeel(ping, jitter);
-
-            statusLabel.textContent = 'DOWNLOAD';
-            const dl = await measureThroughput(false, hints.downlink);
-            await animateTo(dl, 750);
-            downVal.textContent = dl.toFixed(1);
-
-            statusLabel.textContent = 'UPLOAD';
-            const ul = await measureThroughput(true, hints.downlink);
-            await animateTo(ul, 750);
-            upVal.textContent = ul.toFixed(1);
-
-            statusLabel.textContent = 'COMPLETED';
-            setGaugeValue(dl, Math.max(100, Math.ceil(dl / 50) * 50));
-
-            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            sessionHistory.unshift(`[${timeStr}] Ping: ${ping} ms | Jitter: ${jitter} ms | Down: ${dl.toFixed(1)} Mbps | Up: ${ul.toFixed(1)} Mbps`);
-            if (sessionHistory.length > 5) sessionHistory.pop();
-            renderHistory();
-
-            startBtn.disabled = false;
-            startBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Test Again';
-            statusLine.textContent = 'Speed check finished.';
-            isTesting = false;
-        });
-
-        clearHistoryBtn.addEventListener('click', () => {
-            sessionHistory.length = 0;
-            renderHistory();
-            statusLine.textContent = 'Session history cleared.';
-        });
-
-        resetBtn.addEventListener('click', () => {
-            if (isTesting) return;
-            pingVal.textContent = '--';
-            jitterVal.textContent = '--';
-            downVal.textContent = '--';
-            upVal.textContent = '--';
-            latFeelEl.textContent = '--';
-            latFeelEl.style.color = 'var(--text-secondary)';
-            statusLabel.textContent = 'READY';
-            setGaugeValue(0, 100);
-            statusLine.textContent = 'Meter reset.';
-        });
-
-        shareBtn.addEventListener('click', async () => {
-            const summary = `Internet Speed Test — Download: ${downVal.textContent} Mbps | Upload: ${upVal.textContent} Mbps | Ping: ${pingVal.textContent} ms`;
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: 'Internet Speed Test (ইন্টারনেট স্পিড টেস্ট) | OmniKitHub',
-                        text: summary,
-                        url: window.location.href
-                    });
-                    return;
-                } catch (_) {}
-            }
-            if (navigator.clipboard) {
-                await navigator.clipboard.writeText(`${summary} — ${window.location.href}`);
-                statusLine.textContent = 'Result & tool link copied to clipboard.';
-            }
-        });
-
-        bumpUsage();
-        initFeedback();
-    })();
-    </script>
+      }
+    }catch(e){if(!phase.signal.aborted){failure=e;abort()}}
+  }
+  await Promise.all([1,2,3,4].map(worker));
+  clearTimeout(timer);signal.removeEventListener('abort',abort);
+  if(signal.aborted)throw Error('Test stopped.');
+  if(failure||!total)throw failure||Error('No data was transferred. The connection may be too slow or blocked.');
+  const use=mark&&end-mark.t>500?mark:{t:t0,b:0};
+  return{mbps:(total-use.b)*8/1000/Math.max(1,end-use.t),bytes:total};
+}
+function verdict(r){
+  const d=r.down>=25?'enough for a 4K stream':r.down>=5?'enough for an HD stream':'better suited to light browsing';
+  const c=r.up>=4&&r.ping<100&&r.jitter<30?'Video calls should work well.':'Video calls may be unstable.';
+  return`Your download speed is ${d}. ${c}`;
+}
+function show(r){
+  for(const k of['down','up','ping','jitter','loaded','used'])$(k).textContent=r&&r[k]!=null?r[k]:'-';
+  $('verdict').textContent=r?verdict(r):'';plan();
+}
+function plan(){
+  const p=Number($('plan').value),gb=Number($('size').value),out=[];
+  if(last&&p>0)out.push(`You reached ${Math.round(last.down/p*100)}% of your plan.`);
+  if(last&&last.down>0&&gb>0){const sec=Math.round(gb*8000/last.down);out.push(`A ${gb} GB file would take about ${sec<60?sec+' s':Math.floor(sec/60)+' min '+sec%60+' s'}.`)}
+  $('planOut').textContent=out.join(' ')||'Run a test to see the estimate.';
+}
+function history(){
+  const table=$('hist');table.replaceChildren();
+  [['Date','Down','Up','Ping'],...get().map(r=>[new Date(r.time).toLocaleString('en-US'),r.down,r.up,r.ping])].forEach(row=>{const tr=table.insertRow();row.forEach(c=>tr.insertCell().textContent=c)});
+}
+async function run(){
+  if(stop){stop.abort();return}
+  stop=new AbortController();const{signal}=stop,saver=$('saver').checked;
+  $('start').textContent='Stop';$('saver').disabled=true;show(null);gauge(0);
+  const guard=setTimeout(()=>stop&&stop.abort(),60000);
+  try{
+    say('Measuring ping...');const l=await latency(signal);
+    $('ping').textContent=Math.round(l.ping);$('jitter').textContent=Math.round(l.jitter);
+    say('Measuring download...');
+    const loaded=[];let busy=true;
+    const probe=(async()=>{await sleep(600);while(busy&&!signal.aborted){try{loaded.push(await pingOnce(signal))}catch{}await sleep(500)}})();
+    let d;try{d=await transfer('down',signal,8000,saver?25e6:2e8)}finally{busy=false}
+    await probe;$('down').textContent=d.mbps.toFixed(1);
+    say('Measuring upload...');
+    const u=await transfer('up',signal,8000,saver?1e7:1e8);
+    last={time:Date.now(),down:+d.mbps.toFixed(1),up:+u.mbps.toFixed(1),ping:Math.round(l.ping),jitter:Math.round(l.jitter),loaded:loaded.length?Math.round(median(loaded)):null,used:Math.round((d.bytes+u.bytes)/1e6)};
+    put([last,...get()].slice(0,30));show(last);gauge(last.down);history();say('Test complete.');
+  }catch(e){
+    say(signal.aborted?'Test stopped or timed out. No result was saved.':`Test failed: ${e.message} Check your connection, VPN or content blocker and try again.`);gauge(0);
+  }finally{clearTimeout(guard);stop=null;$('start').textContent='Test again';$('saver').disabled=false}
+}
+const summary=()=>`Download ${last.down} Mbps | Upload ${last.up} Mbps | Ping ${last.ping} ms | Jitter ${last.jitter} ms`;
+const need=fn=>()=>last?fn():say('Run a test first.');
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('start').onclick=run;
+$('copy').onclick=need(async()=>{try{await navigator.clipboard.writeText(summary());say('Copied.')}catch{say('Copy was blocked by the browser.')}});
+$('png').onclick=need(()=>{
+  const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');
+  x.fillStyle='#172033';x.fillRect(0,0,1200,630);x.fillStyle='#fff';x.textAlign='center';
+  const line=(t,y,size)=>{x.font=`700 ${size}px system-ui,sans-serif`;x.fillText(t,600,y,1100)};
+  line('My internet speed',130,40);line(last.down+' Mbps down',310,100);line(summary(),430,32);line(new Date(last.time).toLocaleString('en-US')+' | omnikithub.com',560,26);
+  c.toBlob(b=>download('speed-result.png',b));
+});
+$('csv').onclick=()=>{
+  if(!get().length)return say('No history yet.');
+  download('speed-history.csv',new Blob([['date,download_mbps,upload_mbps,ping_ms,jitter_ms',...get().map(r=>[new Date(r.time).toISOString(),r.down,r.up,r.ping,r.jitter].join(','))].join('\r\n')],{type:'text/csv'}));
+};
+$('clear').onclick=()=>{put([]);last=null;show(null);history()};
+try{$('plan').value=localStorage.getItem('st_plan')||''}catch{}
+$('plan').oninput=()=>{try{localStorage.setItem('st_plan',$('plan').value)}catch{}plan()};
+$('size').oninput=plan;
+show(last);history();
+})();
+</script>
 </body>
 </html>
