@@ -10,6 +10,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.omnikithub.com/tools/webp-converter-studio.html">
 <meta name="theme-color" content="#f7f8fb">
+<link rel="stylesheet" href="../style.css">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.omnikithub.com/tools/webp-converter-studio.html">
 <meta property="og:title" content="WEBP Converter Studio — Free Online Image Converter">
@@ -54,7 +55,14 @@ a{color:var(--accent);text-decoration:none}button,input,select{font:inherit}butt
 </style>
 </head>
 <body>
-<header class="topbar"><div class="nav"><a class="brand" href="../index.html">OmniKit<span>Hub</span></a><div class="navright"><span class="pill">Free · Browser-based</span><button class="btn" id="themeBtn" type="button" aria-label="Toggle dark mode">☾ Theme</button></div></div></header>
+<header class="navbar">
+  <div class="container nav-container">
+    <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+    <div class="nav-actions">
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle Theme">☾</button>
+    </div>
+  </div>
+</header>
 <main class="wrap">
 <nav class="crumb"><a href="../index.html">Home</a> / Tools / WEBP Converter Studio</nav>
 <section class="hero"><div><div class="eyebrow">Image utility · Studio 11</div><h1>WEBP Converter Studio</h1><p class="sub">Convert, resize, and optimize images with a live preview. Your files stay in your browser.</p></div><span class="pill">No sign-up · No upload</span></section>
@@ -105,7 +113,24 @@ a{color:var(--accent);text-decoration:none}button,input,select{font:inherit}butt
 <h4>Why is the converted file sometimes larger?</h4><p>Output size depends on image content, dimensions, format, and quality. A lossless PNG or high-quality export can be larger than the source. Try a different format or a lower quality setting when smaller output is the priority.</p>
 <h4>Are my images private?</h4><p>The image conversion in this tool happens in your browser. Image files are not uploaded by the conversion code.</p>
 </article>
-<footer class="footer">© 2026 OmniKitHub · WEBP Converter Studio · Built for private, browser-based image conversion.</footer>
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+      <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Legal &amp; Pages</h4>
+      <ul>
+        <li><a href="../pages/about.html">About Us</a></li>
+        <li><a href="../pages/contact.html">Contact Us</a></li>
+        <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../pages/terms.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
 </main>
 <script>
 (()=> {
@@ -144,7 +169,7 @@ function loadFile(file){if(!file)return;if(!file.type.startsWith("image/")){say(
 function download(){if(!outputBlob)return;const ext=outputBlob.type==="image/jpeg"?"jpg":outputBlob.type.split("/")[1]||"png";const a=document.createElement("a");a.href=outputUrl;a.download=`${sourceName}-converted.${ext}`;document.body.append(a);a.click();a.remove();say(`Downloaded ${a.download}`);}
 async function copyImage(){if(!outputBlob)return;try{if(!navigator.clipboard||typeof ClipboardItem==="undefined")throw new Error("Clipboard image access is not supported here.");let blob=outputBlob;if(!["image/png"].includes(blob.type)){const canvas=document.createElement("canvas");canvas.width=source.w;canvas.height=source.h;const ctx=canvas.getContext("2d");if(blob.type==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);}const im=new Image();im.src=outputUrl;await im.decode();ctx.drawImage(im,0,0);blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));}await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);say("Image copied to clipboard.");}catch(e){say("Copy image is unavailable in this browser or page context. Use Download instead.");}}
 function reset(){clearTimeout(timer);clearOutput();source=null;originalBytes=0;sourceName="image";if(loadedUrl){URL.revokeObjectURL(loadedUrl);loadedUrl="";}els.file.value="";els.format.value="image/webp";els.resize.value="0";els.quality.value="85";els.profile.value="";els.original.textContent="—";els.stage.innerHTML='<div class="empty"><b>Your preview appears here</b>Upload a picture to see the converted result and compare its size.</div>';try{localStorage.removeItem("okh_webp_settings");localStorage.removeItem("okh_webp_history");}catch(e){}renderHistory();schedule();say("Settings and local history reset.");}
-function theme(mode){document.documentElement.dataset.theme=mode;try{localStorage.setItem("okh_theme",mode);}catch(e){}els.theme.textContent=mode==="dark"?"☀ Light":"☾ Dark";}
+function theme(mode){document.documentElement.dataset.theme=mode;try{localStorage.setItem("okh_theme",mode);}catch(e){}els.theme.textContent=mode==="dark"?"☀":"☾";}
 fillControls();loadSettings();try{theme(localStorage.getItem("okh_theme")==="dark"?"dark":"light");}catch(e){theme("light");}renderHistory();schedule();
 els.file.addEventListener("change",e=>loadFile(e.target.files[0]));
 ["dragenter","dragover"].forEach(type=>els.drop.addEventListener(type,e=>{e.preventDefault();els.drop.classList.add("drag");}));
