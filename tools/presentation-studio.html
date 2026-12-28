@@ -1,222 +1,1521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Presentation Studio: Online Slide Deck Maker</title>
-<meta name="description" content="Free online presentation maker with slide editing, images, shapes, themes, transitions, present mode, PowerPoint and PDF export. No sign-up.">
-<meta name="keywords" content="presentation maker, online slide deck maker, free presentation builder, pitch deck template, outline to slides, gamma alternative">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Presentation Studio Pro: Online Slide Deck Maker, PPTX &amp; PDF Export | OmniKitHub</title>
+<meta name="description" content="Create stunning presentations online for free with 24 slide layouts, 25 pro themes, 20 smooth transitions, text/shape/image editing, PPTX &amp; PDF export, dark mode, and offline autosave. No sign-up required.">
+<meta name="keywords" content="free presentation maker, online slide deck maker, powerpoint alternative, pptx exporter, slide editor online, pitch deck builder, google slides alternative, gamma alternative, presentation studio, pdf slide export, omnikithub">
 <meta name="author" content="OmniKitHub">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#2563eb">
 <link rel="canonical" href="https://www.omnikithub.com/tools/presentation-studio.html">
+
+<!-- Open Graph -->
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
 <meta property="og:url" content="https://www.omnikithub.com/tools/presentation-studio.html">
-<meta property="og:title" content="Free Presentation Studio: Online Slide Deck Maker">
-<meta property="og:description" content="Outline, edit, present and export card-based decks in your browser.">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="Free Presentation Studio Pro: Online Slide Deck Maker">
+<meta property="og:description" content="Build, animate, present, and export widescreen slide decks to PowerPoint (.pptx), PDF, and JSON right in your browser. 24 layouts, 25 themes, 20 transitions.">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Presentation Studio Pro: Online Slide Deck Maker">
+<meta name="twitter:description" content="Design professional slide decks with 24 layouts, 25 themes, 20 transitions, and instant PPTX/PDF export. 100% browser-based.">
+
+<!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Presentation Studio","url":"https://www.omnikithub.com/tools/presentation-studio.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is Presentation Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free and needs no account."}},
-{"@type":"Question","name":"Can I download a PowerPoint file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose PowerPoint to download a PPTX file."}},
-{"@type":"Question","name":"How do I save a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose Print / PDF, then select Save as PDF."}}]}]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "OmniKitHub Presentation Studio",
+      "url": "https://www.omnikithub.com/tools/presentation-studio.html",
+      "description": "Free browser-based presentation studio with 24 slide layouts, 25 professional themes, 20 transitions, rich text/shape/image editing, presenter mode, LocalStorage autosave, and PPTX, PDF, and JSON export.",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "All (Web Browser)",
+      "browserRequirements": "Requires JavaScript. Works on Chrome, Edge, Firefox, Safari.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "24 Professional Slide Layouts",
+        "25 Curated Presentation Themes",
+        "20 Smooth Slide Transitions",
+        "Rich Text, Shape, and Image Editing",
+        "Dark and Light Mode Interface",
+        "Undo/Redo, Copy, Duplicate, Download, and Reset",
+        "LocalStorage Autosave, History, and Settings",
+        "PPTX, PDF, and JSON Export and Import",
+        "Fullscreen Presenter Mode with Speaker Notes"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.omnikithub.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://www.omnikithub.com/#tools" },
+        { "@type": "ListItem", "position": 3, "name": "Presentation Studio", "item": "https://www.omnikithub.com/tools/presentation-studio.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Presentation Studio completely free to use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. OmniKitHub Presentation Studio is 100% free with no account registration, watermarks, or slide limits." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export my slides as a real PowerPoint (.pptx) file?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click Export > PowerPoint (.pptx) to generate an editable 16:9 widescreen PPTX file powered by PptxGenJS directly in your browser." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I export my presentation as a PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Click Export > Print / PDF. The print stylesheet formats every slide at exact 16:9 dimensions with background colors preserved. Select 'Save as PDF' as your destination." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my presentations saved privately?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. All slides, images, speaker notes, history, and UI preferences are saved locally in your browser's LocalStorage. Nothing is uploaded to a remote server." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I import or share a presentation project?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Export your deck as a JSON file to back it up or share it with colleagues, then re-open it anytime using the Import JSON button." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support keyboard shortcuts and fullscreen presenting?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use Ctrl/Cmd+Z for Undo, Ctrl/Cmd+Y for Redo, Ctrl/Cmd+C and V to copy/paste elements, Delete to remove selected items, Arrow keys to nudge elements or navigate slides in Present Mode, and press N during presenting to toggle speaker notes." }
+        }
+      ]
+    }
+  ]
+}
 </script>
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-:root{--ui:#fff;--pg:#f3f4f6;--fg:#1b1d22;--ln:#d8dae0;--ac:#c2410c}
-:root[data-theme=dark]{--ui:#1b1e25;--pg:#111318;--fg:#eceef2;--ln:#353a46;--ac:#fb923c}
-body{margin:0;background:var(--pg);color:var(--fg);font-family:system-ui,sans-serif}
-:where(.navbar,.footer){background:var(--ui)}:where(.container){max-width:1280px;margin:auto;padding:12px 16px}:where(.nav-container){display:flex;justify-content:space-between}:where(.logo){color:var(--fg);font-weight:800;text-decoration:none}
-.app{max-width:1280px;margin:12px auto;padding:0 10px}
-.tb{display:flex;flex-wrap:wrap;gap:6px;background:var(--ui);border:1px solid var(--ln);border-radius:10px;padding:8px;margin-bottom:8px;align-items:center}
-.tb button,.tb select,.tb input,.tb label,textarea{font:13px system-ui,sans-serif;color:var(--fg);background:var(--ui);border:1px solid var(--ln);border-radius:6px;padding:6px 9px}
-.tb input[type=color]{width:30px;height:24px;padding:0;border:0;vertical-align:middle}.tb input[type=number]{width:64px}.tb button{cursor:pointer}.tb .go{background:var(--ac);color:#fff}
-.work{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px}
-#thumbs{max-height:70vh;overflow:auto}.th{width:160px;height:90px;overflow:hidden;border:2px solid var(--ln);border-radius:6px;margin-bottom:8px;cursor:pointer;position:relative}.th.on{border-color:var(--ac)}
-.sl{width:960px;height:540px;position:relative;overflow:hidden;transform-origin:0 0}
-.el{position:absolute;box-sizing:border-box;white-space:pre-wrap;overflow:hidden;line-height:1.3;overflow-wrap:break-word}.el img{width:100%;height:100%;display:block;pointer-events:none}
-#view{overflow:hidden;border:1px solid var(--ln)}#view .el{cursor:move;touch-action:none}#view .sel{outline:2px dashed var(--ac)}#view .edit{cursor:text;touch-action:auto;user-select:text}
-.grip{position:absolute;width:22px;height:22px;background:var(--ac);border-radius:50%;cursor:nwse-resize;touch-action:none;z-index:5}
-textarea{width:100%;box-sizing:border-box;margin-top:8px}
-#show{position:fixed;inset:0;background:#000;z-index:999;display:grid;place-items:center}#show[hidden],#print{display:none}#show .sl{transform-origin:center;position:absolute}#pn{position:absolute;bottom:0;left:0;right:0;background:#000c;color:#fff;padding:14px;z-index:2}
-article{max-width:760px;margin:30px auto;padding:0 16px}
-@keyframes fade{from{opacity:0}}@keyframes push{from{translate:100% 0}}@keyframes zoom{from{opacity:0;scale:.7}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}@keyframes flip{from{rotate:y 90deg}}@keyframes rise{from{opacity:0;translate:0 60px}}
-@media(max-width:700px){.work{grid-template-columns:1fr}#thumbs{display:flex;gap:8px;order:2;max-height:none}.th{flex:none}}
-@media print{@page{size:960px 540px;margin:0}body>*:not(#print){display:none!important}body{background:none}#print{display:block}#print .sl{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}#print .sl:last-child{break-after:auto}}
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f8f9fb;
+  --surface-hover: #eef1f5;
+  --fg: #111827;
+  --fg-muted: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --danger: #dc2626;
+  --success: #059669;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 16px rgba(15,23,42,.08);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,.12);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --surface: #14171f;
+  --surface-2: #1a1e28;
+  --surface-hover: #232836;
+  --fg: #f3f4f6;
+  --fg-muted: #9ca3af;
+  --border: #262b38;
+  --border-strong: #374151;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59,130,246,.15);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.4);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+:where(.navbar, .footer) { background: var(--surface); border-color: var(--border); }
+:where(.container) { max-width: 1440px; margin: auto; padding: 12px 16px; }
+:where(.nav-container) { display: flex; justify-content: space-between; align-items: center; }
+:where(.logo) { color: var(--fg); font-weight: 800; text-decoration: none; }
+
+/* Studio Shell */
+.studio-wrap {
+  max-width: 1480px;
+  margin: 12px auto 24px;
+  padding: 0 12px;
+}
+.studio-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.deck-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.deck-title {
+  font-size: 15px; font-weight: 700; color: var(--fg);
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm);
+  padding: 4px 8px; width: 230px; max-width: 55vw;
+}
+.deck-title:hover, .deck-title:focus { background: var(--surface-2); border-color: var(--border); outline: none; }
+.status-pill {
+  font-size: 12px; color: var(--fg-muted); background: var(--surface-2);
+  border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px;
+}
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Ribbon / Toolbar */
+.ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 8px 12px;
+}
+.ribbon-tabs {
+  display: flex; gap: 2px; border-bottom: 1px solid var(--border);
+  background: var(--surface); border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+  padding: 0 12px; overflow-x: auto;
+}
+.rtab {
+  border: none; background: transparent; color: var(--fg-muted);
+  font: 600 13px/1 inherit; padding: 10px 14px; cursor: pointer;
+  border-bottom: 2px solid transparent; transition: .15s; white-space: nowrap;
+}
+.rtab:hover { color: var(--fg); }
+.rtab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.rgroup { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.rgroup + .rgroup { padding-left: 8px; border-left: 1px solid var(--border-strong); margin-left: 4px; }
+.rpanel { display: none; width: 100%; align-items: center; flex-wrap: wrap; gap: 6px; }
+.rpanel.active { display: flex; }
+
+.btn, .sel, .inp {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  font: 500 12.5px/1.2 inherit; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 6px 10px;
+  cursor: pointer; transition: background .15s, border-color .15s, transform .05s;
+  white-space: nowrap;
+}
+.btn:hover, .sel:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.danger { color: var(--danger); }
+.btn.icon-only { padding: 6px 8px; }
+.btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.inp-color { width: 28px; height: 26px; padding: 1px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); cursor: pointer; }
+.inp-num { width: 62px; padding: 5px 6px; }
+.lbl { font-size: 11.5px; color: var(--fg-muted); display: inline-flex; align-items: center; gap: 4px; }
+
+/* Main Workspace Grid */
+.workspace {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 260px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  min-height: 620px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* Left Slides Sidebar */
+.sidebar-left {
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+.sidebar-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .04em; color: var(--fg-muted); border-bottom: 1px solid var(--border);
+}
+#thumbs {
+  flex: 1; overflow-y: auto; padding: 10px; max-height: 600px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.th-wrap { display: flex; gap: 6px; align-items: flex-start; cursor: pointer; }
+.th-num { font-size: 11px; color: var(--fg-muted); width: 16px; text-align: right; padding-top: 2px; font-weight: 600; }
+.th {
+  width: 156px; height: 87.75px; overflow: hidden;
+  border: 2px solid var(--border); border-radius: 6px;
+  background: #fff; position: relative; transition: border-color .15s, box-shadow .15s;
+  flex-shrink: 0;
+}
+.th-wrap:hover .th { border-color: var(--border-strong); }
+.th-wrap.on .th { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+/* Center Stage */
+.stage-col {
+  display: flex; flex-direction: column; background: var(--bg);
+  padding: 16px; gap: 12px; min-width: 0;
+}
+.canvas-shell {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 360px; position: relative;
+}
+#view {
+  width: 100%; max-width: 960px; overflow: hidden;
+  border-radius: 8px; box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border); background: #fff; position: relative;
+}
+.sl {
+  width: 960px; height: 540px; position: relative; overflow: hidden;
+  transform-origin: 0 0; user-select: none;
+}
+.el {
+  position: absolute; box-sizing: border-box; white-space: pre-wrap;
+  overflow: hidden; line-height: 1.3; overflow-wrap: break-word;
+  display: flex; flex-direction: column;
+}
+.el img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+#view .el { cursor: move; touch-action: none; }
+#view .el.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+#view .el.edit { cursor: text; touch-action: auto; user-select: text; outline: 2px dashed var(--accent); }
+.grip {
+  position: absolute; width: 14px; height: 14px; background: var(--surface);
+  border: 2px solid var(--accent); border-radius: 50%;
+  cursor: nwse-resize; touch-action: none; z-index: 10;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+.notes-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px;
+}
+.notes-box label { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: var(--fg-muted); margin-bottom: 4px; }
+#notes {
+  width: 100%; border: none; background: transparent; color: var(--fg);
+  font: 13px/1.45 inherit; resize: vertical; min-height: 44px; outline: none;
+}
+
+/* Right Inspector */
+.sidebar-right {
+  background: var(--surface-2);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  overflow-y: auto; max-height: 680px;
+}
+.insp-section {
+  padding: 12px; border-bottom: 1px solid var(--border);
+}
+.insp-title {
+  font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--fg-muted); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center;
+}
+.insp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.insp-row:last-child { margin-bottom: 0; }
+.insp-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.theme-swatches {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+}
+.swatch {
+  height: 28px; border-radius: 5px; border: 2px solid var(--border);
+  cursor: pointer; position: relative; overflow: hidden; transition: transform .1s, border-color .15s;
+}
+.swatch:hover { transform: scale(1.06); }
+.swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.swatch span {
+  position: absolute; bottom: 0; right: 0; width: 45%; height: 45%;
+  border-top-left-radius: 4px;
+}
+
+/* Modals (Layouts Gallery & History) */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.55); backdrop-filter: blur(3px);
+  z-index: 900; display: grid; place-items: center; padding: 16px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  width: min(920px, 100%); max-height: 85vh; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+}
+.modal-head h3 { margin: 0; font-size: 16px; }
+.modal-body { padding: 16px; overflow-y: auto; }
+.layout-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px;
+}
+.layout-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px; cursor: pointer; text-align: left; transition: .15s; color: var(--fg);
+}
+.layout-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.layout-card .mini {
+  width: 100%; aspect-ratio: 16/9; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 6px; position: relative; overflow: hidden;
+}
+.layout-card .mini i {
+  position: absolute; background: var(--border-strong); border-radius: 2px; display: block;
+}
+.layout-card span { font-size: 12px; font-weight: 600; display: block; }
+.history-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px;
+  background: var(--surface-2);
+}
+
+/* Fullscreen Slide Show */
+#show {
+  position: fixed; inset: 0; background: #000; z-index: 9999;
+  display: grid; place-items: center; overflow: hidden;
+}
+#show[hidden], #print { display: none; }
+#show .sl { transform-origin: center; position: absolute; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+#show-hud {
+  position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+  background: rgba(17,24,39,.85); backdrop-filter: blur(8px); color: #fff;
+  padding: 6px 14px; border-radius: 999px; display: flex; align-items: center; gap: 12px;
+  font-size: 13px; z-index: 10001;
+}
+#show-hud button { background: transparent; border: none; color: #fff; cursor: pointer; font-size: 14px; }
+#pn {
+  position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%);
+  width: min(760px, 92vw); background: rgba(0,0,0,.85); color: #f3f4f6;
+  padding: 12px 16px; border-radius: 10px; font-size: 14px; z-index: 10000;
+}
+
+/* 20 Slide Transitions */
+@keyframes tr-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tr-pushLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes tr-pushRight { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes tr-pushUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes tr-pushDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes tr-zoomIn { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+@keyframes tr-zoomOut { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; transform: scale(1); } }
+@keyframes tr-wipeRight { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tr-wipeLeft { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tr-wipeUp { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tr-wipeDown { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tr-flipX { from { opacity: 0; transform: perspective(1000px) rotateY(85deg); } to { opacity: 1; transform: perspective(1000px) rotateY(0); } }
+@keyframes tr-flipY { from { opacity: 0; transform: perspective(1000px) rotateX(85deg); } to { opacity: 1; transform: perspective(1000px) rotateX(0); } }
+@keyframes tr-rise { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tr-drop { from { opacity: 0; transform: translateY(-70px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes tr-blurIn { from { opacity: 0; filter: blur(18px); } to { opacity: 1; filter: blur(0); } }
+@keyframes tr-rotateIn { from { opacity: 0; transform: rotate(-10deg) scale(.85); } to { opacity: 1; transform: rotate(0) scale(1); } }
+@keyframes tr-circleReveal { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(100% at 50% 50%); } }
+@keyframes tr-splitH { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+
+/* SEO Article Styling */
+.seo-article {
+  max-width: 920px; margin: 48px auto; padding: 32px 28px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow-sm); line-height: 1.75; color: var(--fg);
+}
+.seo-article h2 { font-size: 24px; margin: 28px 0 12px; line-height: 1.3; }
+.seo-article h2:first-child { margin-top: 0; }
+.seo-article h3 { font-size: 18px; margin: 20px 0 8px; }
+.seo-article p { margin: 0 0 14px; color: var(--fg-muted); }
+.seo-article ul { margin: 0 0 16px; padding-left: 20px; color: var(--fg-muted); }
+.seo-article li { margin-bottom: 6px; }
+.faq-item { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; background: var(--surface-2); }
+.faq-item summary { padding: 12px 16px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-item summary::after { content: "+"; font-size: 18px; color: var(--accent); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 16px 14px; margin: 0; font-size: 14.5px; }
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .workspace { grid-template-columns: 170px minmax(0, 1fr); }
+  .sidebar-right { grid-column: 1 / -1; border-left: none; border-top: 1px solid var(--border); max-height: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+@media (max-width: 720px) {
+  .workspace { grid-template-columns: 1fr; }
+  .sidebar-left { order: 2; border-right: none; border-top: 1px solid var(--border); }
+  #thumbs { flex-direction: row; overflow-x: auto; max-height: none; }
+  .th-wrap { flex-direction: column; align-items: center; }
+  .th-num { text-align: center; }
+  .seo-article { padding: 20px 16px; margin: 28px 12px; }
+}
+
+/* Print / PDF */
+@media print {
+  @page { size: 960px 540px; margin: 0; }
+  body > *:not(#print) { display: none !important; }
+  body { background: none !important; }
+  #print { display: block !important; }
+  #print .sl { break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none !important; }
+  #print .sl:last-child { break-after: auto; }
+}
 </style>
 </head>
 <body>
+
 <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
+  <div class="container nav-container">
+    <a href="../index.html" class="logo">
+      <i class="fa-solid fa-toolbox logo-icon"></i>
+      <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+    </a>
+    <div class="nav-actions" style="display:flex;align-items:center;gap:8px;">
+      <button id="theme-toggle" class="btn icon-only" aria-label="Toggle Dark/Light Theme" title="Toggle Dark/Light Mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="studio-wrap">
+  <!-- Top Bar -->
+  <div class="studio-topbar">
+    <div class="deck-meta">
+      <span style="font-size:18px;color:var(--accent)"><i class="fa-solid fa-layer-group"></i></span>
+      <input id="deckTitle" class="deck-title" type="text" value="Untitled Presentation" aria-label="Presentation Title">
+      <span id="status" class="status-pill" role="status">Saved locally</span>
+    </div>
+    <div class="top-actions">
+      <button id="btnUndo" class="btn icon-only" title="Undo (Ctrl+Z)" aria-label="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+      <button id="btnRedo" class="btn icon-only" title="Redo (Ctrl+Y)" aria-label="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+      <button id="btnHistory" class="btn" title="Version History"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+      <button id="btnPlay" class="btn primary"><i class="fa-solid fa-play"></i> Present</button>
+    </div>
+  </div>
+
+  <!-- Ribbon Tabs -->
+  <div class="ribbon-tabs" role="tablist">
+    <button class="rtab active" data-tab="home"><i class="fa-solid fa-house"></i> Home</button>
+    <button class="rtab" data-tab="insert"><i class="fa-solid fa-square-plus"></i> Insert</button>
+    <button class="rtab" data-tab="design"><i class="fa-solid fa-palette"></i> Design &amp; Themes</button>
+    <button class="rtab" data-tab="transitions"><i class="fa-solid fa-wand-magic-sparkles"></i> Transitions</button>
+    <button class="rtab" data-tab="export"><i class="fa-solid fa-file-export"></i> File &amp; Export</button>
+  </div>
+
+  <!-- Ribbon Content -->
+  <div class="ribbon">
+    <!-- HOME -->
+    <div class="rpanel active" data-panel="home">
+      <div class="rgroup">
+        <button id="btnLayouts" class="btn primary"><i class="fa-solid fa-table-cells-large"></i> + New Slide (24 Layouts)</button>
+        <button id="btnDupSlide" class="btn" title="Duplicate Slide"><i class="fa-regular fa-clone"></i> Duplicate</button>
+        <button id="btnDelSlide" class="btn danger" title="Delete Slide"><i class="fa-regular fa-trash-can"></i> Delete</button>
+        <button id="btnUp" class="btn icon-only" title="Move Slide Up"><i class="fa-solid fa-arrow-up"></i></button>
+        <button id="btnDn" class="btn icon-only" title="Move Slide Down"><i class="fa-solid fa-arrow-down"></i></button>
+      </div>
+      <div class="rgroup">
+        <select id="selFont" class="sel" aria-label="Font Family"></select>
+        <input id="inpSize" class="inp inp-num" type="number" min="8" max="160" value="28" aria-label="Font Size">
+        <button id="btnB" class="btn icon-only" title="Bold"><b>B</b></button>
+        <button id="btnI" class="btn icon-only" title="Italic"><i>I</i></button>
+        <button id="btnU" class="btn icon-only" title="Underline"><u>U</u></button>
+        <button id="btnAlign" class="btn icon-only" title="Cycle Alignment"><i class="fa-solid fa-align-left"></i></button>
+        <button id="btnBullets" class="btn icon-only" title="Toggle Bullets"><i class="fa-solid fa-list-ul"></i></button>
+      </div>
+      <div class="rgroup">
+        <button id="btnCopyEl" class="btn icon-only" title="Copy Element (Ctrl+C)"><i class="fa-regular fa-copy"></i></button>
+        <button id="btnPasteEl" class="btn icon-only" title="Paste Element (Ctrl+V)"><i class="fa-regular fa-paste"></i></button>
+        <button id="btnFront" class="btn icon-only" title="Bring to Front"><i class="fa-solid fa-angles-up"></i></button>
+        <button id="btnBack" class="btn icon-only" title="Send to Back"><i class="fa-solid fa-angles-down"></i></button>
+        <button id="btnRmEl" class="btn icon-only danger" title="Delete Element (Del)"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- INSERT -->
+    <div class="rpanel" data-panel="insert">
+      <div class="rgroup">
+        <button id="addText" class="btn"><i class="fa-solid fa-font"></i> Text Box</button>
+        <button id="addHeading" class="btn"><i class="fa-solid fa-heading"></i> Heading</button>
+        <button id="addRect" class="btn"><i class="fa-regular fa-square"></i> Rectangle</button>
+        <button id="addRound" class="btn"><i class="fa-solid fa-square"></i> Rounded Card</button>
+        <button id="addCircle" class="btn"><i class="fa-regular fa-circle"></i> Circle</button>
+        <button id="addLine" class="btn"><i class="fa-solid fa-minus"></i> Divider Line</button>
+        <label class="btn" style="margin:0"><i class="fa-regular fa-image"></i> Image <input id="pic" type="file" accept="image/*" hidden></label>
+      </div>
+    </div>
+
+    <!-- DESIGN -->
+    <div class="rpanel" data-panel="design">
+      <div class="rgroup">
+        <label class="lbl">Theme (25): <select id="selTheme" class="sel"></select></label>
+        <label class="lbl">Slide BG: <input id="inpBg" class="inp-color" type="color"></label>
+        <button id="btnResetBg" class="btn">Reset BG</button>
+        <button id="btnApplyAll" class="btn">Apply Theme to All</button>
+      </div>
+    </div>
+
+    <!-- TRANSITIONS -->
+    <div class="rpanel" data-panel="transitions">
+      <div class="rgroup">
+        <label class="lbl">Transition (20): <select id="selTr" class="sel"></select></label>
+        <label class="lbl">Duration: <input id="inpTrDur" class="inp inp-num" type="number" step="0.1" min="0.2" max="2.5" value="0.6">s</label>
+        <button id="btnPreviewTr" class="btn primary"><i class="fa-solid fa-eye"></i> Preview Transition</button>
+      </div>
+    </div>
+
+    <!-- EXPORT -->
+    <div class="rpanel" data-panel="export">
+      <div class="rgroup">
+        <button id="btnPptx" class="btn primary"><i class="fa-solid fa-file-powerpoint"></i> Export PPTX</button>
+        <button id="btnPdf" class="btn"><i class="fa-solid fa-file-pdf"></i> Export PDF / Print</button>
+        <button id="btnSaveJson" class="btn"><i class="fa-solid fa-download"></i> Export JSON</button>
+        <label class="btn" style="margin:0"><i class="fa-solid fa-upload"></i> Import JSON <input id="openJson" type="file" accept=".json" hidden></label>
+        <button id="btnSaveSnap" class="btn"><i class="fa-solid fa-bookmark"></i> Save Snapshot</button>
+        <button id="btnReset" class="btn danger"><i class="fa-solid fa-rotate"></i> Reset Deck</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Workspace -->
+  <div class="workspace">
+    <!-- Left Slides Panel -->
+    <aside class="sidebar-left">
+      <div class="sidebar-head">
+        <span>Slides (<span id="slideCount">1</span>)</span>
+        <button id="btnQuickAdd" class="btn icon-only" style="padding:3px 6px" title="Quick Add Slide"><i class="fa-solid fa-plus"></i></button>
+      </div>
+      <div id="thumbs"></div>
+    </aside>
+
+    <!-- Center Stage -->
+    <section class="stage-col">
+      <div class="canvas-shell">
+        <div id="view"></div>
+      </div>
+      <div class="notes-box">
+        <label for="notes"><i class="fa-regular fa-note-sticky"></i> Speaker Notes (Visible in Present Mode by pressing <b>N</b>)</label>
+        <textarea id="notes" rows="2" placeholder="Add talking points, reminders, or Q&amp;A notes for this slide..."></textarea>
+      </div>
+    </section>
+
+    <!-- Right Inspector Panel -->
+    <aside class="sidebar-right">
+      <div class="insp-section">
+        <h4 class="insp-title">Element Style <span id="elTypeTag" style="color:var(--accent)">None</span></h4>
+        <div class="insp-row">
+          <span class="lbl">Text Color</span>
+          <input id="inpCol" class="inp-color" type="color" value="#111827">
         </div>
-    </header>
-<main class="app">
-<h1>Presentation Studio</h1>
-<div class="tb">
-<select id="add" aria-label="New slide"></select><button id="dup">Duplicate</button><button id="del">Delete slide</button><button id="up">Move up</button><button id="dn">Move down</button><button id="undo">Undo</button><button id="redo">Redo</button>
-<select id="theme" aria-label="Theme"></select><label>Background <input type="color" id="bg"></label><select id="tr" aria-label="Transition"></select><button id="play" class="go">▶ Slide show</button>
-</div>
-<div class="tb">
-<button id="tx">Text box</button><button id="rc">Rectangle</button><button id="ci">Circle</button><label>Picture <input type="file" id="pic" accept="image/*" hidden></label>
-<select id="font" aria-label="Font"></select><input type="number" id="size" min="8" max="160" aria-label="Font size"><button id="b"><b>B</b></button><button id="i"><i>I</i></button><button id="u"><u>U</u></button><button id="al">Align</button><button id="bu">• Bullets</button>
-<label>Text <input type="color" id="col"></label><label>Fill <input type="color" id="fill"></label><button id="front">To front</button><button id="back">To back</button><button id="rm">Delete item</button>
-</div>
-<div class="work"><div id="thumbs"></div><div><div id="view"></div><textarea id="notes" rows="2" placeholder="Speaker notes"></textarea></div></div>
-<div class="tb"><button id="pptx">PowerPoint (.pptx)</button><button id="pdf">Print / PDF</button><button id="save">Save file</button><label>Open file <input type="file" id="open" accept=".json" hidden></label><button id="new">New presentation</button><span id="msg" role="status"></span></div>
+        <div class="insp-row">
+          <span class="lbl">Fill / Background</span>
+          <input id="inpFill" class="inp-color" type="color" value="#2563eb">
+        </div>
+        <div class="insp-row">
+          <span class="lbl">Border Radius</span>
+          <input id="inpRad" class="inp inp-num" type="number" min="0" max="200" value="0">
+        </div>
+        <div class="insp-row">
+          <span class="lbl">Opacity (%)</span>
+          <input id="inpOp" class="inp inp-num" type="number" min="10" max="100" value="100">
+        </div>
+        <div class="insp-grid-2">
+          <label class="lbl">X <input id="inpX" class="inp inp-num" type="number"></label>
+          <label class="lbl">Y <input id="inpY" class="inp inp-num" type="number"></label>
+          <label class="lbl">W <input id="inpW" class="inp inp-num" type="number"></label>
+          <label class="lbl">H <input id="inpH" class="inp inp-num" type="number"></label>
+        </div>
+      </div>
+      <div class="insp-section">
+        <h4 class="insp-title">25 Themes</h4>
+        <div id="swatches" class="theme-swatches"></div>
+      </div>
+      <div class="insp-section">
+        <h4 class="insp-title">Slide Info</h4>
+        <div class="insp-row"><span class="lbl">Current Slide</span><strong id="curInfo">1 / 1</strong></div>
+        <div class="insp-row"><span class="lbl">Aspect Ratio</span><strong>16:9 Widescreen</strong></div>
+        <div class="insp-row"><span class="lbl">Shortcuts</span><span class="lbl">Ctrl+Z/Y/C/V, Del</span></div>
+      </div>
+    </aside>
+  </div>
 </main>
-<article><h2>How to use</h2><p>Add slides one at a time from the New slide menu. Click an item to select it, drag to move it, and drag the round handle to resize. Click selected text again to type.</p><h2>Features</h2><p>Six slide layouts, 20 themes, text, shapes, pictures, transitions, speaker notes, slide show, PowerPoint and PDF export.</p><h2>Privacy</h2><p>Slides are saved in this browser. The page uses Google Analytics.</p><h2>FAQ</h2><h3>Is Presentation Studio free?</h3><p>Yes. It is free and needs no account.</p><h3>Can I download a PowerPoint file?</h3><p>Yes. Choose PowerPoint to download a PPTX file.</p><h3>How do I save a PDF?</h3><p>Choose Print / PDF, then select Save as PDF.</p></article>
+
+<!-- 24 Slide Layouts Modal -->
+<div id="layoutModal" class="modal-backdrop" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Choose a Slide Layout (24 Options)</h3>
+      <button id="closeLayouts" class="btn icon-only"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="layoutGrid" class="layout-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- History Modal -->
+<div id="historyModal" class="modal-backdrop" hidden>
+  <div class="modal" style="max-width:560px">
+    <div class="modal-head">
+      <h3>LocalStorage Version History</h3>
+      <button id="closeHistory" class="btn icon-only"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--fg-muted);margin-top:0">Snapshots are stored privately in your browser. Restore any saved version below.</p>
+      <div id="historyList"></div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button id="btnSnapNow" class="btn primary"><i class="fa-solid fa-plus"></i> Save New Snapshot</button>
+        <button id="btnClearHist" class="btn danger">Clear History</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Presenter Mode -->
+<div id="show" hidden>
+  <div id="pn" hidden></div>
+  <div id="show-hud">
+    <button id="shPrev" title="Previous Slide"><i class="fa-solid fa-chevron-left"></i></button>
+    <span id="shCounter">1 / 1</span>
+    <button id="shNext" title="Next Slide"><i class="fa-solid fa-chevron-right"></i></button>
+    <button id="shNotes" title="Toggle Notes (N)"><i class="fa-regular fa-note-sticky"></i></button>
+    <button id="shExit" title="Exit (Esc)"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
+
+<!-- Print Container -->
+<div id="print"></div>
+
+<!-- Comprehensive English SEO Article (~1,000 Words) -->
+<article class="seo-article">
+  <h2>OmniKitHub Presentation Studio: The Modern, Free Online Slide Deck Maker</h2>
+  <p>Creating a compelling presentation shouldn’t require expensive desktop subscriptions, bloated software installations, or mandatory cloud accounts. <strong>OmniKitHub Presentation Studio</strong> is a fast, browser-based slide deck builder inspired by the clean ergonomics of Microsoft PowerPoint, Apple Keynote, and Linear. Everything runs directly inside your web browser with instant autosave, allowing students, founders, educators, marketers, and engineers to outline, design, animate, present, and export widescreen 16:9 presentations in minutes.</p>
+
+  <h2>Why Choose a Browser-Based Presentation Maker?</h2>
+  <p>Traditional presentation software often locks essential features behind paid plans or forces your confidential slides onto third-party servers. By combining modern HTML5 canvas interactions with client-side document generation, Presentation Studio delivers desktop-class power with zero friction:</p>
+  <ul>
+    <li><strong>Instant Privacy &amp; Offline Persistence:</strong> Your slides, speaker notes, uploaded images, theme preferences, and version history are stored locally in your browser’s <code>LocalStorage</code>. Nothing is uploaded to a remote server.</li>
+    <li><strong>Zero Sign-Up or Watermarks:</strong> Open the page and start designing immediately. Exported PowerPoint (<code>.pptx</code>) and PDF files are completely watermark-free.</li>
+    <li><strong>Lightweight Cross-Platform Editing:</strong> Works seamlessly across Windows, macOS, Linux, ChromeOS, and tablets using standard modern browsers.</li>
+    <li><strong>Dark &amp; Light Mode UI:</strong> Switch comfortably between a crisp daylight workspace and a low-glare dark interface that remembers your preference automatically.</li>
+  </ul>
+
+  <h2>24 Purpose-Built Slide Layouts for Every Story</h2>
+  <p>Staring at a blank canvas slows down creativity. Presentation Studio includes <strong>24 thoughtfully proportioned slide layouts</strong> covering virtually every business, academic, and creative scenario. Click <em>+ New Slide</em> to browse the visual layout gallery and insert structured slides with one click:</p>
+  <ul>
+    <li><strong>Core &amp; Narrative Layouts:</strong> Title Slide, Title &amp; Content, Section Header, Big Statement, Quote Slide, Summary / Key Takeaways, Thank You / Contact, and Blank Canvas.</li>
+    <li><strong>Comparison &amp; Grid Layouts:</strong> Two Content, Comparison (Pros vs. Cons), Three Columns, Four Cards Grid, Matrix 2x2, and Title Only.</li>
+    <li><strong>Visual &amp; Data Layouts:</strong> Picture &amp; Text, Picture Full Focus, Big Statistic / KPI Highlight, Triple KPI Dashboard, Timeline (3-Step), Process Flow (4-Step), Agenda / Table of Contents, Pricing Tiers (3-Column), Team Profile (3-Card), and Call to Action.</li>
+  </ul>
+
+  <h2>25 Professional Presentation Themes</h2>
+  <p>Consistent typography and color harmony instantly elevate a deck’s credibility. Choose from <strong>25 curated presentation themes</strong>—ranging from clean corporate palettes like <em>Apple Pure</em>, <em>Executive Navy</em>, and <em>Slate Modern</em> to vibrant editorial choices like <em>Emerald Pine</em>, <em>Sunset Coral</em>, <em>Royal Violet</em>, <em>Midnight OLED</em>, and <em>Nordic Sand</em>. Clicking any theme swatch immediately updates the deck’s background and contrast-balanced foreground colors, while still letting you override individual slide backgrounds whenever you need a dramatic section break.</p>
+
+  <h2>20 Smooth Slide Transitions</h2>
+  <p>Keep your audience engaged during live talks with <strong>20 hardware-accelerated CSS slide transitions</strong>. Preview any effect right on the stage before launching fullscreen Present Mode. Available transitions include <em>None, Fade, Push Left, Push Right, Push Up, Push Down, Zoom In, Zoom Out, Wipe Right, Wipe Left, Wipe Up, Wipe Down, Flip X, Flip Y, Rise, Drop, Blur In, Rotate In, Circle Reveal,</em> and <em>Split Horizontal</em>. Adjust the transition duration from 0.2s to 2.5s to match the pacing of your presentation.</p>
+
+  <h2>Precision Editing for Text, Shapes, and Images</h2>
+  <p>Every element on the 16:9 (960×540 logical pixel) canvas can be dragged, resized via the corner handle, copied, pasted, reordered in layers, or fine-tuned using the right-hand inspector panel:</p>
+  <ul>
+    <li><strong>Rich Text Editing:</strong> Double-click any text box (or click once selected) to edit text inline. Customize font family, size (8–160px), bold, italic, underline, left/center/right alignment, bullet lists, and color.</li>
+    <li><strong>Vector-Style Shapes:</strong> Insert rectangles, rounded cards, circles, and horizontal divider lines. Adjust fill color, border radius, and opacity to create modern glassmorphic cards, badges, and callouts.</li>
+    <li><strong>Optimized Image Uploads:</strong> Upload PNG, JPG, or WebP images straight from your device. Images are automatically resized on the client side to keep LocalStorage fast and responsive while preserving aspect ratio.</li>
+    <li><strong>Keyboard Shortcuts &amp; Undo/Redo:</strong> Work faster with <code>Ctrl/Cmd + Z</code> (Undo), <code>Ctrl/Cmd + Y</code> (Redo), <code>Ctrl/Cmd + C</code> and <code>V</code> (Copy/Paste element), <code>Delete</code> (Remove item), and arrow keys to nudge selected elements or navigate slides in Present Mode.</li>
+  </ul>
+
+  <h2>Export to PowerPoint (.pptx), PDF, and JSON</h2>
+  <p>Sharing your finished deck is effortless regardless of what software your audience uses:</p>
+  <ul>
+    <li><strong>PowerPoint (.pptx):</strong> Powered by PptxGenJS, Presentation Studio converts your slides, text styling, shapes, images, backgrounds, and speaker notes into a genuine editable 16:9 <code>.pptx</code> file compatible with Microsoft PowerPoint, Google Slides, and Apple Keynote.</li>
+    <li><strong>Print &amp; PDF Export:</strong> Click <em>Export PDF / Print</em> to invoke a dedicated print stylesheet that renders every slide cleanly edge-to-edge with exact background colors preserved.</li>
+    <li><strong>JSON Project Backup &amp; Import:</strong> Save your entire presentation state as a lightweight <code>.json</code> file to archive projects, move between computers, or share editable source decks with teammates.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions (FAQ)</h2>
+  <details class="faq-item" open>
+    <summary>Is OmniKitHub Presentation Studio free?</summary>
+    <p>Yes. It is completely free to use with no sign-up, subscription, or watermark on exported files.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Does it save my work automatically?</summary>
+    <p>Yes. Every change autosaves to your browser’s LocalStorage, and you can also store named snapshots inside the Version History modal.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Can I open the exported PPTX file in Microsoft PowerPoint or Google Slides?</summary>
+    <p>Yes. The exported <code>.pptx</code> follows standard 16:9 OpenXML layout dimensions and remains fully editable in PowerPoint, Google Slides, LibreOffice Impress, and Keynote.</p>
+  </details>
+  <details class="faq-item">
+    <summary>How do I present fullscreen with speaker notes?</summary>
+    <p>Click the blue <strong>Present</strong> button in the top-right bar. Use Left/Right arrow keys or click the screen to advance slides, press <strong>N</strong> to toggle your speaker notes overlay, and press <strong>Esc</strong> to exit.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Are my uploaded images sent to a server?</summary>
+    <p>No. Images are processed locally in your browser using HTML5 Canvas and stored as compressed Data URLs inside your local session and exported files.</p>
+  </details>
+</article>
+
 <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
-        </div>
-    </footer>
-<div id="show" hidden><div id="pn" hidden></div></div><div id="print"></div>
+  <div class="container footer-container">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo">
+        <i class="fa-solid fa-toolbox logo-icon"></i>
+        <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+      </a>
+      <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Legal &amp; Pages</h4>
+      <ul>
+        <li><a href="../pages/about.html">About Us</a></li>
+        <li><a href="../pages/contact.html">Contact Us</a></li>
+        <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="../pages/terms.html">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+  </div>
+</footer>
+
 <script src="../script.js"></script>
 <script>
-const $=id=>document.getElementById(id),KEY='omni_studio_v3',copy=o=>JSON.parse(JSON.stringify(o));
-const TH=['ffffff 1f2937','111827 f9fafb','0f172a e0f2fe','1e3a8a ffffff','064e3b ecfdf5','7f1d1d fff1f2','4c1d95 f5f3ff','fef3c7 451a03','ecfeff 164e63','fdf2f8 831843','f0fdf4 14532d','eff6ff 1e3a8a','27272a fde68a','000000 ffffff','f5f5f4 292524','134e4a f0fdfa','312e81 e0e7ff','fff7ed 7c2d12','e2e8f0 0f172a','500724 fce7f3'];
-const TN='White,Dark,Night,Blue,Green,Red,Purple,Cream,Ice,Pink,Mint,Sky,Gold,Black,Stone,Teal,Indigo,Peach,Silver,Wine'.split(',');
-const FONTS=['Arial','Georgia','Verdana','Times New Roman','Trebuchet MS','Courier New','Garamond','Tahoma'],TR=['none','fade','push','zoom','wipe','flip','rise'];
-const T=(x,y,w,h,text,size,o={})=>({type:'text',x,y,w,h,text,size,font:'Arial',align:'left',color:'',fill:'',...o});
-const LAY={'Title slide':()=>[T(80,160,800,110,'Click to add title',54,{align:'center',b:1}),T(160,290,640,60,'Click to add subtitle',26,{align:'center'})],
-'Title and content':()=>[T(60,40,840,80,'Slide title',40,{b:1}),T(60,140,840,360,'• Click to add text',26)],
-'Two content':()=>[T(60,40,840,80,'Slide title',40,{b:1}),T(60,140,400,360,'• Left side',24),T(500,140,400,360,'• Right side',24)],
-'Section header':()=>[T(60,220,840,90,'Section title',48,{b:1}),T(60,320,840,50,'Short description',22)],
-'Picture and text':()=>[T(60,40,400,80,'Slide title',36,{b:1}),T(60,140,400,340,'Describe your picture',24),T(500,60,400,420,'Use Picture to add an image here',20,{align:'center',fill:'#cbd5e1',color:'#334155'})],
-'Blank':()=>[]};
-const slide=n=>({bg:'',notes:'',els:LAY[n]()}),fresh=()=>({theme:0,tr:1,slides:[slide('Title slide')]});
-let D=fresh(),cur=0,sel=-1,edit=false,past=[],future=[];
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.slides?.length)D=v}catch(e){}
-const S=()=>D.slides[cur],E=()=>S().els[sel],say=t=>$('msg').textContent=t;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){say('Storage is full. Use Save file.')}};
-const keep=()=>{past.push(JSON.stringify(D));if(past.length>30)past.shift();future=[]};
-const colors=s=>{const[b,f]=TH[D.theme].split(' ');return[s.bg||'#'+b,'#'+f]};
-function draw(s){
- const d=document.createElement('div'),[bg,fg]=colors(s);d.className='sl';d.style.background=bg;d.style.color=fg;
- for(const e of s.els){const n=document.createElement('div');n.className='el';
-  Object.assign(n.style,{left:e.x+'px',top:e.y+'px',width:e.w+'px',height:e.h+'px'});
-  if(e.type=='text'){n.textContent=e.text;Object.assign(n.style,{fontSize:e.size+'px',fontFamily:e.font,textAlign:e.align,color:e.color,background:e.fill,fontWeight:e.b?700:400,fontStyle:e.i?'italic':'normal',textDecoration:e.u?'underline':'none'})}
-  else if(e.type=='image'){const m=new Image();if(String(e.src).startsWith('data:image/'))m.src=e.src;m.alt='';n.append(m)}
-  else{n.style.background=e.fill;if(e.type=='ellipse')n.style.borderRadius='50%'}
-  d.append(n)}
- return d;
-}
-function thumbs(){$('thumbs').replaceChildren(...D.slides.map((s,i)=>{const t=document.createElement('div'),d=draw(s);t.className='th'+(i==cur?' on':'');t.title='Slide '+(i+1);d.style.transform='scale('+1/6+')';t.append(d);t.onclick=()=>{cur=i;sel=-1;edit=false;render()};return t}))}
-let k=1;
-function canvas(){
- const v=$('view'),d=draw(S());k=(v.clientWidth||960)/960;d.style.transform=`scale(${k})`;v.style.height=540*k+'px';
- [...d.children].forEach((n,i)=>{n.dataset.i=i;if(i==sel){n.classList.add('sel');if(edit){n.classList.add('edit');n.contentEditable='plaintext-only';n.oninput=()=>{E().text=n.innerText;save()};n.onblur=()=>{edit=false;thumbs()}}}});
- if(E()&&!edit){const g=document.createElement('div'),e=E();g.className='grip';g.style.left=Math.min(938,e.x+e.w-11)+'px';g.style.top=Math.min(518,e.y+e.h-11)+'px';d.append(g)}
- v.replaceChildren(d);
-}
-function render(){
- cur=Math.min(cur,D.slides.length-1);canvas();thumbs();
- const e=E()||{};$('notes').value=S().notes;$('theme').value=D.theme;$('tr').value=D.tr;$('bg').value=colors(S())[0];
- $('size').value=e.size||24;$('font').value=e.font||'Arial';$('col').value=e.color||colors(S())[1];$('fill').value=e.fill||'#f59e0b';save();
-}
-$('view').onpointerdown=ev=>{
- const n=ev.target.closest('.el'),grip=ev.target.classList.contains('grip');
- if(!n&&!grip){sel=-1;edit=false;render();return}
- if(!grip){const i=+n.dataset.i;if(i==sel&&edit)return}
- ev.preventDefault();
- const again=!grip&&+n.dataset.i==sel;if(!grip)sel=+n.dataset.i;edit=false;render();
- const e=E(),a={...e},x=ev.clientX,y=ev.clientY,before=JSON.stringify(D);let moved=false;
- onpointermove=m=>{const dx=(m.clientX-x)/k,dy=(m.clientY-y)/k;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
-  if(grip){e.w=Math.max(30,a.w+dx);e.h=e.type=='image'?e.w*a.h/a.w:Math.max(30,a.h+dy)}else{e.x=a.x+dx;e.y=a.y+dy}canvas()};
- onpointerup=onpointercancel=()=>{onpointermove=onpointerup=onpointercancel=null;if(moved){past.push(before);future=[];render()}else if(again&&e.type=='text'){edit=true;canvas();$('view').querySelector('.edit')?.focus()}};
-};
-const fill=(id,a,first)=>$(id).innerHTML=(first?`<option value="">${first}</option>`:'')+a.map((v,i)=>`<option value="${first?v:i}">${v}</option>`).join('');
-fill('add',Object.keys(LAY),'+ New slide');fill('theme',TN);fill('tr',TR.map(t=>'Transition: '+t));$('font').innerHTML=FONTS.map(f=>`<option>${f}</option>`).join('');
-const act=f=>()=>{keep();f();edit=false;render()};
-const on=f=>act(()=>E()?f(E()):say('Select an item on the slide first.'));
-$('add').onchange=act(()=>{D.slides.splice(++cur,0,slide($('add').value));sel=-1;$('add').value=''});
-$('dup').onclick=act(()=>{D.slides.splice(cur+1,0,copy(S()));cur++;sel=-1});
-$('del').onclick=act(()=>{if(D.slides.length>1)D.slides.splice(cur,1);else D.slides=[slide('Blank')];sel=-1});
-const move=n=>act(()=>{const j=cur+n;if(j<0||j>=D.slides.length)return;[D.slides[cur],D.slides[j]]=[D.slides[j],D.slides[cur]];cur=j});
-$('up').onclick=move(-1);$('dn').onclick=move(1);
-const hist=(a,b)=>()=>{if(!a().length)return;b().push(JSON.stringify(D));D=JSON.parse(a().pop());sel=-1;edit=false;render()};
-$('undo').onclick=hist(()=>past,()=>future);$('redo').onclick=hist(()=>future,()=>past);
-$('theme').onchange=act(()=>{D.theme=+$('theme').value;D.slides.forEach(s=>s.bg='')});
-$('bg').onchange=act(()=>S().bg=$('bg').value);$('tr').onchange=act(()=>D.tr=+$('tr').value);
-const put=e=>{S().els.push(e);sel=S().els.length-1};
-$('tx').onclick=act(()=>put(T(280,230,400,60,'New text',28)));
-$('rc').onclick=act(()=>put({type:'rect',x:330,y:200,w:300,h:150,fill:'#f59e0b'}));
-$('ci').onclick=act(()=>put({type:'ellipse',x:390,y:180,w:180,h:180,fill:'#f59e0b'}));
-for(const[id,key]of[['font','font'],['col','color'],['fill','fill']])$(id).onchange=on(e=>e[key]=$(id).value);
-$('size').onchange=on(e=>e.size=Math.max(8,Math.min(160,+$('size').value||24)));
-for(const key of['b','i','u'])$(key).onclick=on(e=>e[key]=e[key]?0:1);
-$('al').onclick=on(e=>e.align={left:'center',center:'right',right:'left'}[e.align]);
-$('bu').onclick=on(e=>{if(e.type!='text')return;const has=e.text.startsWith('• ');e.text=e.text.split('\n').map(l=>has?l.replace(/^• /,''):'• '+l).join('\n')});
-$('front').onclick=on(e=>{S().els.splice(sel,1);put(e)});
-$('back').onclick=on(e=>{S().els.splice(sel,1);S().els.unshift(e);sel=0});
-$('rm').onclick=on(()=>{S().els.splice(sel,1);sel=-1});
-$('notes').oninput=()=>{S().notes=$('notes').value;save()};
-$('pic').onchange=()=>{const f=$('pic').files[0];if(!f)return;const url=URL.createObjectURL(f),m=new Image(),to=S();
- m.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,1200/Math.max(m.width,m.height));c.width=m.width*r;c.height=m.height*r;c.getContext('2d').drawImage(m,0,0,c.width,c.height);
-  keep();const z=Math.min(400/m.width,400/m.height),e={type:'image',x:500,y:70,w:m.width*z,h:m.height*z,src:c.toDataURL('image/png')};
-  if(c.toDataURL('image/png').length>7e5)e.src=c.toDataURL('image/jpeg',.82);
-  to.els.push(e);sel=S().els.length-1;URL.revokeObjectURL(url);$('pic').value='';render()};
- m.onerror=()=>say('That file is not a readable image.');m.src=url};
-let at=0;
-function showSlide(n){at=Math.max(0,Math.min(n,D.slides.length-1));const d=draw(D.slides[at]);d.style.transform=`scale(${Math.min(innerWidth/960,innerHeight/540)})`;
- if(D.tr)d.style.animation=TR[D.tr]+' .6s ease';$('show').querySelector('.sl')?.remove();$('show').prepend(d);$('pn').textContent=D.slides[at].notes||'No notes for this slide.'}
-const stop=()=>{$('show').hidden=true;if(document.fullscreenElement)document.exitFullscreen()};
-$('play').onclick=()=>{$('show').hidden=false;showSlide(cur);$('show').requestFullscreen?.().catch(()=>{});$('play').blur()};
-$('show').onclick=ev=>ev.clientX<innerWidth/3?showSlide(at-1):at==D.slides.length-1?stop():showSlide(at+1);
-document.onfullscreenchange=()=>{if(!document.fullscreenElement)$('show').hidden=true};
-onkeydown=ev=>{
- if(!$('show').hidden){if(['ArrowRight',' ','PageDown'].includes(ev.key))showSlide(at+1);if(['ArrowLeft','PageUp'].includes(ev.key))showSlide(at-1);if(ev.key=='Escape')stop();if(ev.key.toLowerCase()=='n')$('pn').hidden=!$('pn').hidden;return}
- if(ev.key=='Delete'&&E()&&!edit&&!/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))$('rm').click()};
-onbeforeprint=()=>$('print').replaceChildren(...D.slides.map(draw));
-$('pdf').onclick=()=>print();
-$('pptx').onclick=async()=>{
- try{if(!window.PptxGenJS)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
-  const P=new PptxGenJS(),hex=c=>c.replace('#','');P.layout='LAYOUT_16x9';
-  for(const s of D.slides){const pg=P.addSlide(),[bg,fg]=colors(s);pg.background={color:hex(bg)};
-   for(const e of s.els){const box={x:e.x/96,y:e.y/96,w:e.w/96,h:e.h/96};
-    if(e.type=='text')pg.addText(e.text,{...box,fontSize:e.size*.75,fontFace:e.font,align:e.align,valign:'top',margin:0,bold:!!e.b,italic:!!e.i,underline:e.u?{style:'sng'}:undefined,color:hex(e.color||fg),fill:e.fill?{color:hex(e.fill)}:undefined});
-    else if(e.type=='image')pg.addImage({...box,data:e.src});
-    else pg.addShape(e.type,{...box,fill:{color:hex(e.fill)}})}
-   if(s.notes)pg.addNotes(s.notes)}
-  await P.writeFile({fileName:'presentation.pptx'});say('PowerPoint downloaded.')}
- catch(e){say('PowerPoint export failed. Check your connection.')}};
-$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)]));a.download='presentation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('open').onchange=async()=>{try{const v=JSON.parse(await $('open').files[0].text());if(!v.slides?.length||!v.slides.every(s=>Array.isArray(s.els))||!TH[v.theme])throw 0;keep();D=v;cur=0;sel=-1;render();say('File opened.')}catch(e){say('This is not a saved presentation file.')}$('open').value=''};
-$('new').onclick=act(()=>{D=fresh();cur=0;sel=-1;say('New presentation. Undo restores the old one.')});
-const setMode=m=>{document.documentElement.dataset.theme=m;document.body.classList.toggle('dark-theme',m=='dark');document.body.classList.toggle('light-theme',m!='dark');try{localStorage.setItem('omnikithub_theme',m)}catch(e){}};
-document.addEventListener('click',ev=>{if(!ev.target.closest('#theme-toggle'))return;ev.stopPropagation();setMode(document.documentElement.dataset.theme=='dark'?'light':'dark')},true);
-let saved;try{saved=localStorage.getItem('omnikithub_theme')}catch(e){}setMode(saved||'light');
-onresize=()=>{canvas();if(!$('show').hidden)showSlide(at)};
-render();
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = 'omni_studio_pro_v1';
+  const HIST_KEY = 'omni_studio_history_v1';
+  const SET_KEY = 'omnikithub_theme';
+  const clone = o => JSON.parse(JSON.stringify(o));
+
+  // 25 Professional Themes: [name, bg, fg, accent]
+  const THEMES = [
+    ['Apple Pure', '#ffffff', '#111827', '#2563eb'],
+    ['Midnight OLED', '#09090b', '#f4f4f5', '#3b82f6'],
+    ['Executive Navy', '#0f172a', '#f8fafc', '#38bdf8'],
+    ['Slate Modern', '#f1f5f9', '#0f172a', '#2563eb'],
+    ['Nordic Sand', '#fafaf9', '#1c1917', '#d97706'],
+    ['Emerald Pine', '#064e3b', '#ecfdf5', '#34d399'],
+    ['Royal Indigo', '#1e1b4b', '#eef2ff', '#818cf8'],
+    ['Crimson Studio', '#7f1d1d', '#fff1f2', '#fb7185'],
+    ['Obsidian Gold', '#18181b', '#fef3c7', '#f59e0b'],
+    ['Arctic Ice', '#ecfeff', '#164e63', '#0891b2'],
+    ['Mint Breeze', '#f0fdf4', '#14532d', '#16a34a'],
+    ['Sky Corporate', '#eff6ff', '#1e3a8a', '#2563eb'],
+    ['Warm Peach', '#fff7ed', '#7c2d12', '#ea580c'],
+    ['Blush Editorial', '#fdf2f8', '#831843', '#db2777'],
+    ['Violet Pulse', '#4c1d95', '#f5f3ff', '#c084fc'],
+    ['Deep Teal', '#134e4a', '#f0fdfa', '#2dd4bf'],
+    ['Charcoal Pro', '#1f2937', '#f9fafb', '#60a5fa'],
+    ['Wine Reserve', '#4c0519', '#ffe4e6', '#fb7185'],
+    ['Silver Minimal', '#e2e8f0', '#0f172a', '#475569'],
+    ['Cream Classic', '#fefce8', '#422006', '#ca8a04'],
+    ['Ocean Deep', '#0c4a6e', '#e0f2fe', '#38bdf8'],
+    ['Forest Moss', '#14532d', '#f0fdf4', '#4ade80'],
+    ['Graphite Linear', '#111827', '#e5e7eb', '#a855f7'],
+    ['Sunset Amber', '#451a03', '#fffbeb', '#fbbf24'],
+    ['Paper Contrast', '#f8fafc', '#18181b', '#dc2626']
+  ];
+
+  // 20 Slide Transitions: [id, label]
+  const TRANSITIONS = [
+    ['none', 'None'],
+    ['tr-fade', 'Fade'],
+    ['tr-pushLeft', 'Push Left'],
+    ['tr-pushRight', 'Push Right'],
+    ['tr-pushUp', 'Push Up'],
+    ['tr-pushDown', 'Push Down'],
+    ['tr-zoomIn', 'Zoom In'],
+    ['tr-zoomOut', 'Zoom Out'],
+    ['tr-wipeRight', 'Wipe Right'],
+    ['tr-wipeLeft', 'Wipe Left'],
+    ['tr-wipeUp', 'Wipe Up'],
+    ['tr-wipeDown', 'Wipe Down'],
+    ['tr-flipX', 'Flip Horizontal'],
+    ['tr-flipY', 'Flip Vertical'],
+    ['tr-rise', 'Rise Up'],
+    ['tr-drop', 'Drop Down'],
+    ['tr-blurIn', 'Blur In'],
+    ['tr-rotateIn', 'Rotate In'],
+    ['tr-circleReveal', 'Circle Reveal'],
+    ['tr-splitH', 'Split Horizontal']
+  ];
+
+  const FONTS = ['Inter, system-ui, sans-serif', 'Arial', 'Georgia', 'Verdana', 'Times New Roman', 'Trebuchet MS', 'Courier New', 'Garamond', 'Tahoma'];
+
+  const T = (x, y, w, h, text, size, o = {}) => ({
+    type: 'text', x, y, w, h, text, size, font: 'Inter, system-ui, sans-serif',
+    align: 'left', color: '', fill: '', r: 0, op: 100, b: 0, i: 0, u: 0, ...o
+  });
+  const R = (x, y, w, h, fill = '#2563eb', r = 12, op = 100) => ({
+    type: 'rect', x, y, w, h, fill, r, op
+  });
+  const C = (x, y, w, h, fill = '#2563eb', op = 100) => ({
+    type: 'ellipse', x, y, w, h, fill, r: 999, op
+  });
+
+  // 24 Functional Slide Layouts
+  const LAYOUTS = {
+    'Title Slide': () => [
+      R(420, 115, 120, 6, '', 4),
+      T(80, 150, 800, 115, 'Presentation Title', 56, { align: 'center', b: 1 }),
+      T(160, 285, 640, 70, 'Add a compelling subtitle or presenter name here', 24, { align: 'center', op: 80 })
+    ],
+    'Title & Content': () => [
+      T(60, 42, 840, 70, 'Slide Title', 40, { b: 1 }),
+      T(60, 130, 840, 360, '• Key point one goes here\n• Key point two with supporting detail\n• Key point three for your audience', 24)
+    ],
+    'Section Header': () => [
+      R(60, 195, 8, 150, '', 4),
+      T(92, 195, 800, 88, '01. Section Title', 50, { b: 1 }),
+      T(92, 292, 760, 60, 'Short summary describing what this section covers', 24, { op: 80 })
+    ],
+    'Two Content': () => [
+      T(60, 42, 840, 70, 'Two Column Layout', 38, { b: 1 }),
+      T(60, 135, 405, 355, 'Left Column\n• First insight\n• Second insight', 22),
+      T(495, 135, 405, 355, 'Right Column\n• Supporting point\n• Additional detail', 22)
+    ],
+    'Comparison': () => [
+      T(60, 42, 840, 66, 'Comparison: Before vs After', 36, { b: 1 }),
+      R(60, 128, 405, 365, '#e2e8f0', 14, 25),
+      R(495, 128, 405, 365, '', 14, 15),
+      T(84, 150, 355, 46, 'Option A / Before', 24, { b: 1 }),
+      T(84, 206, 355, 260, '• Manual workflow\n• Slower turnaround\n• Limited visibility', 20),
+      T(519, 150, 355, 46, 'Option B / After', 24, { b: 1 }),
+      T(519, 206, 355, 260, '• Automated process\n• Faster execution\n• Clear reporting', 20)
+    ],
+    'Three Columns': () => [
+      T(60, 42, 840, 66, 'Three Core Pillars', 36, { b: 1 }),
+      T(60, 140, 260, 340, '01. Strategy\nDefine clear goals and priorities.', 20),
+      T(350, 140, 260, 340, '02. Execution\nBuild fast with focused sprints.', 20),
+      T(640, 140, 260, 340, '03. Growth\nMeasure impact and iterate.', 20)
+    ],
+    'Four Cards Grid': () => [
+      T(60, 36, 840, 60, 'Four Key Highlights', 34, { b: 1 }),
+      R(60, 118, 405, 175, '#94a3b8', 12, 18),
+      R(495, 118, 405, 175, '#94a3b8', 12, 18),
+      R(60, 315, 405, 175, '#94a3b8', 12, 18),
+      R(495, 315, 405, 175, '#94a3b8', 12, 18),
+      T(82, 142, 360, 130, 'Card One\nDescribe the first feature or metric.', 20),
+      T(517, 142, 360, 130, 'Card Two\nDescribe the second feature or metric.', 20),
+      T(82, 339, 360, 130, 'Card Three\nDescribe the third feature or metric.', 20),
+      T(517, 339, 360, 130, 'Card Four\nDescribe the fourth feature or metric.', 20)
+    ],
+    'Picture & Text': () => [
+      T(60, 50, 410, 74, 'Visual Story', 38, { b: 1 }),
+      T(60, 140, 410, 340, 'Pair your key message with a crisp image on the right.\n\nUse Insert > Image to drop in your visual.', 22),
+      R(500, 60, 400, 420, '#cbd5e1', 14, 35),
+      T(530, 240, 340, 60, 'Image Placeholder', 20, { align: 'center', op: 75 })
+    ],
+    'Picture Full Focus': () => [
+      R(40, 40, 880, 390, '#cbd5e1', 14, 30),
+      T(200, 210, 560, 50, 'Use Insert > Image for full-width photo', 22, { align: 'center', op: 75 }),
+      T(60, 450, 840, 52, 'Caption or takeaway for the featured visual', 20, { align: 'center', b: 1 })
+    ],
+    'Big Statistic / KPI': () => [
+      T(80, 95, 800, 180, '84%', 128, { align: 'center', b: 1 }),
+      T(140, 290, 680, 60, 'Year-over-Year Growth in Engagement', 30, { align: 'center', b: 1 }),
+      T(180, 365, 600, 70, 'Add supporting context, timeframe, or data source here.', 20, { align: 'center', op: 75 })
+    ],
+    'Triple KPI Dashboard': () => [
+      T(60, 48, 840, 64, 'Key Performance Metrics', 36, { b: 1 }),
+      R(60, 145, 260, 280, '#94a3b8', 14, 18),
+      R(350, 145, 260, 280, '#94a3b8', 14, 18),
+      R(640, 145, 260, 280, '#94a3b8', 14, 18),
+      T(70, 200, 240, 84, '12K+', 58, { align: 'center', b: 1 }),
+      T(80, 300, 220, 60, 'Active Users', 20, { align: 'center' }),
+      T(360, 200, 240, 84, '99.9%', 58, { align: 'center', b: 1 }),
+      T(370, 300, 220, 60, 'Uptime SLA', 20, { align: 'center' }),
+      T(650, 200, 240, 84, '4.9★', 58, { align: 'center', b: 1 }),
+      T(660, 300, 220, 60, 'User Rating', 20, { align: 'center' })
+    ],
+    'Quote Slide': () => [
+      T(90, 90, 100, 90, '“', 110, { b: 1, op: 35 }),
+      T(110, 170, 740, 190, 'Great presentations clarify complex ideas and inspire people to take action.', 34, { align: 'center', i: 1, b: 1 }),
+      T(200, 385, 560, 44, '— Attribution Name, Title', 22, { align: 'center', op: 75 })
+    ],
+    'Big Statement': () => [
+      T(90, 185, 780, 170, 'Simplicity is the ultimate sophistication.', 48, { align: 'center', b: 1 })
+    ],
+    'Timeline (3-Step)': () => [
+      T(60, 48, 840, 64, 'Project Roadmap', 36, { b: 1 }),
+      R(90, 250, 780, 6, '#94a3b8', 3, 50),
+      C(145, 232, 42, 42, ''), C(459, 232, 42, 42, ''), C(773, 232, 42, 42, ''),
+      T(60, 145, 220, 70, 'Phase 1\nQ1 2027', 22, { align: 'center', b: 1 }),
+      T(370, 145, 220, 70, 'Phase 2\nQ2 2027', 22, { align: 'center', b: 1 }),
+      T(680, 145, 220, 70, 'Phase 3\nQ3 2027', 22, { align: 'center', b: 1 }),
+      T(60, 295, 220, 130, 'Research, discovery & MVP spec', 18, { align: 'center', op: 85 }),
+      T(370, 295, 220, 130, 'Build core features & beta launch', 18, { align: 'center', op: 85 }),
+      T(680, 295, 220, 130, 'Public release & scale growth', 18, { align: 'center', op: 85 })
+    ],
+    'Process Flow (4-Step)': () => [
+      T(60, 48, 840, 64, 'How It Works', 36, { b: 1 }),
+      R(60, 170, 195, 240, '#94a3b8', 12, 18),
+      R(275, 170, 195, 240, '#94a3b8', 12, 18),
+      R(490, 170, 195, 240, '#94a3b8', 12, 18),
+      R(705, 170, 195, 240, '#94a3b8', 12, 18),
+      T(76, 196, 163, 190, '01. Discover\nGather user needs and goals.', 19),
+      T(291, 196, 163, 190, '02. Design\nCreate wireframes and visuals.', 19),
+      T(506, 196, 163, 190, '03. Build\nDevelop and test thoroughly.', 19),
+      T(721, 196, 163, 190, '04. Launch\nShip fast and measure results.', 19)
+    ],
+    'Agenda / Contents': () => [
+      T(60, 48, 840, 64, 'Agenda', 40, { b: 1 }),
+      T(60, 145, 840, 320, '01.  Executive Summary & Context\n\n02.  Problem Statement & Opportunity\n\n03.  Proposed Solution & Product Demo\n\n04.  Roadmap, Metrics & Next Steps', 24)
+    ],
+    'Matrix 2x2': () => [
+      T(60, 36, 840, 56, 'Strategic 2×2 Matrix', 34, { b: 1 }),
+      R(478, 110, 4, 380, '#94a3b8', 2, 50),
+      R(80, 298, 800, 4, '#94a3b8', 2, 50),
+      T(95, 125, 360, 150, 'High Impact / Low Effort\nQuick Wins', 22, { b: 1 }),
+      T(505, 125, 360, 150, 'High Impact / High Effort\nMajor Projects', 22, { b: 1 }),
+      T(95, 320, 360, 150, 'Low Impact / Low Effort\nFill-Ins', 22),
+      T(505, 320, 360, 150, 'Low Impact / High Effort\nReconsider', 22)
+    ],
+    'Pricing Tiers': () => [
+      T(60, 40, 840, 60, 'Pricing Plans', 36, { b: 1, align: 'center' }),
+      R(60, 125, 260, 355, '#94a3b8', 14, 16),
+      R(350, 125, 260, 355, '', 14, 16),
+      R(640, 125, 260, 355, '#94a3b8', 14, 16),
+      T(78, 152, 224, 290, 'Starter\n$0 / mo\n\n• Core features\n• Local storage\n• PDF export', 20, { align: 'center' }),
+      T(368, 152, 224, 290, 'Pro\n$19 / mo\n\n• Everything in Starter\n• Priority support\n• Custom themes', 20, { align: 'center', b: 1 }),
+      T(658, 152, 224, 290, 'Team\n$49 / mo\n\n• Unlimited seats\n• Shared templates\n• SSO security', 20, { align: 'center' })
+    ],
+    'Team Profile': () => [
+      T(60, 42, 840, 62, 'Meet the Team', 36, { b: 1, align: 'center' }),
+      C(125, 145, 130, 130, '#cbd5e1', 50),
+      C(415, 145, 130, 130, '#cbd5e1', 50),
+      C(705, 145, 130, 130, '#cbd5e1', 50),
+      T(70, 295, 240, 120, 'Alex Morgan\nCEO & Founder', 22, { align: 'center', b: 1 }),
+      T(360, 295, 240, 120, 'Samira Khan\nHead of Product', 22, { align: 'center', b: 1 }),
+      T(650, 295, 240, 120, 'David Chen\nLead Engineer', 22, { align: 'center', b: 1 })
+    ],
+    'Summary / Takeaways': () => [
+      T(60, 48, 840, 64, 'Key Takeaways', 38, { b: 1 }),
+      T(60, 145, 840, 320, '✓  First critical conclusion to remember\n\n✓  Second actionable insight for the team\n\n✓  Third next step with clear ownership', 24)
+    ],
+    'Call to Action': () => [
+      T(100, 155, 760, 100, 'Ready to Get Started?', 48, { align: 'center', b: 1 }),
+      T(160, 265, 640, 56, 'Visit our website or reach out to schedule a live demo today.', 22, { align: 'center', op: 80 }),
+      R(360, 345, 240, 62, '', 999),
+      T(360, 360, 240, 40, 'Get Started →', 22, { align: 'center', b: 1, color: '#ffffff' })
+    ],
+    'Thank You / Contact': () => [
+      T(80, 160, 800, 100, 'Thank You!', 56, { align: 'center', b: 1 }),
+      T(160, 280, 640, 60, 'Questions? Let’s connect.', 26, { align: 'center', op: 80 }),
+      T(160, 360, 640, 48, 'hello@omnikithub.com  •  omnikithub.com', 20, { align: 'center', op: 70 })
+    ],
+    'Title Only': () => [
+      T(60, 42, 840, 70, 'Slide Title', 40, { b: 1 })
+    ],
+    'Blank': () => []
+  };
+
+  const makeSlide = layoutName => ({ bg: '', notes: '', els: clone(LAYOUTS[layoutName]()) });
+  const freshDeck = () => ({
+    title: 'Untitled Presentation',
+    theme: 0,
+    tr: 1,
+    trDur: 0.6,
+    slides: [makeSlide('Title Slide')]
+  });
+
+  let D = freshDeck(), cur = 0, sel = -1, edit = false, past = [], future = [], clipboardEl = null;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && Array.isArray(saved.slides) && saved.slides.length) D = saved;
+  } catch (e) {}
+
+  const S = () => D.slides[cur];
+  const E = () => S()?.els[sel];
+  const say = txt => { $('status').textContent = txt; };
+  const themeObj = () => THEMES[D.theme] || THEMES[0];
+  const colors = s => { const [, bg, fg, ac] = themeObj(); return [s.bg || bg, fg, ac]; };
+
+  const persist = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(D)); }
+    catch (e) { say('Storage full — use Export JSON'); }
+  };
+  const pushUndo = () => {
+    past.push(JSON.stringify(D));
+    if (past.length > 40) past.shift();
+    future = [];
+  };
+  const act = fn => () => { pushUndo(); fn(); edit = false; render(); };
+  const onSel = fn => act(() => E() ? fn(E()) : say('Select an item first'));
+
+  // Draw a slide DOM element
+  function drawSlide(s) {
+    const d = document.createElement('div');
+    const [bg, fg, ac] = colors(s);
+    d.className = 'sl';
+    d.style.background = bg;
+    d.style.color = fg;
+    for (const e of s.els) {
+      const n = document.createElement('div');
+      n.className = 'el';
+      Object.assign(n.style, {
+        left: e.x + 'px', top: e.y + 'px', width: e.w + 'px', height: e.h + 'px',
+        opacity: (e.op ?? 100) / 100, borderRadius: (e.r || 0) + 'px'
+      });
+      if (e.type === 'text') {
+        n.textContent = e.text;
+        Object.assign(n.style, {
+          fontSize: e.size + 'px', fontFamily: e.font || FONTS[0],
+          textAlign: e.align || 'left', color: e.color || fg,
+          background: e.fill || 'transparent',
+          fontWeight: e.b ? '700' : '400',
+          fontStyle: e.i ? 'italic' : 'normal',
+          textDecoration: e.u ? 'underline' : 'none'
+        });
+      } else if (e.type === 'image') {
+        const img = new Image();
+        if (String(e.src).startsWith('data:image/')) img.src = e.src;
+        img.alt = '';
+        n.append(img);
+      } else {
+        n.style.background = e.fill || ac;
+        if (e.type === 'ellipse') n.style.borderRadius = '50%';
+      }
+      d.append(n);
+    }
+    return d;
+  }
+
+  function renderThumbs() {
+    $('slideCount').textContent = D.slides.length;
+    $('curInfo').textContent = `${cur + 1} / ${D.slides.length}`;
+    $('thumbs').replaceChildren(...D.slides.map((s, i) => {
+      const w = document.createElement('div');
+      w.className = 'th-wrap' + (i === cur ? ' on' : '');
+      const num = document.createElement('div');
+      num.className = 'th-num'; num.textContent = i + 1;
+      const t = document.createElement('div');
+      t.className = 'th';
+      const d = drawSlide(s);
+      d.style.transform = `scale(${156 / 960})`;
+      t.append(d);
+      w.append(num, t);
+      w.onclick = () => { cur = i; sel = -1; edit = false; render(); };
+      return w;
+    }));
+  }
+
+  let scaleK = 1;
+  function renderCanvas(anim = false) {
+    const v = $('view');
+    const d = drawSlide(S());
+    scaleK = (v.clientWidth || 960) / 960;
+    d.style.transform = `scale(${scaleK})`;
+    v.style.height = (540 * scaleK) + 'px';
+    if (anim && D.tr > 0) {
+      d.style.animation = `${TRANSITIONS[D.tr][0]} ${D.trDur || 0.6}s ease`;
+    }
+    [...d.children].forEach((n, i) => {
+      n.dataset.i = i;
+      if (i === sel) {
+        n.classList.add('sel');
+        if (edit) {
+          n.classList.add('edit');
+          n.contentEditable = 'plaintext-only';
+          n.oninput = () => { if (E()) { E().text = n.innerText; persist(); } };
+          n.onblur = () => { edit = false; renderThumbs(); };
+        }
+      }
+    });
+    if (E() && !edit) {
+      const g = document.createElement('div'), e = E();
+      g.className = 'grip';
+      g.style.left = Math.min(946, e.x + e.w - 7) + 'px';
+      g.style.top = Math.min(526, e.y + e.h - 7) + 'px';
+      d.append(g);
+    }
+    v.replaceChildren(d);
+  }
+
+  function render() {
+    cur = Math.max(0, Math.min(cur, D.slides.length - 1));
+    $('deckTitle').value = D.title || 'Untitled Presentation';
+    $('notes').value = S().notes || '';
+    $('selTheme').value = D.theme;
+    $('selTr').value = D.tr;
+    $('inpTrDur').value = D.trDur || 0.6;
+    const [bg, fg, ac] = colors(S());
+    $('inpBg').value = bg;
+    const e = E();
+    $('elTypeTag').textContent = e ? e.type.toUpperCase() : 'Slide';
+    $('inpSize').value = e?.size || 24;
+    $('selFont').value = e?.font || FONTS[0];
+    $('inpCol').value = e?.color || fg;
+    $('inpFill').value = e?.fill || ac;
+    $('inpRad').value = e?.r || 0;
+    $('inpOp').value = e?.op ?? 100;
+    $('inpX').value = e ? Math.round(e.x) : '';
+    $('inpY').value = e ? Math.round(e.y) : '';
+    $('inpW').value = e ? Math.round(e.w) : '';
+    $('inpH').value = e ? Math.round(e.h) : '';
+    $('btnB').classList.toggle('active', !!e?.b);
+    $('btnI').classList.toggle('active', !!e?.i);
+    $('btnU').classList.toggle('active', !!e?.u);
+    document.querySelectorAll('.swatch').forEach((sw, idx) => sw.classList.toggle('active', idx === D.theme));
+    renderCanvas();
+    renderThumbs();
+    persist();
+  }
+
+  // Pointer drag/resize/inline edit
+  $('view').onpointerdown = ev => {
+    const n = ev.target.closest('.el');
+    const isGrip = ev.target.classList.contains('grip');
+    if (!n && !isGrip) { sel = -1; edit = false; render(); return; }
+    if (!isGrip && +n.dataset.i === sel && edit) return;
+    ev.preventDefault();
+    const again = !isGrip && +n.dataset.i === sel;
+    if (!isGrip) sel = +n.dataset.i;
+    edit = false;
+    render();
+    const e = E(), orig = { ...e }, sx = ev.clientX, sy = ev.clientY, before = JSON.stringify(D);
+    let moved = false;
+    window.onpointermove = m => {
+      const dx = (m.clientX - sx) / scaleK, dy = (m.clientY - sy) / scaleK;
+      if (!moved && Math.hypot(dx, dy) < 4) return;
+      moved = true;
+      if (isGrip) {
+        e.w = Math.max(24, orig.w + dx);
+        e.h = e.type === 'image' ? e.w * orig.h / orig.w : Math.max(8, orig.h + dy);
+      } else {
+        e.x = orig.x + dx;
+        e.y = orig.y + dy;
+      }
+      renderCanvas();
+    };
+    window.onpointerup = window.onpointercancel = () => {
+      window.onpointermove = window.onpointerup = window.onpointercancel = null;
+      if (moved) { past.push(before); future = []; render(); }
+      else if (again && e.type === 'text') {
+        edit = true; renderCanvas();
+        $('view').querySelector('.edit')?.focus();
+      }
+    };
+  };
+
+  // Populate UI controls
+  $('selFont').innerHTML = FONTS.map(f => `<option value="${f}">${f.split(',')[0]}</option>`).join('');
+  $('selTheme').innerHTML = THEMES.map((t, i) => `<option value="${i}">${i + 1}. ${t[0]}</option>`).join('');
+  $('selTr').innerHTML = TRANSITIONS.map((t, i) => `<option value="${i}">${i + 1}. ${t[1]}</option>`).join('');
+  $('swatches').replaceChildren(...THEMES.map(([name, bg, , ac], i) => {
+    const b = document.createElement('button');
+    b.className = 'swatch'; b.title = name; b.style.background = bg;
+    const dot = document.createElement('span'); dot.style.background = ac; b.append(dot);
+    b.onclick = act(() => { D.theme = i; S().bg = ''; });
+    return b;
+  }));
+
+  // Build 24 Layout Gallery Cards
+  $('layoutGrid').replaceChildren(...Object.keys(LAYOUTS).map(name => {
+    const c = document.createElement('button');
+    c.className = 'layout-card';
+    const mini = document.createElement('div');
+    mini.className = 'mini';
+    for (const el of LAYOUTS[name]()) {
+      const i = document.createElement('i');
+      i.style.left = (el.x / 9.6) + '%'; i.style.top = (el.y / 5.4) + '%';
+      i.style.width = (el.w / 9.6) + '%'; i.style.height = (Math.max(12, el.h) / 5.4) + '%';
+      if (el.type === 'ellipse') i.style.borderRadius = '50%';
+      i.style.opacity = el.type === 'text' ? '.75' : '.35';
+      mini.append(i);
+    }
+    const lbl = document.createElement('span'); lbl.textContent = name;
+    c.append(mini, lbl);
+    c.onclick = () => {
+      pushUndo();
+      D.slides.splice(++cur, 0, makeSlide(name));
+      sel = -1; edit = false;
+      $('layoutModal').hidden = true;
+      render();
+      say(`Added "${name}" slide`);
+    };
+    return c;
+  }));
+
+  // Ribbon Tabs
+  document.querySelectorAll('.rtab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.rtab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.rpanel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelector(`[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+    };
+  });
+
+  // Modals
+  $('btnLayouts').onclick = () => { $('layoutModal').hidden = false; };
+  $('btnQuickAdd').onclick = () => { $('layoutModal').hidden = false; };
+  $('closeLayouts').onclick = () => { $('layoutModal').hidden = true; };
+  $('layoutModal').onclick = ev => { if (ev.target.id === 'layoutModal') $('layoutModal').hidden = true; };
+
+  // Slide Management
+  $('deckTitle').oninput = () => { D.title = $('deckTitle').value; persist(); };
+  $('btnDupSlide').onclick = act(() => { D.slides.splice(cur + 1, 0, clone(S())); cur++; sel = -1; });
+  $('btnDelSlide').onclick = act(() => {
+    if (D.slides.length > 1) D.slides.splice(cur, 1);
+    else D.slides = [makeSlide('Blank')];
+    sel = -1;
+  });
+  const moveSlide = dir => act(() => {
+    const j = cur + dir;
+    if (j < 0 || j >= D.slides.length) return;
+    [D.slides[cur], D.slides[j]] = [D.slides[j], D.slides[cur]];
+    cur = j;
+  });
+  $('btnUp').onclick = moveSlide(-1);
+  $('btnDn').onclick = moveSlide(1);
+
+  // Undo / Redo
+  const undo = () => { if (!past.length) return; future.push(JSON.stringify(D)); D = JSON.parse(past.pop()); sel = -1; edit = false; render(); say('Undid last action'); };
+  const redo = () => { if (!future.length) return; past.push(JSON.stringify(D)); D = JSON.parse(future.pop()); sel = -1; edit = false; render(); say('Redid action'); };
+  $('btnUndo').onclick = undo;
+  $('btnRedo').onclick = redo;
+
+  // Insert Elements
+  const putEl = e => { S().els.push(e); sel = S().els.length - 1; };
+  $('addText').onclick = act(() => putEl(T(240, 210, 480, 90, 'Double-click or click again to edit text', 26)));
+  $('addHeading').onclick = act(() => putEl(T(140, 140, 680, 90, 'Section Heading', 46, { b: 1, align: 'center' })));
+  $('addRect').onclick = act(() => putEl(R(320, 180, 320, 170, themeObj()[3], 0)));
+  $('addRound').onclick = act(() => putEl(R(320, 180, 320, 170, themeObj()[3], 18)));
+  $('addCircle').onclick = act(() => putEl(C(390, 180, 180, 180, themeObj()[3])));
+  $('addLine').onclick = act(() => putEl(R(180, 268, 600, 6, themeObj()[3], 3)));
+
+  $('pic').onchange = () => {
+    const f = $('pic').files[0]; if (!f) return;
+    const url = URL.createObjectURL(f), img = new Image(), target = S();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const r = Math.min(1, 1200 / Math.max(img.width, img.height));
+      c.width = img.width * r; c.height = img.height * r;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      let src = c.toDataURL('image/png');
+      if (src.length > 6e5) src = c.toDataURL('image/jpeg', 0.82);
+      pushUndo();
+      const z = Math.min(420 / img.width, 320 / img.height);
+      target.els.push({ type: 'image', x: 270, y: 110, w: img.width * z, h: img.height * z, r: 8, op: 100, src });
+      sel = target.els.length - 1;
+      URL.revokeObjectURL(url); $('pic').value = '';
+      render(); say('Image added');
+    };
+    img.onerror = () => say('Unsupported image file');
+    img.src = url;
+  };
+
+  // Element Styling & Inspector
+  $('selFont').onchange = onSel(e => e.font = $('selFont').value);
+  $('inpSize').onchange = onSel(e => e.size = Math.max(8, Math.min(160, +$('inpSize').value || 24)));
+  $('btnB').onclick = onSel(e => e.b = e.b ? 0 : 1);
+  $('btnI').onclick = onSel(e => e.i = e.i ? 0 : 1);
+  $('btnU').onclick = onSel(e => e.u = e.u ? 0 : 1);
+  $('btnAlign').onclick = onSel(e => e.align = { left: 'center', center: 'right', right: 'left' }[e.align || 'left']);
+  $('btnBullets').onclick = onSel(e => {
+    if (e.type !== 'text') return;
+    const has = e.text.startsWith('• ');
+    e.text = e.text.split('\n').map(l => has ? l.replace(/^•\s*/, '') : '• ' + l).join('\n');
+  });
+  $('inpCol').onchange = onSel(e => e.color = $('inpCol').value);
+  $('inpFill').onchange = onSel(e => e.fill = $('inpFill').value);
+  $('inpRad').onchange = onSel(e => e.r = Math.max(0, +$('inpRad').value || 0));
+  $('inpOp').onchange = onSel(e => e.op = Math.max(10, Math.min(100, +$('inpOp').value || 100)));
+  for (const [id, k] of [['inpX', 'x'], ['inpY', 'y'], ['inpW', 'w'], ['inpH', 'h']]) {
+    $(id).onchange = onSel(e => e[k] = Math.max(k === 'w' || k === 'h' ? 8 : -500, +$(id).value || 0));
+  }
+  $('btnCopyEl').onclick = () => { if (!E()) return say('Select an item to copy'); clipboardEl = clone(E()); say('Element copied'); };
+  $('btnPasteEl').onclick = act(() => { if (!clipboardEl) return say('Clipboard is empty'); const copy = clone(clipboardEl); copy.x += 20; copy.y += 20; putEl(copy); say('Element pasted'); });
+  $('btnFront').onclick = onSel(e => { S().els.splice(sel, 1); putEl(e); });
+  $('btnBack').onclick = onSel(e => { S().els.splice(sel, 1); S().els.unshift(e); sel = 0; });
+  $('btnRmEl').onclick = onSel(() => { S().els.splice(sel, 1); sel = -1; });
+  $('notes').oninput = () => { S().notes = $('notes').value; persist(); };
+
+  // Design & Transitions
+  $('selTheme').onchange = act(() => { D.theme = +$('selTheme').value; S().bg = ''; });
+  $('inpBg').onchange = act(() => S().bg = $('inpBg').value);
+  $('btnResetBg').onclick = act(() => S().bg = '');
+  $('btnApplyAll').onclick = act(() => D.slides.forEach(s => s.bg = ''));
+  $('selTr').onchange = act(() => { D.tr = +$('selTr').value; renderCanvas(true); });
+  $('inpTrDur').onchange = act(() => D.trDur = Math.max(0.2, Math.min(2.5, +$('inpTrDur').value || 0.6)));
+  $('btnPreviewTr').onclick = () => renderCanvas(true);
+
+  // Version History (LocalStorage)
+  const getHist = () => { try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch { return []; } };
+  const saveSnap = () => {
+    const h = getHist();
+    h.unshift({ ts: new Date().toLocaleString(), title: D.title, slides: D.slides.length, data: JSON.stringify(D) });
+    if (h.length > 12) h.pop();
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); say('Snapshot saved'); renderHist(); }
+    catch { say('Storage full'); }
+  };
+  function renderHist() {
+    const h = getHist();
+    if (!h.length) { $('historyList').innerHTML = '<p style="font-size:13px;color:var(--fg-muted)">No snapshots yet. Click "Save New Snapshot" to create a restore point.</p>'; return; }
+    $('historyList').replaceChildren(...h.map((item, idx) => {
+      const row = document.createElement('div'); row.className = 'history-item';
+      row.innerHTML = `<div><strong>${item.title || 'Untitled'}</strong><div style="font-size:12px;color:var(--fg-muted)">${item.ts} • ${item.slides} slide(s)</div></div>`;
+      const btn = document.createElement('button'); btn.className = 'btn'; btn.textContent = 'Restore';
+      btn.onclick = () => { pushUndo(); D = JSON.parse(item.data); cur = 0; sel = -1; $('historyModal').hidden = true; render(); say('Restored snapshot'); };
+      row.append(btn);
+      return row;
+    }));
+  }
+  $('btnHistory').onclick = () => { renderHist(); $('historyModal').hidden = false; };
+  $('closeHistory').onclick = () => { $('historyModal').hidden = true; };
+  $('historyModal').onclick = ev => { if (ev.target.id === 'historyModal') $('historyModal').hidden = true; };
+  $('btnSaveSnap').onclick = saveSnap;
+  $('btnSnapNow').onclick = saveSnap;
+  $('btnClearHist').onclick = () => { localStorage.removeItem(HIST_KEY); renderHist(); };
+
+  // Fullscreen Present Mode
+  let shAt = 0;
+  function showSlide(n) {
+    shAt = Math.max(0, Math.min(n, D.slides.length - 1));
+    const d = drawSlide(D.slides[shAt]);
+    d.style.transform = `scale(${Math.min(innerWidth / 960, innerHeight / 540)})`;
+    if (D.tr > 0) d.style.animation = `${TRANSITIONS[D.tr][0]} ${D.trDur || 0.6}s ease`;
+    $('show').querySelector('.sl')?.remove();
+    $('show').prepend(d);
+    $('shCounter').textContent = `${shAt + 1} / ${D.slides.length}`;
+    $('pn').textContent = D.slides[shAt].notes || 'No speaker notes for this slide.';
+  }
+  const exitShow = () => { $('show').hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  $('btnPlay').onclick = () => { $('show').hidden = false; showSlide(cur); $('show').requestFullscreen?.().catch(() => {}); };
+  $('shPrev').onclick = ev => { ev.stopPropagation(); showSlide(shAt - 1); };
+  $('shNext').onclick = ev => { ev.stopPropagation(); shAt === D.slides.length - 1 ? exitShow() : showSlide(shAt + 1); };
+  $('shNotes').onclick = ev => { ev.stopPropagation(); $('pn').hidden = !$('pn').hidden; };
+  $('shExit').onclick = ev => { ev.stopPropagation(); exitShow(); };
+  $('show').onclick = ev => { if (ev.target.id === 'show' || ev.target.closest('.sl')) { ev.clientX < innerWidth / 3 ? showSlide(shAt - 1) : (shAt === D.slides.length - 1 ? exitShow() : showSlide(shAt + 1)); } };
+  document.onfullscreenchange = () => { if (!document.fullscreenElement) $('show').hidden = true; };
+
+  // Export PPTX / PDF / JSON / Reset
+  $('btnPdf').onclick = () => window.print();
+  onbeforeprint = () => $('print').replaceChildren(...D.slides.map(drawSlide));
+
+  $('btnPptx').onclick = async () => {
+    say('Generating PPTX...');
+    try {
+      if (!window.PptxGenJS) {
+        await new Promise((ok, no) => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+          s.onload = ok; s.onerror = () => { s.remove(); no(); };
+          document.head.append(s);
+        });
+      }
+      const P = new PptxGenJS(), hex = c => String(c || '#000000').replace('#', '');
+      P.layout = 'LAYOUT_16x9';
+      for (const s of D.slides) {
+        const pg = P.addSlide(), [bg, fg, ac] = colors(s);
+        pg.background = { color: hex(bg) };
+        for (const e of s.els) {
+          const box = { x: e.x / 96, y: e.y / 96, w: e.w / 96, h: e.h / 96 };
+          if (e.type === 'text') {
+            pg.addText(e.text, {
+              ...box, fontSize: e.size * 0.75, fontFace: (e.font || 'Arial').split(',')[0],
+              align: e.align || 'left', valign: 'top', margin: 0,
+              bold: !!e.b, italic: !!e.i, underline: e.u ? { style: 'sng' } : undefined,
+              color: hex(e.color || fg), fill: e.fill ? { color: hex(e.fill) } : undefined
+            });
+          } else if (e.type === 'image') {
+            pg.addImage({ ...box, data: e.src });
+          } else {
+            pg.addShape(e.type === 'ellipse' ? 'ellipse' : 'rect', { ...box, fill: { color: hex(e.fill || ac) } });
+          }
+        }
+        if (s.notes) pg.addNotes(s.notes);
+      }
+      const fname = (D.title || 'presentation').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.pptx';
+      await P.writeFile({ fileName: fname });
+      say('PPTX downloaded!');
+    } catch (e) {
+      say('PPTX export failed (check internet)');
+    }
+  };
+
+  $('btnSaveJson').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 2)], { type: 'application/json' }));
+    a.download = (D.title || 'presentation').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.json';
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    say('JSON exported');
+  };
+
+  $('openJson').onchange = async () => {
+    try {
+      const v = JSON.parse(await $('openJson').files[0].text());
+      if (!v.slides?.length || !v.slides.every(s => Array.isArray(s.els))) throw 0;
+      pushUndo(); D = v; cur = 0; sel = -1; render(); say('JSON imported!');
+    } catch { say('Invalid presentation JSON file'); }
+    $('openJson').value = '';
+  };
+
+  $('btnReset').onclick = act(() => {
+    if (!confirm('Reset the presentation to a blank Title Slide? You can still Undo this.')) return;
+    D = freshDeck(); cur = 0; sel = -1; say('Deck reset');
+  });
+
+  // Keyboard Shortcuts
+  window.onkeydown = ev => {
+    if (!$('show').hidden) {
+      if (['ArrowRight', ' ', 'PageDown'].includes(ev.key)) { ev.preventDefault(); showSlide(shAt + 1); }
+      if (['ArrowLeft', 'PageUp'].includes(ev.key)) { ev.preventDefault(); showSlide(shAt - 1); }
+      if (ev.key === 'Escape') exitShow();
+      if (ev.key.toLowerCase() === 'n') $('pn').hidden = !$('pn').hidden;
+      return;
+    }
+    const inInput = /INPUT|TEXTAREA|SELECT/.test(ev.target.tagName) || edit;
+    if ((ev.ctrlKey || ev.metaKey) && !inInput) {
+      const k = ev.key.toLowerCase();
+      if (k === 'z') { ev.preventDefault(); ev.shiftKey ? redo() : undo(); }
+      if (k === 'y') { ev.preventDefault(); redo(); }
+      if (k === 'c' && E()) { ev.preventDefault(); clipboardEl = clone(E()); say('Element copied'); }
+      if (k === 'v' && clipboardEl) { ev.preventDefault(); $('btnPasteEl').click(); }
+      return;
+    }
+    if (!inInput && E()) {
+      if (ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); $('btnRmEl').click(); }
+      if (ev.key === 'ArrowLeft') { E().x -= ev.shiftKey ? 10 : 2; renderCanvas(); persist(); }
+      if (ev.key === 'ArrowRight') { E().x += ev.shiftKey ? 10 : 2; renderCanvas(); persist(); }
+      if (ev.key === 'ArrowUp') { E().y -= ev.shiftKey ? 10 : 2; renderCanvas(); persist(); }
+      if (ev.key === 'ArrowDown') { E().y += ev.shiftKey ? 10 : 2; renderCanvas(); persist(); }
+    }
+  };
+
+  // Dark / Light Theme Persistence
+  const applyMode = m => {
+    document.documentElement.dataset.theme = m;
+    document.body.classList.toggle('dark-theme', m === 'dark');
+    document.body.classList.toggle('light-theme', m !== 'dark');
+    const ic = document.querySelector('#theme-toggle i');
+    if (ic) ic.className = m === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    try { localStorage.setItem(SET_KEY, m); } catch (e) {}
+  };
+  document.addEventListener('click', ev => {
+    if (!ev.target.closest('#theme-toggle')) return;
+    ev.stopPropagation();
+    applyMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  }, true);
+  let savedMode = 'light';
+  try { savedMode = localStorage.getItem(SET_KEY) || 'light'; } catch (e) {}
+  applyMode(savedMode);
+
+  window.onresize = () => { renderCanvas(); if (!$('show').hidden) showSlide(shAt); };
+  render();
+})();
 </script>
 </body>
 </html>
