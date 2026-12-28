@@ -1,542 +1,1042 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Art Studio — Free Online Photo Frame &amp; Visual Art Maker | OmniKitHub</title>
-    <meta name="description" content="Turn photos into artistic frames, gallery cards, polaroid mounts, and stylized visuals online for free with live preview and instant PNG/JPG/WebP export.">
-    <meta name="keywords" content="image art studio, online photo frame maker, polaroid frame generator, artistic image border, free photo art tool, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/image-art-studio.html">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Image Art Studio & Photo Frame Maker | OmniKitHub</title>
+<meta name="description" content="Create beautiful photo frames, artistic images and social media graphics online. Apply creative presets, edit photos and export high-quality PNG images for free.">
+<meta name="keywords" content="free online image art studio, photo frame maker, polaroid maker, image effects, photo border generator, online photo editor, PNG maker">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/image-art-studio.html">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Art Studio | OmniKitHub">
+<meta property="og:description" content="Create artistic photo frames and beautiful images with 80 creative presets. Free online image editor.">
+<meta property="og:url" content="https://www.omnikithub.com/tools/image-art-studio.html">
+<meta name="twitter:card" content="summary_large_image">
 
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/image-art-studio.html">
-    <meta property="og:title" content="Image Art Studio — Free Photo Frame & Visual Art Maker | OmniKitHub">
-    <meta property="og:description" content="Create framed art cards, polaroid mounts, and styled visual posts in your browser with instant PNG, JPG, and WebP export.">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Image Art Studio",
+ "url":"https://www.omnikithub.com/tools/image-art-studio.html",
+ "applicationCategory":"DesignApplication",
+ "operatingSystem":"Any",
+ "browserRequirements":"Requires JavaScript and HTML5 Canvas",
+ "description":"Free browser-based image art and photo frame editor with customizable frames, filters, colors and PNG export.",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "publisher":{"@type":"Organization","name":"OmniKitHub"}
+}
+</script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Image Art Studio - OmniKitHub",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://www.omnikithub.com/tools/image-art-studio.html"
-    }
-    </script>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"Is Image Art Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Image Art Studio is a free online photo editing and framing tool."}},
+  {"@type":"Question","name":"Can I download my edited image?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can export your artwork as a PNG image."}},
+  {"@type":"Question","name":"Do I need to install software?","acceptedAnswer":{"@type":"Answer","text":"No. The editor works in a modern web browser."}},
+  {"@type":"Question","name":"Are my uploaded photos stored online?","acceptedAnswer":{"@type":"Answer","text":"No. Image processing happens locally in your browser."}},
+  {"@type":"Question","name":"Can I create Polaroid-style photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose one of the available Polaroid frame presets."}}
+ ]
+}
+</script>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<script>
+try {
+ if(localStorage.getItem("omnikithub_theme")==="dark")
+ document.documentElement.setAttribute("data-theme","dark");
+} catch(e){}
+</script>
 
-    <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
-
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
-
-        .controls-panel, .canvas-panel, .studio-guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
-
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
-
-        .upload-box {
-            border: 2px dashed var(--card-border); border-radius: 12px; padding: 14px;
-            text-align: center; background: var(--bg-primary); cursor: pointer;
-            transition: border-color .15s ease, background .15s ease;
-        }
-        .upload-box:hover { border-color: var(--accent-color); background: var(--accent-light); }
-        .upload-box input[type="file"] { display: none; }
-
-        .style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .style-btn {
-            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
-        }
-        .style-btn.active, .style-btn:hover {
-            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
-        }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        input[type="text"], input[type="color"], select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-        input:focus, select:focus { border-color: var(--accent-color); }
-        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
-
-        .art-stage {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 22px; min-height: 460px;
-            display: flex; align-items: center; justify-content: center; overflow: hidden;
-        }
-        #artCanvas {
-            max-width: 100%; max-height: 520px; width: auto; height: auto;
-            display: block; border-radius: 12px; box-shadow: 0 18px 40px rgba(15, 23, 42, .22);
-        }
-
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
-
-        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
-        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
-        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
-        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
-        .guide-list li { margin-bottom: 6px; }
-    </style>
+<style>
+:root {
+ --studio-accent:#2563eb;
+ --studio-radius:16px;
+}
+.main-wrapper {
+ max-width:1400px;
+ width:100%;
+ margin:20px auto 45px;
+ padding:0 20px;
+}
+.studio-workspace {
+ display:grid;
+ grid-template-columns:minmax(310px,430px) minmax(0,1fr);
+ gap:22px;
+ align-items:start;
+}
+.controls-panel,.canvas-panel,.guide-card,.history-card {
+ background:var(--bg-surface);
+ border:1px solid var(--card-border);
+ border-radius:var(--studio-radius);
+ box-shadow:var(--card-shadow);
+}
+.controls-panel,.canvas-panel {padding:22px;min-width:0}
+.panel-heading {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
+}
+.panel-heading h1 {
+ margin:0;
+ font-size:clamp(21px,3vw,27px);
+ font-weight:800;
+ color:var(--accent-color);
+}
+.studio-label {
+ font-size:11px;
+ font-weight:800;
+ padding:6px 11px;
+ border-radius:30px;
+ background:var(--accent-light);
+ color:var(--accent-color);
+}
+.section-label {
+ margin:23px 0 12px;
+ padding-bottom:8px;
+ border-bottom:1px solid var(--card-border);
+ color:var(--accent-color);
+ font-size:12px;
+ font-weight:800;
+ text-transform:uppercase;
+ letter-spacing:.7px;
+}
+.upload-area {
+ display:block;
+ padding:22px;
+ text-align:center;
+ border:2px dashed var(--card-border);
+ border-radius:13px;
+ background:var(--bg-primary);
+ cursor:pointer;
+ transition:.2s;
+}
+.upload-area:hover,.upload-area.dragging {
+ border-color:var(--accent-color);
+ background:var(--accent-light);
+}
+.upload-area i {font-size:27px;color:var(--accent-color)}
+.upload-area p {margin:8px 0 3px;font-size:13px;font-weight:700}
+.upload-area small {color:var(--text-muted)}
+.upload-area input {display:none}
+.field {margin-bottom:13px;min-width:0}
+.field label {
+ display:block;
+ margin-bottom:6px;
+ font-size:12px;
+ font-weight:700;
+ color:var(--text-primary);
+}
+.field input,.field select,.field textarea {
+ width:100%;
+ padding:10px 11px;
+ border:1px solid var(--card-border);
+ border-radius:9px;
+ background:var(--bg-primary);
+ color:var(--text-primary);
+ font:inherit;
+ font-size:13px;
+ outline:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus {
+ border-color:var(--accent-color);
+}
+.field input[type=color] {height:40px;padding:3px;cursor:pointer}
+.field input[type=range] {padding:0;accent-color:var(--accent-color)}
+.field textarea {resize:vertical;min-height:55px}
+.two-columns {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-columns {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.preset-info {
+ margin-top:6px;
+ font-size:11px;
+ color:var(--text-muted);
+}
+.action-row {display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.studio-btn {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ border:1px solid var(--card-border);
+ border-radius:10px;
+ padding:10px 13px;
+ background:var(--bg-primary);
+ color:var(--text-primary);
+ font-size:12px;
+ font-weight:750;
+ cursor:pointer;
+ transition:.2s;
+}
+.studio-btn:hover {border-color:var(--accent-color);color:var(--accent-color)}
+.studio-btn.primary {background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+.studio-btn.primary:hover {filter:brightness(.92)}
+.studio-btn:disabled {opacity:.5;cursor:not-allowed}
+.canvas-header {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-bottom:14px;
+}
+.canvas-header h2 {font-size:16px;margin:0;color:var(--accent-color)}
+.canvas-stage {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-height:520px;
+ padding:20px;
+ overflow:hidden;
+ border:1px solid var(--card-border);
+ border-radius:13px;
+ background-color:var(--bg-primary);
+ background-image:linear-gradient(45deg,#8882 25%,transparent 25%),linear-gradient(-45deg,#8882 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#8882 75%),linear-gradient(-45deg,transparent 75%,#8882 75%);
+ background-size:20px 20px;
+ background-position:0 0,0 10px,10px -10px,-10px 0;
+}
+#artCanvas {
+ display:block;
+ max-width:100%;
+ max-height:680px;
+ width:auto;
+ height:auto;
+ border-radius:4px;
+ box-shadow:0 16px 45px #0003;
+}
+.status-message {
+ min-height:20px;
+ margin-top:12px;
+ font-size:12px;
+ font-weight:650;
+ color:var(--accent-color);
+}
+.history-card {padding:17px;margin-top:18px}
+.history-card h3 {font-size:14px;margin:0 0 10px}
+.history-list {display:flex;flex-wrap:wrap;gap:7px}
+.history-item {
+ border:1px solid var(--card-border);
+ background:var(--bg-primary);
+ color:var(--text-primary);
+ padding:7px 10px;
+ border-radius:8px;
+ font-size:11px;
+ cursor:pointer;
+}
+.guide-card {margin-top:25px;padding:28px;line-height:1.85}
+.guide-card h2 {font-size:23px;color:var(--accent-color)}
+.guide-card h3 {font-size:17px;margin-top:24px}
+.guide-card p,.guide-card li {font-size:14px;color:var(--text-secondary)}
+.guide-card table {width:100%;border-collapse:collapse;font-size:13px;margin:15px 0}
+.guide-card td,.guide-card th {padding:10px;border:1px solid var(--card-border);text-align:left}
+.guide-card th {background:var(--accent-light)}
+.guide-card details {
+ border-bottom:1px solid var(--card-border);
+ padding:12px 0;
+}
+.guide-card summary {font-weight:700;cursor:pointer}
+@media(max-width:950px) {
+ .studio-workspace {grid-template-columns:1fr}
+ .canvas-stage {min-height:350px}
+}
+@media(max-width:550px) {
+ .main-wrapper {padding:0 12px}
+ .controls-panel,.canvas-panel {padding:15px}
+ .two-columns {grid-template-columns:1fr}
+ .three-columns {grid-template-columns:repeat(2,1fr)}
+ .canvas-stage {padding:8px;min-height:270px}
+ .guide-card {padding:18px}
+ .studio-btn {flex:1}
+}
+</style>
 </head>
+
 <body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
-    </header>
+<header class="navbar">
+ <div class="container nav-container">
+  <a href="../index.html" class="logo">
+   <i class="fa-solid fa-toolbox logo-icon"></i>
+   <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+  </a>
+  <div class="nav-actions">
+   <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+    <i class="fa-solid fa-moon"></i>
+   </button>
+  </div>
+ </div>
+</header>
 
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Image Art Studio</nav>
+<main class="main-wrapper">
+ <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Home</a> /
+  <a href="../index.html#omni-studio-suite">Studios</a> /
+  Image Art Studio
+ </nav>
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-image"></i> Image Art Studio</h1>
-                    <span class="studio-badge">Studio #07 • Free</span>
-                </div>
+ <div class="studio-workspace">
+  <section class="controls-panel">
+   <div class="panel-heading">
+    <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Image Art Studio</h1>
+    <span class="studio-label">FREE STUDIO #07</span>
+   </div>
 
-                <div class="sec-label">1. Upload Photo</div>
-                <label class="upload-box" for="artPhotoInput">
-                    <input type="file" id="artPhotoInput" accept="image/*">
-                    <div style="font-size:22px;color:var(--accent-color);margin-bottom:4px;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                    <div style="font-size:13px;font-weight:700;">Choose an image (JPG, PNG, WEBP)</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">100% browser-based • No API key needed</div>
-                </label>
+   <div class="section-label">01. Upload Image</div>
+   <label class="upload-area" id="dropArea" for="artPhotoInput">
+    <i class="fa-solid fa-cloud-arrow-up"></i>
+    <p>Click or drop your image here</p>
+    <small>JPG, PNG, WEBP • Maximum 20 MB</small>
+    <input type="file" id="artPhotoInput" accept="image/jpeg,image/png,image/webp">
+   </label>
 
-                <div class="sec-label">2. Art Frame Presets</div>
-                <div class="style-grid" id="artStyleGrid">
-                    <button type="button" class="style-btn active" data-art="polaroid"><i class="fa-regular fa-image"></i> Polaroid Card</button>
-                    <button type="button" class="style-btn" data-art="gallery"><i class="fa-solid fa-border-all"></i> Gallery Mat</button>
-                    <button type="button" class="style-btn" data-art="neon"><i class="fa-solid fa-bolt"></i> Neon Glow Frame</button>
-                    <button type="button" class="style-btn" data-art="editorial"><i class="fa-solid fa-feather"></i> Editorial Poster</button>
-                </div>
+   <div class="section-label">02. Art Frame Presets (20)</div>
+   <div class="field">
+    <label for="framePreset">Choose frame design</label>
+    <select id="framePreset"></select>
+   </div>
 
-                <div class="sec-label">3. Art Caption &amp; Badge</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="artCaption">Bottom Caption</label>
-                        <input type="text" id="artCaption" value="Golden Hour Moments">
-                    </div>
-                    <div class="field">
-                        <label for="artSub">Sub-Caption / Tag</label>
-                        <input type="text" id="artSub" value="OMNIKITHUB ART STUDIO">
-                    </div>
-                </div>
+   <div class="section-label">03. Photo Filters (20)</div>
+   <div class="field">
+    <label for="filterPreset">Choose image effect</label>
+    <select id="filterPreset"></select>
+   </div>
 
-                <div class="sec-label">4. Mount Colors &amp; Tone</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="artBg1">Backdrop Start</label>
-                        <input type="color" id="artBg1" value="#f1f5f9">
-                    </div>
-                    <div class="field">
-                        <label for="artBg2">Backdrop End</label>
-                        <input type="color" id="artBg2" value="#cbd5e1">
-                    </div>
-                    <div class="field">
-                        <label for="artAccent">Accent / Frame</label>
-                        <input type="color" id="artAccent" value="#2563eb">
-                    </div>
-                </div>
+   <div class="section-label">04. Color Themes (20)</div>
+   <div class="field">
+    <label for="palettePreset">Choose color palette</label>
+    <select id="palettePreset"></select>
+   </div>
 
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="artFilter">Photo Mood Filter</label>
-                        <select id="artFilter">
-                            <option value="none" selected>Natural</option>
-                            <option value="warm">Warm Golden</option>
-                            <option value="vivid">Vivid Boost</option>
-                            <option value="bw">Classic B&amp;W</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="artPadding">Frame Margin (<span id="padVal">52</span>px)</label>
-                        <input type="range" id="artPadding" min="24" max="90" value="52">
-                    </div>
-                </div>
+   <div class="section-label">05. Canvas Formats (20)</div>
+   <div class="field">
+    <label for="formatPreset">Choose output format</label>
+    <select id="formatPreset"></select>
+   </div>
 
-                <div class="sec-label">5. Fine Adjustments</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="artBright">Brightness (<span id="brightVal">100</span>%)</label>
-                        <input type="range" id="artBright" min="60" max="150" value="100">
-                    </div>
-                    <div class="field">
-                        <label for="artContrast">Contrast (<span id="contrastVal">100</span>%)</label>
-                        <input type="range" id="artContrast" min="60" max="150" value="100">
-                    </div>
-                    <div class="field">
-                        <label for="artRadius">Corner (<span id="radiusVal">12</span>px)</label>
-                        <input type="range" id="artRadius" min="0" max="48" value="12">
-                    </div>
-                </div>
+   <div class="section-label">06. Text & Typography</div>
+   <div class="field">
+    <label for="artCaption">Main caption</label>
+    <input type="text" id="artCaption" maxlength="80" value="Golden Hour Moments">
+   </div>
+   <div class="field">
+    <label for="artSub">Subtitle / Brand</label>
+    <input type="text" id="artSub" maxlength="100" value="CREATED WITH OMNIKITHUB">
+   </div>
+   <div class="two-columns">
+    <div class="field">
+     <label for="fontPreset">Typography</label>
+     <select id="fontPreset">
+      <option value="Arial">Modern Sans</option>
+      <option value="Georgia">Classic Serif</option>
+      <option value="Impact">Bold Display</option>
+      <option value="Courier New">Monospace</option>
+      <option value="Trebuchet MS">Friendly</option>
+      <option value="Verdana">Clean</option>
+      <option value="Times New Roman">Editorial</option>
+      <option value="Palatino Linotype">Elegant</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="fontSize">Text size</label>
+     <input type="range" id="fontSize" min="16" max="64" value="30">
+    </div>
+   </div>
 
-                <div class="action-row">
-                    <button type="button" id="rotateBtn" class="btn"><i class="fa-solid fa-rotate-right"></i> Rotate 90°</button>
-                    <button type="button" id="dlArtPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> PNG</button>
-                    <button type="button" id="dlArtJpgBtn" class="btn"><i class="fa-solid fa-file-image"></i> JPG</button>
-                    <button type="button" id="dlArtWebpBtn" class="btn"><i class="fa-solid fa-bolt"></i> WebP</button>
-                    <button type="button" id="resetArtBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
+   <div class="section-label">07. Custom Design</div>
+   <div class="three-columns">
+    <div class="field">
+     <label for="customBg1">Background</label>
+     <input type="color" id="customBg1" value="#f1f5f9">
+    </div>
+    <div class="field">
+     <label for="customBg2">Gradient</label>
+     <input type="color" id="customBg2" value="#cbd5e1">
+    </div>
+    <div class="field">
+     <label for="customAccent">Accent</label>
+     <input type="color" id="customAccent" value="#2563eb">
+    </div>
+   </div>
 
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Art Canvas
-                </h2>
-                <div class="art-stage">
-                    <canvas id="artCanvas" width="900" height="960"></canvas>
-                </div>
-            </div>
-        </div>
+   <div class="field">
+    <label for="artPadding">Frame margin: <span id="padVal">48</span>px</label>
+    <input type="range" id="artPadding" min="12" max="110" value="48">
+   </div>
+   <div class="field">
+    <label for="roundness">Photo corner radius: <span id="roundVal">8</span>px</label>
+    <input type="range" id="roundness" min="0" max="55" value="8">
+   </div>
+   <div class="field">
+    <label for="shadowLevel">Shadow intensity</label>
+    <input type="range" id="shadowLevel" min="0" max="40" value="20">
+   </div>
 
-        <article class="studio-guide-card">
-            <h2>Creative Ways to Use Image Art Studio</h2>
-            <p>Image Art Studio transforms standard photos into framed visual cards, Polaroid-style keepsakes, gallery mounts, and editorial graphics right in your browser without complex desktop software.</p>
+   <div class="action-row">
+    <button class="studio-btn primary" id="downloadBtn">
+     <i class="fa-solid fa-download"></i> Download PNG
+    </button>
+    <button class="studio-btn" id="copyBtn">
+     <i class="fa-regular fa-copy"></i> Copy Image
+    </button>
+   </div>
+   <div class="action-row">
+    <button class="studio-btn" id="resetBtn">
+     <i class="fa-solid fa-rotate-left"></i> Reset
+    </button>
+    <button class="studio-btn" id="saveBtn">
+     <i class="fa-solid fa-bookmark"></i> Save Settings
+    </button>
+   </div>
+   <div id="statusMsg" class="status-message" role="status" aria-live="polite"></div>
+  </section>
 
-            <h3>Tips for Clean Framed Visuals</h3>
-            <ul class="guide-list">
-                <li><strong>Balance mount margins and photo size:</strong> Wider frame margins create breathing room for captions and highlights, while tighter margins keep focus on the image itself.</li>
-                <li><strong>Match backdrop and accent tones:</strong> Soft neutral backdrops work well for clean Polaroid or gallery cards, while deeper tones paired with vibrant accents add contrast for social highlights.</li>
-                <li><strong>Choose the right export format:</strong> Use PNG for sharp graphics, JPG for smaller photo files, and WebP for fast web loading.</li>
-            </ul>
-        </article>
-    </main>
+  <section class="canvas-panel">
+   <div class="canvas-header">
+    <h2><i class="fa-solid fa-eye"></i> Live Art Preview</h2>
+    <span class="studio-label" id="canvasSize">1080 × 1080</span>
+   </div>
+   <div class="canvas-stage">
+    <canvas id="artCanvas" width="1080" height="1080"></canvas>
+   </div>
+   <div class="history-card">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Designs</h3>
+    <div class="history-list" id="historyList">
+     <span class="preset-info">Your recent designs will appear here.</span>
+    </div>
+   </div>
+   <p class="preset-info">Your image is processed locally in your browser. Export uses PNG format.</p>
+  </section>
+ </div>
 
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+ <article class="guide-card">
+  <h2>Image Art Studio – Free Online Photo Frame Maker</h2>
+  <p>Create beautiful framed pictures, artistic photo cards and social media graphics with OmniKitHub Image Art Studio. This free online image art maker brings essential photo styling features into one simple workspace. You can upload a picture, choose an artistic frame, apply a visual filter, customize colors and export your finished artwork as a PNG file.</p>
 
-    <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const canvas = $('artCanvas');
-        const ctx = canvas.getContext('2d');
-        const artPhotoInput = $('artPhotoInput');
-        const artCaption = $('artCaption');
-        const artSub = $('artSub');
-        const artBg1 = $('artBg1');
-        const artBg2 = $('artBg2');
-        const artAccent = $('artAccent');
-        const artFilter = $('artFilter');
-        const artPadding = $('artPadding');
-        const artBright = $('artBright');
-        const artContrast = $('artContrast');
-        const artRadius = $('artRadius');
-        const statusMsg = $('statusMsg');
+  <h3>What Is an Online Image Art Studio?</h3>
+  <p>An image art studio is a browser-based creative workspace for transforming ordinary pictures into attractive visual designs. Instead of installing complicated desktop software, you can use a web browser to create Polaroid-inspired photographs, gallery-style frames, editorial posters and colorful image cards.</p>
+  <p>OmniKitHub combines frame designs, photo effects, color themes, canvas dimensions and typography controls. The live preview helps you see your changes before exporting your artwork.</p>
 
-        let imgObj = null;
-        let artStyle = 'polaroid';
-        let rotationDeg = 0;
+  <h3>How to Use Image Art Studio</h3>
+  <ol>
+   <li><strong>Upload a photo:</strong> Select a JPG, PNG or WEBP image from your device.</li>
+   <li><strong>Choose a frame:</strong> Select a Polaroid, gallery, modern, minimal or decorative frame preset.</li>
+   <li><strong>Apply a filter:</strong> Experiment with warm, cool, monochrome, cinematic and other image effects.</li>
+   <li><strong>Choose a color theme:</strong> Apply a coordinated background and accent palette.</li>
+   <li><strong>Select canvas dimensions:</strong> Pick a square, portrait, landscape or social-media format.</li>
+   <li><strong>Add typography:</strong> Enter your caption and subtitle and select a font.</li>
+   <li><strong>Customize the design:</strong> Adjust margins, corner radius and shadow intensity.</li>
+   <li><strong>Export:</strong> Download the completed artwork as a PNG or use Copy Image where supported.</li>
+  </ol>
 
-        const stylePresets = {
-            polaroid: { bg1: '#f1f5f9', bg2: '#cbd5e1', accent: '#2563eb', pad: 52 },
-            gallery: { bg1: '#fafaf9', bg2: '#e7e5e4', accent: '#0f172a', pad: 68 },
-            neon: { bg1: '#090d16', bg2: '#1e1b4b', accent: '#38bdf8', pad: 44 },
-            editorial: { bg1: '#fef3c7', bg2: '#fde68a', accent: '#9f1239', pad: 56 }
-        };
+  <h3>Key Features</h3>
+  <ul>
+   <li>20 creative photo frame presets.</li>
+   <li>20 photo filters and visual effects.</li>
+   <li>20 coordinated background color themes.</li>
+   <li>20 useful canvas formats for different projects.</li>
+   <li>Real-time preview using HTML5 Canvas.</li>
+   <li>Custom captions, subtitles and typography.</li>
+   <li>Adjustable margins, shadows and rounded corners.</li>
+   <li>PNG image export and clipboard copy on supported browsers.</li>
+   <li>Responsive interface for desktop, tablet and mobile.</li>
+   <li>Locally saved preferences and recent design history.</li>
+  </ul>
 
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
+  <h3>Image Art Studio vs Traditional Photo Editors</h3>
+  <table>
+   <thead><tr><th>Feature</th><th>Image Art Studio</th><th>Traditional Editor</th></tr></thead>
+   <tbody>
+    <tr><td>Installation</td><td>Not required</td><td>Often required</td></tr>
+    <tr><td>Photo frames</td><td>Built-in presets</td><td>Varies</td></tr>
+    <tr><td>Quick filters</td><td>One-click selection</td><td>Varies</td></tr>
+    <tr><td>PNG export</td><td>Yes</td><td>Usually</td></tr>
+    <tr><td>Learning curve</td><td>Beginner-friendly</td><td>Can be complex</td></tr>
+    <tr><td>Cost</td><td>Free</td><td>Varies</td></tr>
+   </tbody>
+  </table>
 
-        function createStarterImage() {
-            const off = document.createElement('canvas');
-            off.width = 800;
-            off.height = 640;
-            const octx = off.getContext('2d');
-            const g = octx.createLinearGradient(0, 0, 800, 640);
-            g.addColorStop(0, '#0284c7');
-            g.addColorStop(0.55, '#4f46e5');
-            g.addColorStop(1, '#ec4899');
-            octx.fillStyle = g;
-            octx.fillRect(0, 0, 800, 640);
+  <h3>Creative Use Cases</h3>
+  <p><strong>Social media graphics:</strong> Prepare attractive framed photos for Instagram, Facebook, Pinterest and other platforms. Choose an appropriate canvas format and add a short caption.</p>
+  <p><strong>Personal photography:</strong> Turn travel memories, family pictures, nature photographs and everyday moments into decorative art cards.</p>
+  <p><strong>Digital portfolios:</strong> Give photography samples a consistent gallery presentation with coordinated margins and colors.</p>
+  <p><strong>Marketing visuals:</strong> Create simple branded picture cards for product announcements, promotions and blog illustrations.</p>
+  <p><strong>Creative projects:</strong> Experiment with different visual styles for presentations, digital invitations and personal collections.</p>
 
-            octx.fillStyle = 'rgba(255,255,255,0.18)';
-            octx.beginPath();
-            octx.arc(620, 170, 110, 0, Math.PI * 2);
-            octx.fill();
+  <h3>Why Use Multiple Frame and Filter Presets?</h3>
+  <p>Different photographs benefit from different visual treatments. A bright landscape may look attractive inside a minimal white gallery frame, while a nighttime city photograph may work better with a dark background and a glowing accent. Warm filters can add a nostalgic mood, while monochrome effects can create a timeless editorial appearance.</p>
+  <p>Preset collections make experimentation faster. You can compare different designs without manually rebuilding every element. The live preview also makes it easier to select a style that complements your original photograph.</p>
 
-            octx.fillStyle = '#ffffff';
-            octx.font = 'bold 42px Arial, sans-serif';
-            octx.textAlign = 'center';
-            octx.fillText('IMAGE ART STUDIO', 400, 305);
+  <h3>Privacy and Image Security</h3>
+  <p>Image Art Studio is designed to process uploaded images directly inside your browser using HTML5 Canvas. The editing code does not require an image-processing API or upload your photograph to an editing server. Your original image remains on your device during the editing session.</p>
+  <p>Saved preferences and recent design settings may be stored in your browser's local storage. These settings are different from the original photograph. Clearing browser data can remove locally saved settings. Always use a trusted device when editing private photographs.</p>
 
-            octx.font = '600 20px Arial, sans-serif';
-            octx.fillStyle = '#e0f2fe';
-            octx.fillText('Upload your own photo to frame & style', 400, 350);
+  <h3>Frequently Asked Questions</h3>
+  <details><summary>1. Is Image Art Studio completely free?</summary><p>Yes. The tool is free to use without a paid subscription.</p></details>
+  <details><summary>2. Which image formats can I upload?</summary><p>The editor supports common JPG, PNG and WEBP images.</p></details>
+  <details><summary>3. Can I download my artwork?</summary><p>Yes. Use Download PNG to export your finished canvas.</p></details>
+  <details><summary>4. Does it work on mobile devices?</summary><p>Yes. The responsive interface supports modern mobile and desktop browsers.</p></details>
+  <details><summary>5. Do I need an API key?</summary><p>No. The built-in editing features work locally without a third-party image API.</p></details>
+  <details><summary>6. Are my photos uploaded to a server?</summary><p>The editor processes photos in the browser and does not send them to an image-processing server.</p></details>
+  <details><summary>7. Can I add custom captions?</summary><p>Yes. You can customize the main caption, subtitle and font selection.</p></details>
+  <details><summary>8. Can I use the artwork commercially?</summary><p>Usage rights depend on your original photo, fonts and other assets. Make sure you have the necessary permissions for your content.</p></details>
+  <details><summary>9. Why is clipboard copy unavailable?</summary><p>Clipboard image support depends on browser compatibility and secure-context permissions. Use PNG Download if copying is unavailable.</p></details>
+  <details><summary>10. Does resetting delete my uploaded original?</summary><p>Reset restores the editor settings. It does not delete files from your device.</p></details>
 
-            const im = new Image();
-            im.onload = () => {
-                imgObj = im;
-                renderArt();
-            };
-            im.src = off.toDataURL('image/png');
-        }
+  <h3>Start Creating with OmniKitHub</h3>
+  <p>Whether you are a photography enthusiast, content creator, blogger or casual user, Image Art Studio provides a straightforward way to style pictures. Explore the available presets, experiment with colors and typography, and create your next visual design in just a few steps. No complicated installation is necessary. Open OmniKitHub Image Art Studio, upload a picture and start creating.</p>
+ </article>
+</main>
 
-        function getFilterCss() {
-            const base = `brightness(${artBright.value}%) contrast(${artContrast.value}%)`;
-            if (artFilter.value === 'warm') return `${base} sepia(35%) saturate(125%)`;
-            if (artFilter.value === 'vivid') return `${base} saturate(145%)`;
-            if (artFilter.value === 'bw') return `${base} grayscale(100%)`;
-            return base;
-        }
+<footer class="footer">
+ <div class="container footer-container">
+  <div class="footer-brand">
+   <a href="../index.html" class="logo">
+    <i class="fa-solid fa-toolbox logo-icon"></i>
+    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+   </a>
+   <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+  </div>
+  <div class="footer-links">
+   <h4>Legal & Pages</h4>
+   <ul>
+    <li><a href="../pages/about.html">About Us</a></li>
+    <li><a href="../pages/contact.html">Contact Us</a></li>
+    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+    <li><a href="../pages/terms.html">Terms of Service</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
 
-        function isLightHex(hex) {
-            const c = String(hex || '#ffffff').replace('#', '');
-            if (c.length !== 6) return true;
-            const r = parseInt(c.slice(0, 2), 16);
-            const g = parseInt(c.slice(2, 4), 16);
-            const b = parseInt(c.slice(4, 6), 16);
-            return (r * 0.299 + g * 0.587 + b * 0.114) > 145;
-        }
+<script src="../script.js"></script>
+<script>
+(function(){
+"use strict";
 
-        function roundedRectPath(x, y, w, h, r) {
-            const rr = Math.min(r, w / 2, h / 2);
-            ctx.beginPath();
-            ctx.moveTo(x + rr, y);
-            ctx.arcTo(x + w, y, x + w, y + h, rr);
-            ctx.arcTo(x + w, y + h, x, y + h, rr);
-            ctx.arcTo(x, y + h, x, y, rr);
-            ctx.arcTo(x, y, x + w, y, rr);
-            ctx.closePath();
-        }
+const $ = id => document.getElementById(id);
+const canvas = $("artCanvas");
+const ctx = canvas.getContext("2d",{alpha:false});
+const status = $("statusMsg");
 
-        function renderArt() {
-            $('padVal').textContent = artPadding.value;
-            $('brightVal').textContent = artBright.value;
-            $('contrastVal').textContent = artContrast.value;
-            $('radiusVal').textContent = artRadius.value;
-            if (!imgObj) return;
+let photo = null;
+let photoName = "omnikit-art";
+let frame = "polaroid";
+let renderTimer = null;
 
-            const pad = Number(artPadding.value) || 48;
-            const radius = Number(artRadius.value) || 0;
-            const totalW = 900;
-            const totalH = 960;
-            canvas.width = totalW;
-            canvas.height = totalH;
+const frames = [
+["polaroid","Classic Polaroid"],["gallery","Gallery Mat"],
+["neon","Neon Glow"],["editorial","Editorial Poster"],
+["minimal","Minimal Border"],["double","Double Border"],
+["shadow","Floating Shadow"],["film","Film Photograph"],
+["vintage","Vintage Print"],["luxury","Luxury Gold"],
+["rounded","Rounded Card"],["bottom","Wide Caption Mount"],
+["museum","Museum Mount"],["instant","Instant Photo"],
+["comic","Comic Panel"],["gradient","Gradient Border"],
+["dark","Dark Gallery"],["soft","Soft Card"],
+["thick","Bold Frame"],["none","Borderless Art"]
+];
 
-            const bgGrad = ctx.createLinearGradient(0, 0, totalW, totalH);
-            bgGrad.addColorStop(0, artBg1.value);
-            bgGrad.addColorStop(1, artBg2.value);
-            ctx.fillStyle = bgGrad;
-            ctx.fillRect(0, 0, totalW, totalH);
+const filters = [
+["none","Natural"],["warm","Warm Golden"],["vivid","Vivid Boost"],
+["bw","Classic Black & White"],["sepia","Vintage Sepia"],
+["cool","Cool Blue"],["cinema","Cinematic"],
+["fade","Matte Fade"],["dramatic","Dramatic Contrast"],
+["soft","Soft Light"],["bright","Bright Exposure"],
+["dark","Moody Dark"],["retro","Retro Color"],
+["dream","Dreamy"],["noir","Film Noir"],
+["pastel","Pastel"],["crisp","Crisp Detail"],
+["sunset","Sunset"],["forest","Forest Green"],
+["rose","Rose Tone"]
+];
 
-            const captionSpace = 135;
-            const availW = totalW - pad * 2;
-            const availH = totalH - pad * 2 - captionSpace;
+const palettes = [
+["snow","#f8fafc","#e2e8f0","#2563eb"],
+["cream","#fff7ed","#fed7aa","#9a3412"],
+["ocean","#dbeafe","#93c5fd","#1d4ed8"],
+["midnight","#0f172a","#312e81","#38bdf8"],
+["rose","#fff1f2","#fecdd3","#be123c"],
+["lavender","#f5f3ff","#ddd6fe","#7c3aed"],
+["mint","#ecfdf5","#a7f3d0","#047857"],
+["sunset","#ffedd5","#fda4af","#c2410c"],
+["forest","#14532d","#166534","#bbf7d0"],
+["mono","#f5f5f5","#a3a3a3","#171717"],
+["gold","#fef3c7","#d6a84b","#78350f"],
+["berry","#701a75","#c026d3","#fce7f3"],
+["sky","#e0f2fe","#7dd3fc","#0369a1"],
+["coral","#fff1ed","#fdba9a","#c2410c"],
+["slate","#334155","#64748b","#f8fafc"],
+["sand","#f5f0e6","#d6c4a5","#78634b"],
+["aqua","#ccfbf1","#5eead4","#0f766e"],
+["plum","#581c87","#a855f7","#f3e8ff"],
+["charcoal","#18181b","#3f3f46","#facc15"],
+["peach","#fff7ed","#fdba74","#9a3412"]
+];
 
-            const isRotated = rotationDeg % 180 !== 0;
-            const srcW = isRotated ? imgObj.naturalHeight : imgObj.naturalWidth;
-            const srcH = isRotated ? imgObj.naturalWidth : imgObj.naturalHeight;
+const formats = [
+["square","Square Social","1:1",1080,1080],
+["portrait","Portrait","4:5",1080,1350],
+["landscape","Landscape","16:9",1600,900],
+["story","Story / Reel","9:16",1080,1920],
+["classic","Classic Photo","3:2",1500,1000],
+["wide","Wide Banner","2:1",1600,800],
+["pinterest","Pinterest Pin","2:3",1000,1500],
+["facebook","Facebook Post","1.91:1",1200,630],
+["cover","Social Cover","3:1",1500,500],
+["avatar","Profile Image","1:1",800,800],
+["a4","A4 Portrait","1:1.414",1240,1754],
+["a4land","A4 Landscape","1.414:1",1754,1240],
+["hd","HD Landscape","16:9",1920,1080],
+["uhd","Ultra HD","16:9",2560,1440],
+["photo","Photo Print","4:3",1200,900],
+["cinema","Cinema Wide","21:9",2100,900],
+["square2","Compact Square","1:1",800,800],
+["story2","Compact Story","9:16",900,1600],
+["banner2","Website Banner","3:1",1800,600],
+["postcard","Postcard","3:2",1800,1200]
+];
 
-            const ratio = Math.min(availW / srcW, availH / srcH);
-            const dw = Math.round(srcW * ratio);
-            const dh = Math.round(srcH * ratio);
-            const dx = Math.round((totalW - dw) / 2);
-            const dy = pad + Math.round((availH - dh) / 2);
+function populate(id,items){
+ const select=$(id);
+ items.forEach(item=>{
+  const opt=document.createElement("option");
+  opt.value=item[0];opt.textContent=item[1];
+  select.appendChild(opt);
+ });
+}
+populate("framePreset",frames);
+populate("filterPreset",filters);
+populate("palettePreset",palettes.map(p=>[p[0],p[0].charAt(0).toUpperCase()+p[0].slice(1)]));
+populate("formatPreset",formats.map(f=>[f[0],f[1]+" ("+f[2]+")"]));
 
-            ctx.save();
-            ctx.shadowColor = artStyle === 'neon' ? artAccent.value : 'rgba(15, 23, 42, 0.25)';
-            ctx.shadowBlur = artStyle === 'neon' ? 28 : 22;
-            ctx.shadowOffsetY = 10;
+function say(message){status.textContent=message;}
 
-            if (artStyle === 'polaroid') {
-                ctx.fillStyle = '#ffffff';
-                roundedRectPath(dx - 16, dy - 16, dw + 32, dh + 86, Math.max(4, radius));
-                ctx.fill();
-            } else if (artStyle === 'gallery') {
-                ctx.strokeStyle = artAccent.value;
-                ctx.lineWidth = 6;
-                roundedRectPath(dx - 10, dy - 10, dw + 20, dh + 20, radius);
-                ctx.stroke();
-            } else if (artStyle === 'neon') {
-                ctx.strokeStyle = artAccent.value;
-                ctx.lineWidth = 4;
-                roundedRectPath(dx - 6, dy - 6, dw + 12, dh + 12, radius);
-                ctx.stroke();
-            }
-            ctx.restore();
+function roundedRect(c,x,y,w,h,r){
+ r=Math.min(r,w/2,h/2);
+ c.beginPath();
+ c.moveTo(x+r,y);
+ c.arcTo(x+w,y,x+w,y+h,r);
+ c.arcTo(x+w,y+h,x,y+h,r);
+ c.arcTo(x,y+h,x,y,r);
+ c.arcTo(x,y,x+w,y,r);
+ c.closePath();
+}
 
-            ctx.save();
-            roundedRectPath(dx, dy, dw, dh, radius);
-            ctx.clip();
-            ctx.filter = getFilterCss();
+function getSelected(list,key){
+ return list.find(item=>item[0]===key)||list[0];
+}
 
-            const cx = dx + dw / 2;
-            const cy = dy + dh / 2;
-            ctx.translate(cx, cy);
-            ctx.rotate((rotationDeg * Math.PI) / 180);
-            if (isRotated) {
-                ctx.drawImage(imgObj, -dh / 2, -dw / 2, dh, dw);
-            } else {
-                ctx.drawImage(imgObj, -dw / 2, -dh / 2, dw, dh);
-            }
-            ctx.restore();
+function getFilter(){
+ const f=$("filterPreset").value;
+ const map={
+ none:"none",warm:"sepia(.35) saturate(1.25)",
+ vivid:"saturate(1.55) contrast(1.12)",
+ bw:"grayscale(1) contrast(1.15)",
+ sepia:"sepia(.85) contrast(1.05)",
+ cool:"hue-rotate(175deg) saturate(1.15)",
+ cinema:"contrast(1.3) saturate(1.2)",
+ fade:"contrast(.85) brightness(1.1) saturate(.75)",
+ dramatic:"contrast(1.55) saturate(1.1)",
+ soft:"brightness(1.12) saturate(.85)",
+ bright:"brightness(1.22) saturate(1.08)",
+ dark:"brightness(.75) contrast(1.2)",
+ retro:"sepia(.25) saturate(1.4) hue-rotate(-8deg)",
+ dream:"brightness(1.12) saturate(1.15) blur(.2px)",
+ noir:"grayscale(1) contrast(1.5) brightness(.85)",
+ pastel:"saturate(.7) brightness(1.13)",
+ crisp:"contrast(1.25) saturate(1.2)",
+ sunset:"sepia(.25) saturate(1.5) hue-rotate(-12deg)",
+ forest:"hue-rotate(35deg) saturate(1.2)",
+ rose:"sepia(.2) hue-rotate(315deg) saturate(1.25)"
+ };
+ return map[f]||"none";
+}
 
-            const lightBg = isLightHex(artBg1.value);
-            const textColor = lightBg ? '#0f172a' : '#f8fafc';
-            const subColor = lightBg ? '#475569' : '#cbd5e1';
+function roundImage(image,x,y,w,h,r){
+ ctx.save();
+ roundedRect(ctx,x,y,w,h,r);
+ ctx.clip();
+ ctx.filter=getFilter();
+ ctx.drawImage(image,x,y,w,h);
+ ctx.restore();
+}
 
-            ctx.textAlign = 'center';
-            ctx.fillStyle = textColor;
-            ctx.font = 'bold 28px Arial, sans-serif';
-            ctx.fillText(artCaption.value || '', totalW / 2, totalH - pad - 44);
+function wrapText(text,maxWidth,font){
+ ctx.font=font;
+ const words=text.split(/\s+/);
+ const lines=[];let line="";
+ for(const word of words){
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){
+   lines.push(line);line=word;
+  }else line=test;
+ }
+ if(line)lines.push(line);
+ return lines;
+}
 
-            ctx.fillStyle = artStyle === 'neon' ? artAccent.value : subColor;
-            ctx.font = 'bold 14px Arial, sans-serif';
-            ctx.fillText((artSub.value || '').toUpperCase(), totalW / 2, totalH - pad - 14);
-        }
+function render(){
+ if(!photo)return;
 
-        function exportCanvas(mime, ext, quality) {
-            renderArt();
-            const a = document.createElement('a');
-            a.download = `omnikit-image-art.${ext}`;
-            a.href = canvas.toDataURL(mime, quality);
-            a.click();
-            setStatus(`Exported ${ext.toUpperCase()} image.`);
-        }
+ const fmt=getSelected(formats,$("formatPreset").value);
+ const W=fmt[3],H=fmt[4];
+ canvas.width=W;canvas.height=H;
+ $("canvasSize").textContent=W+" × "+H;
 
-        artPhotoInput.addEventListener('change', e => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const im = new Image();
-                im.onload = () => {
-                    imgObj = im;
-                    rotationDeg = 0;
-                    renderArt();
-                    setStatus(`Loaded "${f.name}" into Image Art Studio.`);
-                };
-                im.src = ev.target.result;
-            };
-            reader.readAsDataURL(f);
-        });
+ const pad=Number($("artPadding").value);
+ const radius=Number($("roundness").value);
+ const shadow=Number($("shadowLevel").value);
+ $("padVal").textContent=pad;
+ $("roundVal").textContent=radius;
 
-        document.querySelectorAll('.style-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                artStyle = btn.dataset.art;
-                document.querySelectorAll('.style-btn').forEach(b => b.classList.toggle('active', b.dataset.art === artStyle));
-                const p = stylePresets[artStyle];
-                if (p) {
-                    artBg1.value = p.bg1;
-                    artBg2.value = p.bg2;
-                    artAccent.value = p.accent;
-                    artPadding.value = p.pad;
-                }
-                renderArt();
-                setStatus(`Applied "${btn.textContent.trim()}" art frame.`);
-            });
-        });
+ const palette=getSelected(palettes,$("palettePreset").value);
+ const bg1=$("customBg1").value;
+ const bg2=$("customBg2").value;
+ const accent=$("customAccent").value;
 
-        [artCaption, artSub, artBg1, artBg2, artAccent, artFilter, artPadding, artBright, artContrast, artRadius].forEach(el => {
-            el.addEventListener('input', renderArt);
-            el.addEventListener('change', renderArt);
-        });
+ const gradient=ctx.createLinearGradient(0,0,W,H);
+ gradient.addColorStop(0,bg1);
+ gradient.addColorStop(1,bg2);
+ ctx.fillStyle=gradient;ctx.fillRect(0,0,W,H);
 
-        $('rotateBtn').addEventListener('click', () => {
-            rotationDeg = (rotationDeg + 90) % 360;
-            renderArt();
-            setStatus(`Rotated image to ${rotationDeg}°.`);
-        });
+ const selectedFrame=$("framePreset").value;
+ const caption=$("artCaption").value;
+ const subtitle=$("artSub").value;
+ const font=$("fontPreset").value;
+ const fontSize=Number($("fontSize").value);
 
-        $('dlArtPngBtn').addEventListener('click', () => exportCanvas('image/png', 'png'));
-        $('dlArtJpgBtn').addEventListener('click', () => exportCanvas('image/jpeg', 'jpg', 0.92));
-        $('dlArtWebpBtn').addEventListener('click', () => exportCanvas('image/webp', 'webp', 0.92));
+ const captionArea=caption||subtitle?Math.max(115,fontSize*3.5):35;
+ const maxW=W-pad*2;
+ const maxH=H-pad*2-captionArea;
+ const ratio=Math.min(maxW/photo.naturalWidth,maxH/photo.naturalHeight);
+ const iw=Math.round(photo.naturalWidth*ratio);
+ const ih=Math.round(photo.naturalHeight*ratio);
+ const x=Math.round((W-iw)/2);
+ const y=pad+Math.round((maxH-ih)/2);
 
-        $('resetArtBtn').addEventListener('click', () => {
-            artFilter.value = 'none';
-            artBright.value = 100;
-            artContrast.value = 100;
-            artRadius.value = 12;
-            rotationDeg = 0;
-            artCaption.value = 'Golden Hour Moments';
-            artSub.value = 'OMNIKITHUB ART STUDIO';
-            document.querySelector('.style-btn[data-art="polaroid"]').click();
-            setStatus('Reset Image Art Studio.');
-        });
+ ctx.save();
+ ctx.shadowColor=shadow?"rgba(0,0,0,.5)":"transparent";
+ ctx.shadowBlur=shadow;
+ ctx.shadowOffsetY=shadow/2;
 
-        createStarterImage();
-    })();
-    </script>
+ switch(selectedFrame){
+ case "polaroid":
+ case "instant":
+  ctx.fillStyle="#fff";
+  ctx.fillRect(x-18,y-18,iw+36,ih+selectedFrame==="instant"?90:105);
+  break;
+ case "gallery":
+ case "museum":
+  ctx.fillStyle="#fff";
+  ctx.fillRect(x-26,y-26,iw+52,ih+52);
+  ctx.strokeStyle=accent;ctx.lineWidth=4;
+  ctx.strokeRect(x-26,y-26,iw+52,ih+52);
+  break;
+ case "neon":
+  ctx.shadowColor=accent;ctx.shadowBlur=35;
+  ctx.strokeStyle=accent;ctx.lineWidth=7;
+  ctx.strokeRect(x-9,y-9,iw+18,ih+18);
+  break;
+ case "double":
+  ctx.strokeStyle=accent;ctx.lineWidth=5;
+  ctx.strokeRect(x-15,y-15,iw+30,ih+30);
+  ctx.strokeRect(x-24,y-24,iw+48,ih+48);
+  break;
+ case "film":
+  ctx.fillStyle="#111";ctx.fillRect(x-15,y-25,iw+30,ih+50);
+  break;
+ case "luxury":
+  ctx.strokeStyle="#d4af37";ctx.lineWidth=13;
+  ctx.strokeRect(x-15,y-15,iw+30,ih+30);
+  break;
+ case "comic":
+  ctx.strokeStyle="#111";ctx.lineWidth=12;
+  ctx.strokeRect(x-8,y-8,iw+16,ih+16);
+  break;
+ case "gradient":
+  ctx.strokeStyle=accent;ctx.lineWidth=18;
+  ctx.strokeRect(x-12,y-12,iw+24,ih+24);
+  break;
+ case "dark":
+  ctx.strokeStyle="#fff";ctx.lineWidth=3;
+  ctx.strokeRect(x-10,y-10,iw+20,ih+20);
+  break;
+ case "thick":
+  ctx.fillStyle=accent;
+  ctx.fillRect(x-20,y-20,iw+40,ih+40);
+  break;
+ case "bottom":
+  ctx.fillStyle="#fff";ctx.fillRect(x-16,y-16,iw+32,ih+95);
+  break;
+ case "vintage":
+  ctx.fillStyle="#e8d5b7";ctx.fillRect(x-15,y-15,iw+30,ih+30);
+  break;
+ case "soft":
+ case "rounded":
+  ctx.fillStyle="#fff";roundedRect(ctx,x-14,y-14,iw+28,ih+28,22);ctx.fill();
+  break;
+ case "editorial":
+  ctx.strokeStyle=accent;ctx.lineWidth=2;
+  ctx.strokeRect(pad/2,pad/2,W-pad,H-pad);
+  break;
+ case "shadow":
+  ctx.fillStyle="#fff";ctx.fillRect(x-8,y-8,iw+16,ih+16);
+  break;
+ case "minimal":
+  ctx.strokeStyle=accent;ctx.lineWidth=2;
+  ctx.strokeRect(x-8,y-8,iw+16,ih+16);
+  break;
+ case "none":
+  break;
+ }
+ ctx.restore();
+
+ roundImage(photo,x,y,iw,ih,selectedFrame==="rounded"||selectedFrame==="soft"?Math.max(radius,18):radius);
+
+ const light=["snow","cream","rose","lavender","mint","sunset","gold","sky","coral","sand","peach"].includes(palette[0]);
+ const textColor=light?"#172033":"#fff";
+ const subColor=light?"#475569":"#e2e8f0";
+
+ ctx.textAlign="center";
+ ctx.textBaseline="middle";
+ const captionY=Math.min(H-pad/2,H- pad - 47);
+ ctx.fillStyle=textColor;
+ ctx.font="700 "+fontSize+"px "+font;
+ const lines=wrapText(caption,W-pad*2-20,"700 "+fontSize+"px "+font).slice(0,2);
+ lines.forEach((line,i)=>ctx.fillText(line,W/2,captionY+(i-(lines.length-1)/2)*(fontSize+5),W-pad*2));
+
+ ctx.fillStyle=selectedFrame==="neon"?accent:subColor;
+ ctx.font="700 "+Math.max(12,fontSize*.42)+"px "+font;
+ ctx.fillText(subtitle.toUpperCase(),W/2,H-pad/2+15,W-pad*2);
+
+ if(selectedFrame==="editorial"){
+  ctx.textAlign="left";ctx.fillStyle=accent;
+  ctx.font="800 "+Math.max(14,fontSize*.55)+"px "+font;
+  ctx.fillText("VISUAL COLLECTION",pad,H-pad/2,W-pad*2);
+ }
+}
+
+function scheduleRender(){
+ clearTimeout(renderTimer);
+ renderTimer=setTimeout(render,30);
+}
+
+function loadStarter(){
+ const c=document.createElement("canvas");
+ c.width=900;c.height=700;
+ const g=c.getContext("2d");
+ const gradient=g.createLinearGradient(0,0,900,700);
+ gradient.addColorStop(0,"#0ea5e9");
+ gradient.addColorStop(.5,"#6366f1");
+ gradient.addColorStop(1,"#ec4899");
+ g.fillStyle=gradient;g.fillRect(0,0,900,700);
+ g.fillStyle="rgba(255,255,255,.2)";
+ g.beginPath();g.arc(690,190,120,0,Math.PI*2);g.fill();
+ g.fillStyle="#fff";g.textAlign="center";
+ g.font="bold 56px Arial";g.fillText("IMAGE ART STUDIO",450,320);
+ g.font="24px Arial";g.fillText("Upload a photo to begin creating",450,375);
+ const img=new Image();
+ img.onload=()=>{photo=img;render()};
+ img.src=c.toDataURL("image/png");
+}
+
+$("artPhotoInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  say("Please select a JPG, PNG or WEBP image.");return;
+ }
+ if(file.size>20*1024*1024){
+  say("Image exceeds the 20 MB limit.");return;
+ }
+ const url=URL.createObjectURL(file);
+ const img=new Image();
+ img.onload=()=>{
+  photo=img;photoName=file.name.replace(/\.[^.]+$/,"");
+  render();say("Photo loaded successfully.");
+  URL.revokeObjectURL(url);
+ };
+ img.onerror=()=>{say("Unable to load this image.");URL.revokeObjectURL(url)};
+ img.src=url;
+});
+
+const drop=$("dropArea");
+["dragenter","dragover"].forEach(event=>{
+ drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add("dragging")});
+});
+["dragleave","drop"].forEach(event=>{
+ drop.addEventListener(event,e=>{e.preventDefault();drop.classList.remove("dragging")});
+});
+drop.addEventListener("drop",e=>{
+ const file=e.dataTransfer.files[0];
+ if(!file)return;
+ const input=$("artPhotoInput");
+ try{
+  const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;
+  input.dispatchEvent(new Event("change"));
+ }catch(err){say("Please use the upload button to select your image.")};
+});
+
+$("framePreset").addEventListener("change",()=>{frame=$("framePreset").value;scheduleRender()});
+
+["filterPreset","palettePreset","formatPreset","artCaption","artSub","fontPreset","fontSize","customBg1","customBg2","customAccent","artPadding","roundness","shadowLevel"].forEach(id=>{
+ $(id).addEventListener("input",scheduleRender);
+ $(id).addEventListener("change",scheduleRender);
+});
+
+$("palettePreset").addEventListener("change",()=>{
+ const p=getSelected(palettes,$("palettePreset").value);
+ $("customBg1").value=p[1];
+ $("customBg2").value=p[2];
+ $("customAccent").value=p[3];
+ scheduleRender();
+});
+
+function settings(){
+ return {
+ frame:$("framePreset").value,
+ filter:$("filterPreset").value,
+ palette:$("palettePreset").value,
+ format:$("formatPreset").value,
+ caption:$("artCaption").value,
+ subtitle:$("artSub").value,
+ font:$("fontPreset").value,
+ fontSize:$("fontSize").value,
+ bg1:$("customBg1").value,
+ bg2:$("customBg2").value,
+ accent:$("customAccent").value,
+ padding:$("artPadding").value,
+ radius:$("roundness").value,
+ shadow:$("shadowLevel").value
+ };
+}
+
+function applySettings(s){
+ if(!s)return;
+ const map={
+ framePreset:"frame",filterPreset:"filter",palettePreset:"palette",
+ formatPreset:"format",artCaption:"caption",artSub:"subtitle",
+ fontPreset:"font",fontSize:"fontSize",customBg1:"bg1",
+ customBg2:"bg2",customAccent:"accent",artPadding:"padding",
+ roundness:"radius",shadowLevel:"shadow"
+ };
+ Object.keys(map).forEach(id=>{
+  const value=s[map[id]];
+  if(value!==undefined)$(id).value=value;
+ });
+ render();
+}
+
+function saveLocal(){
+ try{
+  localStorage.setItem("omnikit_art_settings",JSON.stringify(settings()));
+ }catch(e){say("Browser storage is unavailable.");}
+}
+
+function addHistory(){
+ try{
+  const history=JSON.parse(localStorage.getItem("omnikit_art_history")||"[]");
+  const s=settings();
+  history.unshift(s);
+  localStorage.setItem("omnikit_art_history",JSON.stringify(history.slice(0,5)));
+  showHistory();
+ }catch(e){}
+}
+
+function showHistory(){
+ const container=$("historyList");
+ container.replaceChildren();
+ let history=[];
+ try{history=JSON.parse(localStorage.getItem("omnikit_art_history")||"[]")}catch(e){}
+ if(!history.length){
+  container.textContent="Your recent designs will appear here.";return;
+ }
+ history.forEach((item,index)=>{
+  const btn=document.createElement("button");
+  btn.className="history-item";
+  btn.textContent="Design "+(index+1);
+  btn.addEventListener("click",()=>{applySettings(item);say("Previous settings restored.")});
+  container.appendChild(btn);
+ });
+}
+
+$("saveBtn").addEventListener("click",()=>{
+ saveLocal();addHistory();say("Your settings were saved in this browser.");
+});
+
+$("downloadBtn").addEventListener("click",()=>{
+ try{
+  render();
+  canvas.toBlob(blob=>{
+   if(!blob){say("PNG export failed. Try a smaller image.");return}
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement("a");
+   a.href=url;
+   a.download=(photoName||"omnikit-art")+"-image-art.png";
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
+   saveLocal();addHistory();say("Your PNG artwork was downloaded.");
+  },"image/png");
+ }catch(e){say("Export failed. Try another image or canvas size.")}
+});
+
+$("copyBtn").addEventListener("click",async()=>{
+ try{
+  if(!navigator.clipboard||!window.ClipboardItem)throw new Error("Clipboard unavailable");
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("Image conversion failed");
+  await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);
+  say("Artwork copied. Paste it into your supported application.");
+ }catch(e){say("Clipboard copy is unavailable here. Please use Download PNG.")};
+});
+
+$("resetBtn").addEventListener("click",()=>{
+ $("framePreset").value="polaroid";
+ $("filterPreset").value="none";
+ $("palettePreset").value="snow";
+ $("formatPreset").value="square";
+ $("artCaption").value="Golden Hour Moments";
+ $("artSub").value="CREATED WITH OMNIKITHUB";
+ $("fontPreset").value="Arial";
+ $("fontSize").value=30;
+ $("customBg1").value="#f8fafc";
+ $("customBg2").value="#e2e8f0";
+ $("customAccent").value="#2563eb";
+ $("artPadding").value=48;
+ $("roundness").value=8;
+ $("shadowLevel").value=20;
+ render();say("Studio settings have been reset.");
+});
+
+const themeBtn=$("theme-toggle");
+if(themeBtn){
+ themeBtn.addEventListener("click",()=>{
+  const dark=document.documentElement.getAttribute("data-theme")!=="dark";
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  try{localStorage.setItem("omnikithub_theme",dark?"dark":"light")}catch(e){}
+  themeBtn.innerHTML=dark?'<i class="fa-solid fa-sun"></i>':'<i class="fa-solid fa-moon"></i>';
+ });
+}
+
+try{
+ const saved=JSON.parse(localStorage.getItem("omnikit_art_settings")||"null");
+ if(saved)applySettings(saved);
+ else loadStarter();
+}catch(e){loadStarter()}
+showHistory();
+
+})();
+</script>
 </body>
 </html>
