@@ -190,8 +190,10 @@ try {
  .card-contact-grid{gap:5px}
 }
 @media print{
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
  body{background:#fff!important}
- header,footer,.crumbs,.editor-panel,.studio-heading,.preview-toolbar,.card-label,.guide-card,.no-print{display:none!important}
+ header,footer,.crumbs,.editor-panel,.studio-heading,.preview-toolbar,.card-label,.guide-card,.preview-panel>.small-muted,.no-print{display:none!important}
+ .business-card{outline:.2mm solid #bbb}
  .main-wrapper,.studio-layout,.preview-panel,.card-stage{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important}
  .card-stage{display:flex!important;gap:12mm!important}
  .business-card{width:90mm!important;max-width:none!important;aspect-ratio:1.75/1!important;box-shadow:none!important;break-inside:avoid}
@@ -267,7 +269,6 @@ try {
     <div class="field"><label for="bcRole">Job Title / Role</label><input id="bcRole" placeholder="Creative Director" maxlength="55"></div>
    </div>
    <div class="two-col">
-    <div class="field"><label for="bcCompany">Company / Brand</label><input id="bcCompany" placeholder="North Creative" maxlength="45"></div>
     <div class="field"><label for="bcTagline">Tagline</label><input id="bcTagline" placeholder="Ideas into meaningful experiences" maxlength="75"></div>
    </div>
    <div class="two-col">
@@ -393,9 +394,9 @@ try {
    </div>
 
    <div class="three-col">
-    <div class="field"><label for="bcAccent">Accent</label><input type="color" id="bcAccent" value="#2563eb"></div>
+    <div class="field"><label for="bcAccent">Accent</label><input type="color" id="bcAccent" value="#64748b"></div>
     <div class="field"><label for="bcFrontBg">Front Background</label><input type="color" id="bcFrontBg" value="#ffffff"></div>
-    <div class="field"><label for="bcBackBg">Back Background</label><input type="color" id="bcBackBg" value="#0f172a"></div>
+    <div class="field"><label for="bcBackBg">Back Background</label><input type="color" id="bcBackBg" value="#ffffff"></div>
    </div>
 
    <div class="two-col">
@@ -477,7 +478,6 @@ try {
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
        <img class="card-logo" id="outLogo" alt="Company logo" style="display:none">
-       <span class="card-company" id="outCompany"></span>
       </div>
      </div>
      <div>
@@ -493,7 +493,7 @@ try {
 
     <div class="card-label">Back Side</div>
     <div class="business-card back" id="cardBack">
-     <div class="back-brand" id="outBackCompany"></div>
+     <div class="back-brand" id="outBackName"></div>
      <div class="back-tagline" id="outTagline"></div>
      <div class="back-website" id="outBackWeb"></div>
      <div class="qr-preview" id="outQr"></div>
@@ -600,7 +600,7 @@ const DRAFT_KEY = "omnikithub_business_card_v3";
 const HISTORY_KEY = "omnikithub_business_card_history_v3";
 
 const fieldIds = [
- "bcName","bcRole","bcCompany","bcTagline","bcPhone","bcEmail","bcWeb",
+ "bcName","bcRole","bcTagline","bcPhone","bcEmail","bcWeb",
  "bcWhatsApp","bcAddress","bcCity","bcCountry","bcInstagram","bcFacebook",
  "bcLinkedin","bcX","bcYoutube","bcTiktok","bcPinterest","bcGithub",
  "bcPortfolio","bcBooking","bcBehance","bcDribbble","bcFont","bcAccent",
@@ -609,14 +609,14 @@ const fieldIds = [
 ];
 
 const defaults = {
- bcName:"",bcRole:"",bcCompany:"",
+ bcName:"",bcRole:"",
  bcTagline:"",bcPhone:"",
  bcEmail:"",bcWeb:"",bcWhatsApp:"",
  bcAddress:"",bcCity:"",bcCountry:"",bcInstagram:"",bcFacebook:"",
  bcLinkedin:"",bcX:"",bcYoutube:"",bcTiktok:"",bcPinterest:"",bcGithub:"",
  bcPortfolio:"",bcBooking:"",bcBehance:"",bcDribbble:"",
- bcFont:"Arial, sans-serif",bcAccent:"#2563eb",bcFrontBg:"#ffffff",
- bcBackBg:"#0f172a",bcLayout:"standard",bcShape:"13px",
+ bcFont:"Arial, sans-serif",bcAccent:"#64748b",bcFrontBg:"#ffffff",
+ bcBackBg:"#ffffff",bcLayout:"standard",bcShape:"13px",
  bcQrValue:"",bcNameSize:"22",bcNameWeight:"800",
  bcNameTransform:"none",bcLetterSpacing:"0"
 };
@@ -694,12 +694,12 @@ const textStyles = [
  ["Minimal","Helvetica, sans-serif","500",".5px"]
 ];
 
-let activeTemplate = "classic";
-let activeTextStyle = 0;
+let activeTemplate = "";
+let activeTextStyle = -1;
 let photoData = "";
 let logoData = "";
 let qrReady = false;
-let currentPreset = 0;
+let currentPreset = -1;
 let previewMode = "desktop";
 let previewDark = false;
 
@@ -725,9 +725,11 @@ function applyData(data){
  });
  photoData = typeof data.photoData === "string" ? data.photoData : "";
  logoData = typeof data.logoData === "string" ? data.logoData : "";
- currentPreset = Number.isInteger(data.currentPreset) ? data.currentPreset : 0;
- activeTemplate = templates.some(x=>x[1]===data.activeTemplate) ? data.activeTemplate : "classic";
- activeTextStyle = Number.isInteger(data.activeTextStyle) && textStyles[data.activeTextStyle] ? data.activeTextStyle : 0;
+ currentPreset = Number.isInteger(data.currentPreset) ? data.currentPreset : -1;
+ activeTemplate = templates.some(x=>x[1]===data.activeTemplate) ? data.activeTemplate : "";
+ activeTextStyle = Number.isInteger(data.activeTextStyle) && textStyles[data.activeTextStyle] ? data.activeTextStyle : -1;
+ $("qrCode").replaceChildren();
+ if(cleanText($("bcQrValue").value)) generateQr();
  updateImagePreviews();
  render();
  updateActivePreset();
@@ -748,8 +750,7 @@ function loadDraft(){
   const raw = localStorage.getItem(DRAFT_KEY);
   if(!raw) return;
   const data=JSON.parse(raw);
-  const demo={bcName:"Alex Morgan",bcRole:"Creative Director",bcCompany:"North Creative",
-   bcTagline:"Ideas into meaningful experiences",bcPhone:"+1 555 010 2020",
+  const demo={bcName:"Alex Morgan",bcRole:"Creative Director",bcTagline:"Ideas into meaningful experiences",bcPhone:"+1 555 010 2020",
    bcEmail:"hello@example.com",bcWeb:"https://example.com",bcQrValue:"https://www.omnikithub.com"};
   Object.keys(demo).forEach(k=>{ if(data[k]===demo[k]) data[k]=""; });
   applyData(data);
@@ -914,7 +915,6 @@ function renderSocial(){
 function render(){
  const name=cleanText($("bcName").value);
  const role=cleanText($("bcRole").value);
- const company=cleanText($("bcCompany").value);
  const tagline=cleanText($("bcTagline").value);
  const phone=cleanText($("bcPhone").value);
  const email=cleanText($("bcEmail").value);
@@ -928,12 +928,11 @@ function render(){
 
  $("outName").textContent=name;
  $("outRole").textContent=role;
- $("outCompany").textContent=company;
  $("outPhone").textContent=phone;
  $("outEmail").textContent=email;
  $("outWeb").textContent=web;
  $("outLocation").textContent=location;
- $("outBackCompany").textContent=company;
+ $("outBackName").textContent=name;
  $("outTagline").textContent=tagline;
  $("outBackWeb").textContent=web;
  $("outBackFooter").textContent=phone || email;
@@ -955,17 +954,17 @@ function render(){
  front.style.borderRadius=$("bcShape").value;
  front.style.setProperty("--studio-accent",accent);
  back.style.background=activeTemplate==="gradient"
-  ?"linear-gradient(135deg,"+backBg+", "+accent+")"
-  :"linear-gradient(135deg,"+backBg+", "+accent+")";
+  ?"linear-gradient(135deg,"+backBg+", "+accent+")":backBg;
+ back.style.color=(activeTemplate==="gradient" || activeTemplate==="luxury")
+  ?"#ffffff":(isLight(backBg)?"#172033":"#ffffff");
  back.style.fontFamily=font;
  back.style.borderRadius=$("bcShape").value;
  back.style.setProperty("--studio-accent",accent);
- $("outCompany").style.background=accent+"22";
- $("outCompany").style.color=isLight(frontBg)?accent:"#ffffff";
  $("outName").style.fontSize="clamp("+Math.max(13,Number($("bcNameSize").value)-5)+"px,3vw,"+Number($("bcNameSize").value)+"px)";
  $("outName").style.fontWeight=$("bcNameWeight").value;
  $("outName").style.textTransform=$("bcNameTransform").value;
  $("outName").style.letterSpacing=$("bcLetterSpacing").value;
+ ["fontWeight","textTransform","letterSpacing","fontSize"].forEach(k=>$("outBackName").style[k]=$("outName").style[k]);
  updateActiveTextStyle();
 
  const useCentered=(layout==="centered" || activeTemplate==="center");
@@ -991,6 +990,10 @@ function render(){
   front.style.borderLeft="none";
  }
 
+ back.style.boxShadow=front.style.boxShadow;
+ back.style.border=front.style.border;
+ back.style.borderLeft=front.style.borderLeft;
+
  renderSocial();
  updateImagePreviews();
  if(!cleanText($("bcQrValue").value)) $("qrCode").replaceChildren();
@@ -1002,7 +1005,7 @@ function render(){
 // Card e shudhu seta-i dekhabe ja user add koreche
 function hideEmpty(){
  const show=(el,on)=>el.style.display=on?"":"none";
- ["outName","outRole","outCompany","outBackCompany","outTagline","outBackWeb","outBackFooter"]
+ ["outName","outRole","outBackName","outTagline","outBackWeb","outBackFooter"]
   .forEach(id=>show($(id),$(id).textContent!==""));
  ["outPhone","outEmail","outWeb","outLocation"]
   .forEach(id=>show($(id).parentElement,$(id).textContent!==""));
@@ -1177,7 +1180,6 @@ function exportVcf(){
   "VERSION:3.0",
   "N:"+escapeVcf(last)+";"+escapeVcf(first)+";;;",
   "FN:"+escapeVcf(name),
-  "ORG:"+escapeVcf($("bcCompany").value),
   "TITLE:"+escapeVcf($("bcRole").value)
  ];
  const phone=cleanText($("bcPhone").value);
@@ -1211,7 +1213,6 @@ function getPlainDetails(){
  return [
   cleanText($("bcName").value),
   cleanText($("bcRole").value),
-  cleanText($("bcCompany").value),
   cleanText($("bcPhone").value),
   cleanText($("bcEmail").value),
   cleanText($("bcWeb").value),
@@ -1252,11 +1253,12 @@ function resetAll(){
  });
  photoData="";
  logoData="";
- currentPreset=0;
- activeTemplate="classic";activeTextStyle=0;
+ currentPreset=-1;
+ activeTemplate="";activeTextStyle=-1;
  $("bcPhoto").value="";
  $("bcLogo").value="";
- applyPreset(0);
+ updateActivePreset();
+ updateActiveTemplate();
  updateImagePreviews();
  generateQr();
  render();
