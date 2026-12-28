@@ -1,480 +1,351 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Template Studio — Free Online Notice, Certificate &amp; Document Templates | OmniKitHub</title>
-    <meta name="description" content="Customize ready-made templates for notices, certificates, project briefs, and invitations online for free with live preview, print, and instant PDF export.">
-    <meta name="keywords" content="template studio, free notice template, certificate maker online, document template generator, printable templates, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/template-studio.html">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/template-studio.html">
-    <meta property="og:title" content="Template Studio — Ready-to-Edit Document & Visual Templates | OmniKitHub">
-    <meta property="og:description" content="Edit notices, certificates, briefs, and invitations in your browser with live preview and PDF export.">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Template Studio - OmniKitHub",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://www.omnikithub.com/tools/template-studio.html"
-    }
-    </script>
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
-    <style>
-        :root {
-            --tpl-accent: #1d4ed8;
-            --tpl-font: 'Poppins', 'Hind Siliguri', sans-serif;
-        }
-
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
-
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
-
-        .controls-panel, .canvas-panel, .studio-guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
-
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
-
-        .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .tpl-btn {
-            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
-        }
-        .tpl-btn.active, .tpl-btn:hover {
-            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
-        }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        @media (max-width: 620px) { .grid-2 { grid-template-columns: 1fr; } }
-
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        input[type="text"], input[type="color"], textarea, select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-        input:focus, textarea:focus, select:focus { border-color: var(--accent-color); }
-        textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
-
-        .doc-stage {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 22px; min-height: 520px;
-            display: flex; align-items: center; justify-content: center;
-        }
-
-        .doc-sheet {
-            width: 100%; max-width: 620px; background: #ffffff; color: #0f172a;
-            border-radius: 12px; padding: 34px 32px; font-family: var(--tpl-font);
-            border: 2px solid var(--tpl-accent);
-            box-shadow: 0 18px 40px rgba(15, 23, 42, .14);
-        }
-
-        .doc-top-meta {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            font-size: 11.5px; font-weight: 700; color: #475569;
-            padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; margin-bottom: 18px;
-        }
-        .doc-org-pill {
-            padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-            background: rgba(29, 78, 216, 0.12); color: var(--tpl-accent);
-        }
-
-        .doc-title {
-            margin: 0; font-size: 25px; font-weight: 800; color: var(--tpl-accent);
-            line-height: 1.25; text-align: center;
-        }
-        .doc-sub {
-            margin: 6px 0 20px; font-size: 13.5px; font-weight: 600;
-            color: #475569; text-align: center;
-        }
-
-        .doc-body {
-            font-size: 14px; line-height: 1.75; color: #1e293b;
-            white-space: pre-line; margin-bottom: 28px;
-        }
-
-        .doc-sign-row {
-            display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
-            padding-top: 22px; border-top: 1px dashed #cbd5e1; font-size: 12.5px;
-        }
-        .doc-sign-line {
-            border-top: 1px solid #334155; padding-top: 6px; min-width: 170px;
-            text-align: center; font-weight: 700; color: #0f172a;
-        }
-
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
-
-        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
-        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
-        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
-        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
-        .guide-list li { margin-bottom: 6px; }
-
-        @media print {
-            body { background: #fff !important; }
-            header, footer, nav.crumbs, .controls-panel, .studio-guide-card, .canvas-panel h2 { display: none !important; }
-            .main-wrapper, .studio-workspace, .canvas-panel, .doc-stage { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Template Studio: 60+ Card & Certificate Designs</title>
+<meta name="description" content="Make wedding cards, business cards, ID cards, certificates and notices free. Add logo, photo and signature, then download PNG or save as PDF.">
+<meta name="keywords" content="template studio, wedding card maker, business card maker, certificate maker, ID card maker, company templates, invitation maker, free templates online">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/template-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:title" content="Free Template Studio: 60+ Card & Certificate Designs">
+<meta property="og:description" content="Wedding cards, company cards, certificates and documents with your logo and signature.">
+<meta property="og:url" content="https://www.omnikithub.com/tools/template-studio.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Template Studio">
+<meta name="twitter:description" content="Design cards and certificates in your browser.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&family=Parisienne&family=Sacramento&family=Allura&family=Playfair+Display&family=Cormorant+Garamond&family=Cinzel&family=Libre+Baskerville&family=Lora&family=Merriweather&family=EB+Garamond&family=Poppins&family=Montserrat&family=Raleway&family=Inter&family=Lato&family=Nunito&family=Oswald&family=Josefin+Sans&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Template Studio","url":"https://www.omnikithub.com/tools/template-studio.html","applicationCategory":"DesignApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Template Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All templates are free and no account is needed."}},
+{"@type":"Question","name":"Can I add my logo and signature?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload a logo, photo and two signature images. Transparent PNG files look best."}},
+{"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Images are read and drawn inside your browser and are not uploaded by this tool."}},
+{"@type":"Question","name":"How do I get a PDF?","acceptedAnswer":{"@type":"Answer","text":"Press Print or save PDF and choose Save as PDF in the print window."}}
+]}]}
+</script>
+<style>
+.ts{max-width:1200px;width:100%;margin:0 auto;padding:24px 16px 40px}
+.ts h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;margin-bottom:14px}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+@media(max-width:860px){.ws{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:14px;padding:18px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.ts label{display:block;font-size:.82rem;font-weight:600;margin-top:8px}
+.ts input,.ts select,.ts textarea{width:100%;margin-top:3px;padding:9px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.95rem}
+.ts button{padding:9px 14px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-weight:600;cursor:pointer}
+.ts button.pri{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#cv{display:block;max-width:100%;max-height:80vh;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#msg{font-size:.85rem;margin-top:8px}
+.art{line-height:1.75}.art h2{margin:22px 0 8px;font-size:1.3rem}.art h3{margin:12px 0 4px;font-size:1.05rem}.art p,.art ul,.art ol{margin-bottom:10px}.art ul,.art ol{padding-left:22px}.art a{color:var(--accent-color);text-decoration:underline}
+.art .tw{overflow-x:auto}.art table{width:100%;border-collapse:collapse}.art td,.art th{border-bottom:1px solid var(--card-border);padding:8px;text-align:left}
+#printImg{display:none}
+@media print{body>*:not(#printImg){display:none!important}body::before{display:none}body{background:#fff!important;min-height:0}#printImg{display:block;max-width:100%;max-height:260mm;margin:auto}}
+</style>
 </head>
 <body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
-    </header>
+<script>try{if(localStorage.getItem('omnikithub_theme')==='dark')document.body.className='dark-theme'}catch(e){}</script>
+<header class="navbar"><div class="container nav-container">
+<a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+<div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button></div>
+</div></header>
+<main class="ts">
+<h1>Template Studio: Free Card, Certificate and Document Maker</h1>
+<div class="ws">
+<section>
+<div class="card">
+<label>Template<select id="tpl"></select></label>
+<div class="two"><label>Color theme<select id="theme"></select></label><label>Border design<select id="border"></select></label><label>Heading font<select id="font"></select></label><label>Monogram logo (A–Z)<select id="mono"></select></label></div>
+<label>Company or host<input id="org"></label>
+<label>Heading<input id="title"></label>
+<label>Subheading<input id="sub"></label>
+<label>Name (person or couple)<input id="name"></label>
+<label>Message<textarea id="body" rows="4"></textarea></label>
+<label>Details (date, venue, contact)<textarea id="info" rows="2"></textarea></label>
+<div class="two"><label>Left signature label<input id="sl"></label><label>Right signature label<input id="sr"></label><label>Left signer name<input id="nl"></label><label>Right signer name<input id="nr"></label></div>
+<div class="two"><label>Upload logo<input type="file" accept="image/*" data-img="logo"></label><label>Upload photo<input type="file" accept="image/*" data-img="photo"></label><label>Left signature image<input type="file" accept="image/*" data-img="sigl"></label><label>Right signature image<input type="file" accept="image/*" data-img="sigr"></label><label>Background image<input type="file" accept="image/*" data-img="bg"></label></div>
+<div class="row"><button id="noimg">Remove images</button><button id="reset">Reset template</button></div>
+</div>
+</section>
+<section class="card">
+<canvas id="cv" role="img" aria-label="Design preview"></canvas>
+<div class="row"><button class="pri" id="png">Download PNG</button><button id="print">Print or save PDF</button><button id="copy">Copy text</button><button id="save">Save draft</button></div>
+<div class="two"><label>Saved drafts<select id="drafts"></select></label></div>
+<div class="row"><button id="del">Delete selected draft</button></div>
+<p id="msg" role="status"></p>
+</section>
+</div>
 
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Template Studio</nav>
+<article class="card art">
+<h2>Design cards and documents in your browser</h2>
+<p>Template Studio is a free online maker for the printed and digital pieces that homes, schools and businesses need again and again: wedding invitations, business cards, staff ID cards, certificates, notices and letters. Pick a ready design, replace the sample words with your own, add your logo and signature, and download the finished artwork. There is no sign-up and no software to install.</p>
+<p>The studio includes more than sixty templates, twenty-two color themes, twenty border designs and twenty heading fonts. Because each choice is independent, one template can look classic, modern or festive in a few seconds.</p>
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-file-lines"></i> Template Studio</h1>
-                    <span class="studio-badge">Studio #09 • Free</span>
-                </div>
+<h2>How to use Template Studio</h2>
+<ol>
+<li>Choose a template from the grouped list: wedding, company cards, certificates or company documents.</li>
+<li>Pick a color theme, border and heading font.</li>
+<li>Edit the company or host name, heading, subheading, name, message and details.</li>
+<li>Upload a logo, photo or signature images, or choose a letter for a monogram logo.</li>
+<li>Check the preview, then download a PNG or use Print or save PDF.</li>
+</ol>
+<h3>Adding signatures</h3>
+<p>Sign on white paper with a dark pen, photograph it, crop it closely and remove the background for the cleanest result. A transparent PNG sits neatly above the signature line. The right label starts as “Authorized Coordinator”, and you can change it to Director, Principal, Manager or any title. Only use a signature with the signer’s permission.</p>
+<h3>Saving drafts</h3>
+<p>Press Save draft to keep the text and style choices in this browser. Uploaded images are not stored in drafts, so add them again when you reopen a design.</p>
 
-                <div class="sec-label">1. Choose a Template</div>
-                <div class="tpl-grid" id="tplGrid">
-                    <button type="button" class="tpl-btn active" data-tpl="notice"><i class="fa-solid fa-bullhorn"></i> Official Notice</button>
-                    <button type="button" class="tpl-btn" data-tpl="certificate"><i class="fa-solid fa-award"></i> Certificate</button>
-                    <button type="button" class="tpl-btn" data-tpl="brief"><i class="fa-solid fa-clipboard-list"></i> Project Brief</button>
-                    <button type="button" class="tpl-btn" data-tpl="invite"><i class="fa-solid fa-envelope-open-text"></i> Event Invite</button>
-                </div>
+<h2>Choosing the right template</h2>
+<h3>Wedding cards</h3>
+<p>The wedding group covers the whole celebration: invitation, Nikah, Hindu and church ceremonies, Gaye Holud, Mehndi night, reception, engagement, save the date, anniversary and thank-you cards. Put the couple’s names in the name field and keep the date and venue on separate lines. A script heading font with a floral frame feels warm, while Cinzel with a double line looks formal. Check the spelling of every name before sharing.</p>
+<h3>Company and ID cards</h3>
+<p>Business cards use a wide layout with the logo on the left and contact details on the right. Keep to the lines guests actually need: name, role, company, phone, email and website. ID cards and visitor passes use a tall layout that suits a portrait photo. Add an ID number and expiry date in the details box so staff can check them at a glance.</p>
+<h3>Certificates and letters</h3>
+<p>Certificates use a landscape page with two signature positions, so an instructor and a coordinator can both sign. Letters and notices use a portrait page. Keep the message concise, because the text shrinks automatically to fit the space, and very long letters are better prepared in a word processor.</p>
+<h2>Design tips for a polished result</h2>
+<p>Use one strong color theme across related pieces so your material looks connected. Dark themes such as Maroon Gold or Black Gold look striking on screens but use more ink when printed. A logo with a transparent background blends into any theme. Background images appear faintly behind the text, so choose a simple picture without busy detail. Before a large print order, ask a friend to read the proof for mistakes you may have missed.</p>
 
-                <div class="sec-label">2. Organization &amp; Meta</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="tOrg">Organization / Issuer</label>
-                        <input type="text" id="tOrg" value="OmniKitHub Administration">
-                    </div>
-                    <div class="field">
-                        <label for="tRef">Ref No. / Date</label>
-                        <input type="text" id="tRef" value="Ref: OKH-2026-14 | Dec 14, 2026">
-                    </div>
-                </div>
+<h2>Features</h2>
+<ul>
+<li>Wedding, engagement, reception and save-the-date designs with script fonts.</li>
+<li>Business cards, employee ID cards, visitor passes and greeting cards for companies.</li>
+<li>Certificates of achievement, participation, training and service.</li>
+<li>Offer, appreciation and experience letters, notices, agendas, receipts and more.</li>
+<li>Logo, photo, signature and background uploads.</li>
+<li>Automatic text wrapping and size fitting, plus light and dark mode.</li>
+</ul>
 
-                <div class="sec-label">3. Heading &amp; Body Content</div>
-                <div class="field">
-                    <label for="tTitle">Document / Template Title</label>
-                    <input type="text" id="tTitle" value="GENERAL NOTICE">
-                </div>
-                <div class="field">
-                    <label for="tSub">Subtitle / Subject</label>
-                    <input type="text" id="tSub" value="Subject: Scheduled Platform &amp; Studio Maintenance Update">
-                </div>
-                <div class="field">
-                    <label for="tBody">Main Body Text</label>
-                    <textarea id="tBody">This is to inform all users, students, and contributors that our online tools and creative studios remain accessible directly in the browser with zero sign-up required.
+<h2>Comparison: ways to create a design</h2>
+<div class="tw"><table><tr><th>Point</th><th>Template Studio</th><th>Desktop design software</th><th>Print shop</th></tr>
+<tr><td>Cost to start</td><td>Free</td><td>Often paid</td><td>Per order</td></tr>
+<tr><td>Skill needed</td><td>Basic typing</td><td>Design practice</td><td>None</td></tr>
+<tr><td>Speed</td><td>Minutes</td><td>Longer</td><td>Depends on queue</td></tr>
+<tr><td>Fine layout control</td><td>Limited to templates</td><td>Full</td><td>Designer assisted</td></tr></table></div>
 
-Please save important local drafts before clearing browser data, and reach out through our contact page if you need assistance.</textarea>
-                </div>
+<h2>Use cases</h2>
+<h3>Weddings and family events</h3>
+<p>Create an invitation with the couple’s names, date and venue, then send the PNG through a messaging app or print it on card stock. Keep the message short so names stand out.</p>
+<h3>Small businesses</h3>
+<p>Give a new team matching business cards and ID cards with the same logo and theme. Keep a saved draft for the next hire.</p>
+<h3>Schools, clubs and training centres</h3>
+<p>Reuse one certificate design and change only the recipient name before each download.</p>
+<h3>Office communication</h3>
+<p>Prepare notices, meeting agendas and appreciation letters with a consistent header and signature block.</p>
 
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="tSignLeft">Left Signatory / Label</label>
-                        <input type="text" id="tSignLeft" value="Prepared By">
-                    </div>
-                    <div class="field">
-                        <label for="tSignRight">Right Signatory / Authority</label>
-                        <input type="text" id="tSignRight" value="Authorized Coordinator">
-                    </div>
-                </div>
+<h2>Printing tips</h2>
+<p>For best results, upload a logo at least 600 pixels wide. In the print window, choose the correct paper size and switch on background graphics if your browser offers it. Print one test copy and check margins before ordering many. Professional printers may ask for bleed and CMYK files, which this browser tool does not produce.</p>
+<p>Also try the <a href="business-card-studio.html">Business Card Studio</a>, <a href="logo-design-studio.html">Logo Design Studio</a>, <a href="poster-design-studio.html">Poster Design Studio</a> and <a href="invoice-studio.html">Invoice Studio</a>.</p>
 
-                <div class="sec-label">4. Accent &amp; Font</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="tAccent">Theme Accent Color</label>
-                        <input type="color" id="tAccent" value="#1d4ed8">
-                    </div>
-                    <div class="field">
-                        <label for="tFont">Document Font</label>
-                        <select id="tFont">
-                            <option value="'Poppins', 'Hind Siliguri', sans-serif" selected>Poppins Clean</option>
-                            <option value="'Playfair Display', serif">Playfair Formal</option>
-                            <option value="'Hind Siliguri', sans-serif">Hind Siliguri (BN/EN)</option>
-                        </select>
-                    </div>
-                </div>
+<h2>Privacy</h2>
+<p>Your text and pictures are processed inside your browser and are not uploaded by this tool. Drafts are saved in local storage without images. The page uses Google Analytics to measure visits and loads fonts from Google Fonts. On a shared computer, delete your drafts when finished. Read the <a href="../pages/privacy-policy.html">privacy policy</a> for site-wide details.</p>
 
-                <div class="action-row">
-                    <button type="button" id="dlTplPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
-                    <button type="button" id="printTplBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
-                    <button type="button" id="copyTplBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
-                    <button type="button" id="resetTplBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
+<h2>Frequently asked questions</h2>
+<h3>Is Template Studio free?</h3><p>Yes. All templates are free and no account is needed.</p>
+<h3>Can I add my logo and signature?</h3><p>Yes. Upload a logo, photo and two signature images. Transparent PNG files look best.</p>
+<h3>Are my images uploaded to a server?</h3><p>No. Images are read and drawn inside your browser and are not uploaded by this tool.</p>
+<h3>How do I get a PDF?</h3><p>Press Print or save PDF and choose Save as PDF in the print window.</p>
+<p>Certificates, ID cards and letters made here carry no official verification. Use them only for organisations and events you are authorised to represent.</p>
+</article>
+</main>
+<footer class="footer">
+<div class="container footer-container">
+<div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+<p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
+<div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+<li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+<li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+</div>
+<div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
+<img id="printImg" alt="Printable design">
+<script src="../script.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),KEY='omnikit_tpl_drafts',LAST='omnikit_tpl_last';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const date='Friday, 12 February 2027 · 6:00 PM\nRose Garden Hall, City Centre',contact='+1 000 000 0000 · hello@company.com\nwww.company.com';
+/* group: [width,height,layout,org,sign-left,sign-right, rows "name|heading|subheading|person|message"] */
+const W='Together with their families, request the pleasure of your company as they begin their life together.';
+const G={
+'Wedding cards':[1200,1680,'full','The Rahman and Karim Families','Bride’s Family','Groom’s Family',date,`Classic Wedding|Wedding Invitation|You are invited|Ayesha & Daniel|${W}
+Royal Wedding|The Royal Wedding|A celebration of love|Sara & Adam|${W}
+Floral Wedding|Our Wedding Day|Two hearts, one promise|Mina & Leo|${W}
+Nikah Ceremony|Nikah Ceremony|With the blessings of Allah|Fatima & Yusuf|We request your presence and prayers at our Nikah.
+Hindu Wedding|Shubh Vivah|With the blessings of our elders|Priya & Arjun|Please join us and bless the couple.
+Church Wedding|Holy Matrimony|Joined in love and faith|Grace & Samuel|Join us as we exchange our vows before God.
+Reception|Wedding Reception|Dinner and celebration|Nadia & Omar|Join us for an evening of food and joy.
+Engagement|Engagement Party|We said yes|Lina & Mark|Come celebrate our engagement.
+Save the Date|Save the Date|We are getting married|Emma & Noah|Formal invitation to follow.
+Holud Ceremony|Gaye Holud|A day of colour and joy|Riya & Fahim|Wear something bright and join the fun.
+Mehndi Night|Mehndi Night|Music, henna and laughter|Zara & Ali|Join us for a joyful evening.
+Anniversary|Anniversary Celebration|Years of togetherness|Maria & John|Celebrate our journey with us.
+Wedding Thank You|Thank You|For sharing our day|Ayesha & Daniel|Your love and blessings made our celebration complete.
+Bridal Shower|Bridal Shower|Before she says I do|Sophia|Join us to shower the bride with love.`],
+'Company cards':[1050,600,'biz','Northwind Studio','','',contact,`Business Card|Creative Director||Alex Morgan|
+Executive Card|Chief Executive Officer||Jordan Lee|
+Manager Card|Operations Manager||Sam Rivera|
+Developer Card|Software Engineer||Riley Chen|
+Sales Card|Sales Consultant||Taylor Brooks|
+Designer Card|Brand Designer||Casey Park|
+Consultant Card|Business Consultant||Morgan Reed|
+Support Card|Customer Support Lead||Jamie Cruz|`],
+'ID and pass cards':[638,1011,'full','Northwind Studio','','Authorized Coordinator','ID: NW-0001\nValid until: 31 Dec 2027',`Employee ID|Employee||Alex Morgan|
+Intern ID|Intern||Sam Rivera|
+Student ID|Student||Riley Chen|
+Visitor Pass|Visitor||Guest Name|
+Event Staff|Event Staff||Casey Park|
+Press Pass|Media||Jamie Cruz|
+Volunteer ID|Volunteer||Taylor Brooks|
+Membership Card|Member||Morgan Reed|`],
+'Greeting cards':[1400,1000,'full','Northwind Studio','','Authorized Coordinator','With warm regards',`Birthday Card|Happy Birthday|From all of us|Alex|Wishing you a joyful year of health and success.
+Work Anniversary|Happy Work Anniversary|Celebrating your journey|Sam|Thank you for your dedication.
+Welcome Card|Welcome Aboard|We are glad you are here|Riley|Your new team looks forward to working with you.
+Thank You Card|Thank You|With appreciation|Valued Client|We are grateful for your trust.
+Congratulations|Congratulations|Well deserved|Casey|Your success makes us proud.
+Farewell Card|Farewell|Best wishes ahead|Jamie|We will miss you.
+New Year Card|Happy New Year|A bright year ahead|Dear Partner|Wishing you growth and happiness.
+Eid Greeting|Eid Mubarak|Peace and blessings|Dear Friend|May your celebration be filled with joy.
+Holiday Greeting|Season’s Greetings|Warm wishes|Dear Customer|Enjoy a restful holiday.`],
+'Certificates':[1600,1131,'full','Northwind Academy','Instructor','Authorized Coordinator','Date: 28 December 2026',`Achievement|Certificate of Achievement|Proudly presented to|Alex Morgan|For outstanding performance and dedication.
+Appreciation|Certificate of Appreciation|Presented to|Sam Rivera|In recognition of valuable contribution.
+Participation|Certificate of Participation|This certifies that|Riley Chen|Took part actively in the programme.
+Completion|Certificate of Completion|This certifies that|Taylor Brooks|Successfully completed the course.
+Training|Training Certificate|Awarded to|Casey Park|Completed the professional training programme.
+Internship|Internship Certificate|This certifies that|Jamie Cruz|Completed the internship with commitment.
+Excellence|Award of Excellence|Honouring|Morgan Reed|For exceptional quality of work.
+Employee of the Month|Employee of the Month|Congratulations to|Jordan Lee|For teamwork and results.
+Sports|Sports Certificate|Awarded to|Noor Khan|For sportsmanship and achievement.
+Volunteer Service|Volunteer Certificate|With gratitude to|Maya Das|For generous service to the community.`],
+'Company documents':[1240,1754,'full','Northwind Studio','Prepared By','Authorized Coordinator','Ref: NW-2026-014 · 28 December 2026',`Official Notice|General Notice|Subject: Office schedule||All team members are informed that the updated office schedule takes effect next week.
+Offer Letter|Offer Letter|Subject: Job offer|Dear Candidate|We are pleased to offer you a position. Joining details follow below.
+Appointment Letter|Appointment Letter|Subject: Appointment|Dear Employee|We confirm your appointment under the agreed terms.
+Experience Letter|Experience Certificate|To whom it may concern|Alex Morgan|This confirms that the person named worked with our company and performed duties responsibly.
+Appreciation Letter|Letter of Appreciation|Subject: Thank you|Dear Sam|Your recent work made a real difference.
+Meeting Agenda|Meeting Agenda|Monthly review||1. Progress update\n2. Budget review\n3. Next steps
+Project Brief|Project Brief|Scope and goals||Goal:\nAudience:\nDeliverables:\nTimeline:
+Payment Receipt|Payment Receipt|Acknowledgement|Received from|Amount:\nMethod:\nPurpose:
+Quotation|Quotation|Price estimate|To: Client|Item:\nQuantity:\nPrice:\nValid for 15 days.
+Leave Application|Leave Application|Subject: Leave request|Dear Manager|I request leave for the dates listed below.
+Job Vacancy|We Are Hiring|Join our team||Position:\nRequirements:\nHow to apply:
+Event Invite|You Are Invited|Company event||Join us for talks, networking and refreshments.`]};
+const T=[];Object.entries(G).forEach(([g,v])=>{const og=document.createElement('optgroup');og.label=g;v[7].split(/\n(?=[^\n]*\|[^\n]*\|)/).forEach(row=>{const p=row.split('|');og.appendChild(new Option(p[0],T.length));T.push({g,w:v[0],h:v[1],lay:v[2],org:v[3],sl:v[4],sr:v[5],info:v[6],title:p[1],sub:p[2],name:p[3],body:p.slice(4).join('|').replace(/\\n/g,'\n')})});$('tpl').appendChild(og)});
 
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Template Canvas
-                </h2>
-                <div class="doc-stage">
-                    <div class="doc-sheet" id="docSheet">
-                        <div class="doc-top-meta">
-                            <span class="doc-org-pill" id="outTplOrg">OmniKitHub Administration</span>
-                            <span id="outTplRef">Ref: OKH-2026-14 | Dec 14, 2026</span>
-                        </div>
-                        <h3 class="doc-title" id="outTplTitle">GENERAL NOTICE</h3>
-                        <p class="doc-sub" id="outTplSub"></p>
-                        <div class="doc-body" id="outTplBody"></div>
-                        <div class="doc-sign-row">
-                            <div class="doc-sign-line" id="outSignLeft">Prepared By</div>
-                            <div class="doc-sign-line" id="outSignRight">Authorized Coordinator</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+/* themes: name,background,ink,accent */
+const C='Ivory Gold,#fffaf0,#3b2f1e,#b8860b|Royal Blue,#f7f9ff,#14213d,#1d4ed8|Emerald,#f3fbf7,#0f2e22,#047857|Rose,#fff5f7,#4a1d2a,#be185d|Maroon Gold,#4a0d1b,#fdeccd,#e9b949|Midnight,#0f172a,#e2e8f0,#38bdf8|Black Gold,#111111,#f5f0e1,#d4af37|Navy Gold,#0b1d3a,#f8f1dc,#d9a441|Plum,#2e1037,#f6e8ff,#d8b4fe|Forest,#0f2a1d,#ecfdf5,#a3e635|Teal,#f0fdfa,#134e4a,#0d9488|Coral,#fff7f3,#43201a,#ea580c|Lavender,#f8f5ff,#2e1065,#7c3aed|Sky,#f0f9ff,#0c4a6e,#0284c7|Peach,#fff1e6,#4a2c1d,#d97757|Mint,#f0fff4,#14532d,#16a34a|Slate,#f8fafc,#0f172a,#475569|Crimson,#fffafa,#3f0d12,#b91c1c|Sand,#f6efe3,#3f3222,#92704a|White Black,#ffffff,#111111,#111111|Burgundy,#fbf4f4,#3b0a18,#881337|Indigo Night,#1e1b4b,#eef2ff,#f0abfc'.split('|').map(x=>x.split(','));
+C.forEach((c,i)=>$('theme').add(new Option(c[0],i)));
+const B='Double line|Single line|Triple line|Thick frame|Corner brackets|Rounded frame|Dashed|Dotted|Top and bottom bands|Side band|Corner circles|Corner flowers|Floral frame|Diamond corners|Arch|Corner triangles|Scallop|Wave bands|Gold inset|No border'.split('|');
+B.forEach((b,i)=>$('border').add(new Option(b,i)));
+'Playfair Display|Cormorant Garamond|Cinzel|Great Vibes|Dancing Script|Parisienne|Sacramento|Allura|Libre Baskerville|Lora|Merriweather|EB Garamond|Poppins|Montserrat|Raleway|Inter|Lato|Nunito|Oswald|Josefin Sans'.split('|').forEach(f=>$('font').add(new Option(f,f)));
+$('mono').add(new Option('None',''));'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(l=>$('mono').add(new Option(l,l)));
 
-        <article class="studio-guide-card">
-            <h2>How to Use Template Studio for Notices, Certificates &amp; Briefs</h2>
-            <p>Template Studio gives you structured, ready-to-edit document layouts for notices, certificates, project briefs, and event invitations—all editable in real time with instant print and PDF export.</p>
+const F=['tpl','theme','border','font','mono','org','title','sub','name','body','info','sl','sr','nl','nr'];
+const cv=$('cv'),x=cv.getContext('2d'),img={};
+const say=t=>$('msg').textContent=t;
 
-            <h3>Tips for Clean Document Formatting</h3>
-            <ul class="guide-list">
-                <li><strong>Pick a matching layout first:</strong> Choose Official Notice, Certificate, Project Brief, or Event Invite to load appropriate structure and wording before customizing details.</li>
-                <li><strong>Keep reference numbers and dates accurate:</strong> Include clear dates or reference IDs at the top so documents remain organized for teams, classes, or events.</li>
-                <li><strong>Preview before exporting PDF:</strong> Check line breaks and signature labels on the live sheet so your printed or downloaded PDF looks crisp.</li>
-            </ul>
-        </article>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const DRAFT_KEY = 'omnikit_template_studio_v1';
-        const statusMsg = $('statusMsg');
-
-        const presets = {
-            notice: {
-                org: 'OmniKitHub Administration',
-                ref: 'Ref: OKH-2026-14 | Dec 14, 2026',
-                title: 'GENERAL NOTICE',
-                sub: 'Subject: Scheduled Platform & Studio Maintenance Update',
-                body: 'This is to inform all users, students, and contributors that our online tools and creative studios remain accessible directly in the browser with zero sign-up required.\n\nPlease save important local drafts before clearing browser data, and reach out through our contact page if you need assistance.',
-                left: 'Prepared By',
-                right: 'Authorized Coordinator',
-                accent: '#1d4ed8'
-            },
-            certificate: {
-                org: 'OmniKitHub Learning & Workshop',
-                ref: 'Certificate ID: OKH-CERT-2026',
-                title: 'CERTIFICATE OF ACHIEVEMENT',
-                sub: 'Proudly Awarded For Active Participation & Practical Completion',
-                body: 'This certifies that the recipient has successfully completed the studio practice module and demonstrated strong dedication to building clean, practical digital work.\n\nIssued with appreciation for continued learning and creative effort.',
-                left: 'Program Mentor',
-                right: 'Studio Director',
-                accent: '#047857'
-            },
-            brief: {
-                org: 'Product & Web Workspace',
-                ref: 'Doc ID: BRIEF-09 | Version 1.0',
-                title: 'PROJECT BRIEF & SCOPE',
-                sub: 'Objective, Deliverables & Key Milestones',
-                body: 'Goal: Deliver a fast, responsive, and easy-to-use browser tool with clear layout structure and reliable export options.\n\nDeliverables:\n1. Clean split-screen controls and live preview\n2. Responsive behavior across desktop and mobile\n3. Print and file export support',
-                left: 'Project Lead',
-                right: 'Stakeholder Approval',
-                accent: '#6d28d9'
-            },
-            invite: {
-                org: 'OmniKitHub Community',
-                ref: 'Invitation • Open Session',
-                title: 'YOU ARE INVITED',
-                sub: 'Community Showcase, Q&A & Live Tool Walkthrough',
-                body: 'Join us for an interactive session exploring practical web utilities, design workflows, and productivity tips for students, developers, and creators.\n\nBring your questions and ideas—everyone is welcome.',
-                left: 'Host Team',
-                right: 'Event Organizer',
-                accent: '#be123c'
-            }
-        };
-
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
-
-        function saveDraft() {
-            try {
-                localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                    org: $('tOrg').value, ref: $('tRef').value, title: $('tTitle').value,
-                    sub: $('tSub').value, body: $('tBody').value, left: $('tSignLeft').value,
-                    right: $('tSignRight').value, accent: $('tAccent').value, font: $('tFont').value
-                }));
-            } catch (_) {}
-        }
-
-        function loadDraft() {
-            try {
-                const raw = localStorage.getItem(DRAFT_KEY);
-                if (!raw) return;
-                const d = JSON.parse(raw);
-                if (typeof d.org === 'string') $('tOrg').value = d.org;
-                if (typeof d.ref === 'string') $('tRef').value = d.ref;
-                if (typeof d.title === 'string') $('tTitle').value = d.title;
-                if (typeof d.sub === 'string') $('tSub').value = d.sub;
-                if (typeof d.body === 'string') $('tBody').value = d.body;
-                if (typeof d.left === 'string') $('tSignLeft').value = d.left;
-                if (typeof d.right === 'string') $('tSignRight').value = d.right;
-                if (d.accent) $('tAccent').value = d.accent;
-                if (d.font) $('tFont').value = d.font;
-            } catch (_) {}
-        }
-
-        function renderTemplate() {
-            const acc = $('tAccent').value;
-            document.documentElement.style.setProperty('--tpl-accent', acc);
-            document.documentElement.style.setProperty('--tpl-font', $('tFont').value);
-
-            $('outTplOrg').textContent = $('tOrg').value || 'Organization';
-            $('outTplRef').textContent = $('tRef').value || '';
-            $('outTplTitle').textContent = $('tTitle').value || 'TEMPLATE TITLE';
-            $('outTplSub').textContent = $('tSub').value || '';
-            $('outTplBody').textContent = $('tBody').value || '';
-            $('outSignLeft').textContent = $('tSignLeft').value || 'Prepared By';
-            $('outSignRight').textContent = $('tSignRight').value || 'Authorized Signatory';
-
-            $('outTplOrg').style.background = `${acc}18`;
-            $('outTplOrg').style.color = acc;
-
-            saveDraft();
-        }
-
-        document.querySelectorAll('.tpl-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const p = presets[btn.dataset.tpl];
-                if (!p) return;
-                document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                $('tOrg').value = p.org;
-                $('tRef').value = p.ref;
-                $('tTitle').value = p.title;
-                $('tSub').value = p.sub;
-                $('tBody').value = p.body;
-                $('tSignLeft').value = p.left;
-                $('tSignRight').value = p.right;
-                $('tAccent').value = p.accent;
-                renderTemplate();
-                setStatus(`Loaded "${btn.textContent.trim()}" template.`);
-            });
-        });
-
-        ['tOrg', 'tRef', 'tTitle', 'tSub', 'tBody', 'tSignLeft', 'tSignRight', 'tAccent', 'tFont'].forEach(id => {
-            $(id).addEventListener('input', renderTemplate);
-            $(id).addEventListener('change', renderTemplate);
-        });
-
-        $('printTplBtn').addEventListener('click', () => window.print());
-
-        $('dlTplPdfBtn').addEventListener('click', () => {
-            if (!window.html2pdf) { setStatus('PDF library unavailable. Use Print.'); return; }
-            setStatus('Generating PDF...');
-            html2pdf().set({
-                margin: 10,
-                filename: `${($('tTitle').value || 'template').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.pdf`,
-                image: { type: 'jpeg', quality: 0.96 },
-                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            }).from($('docSheet')).save().then(() => setStatus('PDF downloaded.'));
-        });
-
-        $('copyTplBtn').addEventListener('click', () => {
-            const txt = $('docSheet').innerText.trim();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).then(() => setStatus('Template text copied!'));
-            }
-        });
-
-        $('resetTplBtn').addEventListener('click', () => {
-            localStorage.removeItem(DRAFT_KEY);
-            document.querySelector('.tpl-btn[data-tpl="notice"]').click();
-            setStatus('Reset to default notice template.');
-        });
-
-        loadDraft();
-        renderTemplate();
-    })();
-    </script>  
+function border(w,h,u,c){
+ const n=+$('border').value,m=36*u;x.strokeStyle=x.fillStyle=c;x.lineWidth=4*u;
+ const rect=(i,l)=>{x.lineWidth=l*u;x.strokeRect(i,i,w-2*i,h-2*i)},dot=(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,7);x.fill()},corners=f=>[[m,m,1,1],[w-m,m,-1,1],[m,h-m,1,-1],[w-m,h-m,-1,-1]].forEach(p=>f(...p));
+ const flower=(a,b,r)=>{for(let i=0;i<6;i++){x.globalAlpha=.6;dot(a+Math.cos(i)*r,b+Math.sin(i)*r,r*.7)}x.globalAlpha=1;dot(a,b,r*.5)};
+ if(n===0){rect(m,6);rect(m+14*u,2)}
+ if(n===1)rect(m,4);
+ if(n===2){rect(m,2);rect(m+10*u,5);rect(m+20*u,2)}
+ if(n===3)rect(14*u,28);
+ if(n===4)corners((a,b,p,q)=>{x.lineWidth=8*u;x.beginPath();x.moveTo(a,b+q*130*u);x.lineTo(a,b);x.lineTo(a+p*130*u,b);x.stroke()});
+ if(n===5){x.beginPath();x.roundRect?x.roundRect(m,m,w-2*m,h-2*m,50*u):x.rect(m,m,w-2*m,h-2*m);x.stroke()}
+ if(n===6||n===7){x.setLineDash(n===6?[26*u,16*u]:[4*u,14*u]);x.lineCap='round';rect(m,n===6?4:8);x.setLineDash([]);x.lineCap='butt'}
+ if(n===8){x.fillRect(0,0,w,34*u);x.fillRect(0,h-34*u,w,34*u)}
+ if(n===9)x.fillRect(0,0,44*u,h);
+ if(n===10)corners((a,b)=>{x.globalAlpha=.25;dot(a,b,110*u);x.globalAlpha=1;dot(a,b,40*u)});
+ if(n===11){rect(m,2);corners((a,b,p,q)=>{flower(a+p*16*u,b+q*16*u,24*u);flower(a+p*75*u,b+q*8*u,12*u);flower(a+p*8*u,b+q*75*u,12*u)})}
+ if(n===12){rect(m,2);for(let a=m;a<=w-m;a+=90*u){flower(a,m,10*u);flower(a,h-m,10*u)}for(let b=m+90*u;b<h-m;b+=90*u){flower(m,b,10*u);flower(w-m,b,10*u)}}
+ if(n===13){rect(m,3);corners((a,b)=>{x.save();x.translate(a,b);x.rotate(Math.PI/4);x.fillRect(-22*u,-22*u,44*u,44*u);x.restore()})}
+ if(n===14){const r=w/2-m;x.beginPath();x.moveTo(m,h-m);x.lineTo(m,Math.min(r+m,h*.4));x.quadraticCurveTo(m,m,w/2,m);x.quadraticCurveTo(w-m,m,w-m,Math.min(r+m,h*.4));x.lineTo(w-m,h-m);x.closePath();x.stroke()}
+ if(n===15)corners((a,b,p,q)=>{x.beginPath();x.moveTo(a-p*m,b-q*m);x.lineTo(a+p*120*u,b-q*m);x.lineTo(a-p*m,b+q*120*u);x.fill()});
+ if(n===16){for(let a=0;a<=w;a+=44*u){dot(a,0,22*u);dot(a,h,22*u)}for(let b=0;b<=h;b+=44*u){dot(0,b,22*u);dot(w,b,22*u)}}
+ if(n===17)[0,h].forEach((y,i)=>{const d=i?-1:1;x.beginPath();x.moveTo(0,y);x.lineTo(0,y+d*70*u);x.bezierCurveTo(w*.3,y+d*130*u,w*.65,y,w,y+d*55*u);x.lineTo(w,y);x.fill()});
+ if(n===18){x.globalAlpha=.18;rect(20*u,30);x.globalAlpha=1;rect(m+8*u,3)}
+}
+function lines(text,max){const out=[];text.split('\n').forEach(p=>{let l='';p.split(' ').forEach(word=>{const t=l?l+' '+word:word;if(x.measureText(t).width>max&&l){out.push(l);l=word}else l=t});out.push(l)});return out}
+function fit(i,cx,cy,mw,mh){const r=Math.min(mw/i.width,mh/i.height);x.drawImage(i,cx-i.width*r/2,cy-i.height*r/2,i.width*r,i.height*r)}
+function emblem(cx,cy,r,c,bg){
+ if(img.logo)return fit(img.logo,cx,cy,r*2.6,r*2);
+ if(!$('mono').value)return;
+ x.fillStyle=c;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle=bg;x.textAlign='center';x.textBaseline='middle';x.font=`${r*1.2}px "${$('font').value}",serif`;x.fillText($('mono').value,cx,cy);x.textBaseline='alphabetic';
+}
+function text(s,cx,y,size,color,max,font,weight=''){
+ if(!s)return;x.fillStyle=color;x.font=`${weight} ${size}px ${font},sans-serif`;
+ const m=x.measureText(s).width;if(m>max)x.font=`${weight} ${size*max/m}px ${font},sans-serif`;x.fillText(s,cx,y);
+}
+function draw(){
+ const t=T[$('tpl').value],w=t.w,h=t.h,[,bg,ink,ac]=C[$('theme').value],head=`"${$('font').value}"`,plain='Inter';
+ cv.width=w;cv.height=h;const u=Math.min(w,h)/1000;
+ x.fillStyle=bg;x.fillRect(0,0,w,h);
+ if(img.bg){const r=Math.max(w/img.bg.width,h/img.bg.height);x.globalAlpha=.2;x.drawImage(img.bg,(w-img.bg.width*r)/2,(h-img.bg.height*r)/2,img.bg.width*r,img.bg.height*r);x.globalAlpha=1}
+ border(w,h,u,ac);x.textAlign='center';
+ const v=id=>$(id).value;
+ if(t.lay==='biz'){
+  emblem(w*.22,h*.4,h*.15,ac,bg);if(img.photo)fit(img.photo,w*.22,h*.74,h*.3,h*.26);
+  x.textAlign='left';const l=w*.42,mw=w*.5;
+  text(v('name'),l,h*.3,h*.11,ink,mw,head,'bold');text(v('title'),l,h*.4,h*.055,ac,mw,plain);text(v('sub'),l,h*.47,h*.045,ink,mw,plain);
+  x.fillStyle=ac;x.fillRect(l,h*.52,w*.12,4*u);
+  text(v('org'),l,h*.64,h*.065,ink,mw,head,'bold');
+  [...v('body').split('\n'),...v('info').split('\n')].filter(Boolean).slice(0,4).forEach((s,i)=>text(s,l,h*(.73+i*.06),h*.042,ink,mw,plain));
+  return;
+ }
+ const cx=w/2,mw=w*.82,tall=h>w;
+ emblem(cx,h*.12,h*.052,ac,bg);
+ text(v('org'),cx,h*.21,h*.028,ink,mw,plain,'bold');
+ text(v('title'),cx,h*.29,h*(tall?.047:.062),ac,mw,head);
+ text(v('sub'),cx,h*.34,h*.025,ink,mw,plain);
+ let y=h*.38;
+ if(img.photo){const s=h*(tall?.18:.14);fit(img.photo,cx,y+s/2,s*1.4,s);y+=s+h*.01}
+ text(v('name'),cx,y+h*.06,h*(tall?.05:.066),ink,mw,head,'bold');
+ y+=v('name')?h*.09:h*.02;
+ const info=v('info').split('\n').filter(Boolean),room=Math.max(h*.05,h*.76-y-info.length*h*.03);
+ let size=h*.029,ls;
+ do{x.font=`${size}px ${plain},sans-serif`;ls=lines(v('body'),mw*.92);size*=.93}while(ls.length*size*1.6>room&&size>h*.008);
+ y+=Math.max(0,h*.77-y-ls.length*size*1.6-info.length*h*.035)/2;
+ x.fillStyle=ink;ls.forEach((s,i)=>x.fillText(s,cx,y+size*1.6*(i+1),mw));
+ y+=ls.length*size*1.6+h*.035;
+ info.forEach((s,i)=>text(s,cx,y+i*h*.03,h*.021,ac,mw,plain,'bold'));
+ [['sl','nl','sigl',.27],['sr','nr','sigr',.73]].forEach(([lab,nm,key,p])=>{
+  if(!v(lab)&&!v(nm)&&!img[key])return;
+  const a=w*p,b=h*.885;
+  if(img[key])fit(img[key],a,b-h*.035,w*.25,h*.06);else text(v(nm),a,b-h*.012,h*.032,ink,w*.32,'"Great Vibes"');
+  x.fillStyle=ink;x.fillRect(a-w*.15,b,w*.3,2*u);text(v(lab),a,b+h*.028,h*.019,ink,w*.34,plain);
+ });
+}
+let timer;function redraw(){
+ draw();put(LAST,snap());clearTimeout(timer);
+ timer=setTimeout(()=>{if(document.fonts)Promise.all([$('font').value,'Great Vibes','Inter'].map(f=>document.fonts.load(`40px "${f}"`))).then(draw,()=>{})},80);
+}
+const snap=()=>Object.fromEntries(F.map(f=>[f,$(f).value]));
+const LOOK={'Wedding cards':['Great Vibes',12,0],'Company cards':['Montserrat',4,1],'ID and pass cards':['Poppins',8,10],'Greeting cards':['Dancing Script',11,3],'Certificates':['Cinzel',0,0],'Company documents':['Libre Baskerville',1,19]};
+function template(){const t=T[$('tpl').value];[$('font').value,$('border').value,$('theme').value]=LOOK[t.g];['org','title','sub','name','body','info','sl','sr'].forEach(k=>$(k).value=t[k]);$('nl').value='';$('nr').value=''}
+function apply(d){F.forEach(f=>{if(d[f]!==undefined)$(f).value=d[f]});redraw()}
+function drafts(){const l=get(KEY,[]);$('drafts').innerHTML='';$('drafts').add(new Option(l.length?'Open a draft':'No drafts yet',''));l.forEach((d,i)=>$('drafts').add(new Option(d.label,i)))}
+F.forEach(f=>$(f).addEventListener('input',()=>{if(f==='tpl')template();redraw()}));
+document.querySelectorAll('[data-img]').forEach(el=>el.onchange=()=>{const file=el.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{img[el.dataset.img]=i;redraw()};i.onerror=()=>say('That image could not be read. Try PNG or JPG.');i.src=r.result};r.readAsDataURL(file)});
+$('noimg').onclick=()=>{Object.keys(img).forEach(k=>delete img[k]);document.querySelectorAll('[data-img]').forEach(e=>e.value='');redraw()};
+$('reset').onclick=()=>{template();$('noimg').click();say('Template reset.')};
+$('png').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='design.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)});
+$('print').onclick=()=>{const i=$('printImg');i.onload=()=>window.print();i.src='';i.src=cv.toDataURL('image/png')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(['org','title','sub','name','body','info'].map(f=>$(f).value).filter(Boolean).join('\n'));say('Text copied.')}catch(e){say('Your browser blocked copying.')}};
+$('save').onclick=()=>{const l=get(KEY,[]);l.unshift({label:($('title').value+' · '+new Date().toLocaleString('en')).slice(0,70),data:snap()});say(put(KEY,l.slice(0,20))?'Draft saved (images not included).':'Your browser blocked saving.');drafts()};
+$('drafts').onchange=()=>{const d=get(KEY,[])[$('drafts').value];if(d)apply(d.data)};
+$('del').onclick=()=>{const i=$('drafts').value;if(i==='')return say('Choose a draft first.');const l=get(KEY,[]);l.splice(+i,1);put(KEY,l);drafts();say('Draft deleted.')};
+const last=get(LAST,null);
+template();$('sr').value=$('sr').value||'Authorized Coordinator';drafts();
+if(last&&T[last.tpl])apply(last);else redraw();
+})();
+</script>
 </body>
 </html>
