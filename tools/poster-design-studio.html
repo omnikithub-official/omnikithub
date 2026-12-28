@@ -32,6 +32,7 @@
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
     <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,62 +153,41 @@
 
       a { color: inherit; text-decoration: none; }
 
-      /* Header / Navbar (Standalone + OmniKitHub Compatible) */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: color-mix(in srgb, var(--surface) 88%, transparent);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
-      }
-      .header-inner {
+      /* Studio Action Toolbar (below OmniKitHub navbar) */
+      .studio-toolbar {
         max-width: 1480px;
-        margin: 0 auto;
-        padding: 12px 20px;
+        width: 100%;
+        margin: 12px auto 0;
+        padding: 0 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
       }
-      .logo {
-        display: inline-flex;
+      .studio-toolbar-title {
+        display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 10px;
         font-weight: 800;
         font-size: 18px;
-        letter-spacing: -0.02em;
         color: var(--text);
       }
-      .logo-icon {
-        width: 32px;
-        height: 32px;
-        border-radius: 9px;
-        background: linear-gradient(135deg, #2563eb, #7c3aed);
-        color: #ffffff;
-        display: grid;
-        place-items: center;
-        font-size: 15px;
-      }
-      .logo .highlight { color: var(--accent); }
-      .logo-badge {
-        font-size: 10px;
-        font-weight: 700;
-        text-transform: uppercase;
-        padding: 2px 8px;
-        border-radius: 99px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        letter-spacing: 0.04em;
-        margin-left: 4px;
-      }
-      .header-actions {
+      .studio-toolbar-actions {
         display: flex;
         align-items: center;
         gap: 8px;
         flex-wrap: wrap;
+      }
+      .logo-badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 3px 9px;
+        border-radius: 99px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        letter-spacing: 0.04em;
       }
 
       /* Breadcrumbs */
@@ -541,62 +521,9 @@
       .seo-table th { background: var(--surface-2); color: var(--text); font-weight: 700; }
       .seo-table td { color: var(--text-muted); }
 
-      /* Site Footer (Always Visible & Clean) */
-      .site-footer {
-        margin-top: auto;
-        background: var(--surface);
-        border-top: 1px solid var(--border);
-        color: var(--text-muted);
-      }
-      .footer-inner {
-        max-width: 1480px;
-        margin: 0 auto;
-        padding: 32px 20px 24px;
-        display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr;
-        gap: 24px;
-      }
-      @media (max-width: 768px) {
-        .footer-inner { grid-template-columns: 1fr; gap: 20px; }
-      }
-      .footer-brand p {
-        font-size: 13px;
-        margin: 10px 0 0;
-        max-width: 360px;
-        line-height: 1.6;
-      }
-      .footer-col h4 {
-        margin: 0 0 10px;
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--text);
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-      }
-      .footer-col ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 7px;
-      }
-      .footer-col a {
-        font-size: 13px;
-        color: var(--text-muted);
-        transition: color 0.15s ease;
-      }
-      .footer-col a:hover { color: var(--accent); }
-      .footer-bottom {
-        border-top: 1px solid var(--border);
-        padding: 14px 20px;
-        text-align: center;
-        font-size: 12.5px;
-        color: var(--text-muted);
-      }
-
       @media print {
-        .site-header, .crumbs, .controls-col, .stage-header, .stage-footer, .seo-article, .site-footer { display: none !important; }
+        header.navbar, footer.footer, .studio-toolbar, 
+        .crumbs, .controls-col, .stage-header, .stage-footer, .seo-article, .site-footer { display: none !important; }
         .main-container, .workspace { display: block; padding: 0; margin: 0; }
         .panel { border: none; box-shadow: none; }
         .stage-canvas-wrap { background: none; padding: 0; }
@@ -604,29 +531,37 @@
       }
     </style>
 </head>
-<body>
+<body class="light-theme">
 
-    <!-- HEADER -->
-    <header class="site-header">
-      <div class="header-inner">
-        <a href="../index.html" class="logo">
-          <span class="logo-icon"><i class="fa-solid fa-toolbox"></i></span>
-          <span>OmniKit<span class="highlight">Hub</span></span>
-          <span class="logo-badge">Poster Studio • 75+</span>
-        </a>
-        <div class="header-actions">
-          <button class="btn" id="saveDraftBtn" type="button"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button>
-          <button class="btn" id="copyImgBtn" type="button"><i class="fa-regular fa-copy"></i> Copy PNG</button>
-          <button class="btn" id="downloadJpgBtn" type="button">JPG</button>
-          <button class="btn btn-primary" id="downloadPngBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button>
-          <button class="btn" id="themeToggle" type="button" aria-label="Toggle Dark/Light Theme"><i class="fa-solid fa-moon"></i></button>
+    <!-- HEADER (Original OmniKitHub Navbar) -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
         </div>
-      </div>
     </header>
 
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Poster Design Studio
     </nav>
+
+    <div class="studio-toolbar">
+      <div class="studio-toolbar-title">
+        <span><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent);"></i> Poster Design Studio</span>
+        <span class="logo-badge">75+ Templates</span>
+      </div>
+      <div class="studio-toolbar-actions">
+        <button class="btn" id="saveDraftBtn" type="button"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button>
+        <button class="btn" id="copyImgBtn" type="button"><i class="fa-regular fa-copy"></i> Copy PNG</button>
+        <button class="btn" id="downloadJpgBtn" type="button">JPG</button>
+        <button class="btn btn-primary" id="downloadPngBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button>
+      </div>
+    </div>
 
     <!-- MAIN CONTENT -->
     <main class="main-container">
@@ -925,37 +860,34 @@
       </article>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a href="../index.html" class="logo">
-            <span class="logo-icon"><i class="fa-solid fa-toolbox"></i></span>
-            <span>OmniKit<span class="highlight">Hub</span></span>
-          </a>
-          <p>Your ultimate free online toolkit for daily developer, text, media, PDF, design, and web tasks—built for speed and privacy.</p>
+    <!-- FOOTER (Original OmniKitHub Footer) -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#omni-studio-suite">All Design Studios</a></li>
-            <li><a href="../pages/about.html">About Us</a></li>
-            <li><a href="../pages/contact.html">Contact Us</a></li>
-          </ul>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
         </div>
-        <div class="footer-col">
-          <h4>Legal &amp; Support</h4>
-          <ul>
-            <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-            <li><a href="../pages/terms.html">Terms of Service</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        &copy; 2026 OmniKitHub.com. All rights reserved.
-      </div>
     </footer>
+
+    <script src="../script.js"></script>
 
     <script>
     (() => {
@@ -1475,18 +1407,16 @@
         setStatus('Studio reset to default.');
       });
 
-      const updateThemeIcon = () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        $('themeToggle').innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
-      };
-      $('themeToggle').addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', cur);
-        localStorage.setItem('omnikithub_theme', cur);
-        localStorage.setItem('pds_theme', cur);
-        updateThemeIcon();
-      });
-      updateThemeIcon();
+      const themeBtn = $('theme-toggle');
+      if (themeBtn) {
+        const syncThemeIcon = () => {
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          themeBtn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        };
+        syncThemeIcon();
+        const obs = new MutationObserver(syncThemeIcon);
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      }
 
       document.querySelectorAll('.ctrl-tab').forEach(tab => {
         tab.addEventListener('click', () => {
