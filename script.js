@@ -34,21 +34,21 @@ function initTheme() {
     const themeToggleBtn = document.getElementById("theme-toggle");
     const body = document.body;
 
-    if (!themeToggleBtn) return;
-
     const savedTheme = omniStore("get", "omnikithub_theme") || "light";
 
     if (savedTheme === "dark") {
         body.classList.remove("light-theme");
         body.classList.add("dark-theme");
         body.setAttribute("data-theme", "dark");
-        themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        if (themeToggleBtn) themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
     } else {
         body.classList.remove("dark-theme");
         body.classList.add("light-theme");
         body.setAttribute("data-theme", "light");
-        themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        if (themeToggleBtn) themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
     }
+
+    if (!themeToggleBtn) return;
 
     themeToggleBtn.addEventListener("click", () => {
         if (body.classList.contains("dark-theme")) {
@@ -699,9 +699,8 @@ function initRelatedTools() {
     const hostContainer = document.querySelector("main.main-wrapper") || document.querySelector(".main-wrapper") || document.querySelector("main");
     if (!hostContainer) return;
 
-    const inSubdir = pathname.includes("/tools/") || pathname.includes("/pages/");
-    const prefix = inSubdir ? "" : "tools/";
-    const currentSlug = (pathname.split("/").pop() || "").toLowerCase();
+    let currentSlug = (pathname.split("/").pop() || "").toLowerCase();
+    if (currentSlug && !currentSlug.endsWith(".html")) currentSlug += ".html";
 
     const picked = pickRelatedTools(OMNIKIT_CATALOG, currentSlug, 6);
     if (!picked.length) return;
@@ -720,7 +719,7 @@ function initRelatedTools() {
     picked.forEach(item => {
         const link = document.createElement("a");
         link.className = "omnikit-related-card";
-        link.href = `${prefix}${item.slug}`;
+        link.href = `/tools/${item.slug}`;
 
         const titleDiv = document.createElement("div");
         titleDiv.className = "omnikit-related-title";
