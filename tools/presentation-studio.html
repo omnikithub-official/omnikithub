@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Presentation Studio: Online Slide Deck Maker</title>
-<meta name="description" content="Turn a topic into an editable card deck. 22 templates, 20 themes, present mode, PDF, Markdown and JSON export. Free, private, no sign-up.">
+<meta name="description" content="Free online presentation maker with slide editing, images, shapes, themes, transitions, present mode, PowerPoint and PDF export. No sign-up.">
 <meta name="keywords" content="presentation maker, online slide deck maker, free presentation builder, pitch deck template, outline to slides, gamma alternative">
 <meta name="author" content="OmniKitHub">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -19,7 +19,7 @@
 {"@type":"WebApplication","name":"Presentation Studio","url":"https://www.omnikithub.com/tools/presentation-studio.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is Presentation Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free and needs no account."}},
-{"@type":"Question","name":"Does it use a cloud AI model?","acceptedAnswer":{"@type":"Answer","text":"No. Outlines and copilot edits use built-in templates and text rules in your browser."}},
+{"@type":"Question","name":"Can I download a PowerPoint file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose PowerPoint to download a PPTX file."}},
 {"@type":"Question","name":"How do I save a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose Print / PDF, then select Save as PDF."}}]}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
@@ -27,40 +27,27 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:where(.navbar,.footer){background:var(--surface);border-block:1px solid var(--line)}:where(.container){max-width:1180px;margin:auto;padding:14px 18px}:where(.nav-container){display:flex;justify-content:space-between;align-items:center}:where(.logo){font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none}:where(.highlight,.logo-icon){color:var(--accent)}:where(.footer-container){display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}:where(.footer-links ul){list-style:none;padding:0}.tools{margin-bottom:14px}
-:root{--bg:#f6f7f9;--surface:#fff;--text:#15171c;--accent:#4f46e5;--radius:14px;--fh:system-ui,sans-serif;--fb:system-ui,sans-serif;--line:color-mix(in srgb,var(--text) 13%,transparent)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--fb)}
-h1,h2,h3{font-family:var(--fh);line-height:1.2;letter-spacing:-.02em;margin:.2em 0 .5em}a{color:var(--accent)}
-main{max-width:1180px;margin:auto;padding:14px 18px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button,select,input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
-button{cursor:pointer}button:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
-label{display:block;font-size:13px;margin-bottom:9px}label>*{width:100%;margin-top:3px}
-.ol{display:flex;gap:4px;margin-bottom:5px}.ol input{flex:1;min-width:0}.ol button{padding:4px 8px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,5vw,52px);margin-bottom:18px}
-.card.sel{outline:2px solid var(--accent);outline-offset:3px}@media print{.card.sel{outline:0}}.card h2{font-size:clamp(1.4rem,3vw,2rem)}.lead{font-size:1.1rem}
-.hero{text-align:center;padding-block:80px}.hero h2{font-size:clamp(2rem,5vw,3.3rem)}.hero ul{list-style:none;padding:0}
-.split-media .body{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.visual{border:1px dashed var(--accent);border-radius:var(--radius);padding:24px;display:grid;place-content:center;text-align:center;font-size:13px}
-.grid-3 ul,.kpi-row ul,.comparison ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.grid-3 li,.comparison li{border-top:3px solid var(--accent);background:var(--bg);padding:14px}
-.comparison ul{grid-template-columns:1fr 1fr}
-.kpi-row li{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:700;color:var(--accent)}
-.timeline ul{list-style:none;border-left:2px solid var(--accent);padding-left:20px}.timeline li{margin-bottom:14px}
-.callout .lead{font-size:clamp(1.4rem,3vw,2.1rem);border-left:5px solid var(--accent);padding-left:20px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
-#show{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:5vh 6vw 80px;z-index:9}#show[hidden]{display:none}
-#bar{position:fixed;bottom:12px;left:0;right:0;justify-content:center}
-article{max-width:760px;margin:40px auto}
-@media(max-width:800px){.layout,.split-media .body{grid-template-columns:1fr}}
-@media print{.navbar,.footer,.tools,h1,aside,article,#show{display:none!important}.layout{display:block}main{padding:0}.card{break-inside:avoid;page-break-after:always;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card:last-child{page-break-after:auto}}
-.card img{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:var(--radius);margin-top:16px}
-@keyframes fade{from{opacity:0}}@keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes left{from{opacity:0;transform:translateX(60px)}}@keyframes right{from{opacity:0;transform:translateX(-60px)}}@keyframes zoom{from{opacity:0;transform:scale(.85)}}@keyframes flip{from{opacity:0;transform:perspective(900px) rotateX(35deg)}}@keyframes blur{from{opacity:0;filter:blur(12px)}}
+:root{--ui:#fff;--pg:#f3f4f6;--fg:#1b1d22;--ln:#d8dae0;--ac:#c2410c}
+:root[data-theme=dark]{--ui:#1b1e25;--pg:#111318;--fg:#eceef2;--ln:#353a46;--ac:#fb923c}
+body{margin:0;background:var(--pg);color:var(--fg);font-family:system-ui,sans-serif}
+:where(.navbar,.footer){background:var(--ui)}:where(.container){max-width:1280px;margin:auto;padding:12px 16px}:where(.nav-container){display:flex;justify-content:space-between}:where(.logo){color:var(--fg);font-weight:800;text-decoration:none}
+.app{max-width:1280px;margin:12px auto;padding:0 10px}
+.tb{display:flex;flex-wrap:wrap;gap:6px;background:var(--ui);border:1px solid var(--ln);border-radius:10px;padding:8px;margin-bottom:8px;align-items:center}
+.tb button,.tb select,.tb input,.tb label,textarea{font:13px system-ui,sans-serif;color:var(--fg);background:var(--ui);border:1px solid var(--ln);border-radius:6px;padding:6px 9px}
+.tb input[type=color]{width:30px;height:24px;padding:0;border:0;vertical-align:middle}.tb input[type=number]{width:64px}.tb button{cursor:pointer}.tb .go{background:var(--ac);color:#fff}
+.work{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px}
+#thumbs{max-height:70vh;overflow:auto}.th{width:160px;height:90px;overflow:hidden;border:2px solid var(--ln);border-radius:6px;margin-bottom:8px;cursor:pointer;position:relative}.th.on{border-color:var(--ac)}
+.sl{width:960px;height:540px;position:relative;overflow:hidden;transform-origin:0 0}
+.el{position:absolute;box-sizing:border-box;white-space:pre-wrap;overflow:hidden;line-height:1.3;overflow-wrap:break-word}.el img{width:100%;height:100%;display:block;pointer-events:none}
+#view{overflow:hidden;border:1px solid var(--ln)}#view .el{cursor:move;touch-action:none}#view .sel{outline:2px dashed var(--ac)}#view .edit{cursor:text;touch-action:auto;user-select:text}
+.grip{position:absolute;width:22px;height:22px;background:var(--ac);border-radius:50%;cursor:nwse-resize;touch-action:none;z-index:5}
+textarea{width:100%;box-sizing:border-box;margin-top:8px}
+#show{position:fixed;inset:0;background:#000;z-index:999;display:grid;place-items:center}#show[hidden],#print{display:none}#show .sl{transform-origin:center;position:absolute}#pn{position:absolute;bottom:0;left:0;right:0;background:#000c;color:#fff;padding:14px;z-index:2}
+article{max-width:760px;margin:30px auto;padding:0 16px}
+@keyframes fade{from{opacity:0}}@keyframes push{from{translate:100% 0}}@keyframes zoom{from{opacity:0;scale:.7}}@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}@keyframes flip{from{rotate:y 90deg}}@keyframes rise{from{opacity:0;translate:0 60px}}
+@media(max-width:700px){.work{grid-template-columns:1fr}#thumbs{display:flex;gap:8px;order:2;max-height:none}.th{flex:none}}
+@media print{@page{size:960px 540px;margin:0}body>*:not(#print){display:none!important}body{background:none}#print{display:block}#print .sl{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}#print .sl:last-child{break-after:auto}}
 </style>
-<style id="look"></style>
 </head>
 <body>
 <header class="navbar">
@@ -74,52 +61,21 @@ article{max-width:760px;margin:40px auto}
             </div>
         </div>
     </header>
-<main>
+<main class="app">
 <h1>Presentation Studio</h1>
-<div class="row tools"><select id="palette" aria-label="Color theme"></select><button id="mode">Dark / Light</button><button id="present" class="primary">Present</button></div>
-<div class="layout">
-<aside>
-<div class="panel">
-<label>Template<select id="tpl"></select></label>
-<label>Topic<input id="topic" maxlength="80" value="Nova Notes launch"></label>
-<label>Audience<select id="aud"></select></label>
-<label>Tone<select id="tone"></select></label>
-<label>Cards (5–12)<input id="count" type="number" min="5" max="12" value="6"></label>
-<button id="gen" class="primary">Create outline</button>
-<div id="outline"></div>
+<div class="tb">
+<select id="add" aria-label="New slide"></select><button id="dup">Duplicate</button><button id="del">Delete slide</button><button id="up">Move up</button><button id="dn">Move down</button><button id="undo">Undo</button><button id="redo">Redo</button>
+<select id="theme" aria-label="Theme"></select><label>Background <input type="color" id="bg"></label><select id="tr" aria-label="Transition"></select><button id="play" class="go">▶ Slide show</button>
 </div>
-<div class="panel"><h3>Design</h3>
-<label>Slide design<select id="design"></select></label><label>Font<select id="font"></select></label>
-<label>Animation<select id="anim"></select></label><label>Text align<select id="align"></select></label>
-<label>Text size (%)<input id="size" type="range" min="85" max="130" step="5"></label>
-<label>Card background color<input id="cbg" type="color"></label><label>Text color<input id="ctx" type="color"></label>
-<button id="clr">Use theme colors</button>
-<label>Image for selected card<input id="img" type="file" accept="image/*"></label><button id="noimg">Remove image</button></div>
-<div class="panel"><h3>Copilot</h3>
-<label>Apply to<select id="scope"><option value="one">Selected card</option><option value="all">Whole deck</option></select></label>
-<div class="row" id="ai"></div>
-<label>Layout<select id="layout"></select></label><button id="undo">Undo</button></div>
-<div class="panel"><h3>Export</h3><div class="row">
-<button id="cj">Copy JSON</button><button id="dj">Download JSON</button><button id="cm">Copy Markdown</button><button id="dm">Download Markdown</button><button id="pr">Print / PDF</button><button id="reset">Reset</button></div>
-<label>History<select id="hist"></select></label><p id="msg" role="status"></p></div>
-</aside>
-<section id="deck" aria-label="Deck. Click any text to edit it."></section>
+<div class="tb">
+<button id="tx">Text box</button><button id="rc">Rectangle</button><button id="ci">Circle</button><label>Picture <input type="file" id="pic" accept="image/*" hidden></label>
+<select id="font" aria-label="Font"></select><input type="number" id="size" min="8" max="160" aria-label="Font size"><button id="b"><b>B</b></button><button id="i"><i>I</i></button><button id="u"><u>U</u></button><button id="al">Align</button><button id="bu">• Bullets</button>
+<label>Text <input type="color" id="col"></label><label>Fill <input type="color" id="fill"></label><button id="front">To front</button><button id="back">To back</button><button id="rm">Delete item</button>
 </div>
-<article>
-<h2>How to use this online presentation maker</h2>
-<p>Pick a template or type a topic, choose your audience, tone and card count, then create the outline. Rename, reorder, add or delete titles and build the deck. Click any text on a card to edit it, and replace the sample points and figures with your own facts.</p>
-<h2>Features</h2>
-<p>Seven responsive card layouts, 22 templates, 20 audiences, 20 tones, 20 color themes, a text copilot, present mode with speaker notes, deck history, and PDF, JSON and Markdown export.</p>
-<h3>Card deck or classic slides?</h3>
-<table><tr><th></th><th>Presentation Studio</th><th>Classic slide editor</th></tr><tr><td>Layout</td><td>Flexible scrolling cards</td><td>Fixed pages</td></tr><tr><td>Setup</td><td>Outline first</td><td>Blank slide first</td></tr><tr><td>Best for</td><td>Fast structured drafts</td><td>Detailed visual design</td></tr></table>
-<h3>Use cases</h3><p>Product launches, startup pitches, class projects, sales proposals, project updates and training sessions.</p>
-<h2>Privacy</h2><p>Your deck text is processed and saved in this browser. The page uses Google Analytics to measure visits. Clearing browser data removes saved decks.</p>
-<h2>FAQ</h2>
-<h3>Is Presentation Studio free?</h3><p>Yes. It is free and needs no account.</p>
-<h3>Does it use a cloud AI model?</h3><p>No. Outlines and copilot edits use built-in templates and text rules in your browser.</p>
-<h3>How do I save a PDF?</h3><p>Choose Print / PDF, then select Save as PDF.</p>
-</article>
+<div class="work"><div id="thumbs"></div><div><div id="view"></div><textarea id="notes" rows="2" placeholder="Speaker notes"></textarea></div></div>
+<div class="tb"><button id="pptx">PowerPoint (.pptx)</button><button id="pdf">Print / PDF</button><button id="save">Save file</button><label>Open file <input type="file" id="open" accept=".json" hidden></label><button id="new">New presentation</button><span id="msg" role="status"></span></div>
 </main>
+<article><h2>How to use</h2><p>Add slides one at a time from the New slide menu. Click an item to select it, drag to move it, and drag the round handle to resize. Click selected text again to type.</p><h2>Features</h2><p>Six slide layouts, 20 themes, text, shapes, pictures, transitions, speaker notes, slide show, PowerPoint and PDF export.</p><h2>Privacy</h2><p>Slides are saved in this browser. The page uses Google Analytics.</p><h2>FAQ</h2><h3>Is Presentation Studio free?</h3><p>Yes. It is free and needs no account.</p><h3>Can I download a PowerPoint file?</h3><p>Yes. Choose PowerPoint to download a PPTX file.</p><h3>How do I save a PDF?</h3><p>Choose Print / PDF, then select Save as PDF.</p></article>
 <footer class="footer">
         <div class="container footer-container">
             <div class="footer-brand">
@@ -143,154 +99,124 @@ article{max-width:760px;margin:40px auto}
             <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
         </div>
     </footer>
+<div id="show" hidden><div id="pn" hidden></div></div><div id="print"></div>
 <script src="../script.js"></script>
-<div id="show" hidden role="dialog" aria-label="Presentation"><div id="stage"></div><p id="notes" class="panel" hidden></p>
-<div id="bar" class="row"><button id="prev">← Previous</button><span id="pos"></span><button id="next">Next →</button><button id="nt">Notes (N)</button><button id="exit">Exit (Esc)</button></div></div>
 <script>
-const $=id=>document.getElementById(id), list=s=>s.split(',');
-const SEC={"Product launch": "Customer problem|Our solution|Key features|Before and after|Launch timeline|Success metrics|Target users|Pricing|Marketing channels|Launch risks", "Startup pitch": "Problem|Solution|Market size|Competition|Traction roadmap|Key metrics|Business model|Team|Go to market|The ask", "Sales proposal": "Client needs|Proposed solution|What is included|Why choose us|Delivery plan|Expected results|Pricing options|Client proof|Terms|Support", "Marketing plan": "Current situation|Goals|Target segments|Channel mix|Campaign calendar|KPIs|Core message|Budget|Content plan|Risks", "Quarterly review": "Highlights|Goals vs results|Wins|What slipped|Quarter timeline|Key numbers|Customer feedback|Team update|Risks|Next quarter goals", "Project kickoff": "Project goal|Scope|Roles|In and out of scope|Milestones|Success measures|Stakeholders|Budget|Communication|Risks", "Status update": "Summary|Progress|Completed work|Plan vs actual|Upcoming dates|Health metrics|Blockers|Decisions needed|Resources|Risks", "Business plan": "Opportunity|Offering|Customers|Competitors|Growth roadmap|Financial targets|Revenue model|Operations|Team|Risks", "Class lesson": "Learning goals|Key idea|Core concepts|Compare examples|Lesson steps|Quick facts|Practice task|Common mistakes|Discussion|Homework", "Research summary": "Research question|Background|Method|Findings compared|Study timeline|Key results|Limitations|Implications|Recommendations|Future work", "Training session": "Objectives|Why it matters|Core skills|Right and wrong way|Practice steps|Performance targets|Tools|Common questions|Assessment|Resources", "Onboarding": "Welcome|Our mission|Your role|How we work|First 30 days|Success goals|Your team|Tools and access|Policies|Where to get help", "Case study": "Client background|The challenge|Our solution|Before and after|Project timeline|Results|Key decisions|Lessons learned|Client view|Apply this", "Event plan": "Event goal|Audience|Program|Venue options|Run of show|Attendance targets|Budget|Promotion|Team duties|Backup plan", "Portfolio": "About me|Services|Selected work|Project before and after|Career path|Highlights|Skills|Client feedback|Process|Availability", "Annual report": "Year in review|Mission|Major wins|Year on year|Year timeline|Annual numbers|Financial summary|People|Challenges|Outlook", "Product roadmap": "Vision|User needs|Strategic themes|Now vs later|Release timeline|Target metrics|Dependencies|Resources|Feedback loop|Risks", "Strategy meeting": "Where we are|Ambition|Strategic priorities|Options compared|Action plan|Scorecard|Market trends|Capabilities|Trade-offs|Decisions", "Fundraising": "Our cause|The need|Our programs|With and without support|Campaign timeline|Impact targets|Use of funds|Stories of impact|Giving levels|How to help", "Workshop": "Purpose|Ground rules|Exercises|Current vs desired|Agenda|Outcome targets|Materials|Group roles|Share back|Actions", "Webinar": "Welcome|Topic overview|Three takeaways|Myths and facts|Session agenda|Useful numbers|Live demo|Audience questions|Resources|Offer", "Retrospective": "Sprint goal|What went well|What to improve|Start and stop|Sprint timeline|Sprint metrics|Root causes|Team mood|Experiments|Action owners"};
-const TPL=Object.keys(SEC);
-const AUD=list('Customers,Executives,Investors,Team members,Students,Teachers,Developers,Designers,Marketers,Sales teams,Founders,Board members,Partners,New hires,Researchers,Donors,Managers,Freelancers,Community members,General public');
-const TONE=list('Professional,Friendly,Confident,Persuasive,Inspiring,Formal,Casual,Educational,Concise,Bold,Calm,Optimistic,Analytical,Storytelling,Technical,Empathetic,Urgent,Playful,Visionary,Practical');
-const PN=list('Indigo,Ocean,Forest,Plum,Rose,Slate,Teal,Amber,Crimson,Cobalt,Olive,Berry,Graphite,Lagoon,Moss,Violet,Brick,Steel,Pine,Orchid');
-const PC=list('4f46e5,0369a1,15803d,7e22ce,be123c,475569,0f766e,b45309,b91c1c,1d4ed8,4d7c0f,a21caf,374151,0e7490,3f6212,6d28d9,9a3412,334155,166534,86198f');
-const LAY=list('hero,split-media,grid-3,comparison,timeline,kpi-row,callout');
-const KEY='omni_studio_v2';
-let S,sel=0,pos=0,draft=[],undoStack=[];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fill=(el,a)=>$(el).innerHTML=a.map((v,i)=>`<option value="${i}">${esc(v)}</option>`).join('');
-
-function makeCard(title,i,n){
- const t=$('topic').value.trim()||TPL[$('tpl').value], a=AUD[$('aud').value], tone=TONE[$('tone').value];
- const type=i==0?'hero':i==n-1?'callout':LAY[1+(i-1)%5];
- const x=title.toLowerCase();
- const items={hero:[`For ${a.toLowerCase()}`,`${tone} overview`],'split-media':[`What we know about ${x}`,`Why ${x} matters`,'One real example to add'],'grid-3':[`First: main point on ${x}`,'Second: supporting point','Third: proof to show'],comparison:['Option A: current way','Option B: proposed way','A: known limits','B: expected gains'],timeline:[`Plan ${x}`,'Carry it out','Review the result'],'kpi-row':['100 first target','40% second target','4.5/5 rating target'],callout:['Agree on the next step','Assign an owner and date']}[type];
- return {id:'card-'+Date.now()+'-'+i,title,layoutType:type,content:{headline:i==0?`${t}: a plan for ${a.toLowerCase()}`:`${title} for ${t}`,items:[...items]},visualPrompt:`Simple chart or diagram showing ${title.toLowerCase()} for ${t}`,speakerNotes:`Keep a ${tone.toLowerCase()} tone. Connect ${title.toLowerCase()} to what ${a.toLowerCase()} need.`};
+const $=id=>document.getElementById(id),KEY='omni_studio_v3',copy=o=>JSON.parse(JSON.stringify(o));
+const TH=['ffffff 1f2937','111827 f9fafb','0f172a e0f2fe','1e3a8a ffffff','064e3b ecfdf5','7f1d1d fff1f2','4c1d95 f5f3ff','fef3c7 451a03','ecfeff 164e63','fdf2f8 831843','f0fdf4 14532d','eff6ff 1e3a8a','27272a fde68a','000000 ffffff','f5f5f4 292524','134e4a f0fdfa','312e81 e0e7ff','fff7ed 7c2d12','e2e8f0 0f172a','500724 fce7f3'];
+const TN='White,Dark,Night,Blue,Green,Red,Purple,Cream,Ice,Pink,Mint,Sky,Gold,Black,Stone,Teal,Indigo,Peach,Silver,Wine'.split(',');
+const FONTS=['Arial','Georgia','Verdana','Times New Roman','Trebuchet MS','Courier New','Garamond','Tahoma'],TR=['none','fade','push','zoom','wipe','flip','rise'];
+const T=(x,y,w,h,text,size,o={})=>({type:'text',x,y,w,h,text,size,font:'Arial',align:'left',color:'',fill:'',...o});
+const LAY={'Title slide':()=>[T(80,160,800,110,'Click to add title',54,{align:'center',b:1}),T(160,290,640,60,'Click to add subtitle',26,{align:'center'})],
+'Title and content':()=>[T(60,40,840,80,'Slide title',40,{b:1}),T(60,140,840,360,'• Click to add text',26)],
+'Two content':()=>[T(60,40,840,80,'Slide title',40,{b:1}),T(60,140,400,360,'• Left side',24),T(500,140,400,360,'• Right side',24)],
+'Section header':()=>[T(60,220,840,90,'Section title',48,{b:1}),T(60,320,840,50,'Short description',22)],
+'Picture and text':()=>[T(60,40,400,80,'Slide title',36,{b:1}),T(60,140,400,340,'Describe your picture',24),T(500,60,400,420,'Use Picture to add an image here',20,{align:'center',fill:'#cbd5e1',color:'#334155'})],
+'Blank':()=>[]};
+const slide=n=>({bg:'',notes:'',els:LAY[n]()}),fresh=()=>({theme:0,tr:1,slides:[slide('Title slide')]});
+let D=fresh(),cur=0,sel=-1,edit=false,past=[],future=[];
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.slides?.length)D=v}catch(e){}
+const S=()=>D.slides[cur],E=()=>S().els[sel],say=t=>$('msg').textContent=t;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){say('Storage is full. Use Save file.')}};
+const keep=()=>{past.push(JSON.stringify(D));if(past.length>30)past.shift();future=[]};
+const colors=s=>{const[b,f]=TH[D.theme].split(' ');return[s.bg||'#'+b,'#'+f]};
+function draw(s){
+ const d=document.createElement('div'),[bg,fg]=colors(s);d.className='sl';d.style.background=bg;d.style.color=fg;
+ for(const e of s.els){const n=document.createElement('div');n.className='el';
+  Object.assign(n.style,{left:e.x+'px',top:e.y+'px',width:e.w+'px',height:e.h+'px'});
+  if(e.type=='text'){n.textContent=e.text;Object.assign(n.style,{fontSize:e.size+'px',fontFamily:e.font,textAlign:e.align,color:e.color,background:e.fill,fontWeight:e.b?700:400,fontStyle:e.i?'italic':'normal',textDecoration:e.u?'underline':'none'})}
+  else if(e.type=='image'){const m=new Image();if(String(e.src).startsWith('data:image/'))m.src=e.src;m.alt='';n.append(m)}
+  else{n.style.background=e.fill;if(e.type=='ellipse')n.style.borderRadius='50%'}
+  d.append(n)}
+ return d;
 }
-const titles=n=>[$('topic').value.trim()||TPL[$('tpl').value],...SEC[TPL[$('tpl').value]].split('|').slice(0,n-2),'Next steps'];
-
-function cardHTML(c,i,edit){
- const e=k=>edit?`contenteditable data-i="${i}" data-k="${k}"`:'';
- const it=c.content.items;
- let body=c.table?`<table>${it.map((x,j)=>`<tr><th>${j+1}</th><td ${e(j)}>${esc(x)}</td></tr>`).join('')}</table>`:`<ul>${it.map((x,j)=>`<li ${e(j)}>${esc(x)}</li>`).join('')}</ul>`;
- const pic=c.image?`<img src="${esc(c.image)}" alt="${esc(c.title)}">`:'';
- if(c.layoutType=='split-media')body=`<div class="body">${body}${pic?`<div>${pic}</div>`:`<div class="visual">Visual idea<br>${esc(c.visualPrompt)}</div>`}</div>`;else body+=pic;
- return `<div class="card ${c.layoutType} ${edit&&i==sel?'sel':''}" data-c="${i}"><h2 ${e('title')}>${esc(c.title)}</h2><p class="lead" ${e('head')}>${esc(c.content.headline)}</p>${body}</div>`;
+function thumbs(){$('thumbs').replaceChildren(...D.slides.map((s,i)=>{const t=document.createElement('div'),d=draw(s);t.className='th'+(i==cur?' on':'');t.title='Slide '+(i+1);d.style.transform='scale('+1/6+')';t.append(d);t.onclick=()=>{cur=i;sel=-1;edit=false;render()};return t}))}
+let k=1;
+function canvas(){
+ const v=$('view'),d=draw(S());k=(v.clientWidth||960)/960;d.style.transform=`scale(${k})`;v.style.height=540*k+'px';
+ [...d.children].forEach((n,i)=>{n.dataset.i=i;if(i==sel){n.classList.add('sel');if(edit){n.classList.add('edit');n.contentEditable='plaintext-only';n.oninput=()=>{E().text=n.innerText;save()};n.onblur=()=>{edit=false;thumbs()}}}});
+ if(E()&&!edit){const g=document.createElement('div'),e=E();g.className='grip';g.style.left=Math.min(938,e.x+e.w-11)+'px';g.style.top=Math.min(518,e.y+e.h-11)+'px';d.append(g)}
+ v.replaceChildren(d);
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){$('msg').textContent='Browser storage is full. Download JSON to keep this deck.'}}
 function render(){
- $('deck').innerHTML=S.cards.map((c,i)=>cardHTML(c,i,true)).join('');
- $('layout').value=LAY.indexOf(S.cards[sel].layoutType);
- $('hist').innerHTML='<option value="">Restore a saved deck</option>'+S.history.map((h,i)=>`<option value="${i}">${esc(h.name)}</option>`).join('');
- theme();save();
+ cur=Math.min(cur,D.slides.length-1);canvas();thumbs();
+ const e=E()||{};$('notes').value=S().notes;$('theme').value=D.theme;$('tr').value=D.tr;$('bg').value=colors(S())[0];
+ $('size').value=e.size||24;$('font').value=e.font||'Arial';$('col').value=e.color||colors(S())[1];$('fill').value=e.fill||'#f59e0b';save();
 }
-const A='var(--accent)',M=n=>`color-mix(in srgb,${A} ${n}%,transparent)`;
-const DES={Clean:'',Outline:`border:2px solid ${A}`,'Top bar':`border-top:10px solid ${A}`,'Side bar':`border-left:12px solid ${A}`,'Bottom bar':`border-bottom:10px solid ${A}`,
-'Soft gradient':`background-image:linear-gradient(135deg,${M(18)},transparent 60%)`,Sunrise:`background-image:linear-gradient(0deg,${M(24)},transparent 70%)`,Spotlight:`background-image:radial-gradient(circle at 50% 0,${M(30)},transparent 65%)`,
-'Corner glow':`background-image:radial-gradient(circle at 100% 0,${M(35)},transparent 45%)`,'Two corners':`background-image:radial-gradient(circle at 0 0,${M(25)},transparent 35%),radial-gradient(circle at 100% 100%,${M(25)},transparent 35%)`,
-Dots:`background-image:radial-gradient(${M(25)} 1.5px,transparent 2px);background-size:22px 22px`,Grid:`background-image:linear-gradient(${M(12)} 1px,transparent 1px),linear-gradient(90deg,${M(12)} 1px,transparent 1px);background-size:28px 28px`,
-Lines:`background-image:repeating-linear-gradient(0deg,${M(12)} 0 1px,transparent 1px 30px)`,Stripes:`background-image:repeating-linear-gradient(45deg,${M(7)} 0 12px,transparent 12px 26px)`,
-'Split color':`background-image:linear-gradient(90deg,${M(16)} 32%,transparent 32%)`,'Header band':`background-image:linear-gradient(${M(20)} 110px,transparent 110px)`,
-'Double frame':`border:6px double ${A}`,Dashed:`border:2px dashed ${A}`,Shadow:`box-shadow:0 18px 40px ${M(28)}`,Offset:`box-shadow:10px 10px 0 ${M(45)}`,Sharp:`border-radius:0;border-top:4px solid ${A}`,Rounded:'border-radius:40px'};
-const FONT={Theme:'',Modern:'system-ui,sans-serif',Classic:'Georgia,serif',Book:'"Palatino Linotype",Palatino,serif',Elegant:'Garamond,"Times New Roman",serif',Friendly:'"Trebuchet MS",sans-serif',Wide:'Verdana,sans-serif',Narrow:'"Arial Narrow",sans-serif',Mono:'"Courier New",monospace'};
-const ANIM={None:'',Fade:'fade','Slide up':'up','Slide left':'left','Slide right':'right',Zoom:'zoom',Flip:'flip',Blur:'blur'};
-const ALIGN=['Default','Left','Center','Right'];
-function look(){
- const L=S.look||(S.look={design:0,font:0,anim:1,align:0,size:100,bg:'',tx:''}), f=Object.values(FONT)[L.font], a=Object.values(ANIM)[L.anim];
- let css=`.card{${Object.values(DES)[L.design]}}`;
- if(L.bg)css+=`.card{--surface:${L.bg};background-color:${L.bg}}.grid-3 li,.comparison li{background:transparent}`;
- if(L.tx)css+=`.card{--text:${L.tx};color:${L.tx}}`;
- if(f)css+=`.card,.card h2{font-family:${f}}`;
- if(L.align)css+=`.card{text-align:${ALIGN[L.align].toLowerCase()}}`;
- css+=`.card{zoom:${L.size/100}}`;
- if(a)css+=`@media (prefers-reduced-motion:no-preference){#stage .card{animation:${a} .6s ease both}}`;
- $('look').textContent=css;
- for(const k of ['design','font','anim','align','size'])$(k).value=L[k];
- $('cbg').value=L.bg||(S.dark?'#191c24':'#ffffff');$('ctx').value=L.tx||(S.dark?'#eef0f5':'#15171c');
-}
-function theme(){
- look();
- const r=document.documentElement.style,d=S.dark,c='#'+PC[S.palette];
- const v={'--bg':`color-mix(in srgb,${c} 8%,${d?'#101218':'#fff'})`,'--surface':d?'#191c24':'#fff','--text':d?'#eef0f5':'#15171c','--accent':d?`color-mix(in srgb,${c} 60%,#fff)`:c,'--radius':[8,14,20][S.palette%3]+'px','--fh':S.palette%4==3?'Georgia,serif':'system-ui,sans-serif','--fb':'system-ui,sans-serif'};
- for(const k in v)r.setProperty(k,v[k]);
- $('palette').value=S.palette;
- document.documentElement.dataset.theme=d?'dark':'light';document.body.classList.toggle('dark-theme',d);document.body.classList.toggle('light-theme',!d);
- try{localStorage.setItem('omnikithub_theme',d?'dark':'light')}catch(e){}
-}
-function outline(){
- $('outline').innerHTML=draft.map((t,i)=>`<div class="ol"><input value="${esc(t)}" data-o="${i}" aria-label="Card ${i+1} title"><button data-a="up" data-n="${i}" aria-label="Move up">↑</button><button data-a="down" data-n="${i}" aria-label="Move down">↓</button><button data-a="del" data-n="${i}" aria-label="Delete">×</button></div>`).join('')+'<div class="row"><button data-a="add">Add card</button><button data-a="build" class="primary">Build deck</button></div>';
-}
-function keep(){undoStack.push(JSON.stringify(S.cards));if(undoStack.length>20)undoStack.shift()}
-const short=x=>x.split(/\s+/).slice(0,6).join(' ');
-const AI={
- 'For executives':c=>c.content.headline='Bottom line: '+c.content.headline.replace(/^Bottom line: /,''),
- 'Simplify':c=>c.content.items=c.content.items.map(x=>x.replace(/utilize/gi,'use').replace(/leverage/gi,'use').replace(/facilitate/gi,'help').replace(/in order to/gi,'to')),
- 'Shorten':c=>{c.content.items=c.content.items.slice(0,3).map(short)},
- 'Expand':c=>{const x=c.content.items;if(x.length<5)x.push(['Define who owns this','Set a date to review it','Add one real example'].find(v=>!x.includes(v))||'Note the main risk')},
- 'To bullets':c=>{c.table=false;c.content.items=c.content.items.flatMap(x=>x.split(/(?<=[.;])\s+/)).slice(0,5)},
- 'To table':c=>c.table=true,
- 'Suggest layout':(c,i)=>{const near=[S.cards[i-1]?.layoutType,S.cards[i+1]?.layoutType,c.layoutType];let j=LAY.indexOf(c.layoutType);do j=(j+1)%7;while(near.includes(LAY[j]));c.layoutType=LAY[j]}
+$('view').onpointerdown=ev=>{
+ const n=ev.target.closest('.el'),grip=ev.target.classList.contains('grip');
+ if(!n&&!grip){sel=-1;edit=false;render();return}
+ if(!grip){const i=+n.dataset.i;if(i==sel&&edit)return}
+ ev.preventDefault();
+ const again=!grip&&+n.dataset.i==sel;if(!grip)sel=+n.dataset.i;edit=false;render();
+ const e=E(),a={...e},x=ev.clientX,y=ev.clientY,before=JSON.stringify(D);let moved=false;
+ onpointermove=m=>{const dx=(m.clientX-x)/k,dy=(m.clientY-y)/k;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;
+  if(grip){e.w=Math.max(30,a.w+dx);e.h=e.type=='image'?e.w*a.h/a.w:Math.max(30,a.h+dy)}else{e.x=a.x+dx;e.y=a.y+dy}canvas()};
+ onpointerup=onpointercancel=()=>{onpointermove=onpointerup=onpointercancel=null;if(moved){past.push(before);future=[];render()}else if(again&&e.type=='text'){edit=true;canvas();$('view').querySelector('.edit')?.focus()}};
 };
-function md(){return S.cards.map(c=>`## ${c.title}\n\n${c.content.headline}\n\n${c.content.items.map(x=>'- '+x).join('\n')}\n\n> Notes: ${c.speakerNotes}`).join('\n\n---\n\n')}
-const json=()=>JSON.stringify(S.cards.map(({table,...c})=>c),null,2);
-async function copy(t){try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied.'}catch(e){$('msg').textContent='Copy was blocked. Use Download instead.'}}
-function down(t,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('msg').textContent='Downloaded '+n}
-function slide(n){pos=Math.max(0,Math.min(n,S.cards.length-1));$('stage').innerHTML=cardHTML(S.cards[pos],pos,false);$('notes').textContent=S.cards[pos].speakerNotes;$('pos').textContent=`${pos+1} / ${S.cards.length}`;$('show').scrollTop=0}
-function exit(){$('show').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen()}
-
-fill('design',Object.keys(DES));fill('font',Object.keys(FONT));fill('anim',Object.keys(ANIM));fill('align',ALIGN);fill('tpl',TPL);fill('aud',AUD);fill('tone',TONE);fill('palette',PN);fill('layout',LAY);
-$('ai').innerHTML=Object.keys(AI).map(k=>`<button data-ai="${k}">${k}</button>`).join('');
-function sample(){
- $('tpl').value=0;$('aud').value=0;$('tone').value=0;$('count').value=6;$('topic').value='Nova Notes launch';
- S={palette:0,dark:matchMedia('(prefers-color-scheme: dark)').matches,cards:titles(6).map((t,i)=>makeCard(t,i,6)),history:[]};
-}
-sample();
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.cards?.length)S=v}catch(e){}
-draft=S.cards.map(c=>c.title);outline();render();
-
-function rebuild(){keep();const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);S.cards=draft.map((t,i)=>({...makeCard(t,i,n),image:S.cards[i]?.image}));sel=0;outline();render();$('msg').textContent='Deck updated. Use Undo to go back.'}
-$('tpl').onchange=()=>{$('topic').value=TPL[$('tpl').value];rebuild()};
-['topic','aud','tone','count'].forEach(id=>$(id).onchange=rebuild);
-document.addEventListener('click',e=>{if(!e.target.closest('#theme-toggle'))return;e.stopPropagation();$('mode').click()},true);
-$('gen').onclick=()=>{const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);outline()};
-$('outline').oninput=e=>draft[e.target.dataset.o]=e.target.value;
-$('outline').onclick=e=>{const{a,n}=e.target.dataset,i=+n;if(!a)return;
- if(a=='up'&&i>0)[draft[i-1],draft[i]]=[draft[i],draft[i-1]];
- if(a=='down'&&i<draft.length-1)[draft[i+1],draft[i]]=[draft[i],draft[i+1]];
- if(a=='del'){if(draft.length>5)draft.splice(i,1);else $('msg').textContent='A deck needs at least 5 cards.'}
- if(a=='add'){if(draft.length<12)draft.push('New card');else $('msg').textContent='A deck can have up to 12 cards.'}
- if(a=='build'){keep();S.history.unshift({name:`${S.cards[0].title} (${new Date().toLocaleString()})`,cards:S.cards});S.history=S.history.slice(0,10);
-  S.cards=draft.map((t,j)=>({...makeCard(t||'Untitled',j,draft.length),image:S.cards[j]?.image}));sel=0;render()}
- outline()};
-$('deck').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;sel=+c.dataset.c;document.querySelectorAll('#deck .card').forEach((x,i)=>x.classList.toggle('sel',i==sel));$('layout').value=LAY.indexOf(S.cards[sel].layoutType)};
-$('deck').addEventListener('focusout',e=>{const{i,k}=e.target.dataset;if(k==null)return;const c=S.cards[i],v=e.target.textContent.trim();
- const old=k=='title'?c.title:k=='head'?c.content.headline:c.content.items[k];if(v==old)return;keep();
- if(k=='title'){c.title=v;draft[i]=v;outline()}else if(k=='head')c.content.headline=v;else c.content.items[k]=v;save()});
-$('ai').onclick=e=>{const k=e.target.dataset.ai;if(!k)return;keep();S.cards.forEach((c,i)=>{if($('scope').value=='all'||i==sel)AI[k](c,i)});render();$('msg').textContent=JSON.stringify(S.cards)==undoStack.at(-1)?(undoStack.pop(),'Nothing to change for '+k+'.'):k+' applied.'};
-$('layout').onchange=()=>{const t=LAY[$('layout').value];if([S.cards[sel-1],S.cards[sel+1]].some(c=>c?.layoutType==t)){$('msg').textContent='A neighbor already uses that layout.'}else{keep();S.cards[sel].layoutType=t}render()};
-$('undo').onclick=()=>{if(!undoStack.length)return;S.cards=JSON.parse(undoStack.pop());sel=0;draft=S.cards.map(c=>c.title);outline();render()};
-$('hist').onchange=()=>{const h=S.history[$('hist').value];if(!h)return;keep();S.cards=JSON.parse(JSON.stringify(h.cards));sel=0;draft=S.cards.map(c=>c.title);outline();render()};
-['design','font','anim','align','size'].forEach(k=>$(k).onchange=()=>{S.look[k]=+$(k).value;look();save();
- if(k=='anim'){const a=Object.values(ANIM)[S.look.anim],el=document.querySelectorAll('#deck .card')[sel];if(a&&el?.animate){el.style.animation='none';el.offsetWidth;el.style.animation=a+' .6s ease'}}});
-$('cbg').oninput=()=>{S.look.bg=$('cbg').value;look();save()};
-$('ctx').oninput=()=>{S.look.tx=$('ctx').value;look();save()};
-$('clr').onclick=()=>{S.look.bg=S.look.tx='';look();save()};
-$('img').onchange=()=>{const f=$('img').files[0];if(!f)return;const url=URL.createObjectURL(f),im=new Image(),target=S.cards[sel];
- im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
-  keep();target.image=cv.toDataURL('image/webp',.82);URL.revokeObjectURL(url);$('img').value='';$('msg').textContent='Image added.';render()};
- im.onerror=()=>{$('msg').textContent='That file is not a readable image.'};im.src=url};
-$('noimg').onclick=()=>{if(!S.cards[sel].image){$('msg').textContent='The selected card has no image.';return}keep();delete S.cards[sel].image;render()};
-$('palette').onchange=()=>{S.palette=+$('palette').value;theme();save()};
-$('mode').onclick=()=>{S.dark=!S.dark;theme();save()};
-$('cj').onclick=()=>copy(json());$('cm').onclick=()=>copy(md());
-$('dj').onclick=()=>down(json(),'deck.json');$('dm').onclick=()=>down(md(),'deck.md');
-$('pr').onclick=()=>print();
-let armed=0;$('reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('msg').textContent='Click Reset again to erase this deck and history.';return}sample();sel=0;undoStack=[];draft=S.cards.map(c=>c.title);outline();render();$('msg').textContent='Reset done.'};
-$('present').onclick=()=>{$('show').hidden=false;document.body.style.overflow='hidden';slide(sel);$('show').requestFullscreen?.().catch(()=>{});$('next').focus()};
-$('prev').onclick=()=>slide(pos-1);$('next').onclick=()=>slide(pos+1);$('exit').onclick=exit;
-$('nt').onclick=()=>$('notes').hidden=!$('notes').hidden;
-document.onkeydown=e=>{if($('show').hidden)return;if(e.key=='ArrowRight')slide(pos+1);if(e.key=='ArrowLeft')slide(pos-1);if(e.key=='Escape')exit();if(e.key.toLowerCase()=='n')$('nt').click()};
-document.onfullscreenchange=()=>{if(!document.fullscreenElement&&!$('show').hidden)exit()};
+const fill=(id,a,first)=>$(id).innerHTML=(first?`<option value="">${first}</option>`:'')+a.map((v,i)=>`<option value="${first?v:i}">${v}</option>`).join('');
+fill('add',Object.keys(LAY),'+ New slide');fill('theme',TN);fill('tr',TR.map(t=>'Transition: '+t));$('font').innerHTML=FONTS.map(f=>`<option>${f}</option>`).join('');
+const act=f=>()=>{keep();f();edit=false;render()};
+const on=f=>act(()=>E()?f(E()):say('Select an item on the slide first.'));
+$('add').onchange=act(()=>{D.slides.splice(++cur,0,slide($('add').value));sel=-1;$('add').value=''});
+$('dup').onclick=act(()=>{D.slides.splice(cur+1,0,copy(S()));cur++;sel=-1});
+$('del').onclick=act(()=>{if(D.slides.length>1)D.slides.splice(cur,1);else D.slides=[slide('Blank')];sel=-1});
+const move=n=>act(()=>{const j=cur+n;if(j<0||j>=D.slides.length)return;[D.slides[cur],D.slides[j]]=[D.slides[j],D.slides[cur]];cur=j});
+$('up').onclick=move(-1);$('dn').onclick=move(1);
+const hist=(a,b)=>()=>{if(!a().length)return;b().push(JSON.stringify(D));D=JSON.parse(a().pop());sel=-1;edit=false;render()};
+$('undo').onclick=hist(()=>past,()=>future);$('redo').onclick=hist(()=>future,()=>past);
+$('theme').onchange=act(()=>{D.theme=+$('theme').value;D.slides.forEach(s=>s.bg='')});
+$('bg').onchange=act(()=>S().bg=$('bg').value);$('tr').onchange=act(()=>D.tr=+$('tr').value);
+const put=e=>{S().els.push(e);sel=S().els.length-1};
+$('tx').onclick=act(()=>put(T(280,230,400,60,'New text',28)));
+$('rc').onclick=act(()=>put({type:'rect',x:330,y:200,w:300,h:150,fill:'#f59e0b'}));
+$('ci').onclick=act(()=>put({type:'ellipse',x:390,y:180,w:180,h:180,fill:'#f59e0b'}));
+for(const[id,key]of[['font','font'],['col','color'],['fill','fill']])$(id).onchange=on(e=>e[key]=$(id).value);
+$('size').onchange=on(e=>e.size=Math.max(8,Math.min(160,+$('size').value||24)));
+for(const key of['b','i','u'])$(key).onclick=on(e=>e[key]=e[key]?0:1);
+$('al').onclick=on(e=>e.align={left:'center',center:'right',right:'left'}[e.align]);
+$('bu').onclick=on(e=>{if(e.type!='text')return;const has=e.text.startsWith('• ');e.text=e.text.split('\n').map(l=>has?l.replace(/^• /,''):'• '+l).join('\n')});
+$('front').onclick=on(e=>{S().els.splice(sel,1);put(e)});
+$('back').onclick=on(e=>{S().els.splice(sel,1);S().els.unshift(e);sel=0});
+$('rm').onclick=on(()=>{S().els.splice(sel,1);sel=-1});
+$('notes').oninput=()=>{S().notes=$('notes').value;save()};
+$('pic').onchange=()=>{const f=$('pic').files[0];if(!f)return;const url=URL.createObjectURL(f),m=new Image(),to=S();
+ m.onload=()=>{const c=document.createElement('canvas'),r=Math.min(1,1200/Math.max(m.width,m.height));c.width=m.width*r;c.height=m.height*r;c.getContext('2d').drawImage(m,0,0,c.width,c.height);
+  keep();const z=Math.min(400/m.width,400/m.height),e={type:'image',x:500,y:70,w:m.width*z,h:m.height*z,src:c.toDataURL('image/png')};
+  if(c.toDataURL('image/png').length>7e5)e.src=c.toDataURL('image/jpeg',.82);
+  to.els.push(e);sel=S().els.length-1;URL.revokeObjectURL(url);$('pic').value='';render()};
+ m.onerror=()=>say('That file is not a readable image.');m.src=url};
+let at=0;
+function showSlide(n){at=Math.max(0,Math.min(n,D.slides.length-1));const d=draw(D.slides[at]);d.style.transform=`scale(${Math.min(innerWidth/960,innerHeight/540)})`;
+ if(D.tr)d.style.animation=TR[D.tr]+' .6s ease';$('show').querySelector('.sl')?.remove();$('show').prepend(d);$('pn').textContent=D.slides[at].notes||'No notes for this slide.'}
+const stop=()=>{$('show').hidden=true;if(document.fullscreenElement)document.exitFullscreen()};
+$('play').onclick=()=>{$('show').hidden=false;showSlide(cur);$('show').requestFullscreen?.().catch(()=>{});$('play').blur()};
+$('show').onclick=ev=>ev.clientX<innerWidth/3?showSlide(at-1):at==D.slides.length-1?stop():showSlide(at+1);
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)$('show').hidden=true};
+onkeydown=ev=>{
+ if(!$('show').hidden){if(['ArrowRight',' ','PageDown'].includes(ev.key))showSlide(at+1);if(['ArrowLeft','PageUp'].includes(ev.key))showSlide(at-1);if(ev.key=='Escape')stop();if(ev.key.toLowerCase()=='n')$('pn').hidden=!$('pn').hidden;return}
+ if(ev.key=='Delete'&&E()&&!edit&&!/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))$('rm').click()};
+onbeforeprint=()=>$('print').replaceChildren(...D.slides.map(draw));
+$('pdf').onclick=()=>print();
+$('pptx').onclick=async()=>{
+ try{if(!window.PptxGenJS)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+  const P=new PptxGenJS(),hex=c=>c.replace('#','');P.layout='LAYOUT_16x9';
+  for(const s of D.slides){const pg=P.addSlide(),[bg,fg]=colors(s);pg.background={color:hex(bg)};
+   for(const e of s.els){const box={x:e.x/96,y:e.y/96,w:e.w/96,h:e.h/96};
+    if(e.type=='text')pg.addText(e.text,{...box,fontSize:e.size*.75,fontFace:e.font,align:e.align,valign:'top',margin:0,bold:!!e.b,italic:!!e.i,underline:e.u?{style:'sng'}:undefined,color:hex(e.color||fg),fill:e.fill?{color:hex(e.fill)}:undefined});
+    else if(e.type=='image')pg.addImage({...box,data:e.src});
+    else pg.addShape(e.type,{...box,fill:{color:hex(e.fill)}})}
+   if(s.notes)pg.addNotes(s.notes)}
+  await P.writeFile({fileName:'presentation.pptx'});say('PowerPoint downloaded.')}
+ catch(e){say('PowerPoint export failed. Check your connection.')}};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)]));a.download='presentation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('open').onchange=async()=>{try{const v=JSON.parse(await $('open').files[0].text());if(!v.slides?.length||!v.slides.every(s=>Array.isArray(s.els))||!TH[v.theme])throw 0;keep();D=v;cur=0;sel=-1;render();say('File opened.')}catch(e){say('This is not a saved presentation file.')}$('open').value=''};
+$('new').onclick=act(()=>{D=fresh();cur=0;sel=-1;say('New presentation. Undo restores the old one.')});
+const setMode=m=>{document.documentElement.dataset.theme=m;document.body.classList.toggle('dark-theme',m=='dark');document.body.classList.toggle('light-theme',m!='dark');try{localStorage.setItem('omnikithub_theme',m)}catch(e){}};
+document.addEventListener('click',ev=>{if(!ev.target.closest('#theme-toggle'))return;ev.stopPropagation();setMode(document.documentElement.dataset.theme=='dark'?'light':'dark')},true);
+let saved;try{saved=localStorage.getItem('omnikithub_theme')}catch(e){}setMode(saved||'light');
+onresize=()=>{canvas();if(!$('show').hidden)showSlide(at)};
+render();
 </script>
 </body>
 </html>
