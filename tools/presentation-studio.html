@@ -1,398 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentation Studio — Free Online Slide Deck &amp; Presentation Maker | OmniKitHub</title>
-    <meta name="description" content="Create clean presentation slides online for free with live slide preview, multi-slide management, themes, print support, and instant PDF export.">
-    <meta name="keywords" content="presentation studio, online slide maker, free presentation builder, slide deck pdf, student presentation tool, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/presentation-studio.html">
-
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/presentation-studio.html">
-    <meta property="og:title" content="Presentation Studio — Free Online Slide Maker | OmniKitHub">
-    <meta property="og:description" content="Build structured presentation slides in your browser with live preview, themes, and PDF export.">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Presentation Studio - OmniKitHub",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://www.omnikithub.com/tools/presentation-studio.html"
-    }
-    </script>
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
-    <style>
-        .crumbs { font-size:.85rem; color:var(--text-muted); padding:18px 0 0; }
-        .crumbs a:hover { color:var(--accent-color); }
-        .main-wrapper { flex:1; max-width:1360px; width:100%; margin:16px auto 36px; padding:0 20px; }
-        .studio-workspace { display:grid; grid-template-columns:1fr 1.18fr; gap:24px; align-items:start; }
-        @media (max-width:980px) { .studio-workspace { grid-template-columns:1fr; } }
-        .controls-panel, .canvas-panel, .studio-guide-card { background:var(--bg-surface); border:1px solid var(--card-border); border-radius:18px; box-shadow:var(--card-shadow); }
-        .controls-panel, .canvas-panel { padding:24px; }
-        .panel-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
-        .panel-top h1 { margin:0; font-size:clamp(1.3rem,2.5vw,1.7rem); color:var(--accent-color); font-weight:800; }
-        .studio-badge { font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:999px; background:var(--badge-bg); color:var(--badge-text); }
-        .sec-label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--accent-color); border-bottom:1px solid var(--card-border); padding-bottom:5px; margin:18px 0 11px; }
-        .slide-bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--bg-primary); border:1px solid var(--card-border); border-radius:12px; padding:10px 12px; margin-bottom:12px; }
-        .slide-pills { display:flex; gap:6px; flex-wrap:wrap; flex:1; }
-        .slide-pill { padding:6px 11px; border-radius:8px; border:1px solid var(--card-border); background:var(--bg-surface); color:var(--text-primary); font-size:12px; font-weight:700; cursor:pointer; }
-        .slide-pill.active { background:var(--accent-color); color:#fff; border-color:var(--accent-color); }
-        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
-        @media (max-width:620px) { .grid-2 { grid-template-columns:1fr; } }
-        .field { margin-bottom:11px; }
-        .field label { display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:var(--text-primary); }
-        input[type="text"], textarea, select { width:100%; padding:9px 11px; border:1px solid var(--card-border); border-radius:9px; font-size:13px; background:var(--bg-primary); color:var(--text-primary); outline:none; box-sizing:border-box; }
-        input:focus, textarea:focus, select:focus { border-color:var(--accent-color); }
-        textarea { min-height:110px; resize:vertical; line-height:1.55; }
-        .slide-stage { background:var(--bg-primary); border:1px solid var(--card-border); border-radius:14px; padding:20px; min-height:440px; display:flex; align-items:center; justify-content:center; }
-        .slide-canvas { width:100%; aspect-ratio:16/9; border-radius:16px; padding:34px 38px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif; box-shadow:0 20px 44px rgba(15,23,42,.22); transition:all .25s ease; overflow-wrap:anywhere; }
-        .theme-ocean { background:linear-gradient(135deg,#090d16 0%,#0f172a 55%,#1d4ed8 100%); color:#f8fafc; }
-        .theme-daylight { background:linear-gradient(135deg,#ffffff 0%,#f1f5f9 100%); color:#0f172a; border:1px solid #cbd5e1; }
-        .theme-indigo { background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 60%,#7c3aed 100%); color:#ffffff; }
-        .theme-emerald { background:linear-gradient(135deg,#064e3b 0%,#047857 60%,#0d9488 100%); color:#ffffff; }
-        .slide-kicker { font-size:11px; font-weight:800; letter-spacing:1.1px; text-transform:uppercase; opacity:.82; }
-        .slide-canvas .slide-heading { margin:8px 0 0; font-size:clamp(22px,3vw,32px); font-weight:800; line-height:1.18; color:inherit; }
-        .slide-canvas .slide-sub { margin:8px 0 0; font-size:14px; opacity:.88; color:inherit; }
-        .slide-points { margin:16px 0 0; padding-left:20px; font-size:14.5px; line-height:1.65; }
-        .slide-points li { margin-bottom:6px; }
-        .slide-canvas.layout-split .slide-body-split { display:grid; grid-template-columns:1.1fr .9fr; gap:20px; align-items:center; }
-        .slide-highlight-panel { padding:16px; border-radius:12px; background:rgba(255,255,255,.12); border:1px solid rgba(148,163,184,.25); font-size:13px; line-height:1.55; }
-        .theme-daylight .slide-highlight-panel { background:rgba(37,99,235,.07); }
-        .slide-foot { display:flex; justify-content:space-between; align-items:center; font-size:11.5px; opacity:.78; border-top:1px solid rgba(148,163,184,.22); padding-top:10px; }
-        .action-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
-        .btn { padding:10px 14px; border-radius:10px; border:1px solid var(--card-border); background:var(--bg-surface); color:var(--text-primary); font-weight:700; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; gap:7px; }
-        .btn:hover { border-color:var(--accent-color); color:var(--accent-color); }
-        .btn-primary { background:var(--accent-color); color:#fff; border:none; }
-        .btn-primary:hover { background:var(--accent-hover); color:#fff; }
-        .status-msg { margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent-color); min-height:18px; }
-        .studio-guide-card { margin-top:26px; padding:28px; line-height:1.8; }
-        .studio-guide-card h2 { margin:0 0 10px; font-size:1.35rem; color:var(--accent-color); }
-        .studio-guide-card h3 { margin:16px 0 6px; font-size:1.06rem; color:var(--text-primary); }
-        .studio-guide-card p { margin:0 0 12px; font-size:14px; color:var(--text-secondary); }
-        .guide-list { margin:0 0 14px 20px; color:var(--text-secondary); font-size:14px; }
-        .guide-list li { margin-bottom:6px; }
-
-        .pdf-slide.slide-canvas { width:960px; height:540px; aspect-ratio:auto; border-radius:0; box-shadow:none; overflow:hidden; transition:none; }
-        .pdf-slide.slide-canvas .slide-heading { font-size:32px; }
-        #printDeck { display:none; }
-        @media screen and (max-width:620px) {
-            .slide-stage { padding:8px; min-height:0; }
-            #slideCanvas { aspect-ratio:auto; min-height:260px; padding:18px; gap:12px; }
-            #slideCanvas.layout-split .slide-body-split { grid-template-columns:1fr; }
-        }
-        @media print {
-            @page { size:960px 540px; margin:0; }
-            html, body { margin:0 !important; padding:0 !important; }
-            body > *:not(#printDeck) { display:none !important; }
-            #printDeck { display:block; }
-            #printDeck * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-            .pdf-slide { break-after:page; }
-            .pdf-slide:last-child { break-after:auto; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Presentation Studio: Online Slide Deck Maker</title>
+<meta name="description" content="Turn a topic into an editable card deck. 22 templates, 20 themes, present mode, PDF, Markdown and JSON export. Free, private, no sign-up.">
+<meta name="keywords" content="presentation maker, online slide deck maker, free presentation builder, pitch deck template, outline to slides, gamma alternative">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/presentation-studio.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.omnikithub.com/tools/presentation-studio.html">
+<meta property="og:title" content="Free Presentation Studio: Online Slide Deck Maker">
+<meta property="og:description" content="Outline, edit, present and export card-based decks in your browser.">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Presentation Studio","url":"https://www.omnikithub.com/tools/presentation-studio.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Presentation Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free and needs no account."}},
+{"@type":"Question","name":"Does it use a cloud AI model?","acceptedAnswer":{"@type":"Answer","text":"No. Outlines and copilot edits use built-in templates and text rules in your browser."}},
+{"@type":"Question","name":"How do I save a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose Print / PDF, then select Save as PDF."}}]}]}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--text:#15171c;--accent:#4f46e5;--radius:14px;--fh:system-ui,sans-serif;--fb:system-ui,sans-serif;--line:color-mix(in srgb,var(--text) 13%,transparent)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--fb)}
+h1,h2,h3{font-family:var(--fh);line-height:1.2;letter-spacing:-.02em;margin:.2em 0 .5em}a{color:var(--accent)}
+header,main,footer{max-width:1180px;margin:auto;padding:14px 18px}
+header,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header b{margin-right:auto}
+button,select,input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;margin-bottom:9px}label>*{width:100%;margin-top:3px}
+.ol{display:flex;gap:4px;margin-bottom:5px}.ol input{flex:1;min-width:0}.ol button{padding:4px 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,5vw,52px);margin-bottom:18px}
+.card.sel{border-color:var(--accent)}.card h2{font-size:clamp(1.4rem,3vw,2rem)}.lead{font-size:1.1rem}
+.hero{text-align:center;padding-block:80px}.hero h2{font-size:clamp(2rem,5vw,3.3rem)}.hero ul{list-style:none;padding:0}
+.split-media .body{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.visual{border:1px dashed var(--accent);border-radius:var(--radius);padding:24px;display:grid;place-content:center;text-align:center;font-size:13px}
+.grid-3 ul,.kpi-row ul,.comparison ul{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.grid-3 li,.comparison li{border-top:3px solid var(--accent);background:var(--bg);padding:14px}
+.comparison ul{grid-template-columns:1fr 1fr}
+.kpi-row li{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:700;color:var(--accent)}
+.timeline ul{list-style:none;border-left:2px solid var(--accent);padding-left:20px}.timeline li{margin-bottom:14px}
+.callout .lead{font-size:clamp(1.4rem,3vw,2.1rem);border-left:5px solid var(--accent);padding-left:20px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+#show{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:5vh 6vw 80px;z-index:9}#show[hidden]{display:none}
+#bar{position:fixed;bottom:12px;left:0;right:0;justify-content:center}
+article{max-width:760px;margin:40px auto}
+@media(max-width:800px){.layout,.split-media .body{grid-template-columns:1fr}}
+@media print{header,footer,aside,article,#show{display:none!important}.layout{display:block}main{padding:0}.card{break-inside:avoid;page-break-after:always;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card:last-child{page-break-after:auto}}
+</style>
 </head>
-<body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
-    </header>
+<body>
+<header><b><a href="../index.html">OmniKitHub</a> / Presentation Studio</b>
+<select id="palette" aria-label="Color theme"></select><button id="mode">Dark / Light</button><button id="present" class="primary">Present</button></header>
+<main>
+<h1>Presentation Studio</h1>
+<div class="layout">
+<aside>
+<div class="panel">
+<label>Template<select id="tpl"></select></label>
+<label>Topic<input id="topic" maxlength="80" value="Nova Notes launch"></label>
+<label>Audience<select id="aud"></select></label>
+<label>Tone<select id="tone"></select></label>
+<label>Cards (5–12)<input id="count" type="number" min="5" max="12" value="6"></label>
+<button id="gen" class="primary">Create outline</button>
+<div id="outline"></div>
+</div>
+<div class="panel"><h3>Copilot</h3>
+<label>Apply to<select id="scope"><option value="one">Selected card</option><option value="all">Whole deck</option></select></label>
+<div class="row" id="ai"></div>
+<label>Layout<select id="layout"></select></label><button id="undo">Undo</button></div>
+<div class="panel"><h3>Export</h3><div class="row">
+<button id="cj">Copy JSON</button><button id="dj">Download JSON</button><button id="cm">Copy Markdown</button><button id="dm">Download Markdown</button><button id="pr">Print / PDF</button><button id="reset">Reset</button></div>
+<label>History<select id="hist"></select></label><p id="msg" role="status"></p></div>
+</aside>
+<section id="deck" aria-label="Deck. Click any text to edit it."></section>
+</div>
+<article>
+<h2>How to use this online presentation maker</h2>
+<p>Pick a template or type a topic, choose your audience, tone and card count, then create the outline. Rename, reorder, add or delete titles and build the deck. Click any text on a card to edit it, and replace the sample points and figures with your own facts.</p>
+<h2>Features</h2>
+<p>Seven responsive card layouts, 22 templates, 20 audiences, 20 tones, 20 color themes, a text copilot, present mode with speaker notes, deck history, and PDF, JSON and Markdown export.</p>
+<h3>Card deck or classic slides?</h3>
+<table><tr><th></th><th>Presentation Studio</th><th>Classic slide editor</th></tr><tr><td>Layout</td><td>Flexible scrolling cards</td><td>Fixed pages</td></tr><tr><td>Setup</td><td>Outline first</td><td>Blank slide first</td></tr><tr><td>Best for</td><td>Fast structured drafts</td><td>Detailed visual design</td></tr></table>
+<h3>Use cases</h3><p>Product launches, startup pitches, class projects, sales proposals, project updates and training sessions.</p>
+<h2>Privacy</h2><p>Your deck text is processed and saved in this browser. The page uses Google Analytics to measure visits. Clearing browser data removes saved decks.</p>
+<h2>FAQ</h2>
+<h3>Is Presentation Studio free?</h3><p>Yes. It is free and needs no account.</p>
+<h3>Does it use a cloud AI model?</h3><p>No. Outlines and copilot edits use built-in templates and text rules in your browser.</p>
+<h3>How do I save a PDF?</h3><p>Choose Print / PDF, then select Save as PDF.</p>
+</article>
+</main>
+<footer><a href="../pages/about.html">About</a> · <a href="../pages/contact.html">Contact</a> · <a href="../pages/privacy-policy.html">Privacy</a> · <a href="../pages/terms.html">Terms</a></footer>
+<div id="show" hidden role="dialog" aria-label="Presentation"><div id="stage"></div><p id="notes" class="panel" hidden></p>
+<div id="bar" class="row"><button id="prev">← Previous</button><span id="pos"></span><button id="next">Next →</button><button id="nt">Notes (N)</button><button id="exit">Exit (Esc)</button></div></div>
+<script>
+const $=id=>document.getElementById(id), list=s=>s.split(',');
+const TPL=list('Product launch,Startup pitch,Sales proposal,Marketing plan,Quarterly review,Project kickoff,Status update,Business plan,Class lesson,Research summary,Training session,Onboarding,Case study,Event plan,Portfolio,Annual report,Product roadmap,Strategy meeting,Fundraising,Workshop,Webinar,Retrospective');
+const AUD=list('Customers,Executives,Investors,Team members,Students,Teachers,Developers,Designers,Marketers,Sales teams,Founders,Board members,Partners,New hires,Researchers,Donors,Managers,Freelancers,Community members,General public');
+const TONE=list('Professional,Friendly,Confident,Persuasive,Inspiring,Formal,Casual,Educational,Concise,Bold,Calm,Optimistic,Analytical,Storytelling,Technical,Empathetic,Urgent,Playful,Visionary,Practical');
+const PN=list('Indigo,Ocean,Forest,Plum,Rose,Slate,Teal,Amber,Crimson,Cobalt,Olive,Berry,Graphite,Lagoon,Moss,Violet,Brick,Steel,Pine,Orchid');
+const PC=list('4f46e5,0369a1,15803d,7e22ce,be123c,475569,0f766e,b45309,b91c1c,1d4ed8,4d7c0f,a21caf,374151,0e7490,3f6212,6d28d9,9a3412,334155,166534,86198f');
+const LAY=list('hero,split-media,grid-3,comparison,timeline,kpi-row,callout');
+const KEY='omni_studio_v2';
+let S,sel=0,pos=0,draft=[],undoStack=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fill=(el,a)=>$(el).innerHTML=a.map((v,i)=>`<option value="${i}">${esc(v)}</option>`).join('');
 
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Presentation Studio</nav>
+function makeCard(title,i,n){
+ const t=$('topic').value.trim()||TPL[$('tpl').value], a=AUD[$('aud').value], tone=TONE[$('tone').value];
+ const type=i==0?'hero':i==n-1?'callout':LAY[1+(i-1)%5];
+ const items={hero:[`For ${a.toLowerCase()}`,`${tone} overview`],'split-media':['Name the main problem','Show who it affects','Explain why it matters now'],'grid-3':['Clarity: one simple promise','Speed: less effort','Trust: visible proof'],comparison:['Today: scattered steps','Proposed: one clear flow','Today: slow feedback','Proposed: quick review'],timeline:['Plan the scope','Test with a small group','Release and learn'],'kpi-row':['100 pilot users (target)','40% weekly use (target)','4.5/5 rating (target)'],callout:['Agree on the next step','Assign an owner and date']}[type];
+ return {id:'card-'+Date.now()+'-'+i,title,layoutType:type,content:{headline:i==0?`${t}: a plan for ${a.toLowerCase()}`:`${title} for ${t}`,items:[...items]},visualPrompt:`Simple chart or diagram showing ${title.toLowerCase()} for ${t}`,speakerNotes:`Keep a ${tone.toLowerCase()} tone. Connect ${title.toLowerCase()} to what ${a.toLowerCase()} need.`};
+}
+const titles=n=>{const m=['The challenge','Our approach','Before and after','Roadmap','Success metrics','Audience','Key benefits','Risks and options','Milestones','Budget and goals'];return [$('topic').value.trim()||TPL[$('tpl').value],...m.slice(0,n-2),'Next steps']};
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-display"></i> Presentation Studio</h1>
-                    <span class="studio-badge">Studio #08 • Free</span>
-                </div>
+function cardHTML(c,i,edit){
+ const e=k=>edit?`contenteditable data-i="${i}" data-k="${k}"`:'';
+ const it=c.content.items;
+ let body=c.table?`<table>${it.map((x,j)=>`<tr><th>${j+1}</th><td ${e(j)}>${esc(x)}</td></tr>`).join('')}</table>`:`<ul>${it.map((x,j)=>`<li ${e(j)}>${esc(x)}</li>`).join('')}</ul>`;
+ if(c.layoutType=='split-media')body=`<div class="body">${body}<div class="visual">Visual idea<br>${esc(c.visualPrompt)}</div></div>`;
+ return `<div class="card ${c.layoutType} ${edit&&i==sel?'sel':''}" data-c="${i}"><h2 ${e('title')}>${esc(c.title)}</h2><p class="lead" ${e('head')}>${esc(c.content.headline)}</p>${body}</div>`;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function render(){
+ $('deck').innerHTML=S.cards.map((c,i)=>cardHTML(c,i,true)).join('');
+ $('layout').value=LAY.indexOf(S.cards[sel].layoutType);
+ $('hist').innerHTML='<option value="">Restore a saved deck</option>'+S.history.map((h,i)=>`<option value="${i}">${esc(h.name)}</option>`).join('');
+ theme();save();
+}
+function theme(){
+ const r=document.documentElement.style,d=S.dark,c='#'+PC[S.palette];
+ const v={'--bg':d?'#101218':'#f6f7f9','--surface':d?'#191c24':'#fff','--text':d?'#eef0f5':'#15171c','--accent':d?`color-mix(in srgb,${c} 60%,#fff)`:c,'--radius':[8,14,20][S.palette%3]+'px','--fh':S.palette%4==3?'Georgia,serif':'system-ui,sans-serif','--fb':'system-ui,sans-serif'};
+ for(const k in v)r.setProperty(k,v[k]);
+ $('palette').value=S.palette;
+}
+function outline(){
+ $('outline').innerHTML=draft.map((t,i)=>`<div class="ol"><input value="${esc(t)}" data-o="${i}" aria-label="Card ${i+1} title"><button data-a="up" data-n="${i}" aria-label="Move up">↑</button><button data-a="down" data-n="${i}" aria-label="Move down">↓</button><button data-a="del" data-n="${i}" aria-label="Delete">×</button></div>`).join('')+'<div class="row"><button data-a="add">Add card</button><button data-a="build" class="primary">Build deck</button></div>';
+}
+function keep(){undoStack.push(JSON.stringify(S.cards));if(undoStack.length>20)undoStack.shift()}
+const short=x=>x.split(/\s+/).slice(0,6).join(' ');
+const AI={
+ 'For executives':c=>c.content.headline='Bottom line: '+c.content.headline.replace(/^Bottom line: /,''),
+ 'Simplify':c=>c.content.items=c.content.items.map(x=>x.replace(/utilize/gi,'use').replace(/leverage/gi,'use').replace(/facilitate/gi,'help').replace(/in order to/gi,'to')),
+ 'Shorten':c=>{c.content.items=c.content.items.slice(0,3).map(short)},
+ 'Expand':c=>{const x=c.content.items;if(x.length<5)x.push(['Define who owns this','Set a date to review it','Add one real example'].find(v=>!x.includes(v))||'Note the main risk')},
+ 'To bullets':c=>{c.table=false;c.content.items=c.content.items.flatMap(x=>x.split(/(?<=[.;])\s+/)).slice(0,5)},
+ 'To table':c=>c.table=true,
+ 'Suggest layout':(c,i)=>{const near=[S.cards[i-1]?.layoutType,S.cards[i+1]?.layoutType,c.layoutType];let j=LAY.indexOf(c.layoutType);do j=(j+1)%7;while(near.includes(LAY[j]));c.layoutType=LAY[j]}
+};
+function md(){return S.cards.map(c=>`## ${c.title}\n\n${c.content.headline}\n\n${c.content.items.map(x=>'- '+x).join('\n')}\n\n> Notes: ${c.speakerNotes}`).join('\n\n---\n\n')}
+const json=()=>JSON.stringify(S.cards.map(({table,...c})=>c),null,2);
+async function copy(t){try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied.'}catch(e){$('msg').textContent='Copy was blocked. Use Download instead.'}}
+function down(t,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('msg').textContent='Downloaded '+n}
+function slide(n){pos=Math.max(0,Math.min(n,S.cards.length-1));$('stage').innerHTML=cardHTML(S.cards[pos],pos,false);$('notes').textContent=S.cards[pos].speakerNotes;$('pos').textContent=`${pos+1} / ${S.cards.length}`;$('show').scrollTop=0}
+function exit(){$('show').hidden=true;document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen()}
 
-                <div class="sec-label">1. Slides &amp; Navigation</div>
-                <div class="slide-bar">
-                    <div class="slide-pills" id="slidePills"></div>
-                    <button type="button" id="addSlideBtn" class="btn" style="padding:7px 10px;font-size:12px;"><i class="fa-solid fa-plus"></i> Slide</button>
-                    <button type="button" id="delSlideBtn" class="btn" style="padding:7px 10px;font-size:12px;" aria-label="Delete slide"><i class="fa-solid fa-trash"></i></button>
-                </div>
+fill('tpl',TPL);fill('aud',AUD);fill('tone',TONE);fill('palette',PN);fill('layout',LAY);
+$('ai').innerHTML=Object.keys(AI).map(k=>`<button data-ai="${k}">${k}</button>`).join('');
+function sample(){
+ $('tpl').value=0;$('aud').value=0;$('tone').value=0;$('count').value=6;$('topic').value='Nova Notes launch';
+ S={palette:0,dark:matchMedia('(prefers-color-scheme: dark)').matches,cards:titles(6).map((t,i)=>makeCard(t,i,6)),history:[]};
+}
+sample();
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.cards?.length)S=v}catch(e){}
+draft=S.cards.map(c=>c.title);outline();render();
 
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="sTheme">Slide Theme</label>
-                        <select id="sTheme">
-                            <option value="ocean" selected>Ocean Dark</option>
-                            <option value="daylight">Clean Daylight</option>
-                            <option value="indigo">Royal Indigo</option>
-                            <option value="emerald">Emerald Pro</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="sLayout">Slide Layout</label>
-                        <select id="sLayout">
-                            <option value="standard" selected>Title + Key Points</option>
-                            <option value="split">Two-Column Split</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="sec-label">2. Slide Content</div>
-                <div class="grid-2">
-                    <div class="field"><label for="sKicker">Section Tag / Kicker</label><input type="text" id="sKicker"></div>
-                    <div class="field"><label for="sSubtitle">Subtitle / Speaker Note</label><input type="text" id="sSubtitle"></div>
-                </div>
-                <div class="field"><label for="sTitle">Slide Heading</label><input type="text" id="sTitle"></div>
-                <div class="field"><label for="sBullets">Key Points (One point per line)</label><textarea id="sBullets"></textarea></div>
-                <div class="field"><label for="sSideNote">Highlight / Summary Box (Split Layout)</label><input type="text" id="sSideNote"></div>
-
-                <div class="action-row">
-                    <button type="button" id="prevSlideBtn" class="btn"><i class="fa-solid fa-chevron-left"></i> Prev</button>
-                    <button type="button" id="nextSlideBtn" class="btn"><i class="fa-solid fa-chevron-right"></i> Next</button>
-                    <button type="button" id="exportPdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Export PDF (All Slides)</button>
-                    <button type="button" id="printSlideBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
-
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live 16:9 Slide Canvas
-                </h2>
-                <div class="slide-stage">
-                    <div class="slide-canvas theme-ocean" id="slideCanvas">
-                        <div>
-                            <div class="slide-kicker" id="outKicker"></div>
-                            <h3 class="slide-heading" id="outTitle"></h3>
-                            <p class="slide-sub" id="outSubtitle"></p>
-                        </div>
-                        <div class="slide-body-split">
-                            <ul class="slide-points" id="outBullets"></ul>
-                            <div class="slide-highlight-panel" id="outSideNote" style="display:none;"></div>
-                        </div>
-                        <div class="slide-foot">
-                            <span>OmniKitHub Presentation Studio</span>
-                            <span id="outSlideNum"></span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <article class="studio-guide-card">
-            <h2>How to Build Clear, High-Impact Slide Decks in Presentation Studio</h2>
-            <p>Presentation Studio helps students, educators, founders, and creators structure crisp 16:9 presentation slides right in the browser with live preview, multi-slide editing, and instant PDF export.</p>
-            <h3>Practical Tips for Better Slides</h3>
-            <ul class="guide-list">
-                <li><strong>One core idea per slide:</strong> Keep headings concise and limit bullet points to short, scannable lines so your audience stays engaged.</li>
-                <li><strong>Switch layouts intentionally:</strong> Use standard point lists for agendas and explanations, and switch to Two-Column Split when you want a callout or takeaway beside key points.</li>
-                <li><strong>Export or print when ready:</strong> Download all your slides as one PDF or open print view for offline review and class or project submissions.</li>
-            </ul>
-        </article>
-    </main>
-
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
-        </div>
-    </footer>
-
-    <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const DECK_KEY = 'omnikit_presentation_deck_v1';
-        const FIELDS = { sKicker:'kicker', sTitle:'title', sSubtitle:'subtitle', sLayout:'layout', sBullets:'bullets', sSideNote:'sideNote' };
-        const slide = (kicker, title, subtitle, layout, bullets, sideNote) => ({ kicker, title, subtitle, layout, bullets, sideNote });
-
-        let deck = {
-            theme: 'ocean',
-            slides: [
-                slide('INTRODUCTION', 'Building Modern Web Tools', 'Structured & clear presentation flow', 'standard',
-                    'Fast browser-based execution without heavy installs\nClean visual hierarchy with readable typography\nInstant export for sharing, printing, and review',
-                    'Key Takeaway: Keep every slide focused on one clear idea.'),
-                slide('KEY HIGHLIGHTS', 'Why Visual Clarity Matters', 'Helping audiences grasp ideas in seconds', 'split',
-                    'Short bullet lines beat dense paragraphs\nConsistent contrast improves readability\nClear takeaways make presentations memorable',
-                    'Pro Tip: Highlight your main conclusion on the right panel.'),
-                slide('SUMMARY & NEXT STEPS', 'Ready to Present & Share', 'Export as PDF or print your deck anytime', 'standard',
-                    'Review slide order and headings\nCheck readability across screen sizes\nExport your final slide deck PDF',
-                    'Wrap up with clear action items.')
-            ]
-        };
-        let activeIdx = 0;
-
-        const setStatus = m => { $('statusMsg').textContent = m || ''; };
-        const saveDeck = () => { try { localStorage.setItem(DECK_KEY, JSON.stringify(deck)); } catch (_) {} };
-
-        function loadDeck() {
-            try {
-                const parsed = JSON.parse(localStorage.getItem(DECK_KEY));
-                if (parsed && Array.isArray(parsed.slides) && parsed.slides.length) deck = parsed;
-            } catch (_) {}
-        }
-
-        function renderSlidePills() {
-            const wrap = $('slidePills');
-            wrap.innerHTML = '';
-            deck.slides.forEach((_, i) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `slide-pill ${i === activeIdx ? 'active' : ''}`;
-                btn.textContent = `Slide ${i + 1}`;
-                btn.addEventListener('click', () => show(i));
-                wrap.appendChild(btn);
-            });
-        }
-
-        function renderSlide() {
-            const sl = deck.slides[activeIdx];
-            const split = sl.layout === 'split';
-            $('slideCanvas').className = `slide-canvas theme-${deck.theme || 'ocean'}${split ? ' layout-split' : ''}`;
-            $('outKicker').textContent = sl.kicker || '';
-            $('outTitle').textContent = sl.title || 'Slide Title';
-            $('outSubtitle').textContent = sl.subtitle || '';
-            $('outSlideNum').textContent = `Slide ${activeIdx + 1} / ${deck.slides.length}`;
-
-            const ul = $('outBullets');
-            ul.innerHTML = '';
-            String(sl.bullets || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
-                const li = document.createElement('li');
-                li.textContent = line;
-                ul.appendChild(li);
-            });
-
-            $('outSideNote').style.display = split ? 'block' : 'none';
-            $('outSideNote').textContent = split ? (sl.sideNote || '') : '';
-            renderSlidePills();
-        }
-
-        function show(i) {
-            activeIdx = (i + deck.slides.length) % deck.slides.length;
-            const sl = deck.slides[activeIdx];
-            $('sTheme').value = deck.theme || 'ocean';
-            Object.entries(FIELDS).forEach(([id, key]) => { $(id).value = sl[key] || ''; });
-            $('sLayout').value = sl.layout || 'standard';
-            renderSlide();
-        }
-
-        ['sTheme', ...Object.keys(FIELDS)].forEach(id => {
-            $(id).addEventListener('input', () => {
-                deck.theme = $('sTheme').value;
-                Object.entries(FIELDS).forEach(([f, key]) => { deck.slides[activeIdx][key] = $(f).value; });
-                saveDeck();
-                renderSlide();
-            });
-        });
-
-        $('addSlideBtn').addEventListener('click', () => {
-            const n = deck.slides.length + 1;
-            deck.slides.push(slide(`SECTION ${String(n).padStart(2, '0')}`, `New Slide ${n}`, 'Add a concise subtitle or context line', 'standard',
-                'First key point here\nSecond supporting point here', 'Summary highlight note.'));
-            saveDeck();
-            show(n - 1);
-            setStatus(`Added Slide ${n}.`);
-        });
-
-        $('delSlideBtn').addEventListener('click', () => {
-            if (deck.slides.length <= 1) { setStatus('At least one slide must remain.'); return; }
-            deck.slides.splice(activeIdx, 1);
-            saveDeck();
-            show(Math.max(0, activeIdx - 1));
-            setStatus('Slide removed.');
-        });
-
-        $('prevSlideBtn').addEventListener('click', () => show(activeIdx - 1));
-        $('nextSlideBtn').addEventListener('click', () => show(activeIdx + 1));
-
-        // Copy every slide at a fixed 16:9 size for PDF and print
-        function buildDeck() {
-            const current = activeIdx;
-            const box = document.createElement('div');
-            box.style.width = '960px';
-            deck.slides.forEach((_, i) => {
-                activeIdx = i;
-                renderSlide();
-                const copy = $('slideCanvas').cloneNode(true);
-                copy.removeAttribute('id');
-                copy.classList.add('pdf-slide');
-                box.appendChild(copy);
-            });
-            activeIdx = current;
-            renderSlide();
-            return box;
-        }
-
-        $('printSlideBtn').addEventListener('click', () => window.print());
-        window.addEventListener('beforeprint', () => {
-            $('printDeck')?.remove();
-            const box = buildDeck();
-            box.id = 'printDeck';
-            document.body.appendChild(box);
-        });
-        window.addEventListener('afterprint', () => $('printDeck')?.remove());
-
-        $('exportPdfBtn').addEventListener('click', async () => {
-            if (!window.html2pdf) { setStatus('PDF library unavailable. Use Print.'); return; }
-            const btn = $('exportPdfBtn');
-            btn.disabled = true;
-            setStatus('Exporting PDF...');
-            try {
-                await document.fonts.ready;
-                await html2pdf().set({
-                    margin: 0,
-                    filename: 'presentation-omnikithub.pdf',
-                    image: { type: 'jpeg', quality: 0.96 },
-                    html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
-                    jsPDF: { unit: 'px', format: [960, 540], orientation: 'landscape', hotfixes: ['px_scaling'] }
-                }).from(buildDeck()).save();
-                setStatus('PDF downloaded.');
-            } catch (_) {
-                setStatus('Export failed. Use Print.');
-            }
-            btn.disabled = false;
-        });
-
-        loadDeck();
-        show(0);
-    })();
-    </script>  
+$('tpl').onchange=()=>$('topic').value=TPL[$('tpl').value];
+$('gen').onclick=()=>{const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);outline()};
+$('outline').oninput=e=>draft[e.target.dataset.o]=e.target.value;
+$('outline').onclick=e=>{const{a,n}=e.target.dataset,i=+n;if(!a)return;
+ if(a=='up'&&i>0)[draft[i-1],draft[i]]=[draft[i],draft[i-1]];
+ if(a=='down'&&i<draft.length-1)[draft[i+1],draft[i]]=[draft[i],draft[i+1]];
+ if(a=='del'){if(draft.length>5)draft.splice(i,1);else $('msg').textContent='A deck needs at least 5 cards.'}
+ if(a=='add'){if(draft.length<12)draft.push('New card');else $('msg').textContent='A deck can have up to 12 cards.'}
+ if(a=='build'){keep();S.history.unshift({name:`${S.cards[0].title} (${new Date().toLocaleString()})`,cards:S.cards});S.history=S.history.slice(0,10);
+  S.cards=draft.map((t,j)=>makeCard(t||'Untitled',j,draft.length));sel=0;render()}
+ outline()};
+$('deck').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;sel=+c.dataset.c;document.querySelectorAll('#deck .card').forEach((x,i)=>x.classList.toggle('sel',i==sel));$('layout').value=LAY.indexOf(S.cards[sel].layoutType)};
+$('deck').addEventListener('focusout',e=>{const{i,k}=e.target.dataset;if(k==null)return;const c=S.cards[i],v=e.target.textContent.trim();
+ const old=k=='title'?c.title:k=='head'?c.content.headline:c.content.items[k];if(v==old)return;keep();
+ if(k=='title'){c.title=v;draft[i]=v;outline()}else if(k=='head')c.content.headline=v;else c.content.items[k]=v;save()});
+$('ai').onclick=e=>{const k=e.target.dataset.ai;if(!k)return;keep();S.cards.forEach((c,i)=>{if($('scope').value=='all'||i==sel)AI[k](c,i)});render();$('msg').textContent=k+' applied.'};
+$('layout').onchange=()=>{const t=LAY[$('layout').value];if([S.cards[sel-1],S.cards[sel+1]].some(c=>c?.layoutType==t)){$('msg').textContent='A neighbor already uses that layout.'}else{keep();S.cards[sel].layoutType=t}render()};
+$('undo').onclick=()=>{if(!undoStack.length)return;S.cards=JSON.parse(undoStack.pop());sel=0;draft=S.cards.map(c=>c.title);outline();render()};
+$('hist').onchange=()=>{const h=S.history[$('hist').value];if(!h)return;keep();S.cards=JSON.parse(JSON.stringify(h.cards));sel=0;draft=S.cards.map(c=>c.title);outline();render()};
+$('palette').onchange=()=>{S.palette=+$('palette').value;theme();save()};
+$('mode').onclick=()=>{S.dark=!S.dark;theme();save()};
+$('cj').onclick=()=>copy(json());$('cm').onclick=()=>copy(md());
+$('dj').onclick=()=>down(json(),'deck.json');$('dm').onclick=()=>down(md(),'deck.md');
+$('pr').onclick=()=>print();
+let armed=0;$('reset').onclick=()=>{if(Date.now()-armed>4000){armed=Date.now();$('msg').textContent='Click Reset again to erase this deck and history.';return}sample();sel=0;undoStack=[];draft=S.cards.map(c=>c.title);outline();render();$('msg').textContent='Reset done.'};
+$('present').onclick=()=>{$('show').hidden=false;document.body.style.overflow='hidden';slide(sel);$('show').requestFullscreen?.().catch(()=>{});$('next').focus()};
+$('prev').onclick=()=>slide(pos-1);$('next').onclick=()=>slide(pos+1);$('exit').onclick=exit;
+$('nt').onclick=()=>$('notes').hidden=!$('notes').hidden;
+document.onkeydown=e=>{if($('show').hidden)return;if(e.key=='ArrowRight')slide(pos+1);if(e.key=='ArrowLeft')slide(pos-1);if(e.key=='Escape')exit();if(e.key.toLowerCase()=='n')$('nt').click()};
+document.onfullscreenchange=()=>{if(!document.fullscreenElement&&!$('show').hidden)exit()};
+</script>
 </body>
 </html>
