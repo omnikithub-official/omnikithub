@@ -1,194 +1,501 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Text, Color & Notes Tool Online | OmniKitHub</title><meta name="description" content="Format text in 25 ways, build 22 color palettes and draft notes from 22 templates. Free, fast, private browser tool with dark mode and export."><meta name="keywords" content="online text formatter, color palette generator, case converter, slug generator, remove duplicate lines, contrast checker, online notepad"><meta name="author" content="OmniKitHub"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://www.omnikithub.com/tools/magic-tool-studio.html">
-<meta property="og:type" content="website"><meta property="og:url" content="https://www.omnikithub.com/tools/magic-tool-studio.html"><meta property="og:title" content="Free Text, Color & Notes Tool Online | OmniKitHub"><meta property="og:description" content="Format text in 25 ways, build 22 color palettes and draft notes from 22 templates. Free, fast, private browser tool with dark mode and export."><meta property="og:site_name" content="OmniKitHub">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free Text, Color & Notes Tool Online | OmniKitHub"><meta name="twitter:description" content="Format text in 25 ways, build 22 color palettes and draft notes from 22 templates. Free, fast, private browser tool with dark mode and export.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Magic Tool Studio", "url": "https://www.omnikithub.com/tools/magic-tool-studio.html", "description": "Format text in 25 ways, build 22 color palettes and draft notes from 22 templates. Free, fast, private browser tool with dark mode and export.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Magic Tool Studio free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All text actions, palettes, note templates and exports are free, with no account."}}, {"@type": "Question", "name": "Is my text uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The tool processes your text in your browser and never sends it to us. The page does use Google Analytics to measure visits."}}, {"@type": "Question", "name": "Where is my history saved?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser's local storage on this device. Clearing site data deletes it."}}, {"@type": "Question", "name": "Can I use it on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The layout adapts to phones, tablets and desktops."}}, {"@type": "Question", "name": "Which contrast ratio should I aim for?", "acceptedAnswer": {"@type": "Answer", "text": "WCAG AA asks for at least 4.5:1 for normal text and 3:1 for large text."}}, {"@type": "Question", "name": "Can I combine several text actions?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run one action, choose Use as input, then run the next."}}]}</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');
-try{if(localStorage.getItem("omnikithub_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-<style>
-:root{--bg:#f7f7f8;--s:#fff;--t:#18181b;--m:#62626b;--l:#e4e4e7;--a:#4f46e5;color-scheme:light}
-[data-theme=dark]{--bg:#0c0c0e;--s:#161618;--t:#f4f4f5;--m:#a1a1aa;--l:#2c2c31;--a:#818cf8;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.6 -apple-system,Inter,Segoe UI,sans-serif}a{color:var(--a)}
-header{width:100%;margin:0;padding:0 20px;border-bottom:1px solid var(--l);background:var(--s);position:relative;z-index:5}
-.header-inner{max-width:1100px;min-height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--t);font-weight:750;letter-spacing:-.03em}
-.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:var(--a);color:white;font-size:18px}
-.header-nav{display:flex;align-items:center;gap:18px}
-.header-nav a{font-size:13px;font-weight:600;text-decoration:none;color:var(--m)}
-.header-nav a:hover{color:var(--a)}
-main{max-width:1100px;margin:auto;padding:22px 16px}
-footer{width:100%;margin:56px 0 0;padding:0 20px;background:var(--s);border-top:1px solid var(--l)}
-.footer-inner{max-width:1100px;margin:auto;padding:30px 0 22px}
-.footer-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
-.footer-brand{max-width:360px}.footer-brand strong{color:var(--t);font-size:17px}
-.footer-links{display:flex;gap:16px;flex-wrap:wrap}
-.footer-links a{font-size:13px;text-decoration:none;color:var(--m)}
-.footer-links a:hover{color:var(--a)}
-.footer-bottom{border-top:1px solid var(--l);margin-top:22px;padding-top:16px;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:600px){.header-inner{min-height:64px}.header-nav{gap:10px}.header-nav a{display:none}.header-nav a:last-child{display:inline}.footer-top{display:block}.footer-links{margin-top:18px}}
-h1{font-size:28px;letter-spacing:-.02em;margin:0 0 4px}.muted{color:var(--m)}
-.card{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:16px;min-width:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-button,input,textarea,select{font:inherit;color:inherit;background:var(--s);border:1px solid var(--l);border-radius:9px;padding:8px 12px}
-button{cursor:pointer}button:hover{border-color:var(--a)}button.on{background:var(--t);color:var(--s)}:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-textarea,select{width:100%}textarea{min-height:200px;resize:vertical}input[type=color]{width:56px;height:38px;padding:3px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}.opts{font-size:13px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;min-height:200px;margin:0;font:14px/1.6 ui-monospace,monospace}
-#swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}#swatches button{height:80px;padding:0;display:flex;align-items:flex-end;overflow:hidden}#swatches span{width:100%;background:var(--s);font-size:12px}
-#sample{padding:18px;border-radius:10px;margin-top:12px}article{max-width:760px;margin:40px auto}
-article h2{margin-top:34px;line-height:1.25;letter-spacing:-.02em}article h3{margin-top:22px}
-.card{box-shadow:0 1px 2px rgba(0,0,0,.025)}
-#tabs{margin:18px 0 6px}
-#tabs button{padding:9px 17px}
-#status{min-height:24px}
-@media(max-width:600px){h1{font-size:25px}.card{padding:14px}.row button{max-width:100%}article{margin-top:30px}}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--l);padding:8px;text-align:left}[hidden]{display:none!important}
-</style></head><body>
-<header>
-  <div class="header-inner">
-    <a class="brand" href="../index.html" aria-label="OmniKitHub home">
-      <span class="brand-mark" aria-hidden="true">✦</span><span>OmniKitHub</span>
-    </a>
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <a href="../tools/">All tools</a>
-      <a href="../pages/about.html">About</a>
-      <button id="theme" type="button" aria-label="Toggle color theme">Dark mode</button>
-    </nav>
-  </div>
-</header>
-<main><h1>Magic Tool Studio</h1><div class="muted">Text, color and notes in one private workspace.</div>
-<div class="row" id="tabs"><button data-m="text">Text</button><button data-m="color">Color</button><button data-m="note">Notes</button></div>
-<div class="grid"><section class="card">
-<div data-p="text"><textarea id="input" aria-label="Input text" placeholder="Paste or type your text"></textarea><div class="muted" id="stats"></div><div class="row opts" id="actions"></div></div>
-<div data-p="color"><div class="row"><label>Base <input type="color" id="base" value="#4f46e5"></label><label>Text <input type="color" id="fg" value="#ffffff"></label><label>Background <input type="color" id="bg" value="#18181b"></label></div><div class="row opts" id="palettes"></div></div>
-<div data-p="note"><textarea id="note" aria-label="Note" placeholder="Write here. It saves automatically."></textarea><div class="row opts" id="templates"></div></div>
-</section><section class="card">
-<div data-p="text"><pre id="out"></pre><button id="use">Use as input</button></div>
-<div data-p="color"><div id="swatches"></div><div id="sample">The quick brown fox jumps over the lazy dog.</div><p id="ratio"></p></div>
-<div data-p="note"><pre id="preview"></pre></div>
-<div class="row"><button id="copy">Copy</button><button id="download">Download</button><button id="save">Save</button><button id="reset">Reset</button></div><div id="status" role="status" class="muted"></div>
-<div class="row"><select id="history" aria-label="History"></select><button id="restore">Restore</button><button id="clear">Clear history</button></div>
-</section></div>
-<article>
-<h2>Free Online Text Formatter, Color Palette Generator and Notepad</h2>
-<p>Small jobs eat more of a working day than most people expect. A headline needs the right capitalization. A mailing list has repeated addresses. A button color looks fine on your screen but is hard to read on a phone. A meeting starts and you need a clean outline now. Magic Tool Studio puts these everyday tasks into one quiet workspace, so you can finish them without opening five different websites or installing an app.</p>
-<p>The studio has three modes. Text mode turns messy input into tidy output. Color mode builds palettes from a single base color and checks readability. Notes mode gives you a scratchpad with ready-made outlines. Everything runs in your browser, updates immediately and works in light or dark appearance.</p>
-<h2>How to Use Magic Tool Studio</h2>
-<h3>Format text</h3>
-<ol><li>Choose the Text tab and paste or type your content.</li><li>Pick one of the 25 actions. The result appears in the output panel while your original stays untouched.</li><li>To apply a second change, select Use as input and choose another action.</li><li>Copy the result or download it as a text file.</li></ol>
-<h3>Build a color palette</h3>
-<ol><li>Open the Color tab and pick a base color.</li><li>Choose one of the 22 palette styles.</li><li>Click any swatch to copy its HEX code.</li><li>Set your text and background colors and read the contrast ratio before you ship the design.</li></ol>
-<h3>Draft a note</h3>
-<ol><li>Open the Notes tab.</li><li>Choose a template to add its outline to your note. Existing writing is kept.</li><li>Type over the prompts. Your note saves automatically as you write.</li></ol>
-<h2>Features</h2>
-<h3>25 text actions</h3>
-<p>Cleaning actions remove extra spaces, blank lines and line breaks. Case actions cover uppercase, lowercase, title case, sentence case, camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE. List actions remove duplicates, sort in either direction, reverse, shuffle, number and bullet your lines. Utility actions create URL slugs, strip HTML tags and pull email addresses or web links out of a block of text. Live counters show words, characters and lines as you type.</p>
-<p>Title case here capitalizes every word. Style guides such as AP and Chicago keep short words like "of" lowercase, so give important headlines a quick review.</p>
-<h3>22 palette styles</h3>
-<p>Classic harmonies include complementary, analogous, triadic, tetradic and split-complementary schemes. Mood styles include pastel, vivid, muted, earth, neon and jewel tones. Interface styles offer light and dark surface sets that make a useful starting point for websites and apps. All colors are calculated from your base color, so changing it updates the whole set.</p>
-<h3>22 note templates</h3>
-<p>Templates cover planning, meetings, writing, marketing, development and personal routines. Each is a short outline rather than a long form, which leaves room for your own thinking and avoids the blank page problem.</p>
-<h3>History, export and appearance</h3>
-<p>The Save button stores a snapshot of your current work, and copying or downloading does the same. The studio keeps your 20 most recent snapshots, and you can restore any of them in one click. Your theme, active mode and working content are remembered for your next visit.</p>
-<h2>Comparison Table</h2>
-<div class="scroll"><table><tr><th>Need</th><th>Magic Tool Studio</th><th>Separate single-purpose sites</th><th>Desktop software</th></tr><tr><td>Setup</td><td>Open the page</td><td>Find a site per task</td><td>Install first</td></tr><tr><td>Text, color and notes together</td><td>Yes</td><td>Usually not</td><td>Depends on the app</td></tr><tr><td>Cost</td><td>Free</td><td>Varies</td><td>Varies</td></tr><tr><td>Advanced editing</td><td>Basic, focused actions</td><td>Varies</td><td>Often extensive</td></tr><tr><td>Cloud sync</td><td>No</td><td>Varies</td><td>Varies</td></tr></table></div>
-<p>A full design suite or word processor is the better choice for long documents, layered artwork or team editing. The studio is for the short tasks around that work.</p>
-<h2>Use Cases</h2>
-<h3>Writers and marketers</h3>
-<p>Turn a working headline into a URL slug, fix text pasted from a PDF, or start a campaign brief from a template. Deduplicate a keyword list and sort it before adding it to a content plan.</p>
-<h3>Developers</h3>
-<p>Convert labels into camelCase or CONSTANT_CASE, strip tags from a snippet and collect links from raw logs. The bug report template keeps reproduction steps clear.</p>
-<h3>Designers</h3>
-<p>Explore harmonies from a brand color, copy HEX values into your design file and check that body text remains readable against its background.</p>
-<h3>Students and small businesses</h3>
-<p>Prepare study notes, clean a contact list or outline a product description on any device, without learning complex software.</p>
-<h3>Tips for better results</h3><p>Run Clean spaces before changing case, because stray spacing is easier to spot and remove first. When checking a palette, test the exact text and background pair you plan to publish rather than judging the swatches by eye. Aim for a higher contrast ratio than the minimum when text is small or thin, or when people are likely to read it outdoors. In notes, delete the prompts you do not need so the finished outline stays short and easy to scan.</p>
-<h2>Privacy</h2>
-<p>Your text, colors and notes are processed by JavaScript on your own device. The studio does not send that content to a server. History and settings are stored in local storage, which means anyone using the same browser profile may see them. Avoid saving passwords or sensitive personal data on a shared computer, and use Reset and Clear history when you finish. The page loads Google Analytics to measure visits, so read the site privacy policy for details about that service. Local storage is not a backup, so download anything you cannot afford to lose.</p>
-<h2>Frequently Asked Questions</h2>
-<h3>Is Magic Tool Studio free?</h3><p>Yes. All text actions, palettes, note templates and exports are free, with no account.</p><h3>Is my text uploaded to a server?</h3><p>No. The tool processes your text in your browser and never sends it to us. The page does use Google Analytics to measure visits.</p><h3>Where is my history saved?</h3><p>In your browser's local storage on this device. Clearing site data deletes it.</p><h3>Can I use it on a phone?</h3><p>Yes. The layout adapts to phones, tablets and desktops.</p><h3>Which contrast ratio should I aim for?</h3><p>WCAG AA asks for at least 4.5:1 for normal text and 3:1 for large text.</p><h3>Can I combine several text actions?</h3><p>Yes. Run one action, choose Use as input, then run the next.</p></article></main>
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <strong>✦ OmniKitHub</strong>
-        <p class="muted">Simple, useful online tools to make everyday digital tasks faster.</p>
-      </div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="../index.html">Home</a>
-        <a href="../tools/">All tools</a>
-        <a href="../pages/about.html">About</a>
-        <a href="../pages/contact.html">Contact</a>
-        <a href="../pages/privacy-policy.html">Privacy</a>
-        <a href="../pages/terms.html">Terms</a>
-      </nav>
-    </div>
-    <div class="footer-bottom muted">
-      <span>© 2026 OmniKitHub. All rights reserved.</span>
-      <span>Made for quick, simple work.</span>
-    </div>
-  </div>
-</footer>
-<script>
-const $=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){say("Browser storage is unavailable or full.")}};
-const say=m=>$("status").textContent=m,KEY="omnikit_magic_v2",HK="omnikit_magic_history_v2";
-let S={mode:"text",input:"",out:"",base:"#4f46e5",fg:"#ffffff",bg:"#18181b",pal:0,note:""};
-try{S.note=localStorage.getItem("omnikit_magic_note_v1")||""}catch(e){}
-S=Object.assign(S,get(KEY,{}));
-const L=s=>s.split(/\r?\n/),J=a=>a.join("\n"),each=f=>s=>J(L(s).map(f));
-const words=s=>s.replace(/([\p{Ll}\p{N}])(\p{Lu})/gu,"$1 $2").match(/[\p{L}\p{M}\p{N}]+/gu)||[];
-const cap=w=>w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
-const camel=s=>words(s).map((w,i)=>i?cap(w):w.toLowerCase()).join(""),join=c=>each(l=>words(l).join(c).toLowerCase());
-const found=(s,r)=>J([...new Set(s.match(r)||[])]);
-const A={"Clean spaces":s=>L(s).map(l=>l.replace(/\s+/g," ").trim()).join("\n").replace(/\n{3,}/g,"\n\n").trim(),
-"Trim lines":each(l=>l.trim()),"Remove blank lines":s=>J(L(s).filter(l=>l.trim())),"Remove line breaks":s=>L(s).map(l=>l.trim()).filter(Boolean).join(" "),
-"UPPERCASE":s=>s.toUpperCase(),"lowercase":s=>s.toLowerCase(),"Title Case":s=>s.toLowerCase().replace(/(^|[\s(\["-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
-"Sentence case":s=>s.toLowerCase().replace(/(^\s*|[.!?]\s+|\n\s*)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()),
-"camelCase":each(camel),"PascalCase":each(l=>words(l).map(cap).join("")),"snake_case":join("_"),"kebab-case":join("-"),"CONSTANT_CASE":each(l=>words(l).join("_").toUpperCase()),
-"URL slug":each(l=>l.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’]/g,"").replace(/[^\p{L}\p{M}\p{N}]+/gu,"-").replace(/^-|-$/g,"")),
-"Remove duplicates":s=>J([...new Set(L(s))]),"Sort A–Z":s=>J(L(s).sort((a,b)=>a.localeCompare(b,"en",{numeric:true}))),"Sort Z–A":s=>J(L(s).sort((a,b)=>b.localeCompare(a,"en",{numeric:true}))),
-"Reverse lines":s=>J(L(s).reverse()),"Reverse text":s=>[...s].reverse().join(""),"Shuffle lines":s=>{let a=L(s);for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return J(a)},
-"Number lines":s=>J(L(s).map((l,i)=>i+1+". "+l)),"Bullet lines":each(l=>l.trim()?"• "+l:l),"Strip HTML":s=>new DOMParser().parseFromString(s,"text/html").body.textContent,
-"Extract emails":s=>found(s,/[\w.+-]+@[\w-]+(\.[\w-]+)+/g),"Extract links":s=>found(s,/https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)]/g)};
-// Palette = list of [hue shift, saturation, lightness]; null keeps the base value
-const H=(a,s=null,l=null)=>a.map(h=>[h,s,l]),R=(s,ls,h=0)=>ls.map(l=>[h,s,l]);
-const P={"Monochrome":R(null,[20,35,50,65,80]),"Tints":R(null,[55,65,75,85,93]),"Shades":R(null,[45,36,27,18,10]),"Tones":[80,60,45,30,15].map(s=>[0,s,50]),
-"Analogous":H([-40,-20,0,20,40]),"Complementary":[[0,null,35],[0,null,null],[0,null,80],[180,null,null],[180,null,75]],"Split complement":H([0,150,210]),"Triadic":H([0,120,240]),"Tetradic":H([0,60,180,240]),"Square":H([0,90,180,270]),"Accented analogous":H([-30,0,30,180]),
-"Pastel":H([0,45,90,180,270],70,83),"Vivid":H([0,72,144,216,288],90,52),"Muted":H([0,30,60,180,210],25,55),"Light UI":[[0,30,98],[0,20,91],[0,12,45],[0,25,14],[0,70,50]],"Dark UI":[[0,18,7],[0,14,13],[0,10,25],[0,12,70],[0,75,65]],
-"Warm":[0,15,30,42,52].map(h=>["="+h,75,55]),"Cool":[170,190,210,235,265].map(h=>["="+h,65,52]),"Earth":[18,28,40,75,100].map((h,i)=>["="+h,35,30+i*9]),"Neon":H([0,60,140,200,300],100,55),"Jewel":H([0,70,140,210,290],70,35),"Gradient":[0,20,40,60,80,100].map(h=>[h,null,55])};
-function hsl(x){let [r,g,b]=[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2,h=0;if(d)h=M==r?((g-b)/d+6)%6:M==g?(b-r)/d+2:(r-g)/d+4;return[h*60,d?d/(1-Math.abs(2*l-1))*100:0,l*100]}
-function hex(h,s,l){s/=100;l/=100;return"#"+[0,8,4].map(n=>{let k=(n+h/30)%12;return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0")}).join("")}
-const lum=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4).reduce((a,c,i)=>a+c*[.2126,.7152,.0722][i],0);
-const N={"To-do list":"Today|[ ] |[ ] |[ ] ","Daily plan":"Top priority|Schedule|Follow-ups","Weekly review":"Wins|Challenges|Next week","Meeting notes":"Attendees|Agenda|Decisions|Action items","Project brief":"Goal|Scope|Timeline|Risks","SMART goal":"Specific|Measurable|Achievable|Relevant|Time-bound","SWOT":"Strengths|Weaknesses|Opportunities|Threats",
-"Blog outline":"Title|Hook|Main points|Conclusion","SEO checklist":"[ ] Focus keyword|[ ] Title under 60|[ ] Meta description|[ ] Internal links","Social post":"Hook|Value|Call to action|Hashtags","Email draft":"Subject:|Hi ,|Purpose|Next step|Thanks,","Campaign plan":"Audience|Message|Channels|Budget|Metric","Product description":"Name|Problem solved|Features|Price",
-"Bug report":"Summary|Steps to reproduce|Expected|Actual|Environment","Code review":"[ ] Correctness|[ ] Tests|[ ] Security|[ ] Readability","Release notes":"Version|Added|Changed|Fixed","User story":"As a|I want|So that|Acceptance criteria","Study notes":"Topic|Key ideas|Questions|Summary","Brainstorm":"Question|Ideas|Best three","Decision log":"Decision|Options|Reason|Review date","Travel checklist":"[ ] Documents|[ ] Tickets|[ ] Charger|[ ] Medicines","Habit tracker":"Habit|Mon Tue Wed Thu Fri Sat Sun"};
-function buttons(box,names,fn){names.forEach((n,i)=>{let b=document.createElement("button");b.textContent=n;b.onclick=()=>fn(n,i);$(box).append(b)})}
-function result(){if(S.mode=="text")return S.out;if(S.mode=="note")return S.note;return[...$("swatches").children].map(b=>b.textContent).join("\n")}
-function render(){
-document.querySelectorAll("[data-p]").forEach(e=>e.hidden=e.dataset.p!=S.mode);document.querySelectorAll("[data-m]").forEach(e=>e.classList.toggle("on",e.dataset.m==S.mode));
-for(let k of["input","base","fg","bg","note"])$(k).value=S[k];
-$("out").textContent=S.out;$("preview").textContent=S.note;$("stats").textContent=`${(S.input.trim().match(/\S+/g)||[]).length} words · ${[...S.input].length} characters · ${S.input?L(S.input).length:0} lines`;
-let [h,s,l]=hsl(S.base);$("swatches").replaceChildren(...Object.values(P)[S.pal].map(([d,S2,L2])=>{let c=hex(typeof d=="string"?+d.slice(1):(h+d+360)%360,S2??s,L2??l).toUpperCase(),b=document.createElement("button"),t=document.createElement("span");b.style.background=c;t.textContent=c;b.append(t);b.onclick=()=>copy(c);return b}));
-[...$("palettes").children].forEach((b,i)=>b.classList.toggle("on",i==S.pal));
-$("sample").style.cssText=`color:${S.fg};background:${S.bg}`;let [x,y]=[lum(S.fg),lum(S.bg)].sort((a,b)=>b-a),r=(x+.05)/(y+.05);$("ratio").textContent=`Contrast ${(Math.floor(r*100)/100).toFixed(2)}:1 — ${r>=7?"passes AAA":r>=4.5?"passes AA":r>=3?"large text only":"fails"}`;
-put(KEY,S)}
-async function copy(t){if(!t)return say("Nothing to copy yet.");try{await navigator.clipboard.writeText(t)}catch(e){let a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();let ok=document.execCommand("copy");a.remove();if(!ok)return say("Copy failed. Select the text manually.")}say("Copied.")}
-function list(){let h=get(HK,[]);$("history").replaceChildren(new Option(h.length?"Choose a saved item":"No history yet",""),...h.map((x,i)=>new Option(x.label,i)))}
-function save(){let t=result();if(!t)return false;let h=get(HK,[]),state=JSON.stringify(S);if(h[0]&&JSON.stringify(h[0].state)==state)return true;h.unshift({label:S.mode+": "+t.slice(0,30)+" · "+new Date().toLocaleTimeString("en"),state:S});put(HK,h.slice(0,20));list();return true}
-buttons("actions",Object.keys(A),n=>{if(!S.input)return say("Enter some text first.");S.out=A[n](S.input);say(S.out?n+" applied.":"No matches found.");render()});
-buttons("palettes",Object.keys(P),(n,i)=>{S.pal=i;render()});
-buttons("templates",Object.keys(N),n=>{S.note+=(S.note?"\n\n":"")+n+"\n"+N[n].split("|").join("\n\n");render()});
-for(let k of["input","base","fg","bg","note"])$(k).oninput=e=>{S[k]=e.target.value;render()};
-document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;say("");render()});
-$("use").onclick=()=>{if(S.out){S.input=S.out;render()}};
-$("copy").onclick=()=>{copy(result());save()};
-$("download").onclick=()=>{let t=result();if(!t)return say("Nothing to download yet.");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="magic-studio-"+S.mode+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);save()};
-$("save").onclick=()=>say(save()?"Saved.":"Nothing to save yet.");
-$("reset").onclick=()=>{if(!confirm("Reset the current tab?"))return;Object.assign(S,S.mode=="text"?{input:"",out:""}:S.mode=="note"?{note:""}:{base:"#4f46e5",fg:"#ffffff",bg:"#18181b",pal:0});say("Reset.");render()};
-$("restore").onclick=()=>{let x=get(HK,[])[$("history").value];if($("history").value===""||!x)return say("Choose a saved item first.");S={...x.state};render();say("Restored.")};
-$("clear").onclick=()=>{if(confirm("Delete all history?")){put(HK,[]);list()}};
-const label=()=>$("theme").textContent=document.documentElement.dataset.theme=="dark"?"Light mode":"Dark mode";
-$("theme").onclick=()=>{let d=document.documentElement.dataset.theme!="dark";document.documentElement.dataset.theme=d?"dark":"light";try{localStorage.setItem("omnikithub_theme",d?"dark":"light")}catch(e){}label()};
-label();list();render();
-</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"fdc30d2d46034e1280a231ce8d706dae","r":1,"spa":2}' crossorigin="anonymous"></script>
-</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Tool Studio — Smart Text, Color Palette &amp; Quick Utility Workspace | OmniKitHub</title>
+    <meta name="description" content="Use Magic Tool Studio online for free to clean and format text, generate color palettes, inspect contrast, draft quick notes, and export results instantly.">
+    <meta name="keywords" content="magic tool studio, online text formatter, color palette generator, contrast checker, quick utility studio, omnikithub">
+    <meta name="author" content="OmniKitHub">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/magic-tool-studio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/magic-tool-studio.html">
+    <meta property="og:title" content="Magic Tool Studio — Smart Utility Workspace | OmniKitHub">
+    <meta property="og:description" content="Fast browser-based magic utilities for text formatting, color palettes, and instant productivity.">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Magic Tool Studio - OmniKitHub",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://www.omnikithub.com/tools/magic-tool-studio.html"
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+    <style>
+        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--accent-color); }
+
+        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
+        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+
+        .controls-panel, .canvas-panel, .studio-guide-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            box-shadow: var(--card-shadow);
+        }
+        .controls-panel, .canvas-panel { padding: 24px; }
+
+        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+
+        .sec-label {
+            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
+            padding-bottom: 5px; margin: 18px 0 11px;
+        }
+
+        .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        @media (max-width: 600px) { .mode-tabs { grid-template-columns: 1fr; } }
+
+        .mode-tab {
+            padding: 10px 12px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12.5px;
+            font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+        }
+        .mode-tab.active, .mode-tab:hover {
+            background: var(--accent-color); color: #ffffff; border-color: var(--accent-color);
+        }
+
+        .magic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+        .magic-btn {
+            padding: 9px 11px; border-radius: 9px; border: 1px solid var(--card-border);
+            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
+            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
+        }
+        .magic-btn:hover { border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color); }
+
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text-primary); }
+        textarea, input[type="text"], input[type="color"] {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
+            border-radius: 10px; font-size: 13px; background: var(--bg-primary);
+            color: var(--text-primary); outline: none;
+        }
+        input[type="color"] { height: 42px; padding: 3px; cursor: pointer; }
+        textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
+        textarea:focus, input[type="text"]:focus { border-color: var(--accent-color); }
+
+        .stats-bar {
+            display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px;
+            color: var(--text-secondary); background: var(--bg-primary);
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            margin-bottom: 12px;
+        }
+
+        .output-box {
+            background: var(--bg-primary); border: 1px solid var(--card-border);
+            border-radius: 12px; padding: 16px; min-height: 220px;
+            white-space: pre-wrap; word-break: break-word; font-size: 13.5px;
+            line-height: 1.65; color: var(--text-primary);
+        }
+
+        .palette-swatches {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 12px; margin-bottom: 16px;
+        }
+        .swatch-card {
+            border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border);
+            background: var(--bg-primary); cursor: pointer; transition: transform .15s ease;
+        }
+        .swatch-card:hover { transform: translateY(-2px); }
+        .swatch-color { height: 74px; width: 100%; }
+        .swatch-info { padding: 8px 10px; font-size: 11.5px; font-weight: 700; }
+
+        .contrast-sample {
+            padding: 18px; border-radius: 12px; border: 1px solid var(--card-border);
+            transition: all .2s ease;
+        }
+
+        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        .btn {
+            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
+            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+        }
+        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+
+        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+
+        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
+        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
+        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
+        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
+        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
+        .guide-list li { margin-bottom: 6px; }
+    </style>
+</head>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Magic Tool Studio</nav>
+
+        <div class="studio-workspace">
+            <div class="controls-panel">
+                <div class="panel-top">
+                    <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Magic Tool Studio</h1>
+                    <span class="studio-badge">Studio #06 • Free</span>
+                </div>
+
+                <div class="sec-label">1. Select Magic Mode</div>
+                <div class="mode-tabs" id="modeTabs">
+                    <button type="button" class="mode-tab active" data-mode="text"><i class="fa-solid fa-font"></i> Text Magic</button>
+                    <button type="button" class="mode-tab" data-mode="color"><i class="fa-solid fa-palette"></i> Color Magic</button>
+                    <button type="button" class="mode-tab" data-mode="note"><i class="fa-solid fa-note-sticky"></i> Quick Notes</button>
+                </div>
+
+                <div id="panelTextMode">
+                    <div class="sec-label">2. Input Text</div>
+                    <div class="field">
+                        <textarea id="magicInput" placeholder="Paste or type raw text, messy lines, titles, or notes here...">  clean up   messy   text  for web &amp; design projects!  
+
+  extra blank lines   and   spaces   handled   instantly.  </textarea>
+                    </div>
+
+                    <div class="stats-bar">
+                        <span>Words: <strong id="statWords">0</strong></span>
+                        <span>Characters: <strong id="statChars">0</strong></span>
+                        <span>Lines: <strong id="statLines">0</strong></span>
+                    </div>
+
+                    <div class="sec-label">3. One-Click Magic Actions</div>
+                    <div class="magic-grid">
+                        <button type="button" class="magic-btn" data-act="clean"><i class="fa-solid fa-broom"></i> Smart Clean Spaces</button>
+                        <button type="button" class="magic-btn" data-act="title"><i class="fa-solid fa-heading"></i> Title Case</button>
+                        <button type="button" class="magic-btn" data-act="upper"><i class="fa-solid fa-arrow-up"></i> UPPERCASE</button>
+                        <button type="button" class="magic-btn" data-act="lower"><i class="fa-solid fa-arrow-down"></i> lowercase</button>
+                        <button type="button" class="magic-btn" data-act="slug"><i class="fa-solid fa-link"></i> URL Slug Maker</button>
+                        <button type="button" class="magic-btn" data-act="dedup"><i class="fa-solid fa-filter"></i> Remove Duplicate Lines</button>
+                    </div>
+                </div>
+
+                <div id="panelColorMode" style="display:none;">
+                    <div class="sec-label">2. Base Color &amp; Palette</div>
+                    <div class="field">
+                        <label for="baseColorPicker">Pick Base Color</label>
+                        <input type="color" id="baseColorPicker" value="#2563eb">
+                    </div>
+                    <div class="field">
+                        <label for="sampleHeadline">Contrast Preview Text</label>
+                        <input type="text" id="sampleHeadline" value="OmniKitHub Smart Design System">
+                    </div>
+                </div>
+
+                <div id="panelNoteMode" style="display:none;">
+                    <div class="sec-label">2. Instant Scratchpad</div>
+                    <div class="field">
+                        <label for="scratchNote">Draft Ideas, Checklists or Prompts (Auto-Saved)</label>
+                        <textarea id="scratchNote" placeholder="Write quick notes or drafts here...">Studio checklist:
+- Review typography & spacing
+- Check mobile responsiveness
+- Export final assets</textarea>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" id="copyOutBtn" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy Result</button>
+                    <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-download"></i> Download .TXT</button>
+                    <button type="button" id="clearMagicBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="canvas-panel">
+                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
+                    <i class="fa-solid fa-sparkles"></i> Live Studio Output
+                </h2>
+
+                <div id="outputTextView" class="output-box"></div>
+
+                <div id="outputColorView" style="display:none;">
+                    <div class="palette-swatches" id="paletteSwatches"></div>
+                    <div class="contrast-sample" id="contrastSample">
+                        <div style="font-size:18px;font-weight:800;margin-bottom:6px;" id="contrastTitle">OmniKitHub Smart Design System</div>
+                        <div style="font-size:13px;opacity:.9;">Click any color swatch above to copy its HEX code or set it as your primary highlight.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <article class="studio-guide-card">
+            <h2>How Magic Tool Studio Speeds Up Everyday Digital Work</h2>
+            <p>Magic Tool Studio brings together essential micro-utilities inside a single distraction-free workspace so you do not have to jump across separate tabs for basic formatting, color exploration, or quick note drafting.</p>
+
+            <h3>What You Can Do Inside Magic Tool Studio</h3>
+            <ul class="guide-list">
+                <li><strong>Clean and restructure text:</strong> Remove extra spaces and blank lines, deduplicate line lists, convert text casing, or generate clean URL-friendly slugs in one click.</li>
+                <li><strong>Explore color harmonies:</strong> Select any base color to generate lighter tints, deeper shades, and complementary accents with live contrast preview.</li>
+                <li><strong>Capture quick drafts:</strong> Jot down ideas, checklists, or copy snippets that stay saved locally in your browser.</li>
+            </ul>
+
+            <h3>Practical Workflow Tips</h3>
+            <p>When preparing titles for articles, landing pages, or studio templates, run your raw text through <strong>Smart Clean Spaces</strong> first to strip stray line breaks, then apply <strong>Title Case</strong> or <strong>URL Slug Maker</strong> depending on whether you are formatting a visible heading or a clean web link. For interface and poster styling, test your chosen color against light and dark surfaces before finalizing your design.</p>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+        const NOTE_KEY = 'omnikit_magic_note_v1';
+
+        const magicInput = $('magicInput');
+        const outputTextView = $('outputTextView');
+        const outputColorView = $('outputColorView');
+        const baseColorPicker = $('baseColorPicker');
+        const sampleHeadline = $('sampleHeadline');
+        const scratchNote = $('scratchNote');
+        const statusMsg = $('statusMsg');
+
+        let activeMode = 'text';
+
+        function setStatus(m) {
+            if (statusMsg) statusMsg.textContent = m || '';
+        }
+
+        function updateStats() {
+            const raw = magicInput.value || '';
+            const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+            const chars = raw.length;
+            const lines = raw ? raw.split(/\r?\n/).length : 0;
+            $('statWords').textContent = String(words);
+            $('statChars').textContent = String(chars);
+            $('statLines').textContent = String(lines);
+        }
+
+        function hexToRgb(hex) {
+            const c = String(hex || '#2563eb').replace('#', '');
+            if (c.length !== 6) return { r: 37, g: 99, b: 235 };
+            return {
+                r: parseInt(c.slice(0, 2), 16),
+                g: parseInt(c.slice(2, 4), 16),
+                b: parseInt(c.slice(4, 6), 16)
+            };
+        }
+
+        function rgbToHex(r, g, b) {
+            const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+            return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+        }
+
+        function mixHex(hex, targetHex, weight) {
+            const a = hexToRgb(hex);
+            const b = hexToRgb(targetHex);
+            return rgbToHex(
+                a.r + (b.r - a.r) * weight,
+                a.g + (b.g - a.g) * weight,
+                a.b + (b.b - a.b) * weight
+            );
+        }
+
+        function renderPalette() {
+            const base = baseColorPicker.value;
+            const swatches = [
+                { label: 'Soft Tint', hex: mixHex(base, '#ffffff', 0.72) },
+                { label: 'Base Tone', hex: base },
+                { label: 'Deep Shade', hex: mixHex(base, '#0f172a', 0.45) },
+                { label: 'Warm Accent', hex: mixHex(base, '#f59e0b', 0.55) },
+                { label: 'Crisp Accent', hex: mixHex(base, '#10b981', 0.55) }
+            ];
+
+            const wrap = $('paletteSwatches');
+            wrap.innerHTML = '';
+            swatches.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'swatch-card';
+                card.innerHTML = `
+                    <div class="swatch-color" style="background:${s.hex};"></div>
+                    <div class="swatch-info">
+                        <div>${s.label}</div>
+                        <div style="color:var(--accent-color);margin-top:2px;">${s.hex.toUpperCase()}</div>
+                    </div>
+                `;
+                card.addEventListener('click', () => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(s.hex.toUpperCase());
+                    }
+                    setStatus(`Copied ${s.hex.toUpperCase()} (${s.label}).`);
+                });
+                wrap.appendChild(card);
+            });
+
+            const sample = $('contrastSample');
+            const rgb = hexToRgb(base);
+            const lum = (rgb.r * 0.299 + rgb.g * 0.587 + rgb.b * 0.114);
+            sample.style.background = base;
+            sample.style.color = lum > 150 ? '#0f172a' : '#ffffff';
+            $('contrastTitle').textContent = sampleHeadline.value || 'Sample Headline';
+        }
+
+        function applyMagicAction(act) {
+            const txt = magicInput.value || '';
+            let res = txt;
+            if (act === 'clean') {
+                res = txt.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').split('\n').map(l => l.trim()).join('\n').trim();
+            } else if (act === 'title') {
+                res = txt.toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase());
+            } else if (act === 'upper') {
+                res = txt.toUpperCase();
+            } else if (act === 'lower') {
+                res = txt.toLowerCase();
+            } else if (act === 'slug') {
+                res = txt.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+            } else if (act === 'dedup') {
+                const seen = new Set();
+                res = txt.split(/\r?\n/).filter(line => {
+                    const key = line.trim();
+                    if (!key) return false;
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                }).join('\n');
+            }
+            outputTextView.textContent = res;
+            setStatus(`Applied "${act.toUpperCase()}" magic action.`);
+        }
+
+        function switchMode(mode) {
+            activeMode = mode;
+            document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+            $('panelTextMode').style.display = mode === 'text' ? 'block' : 'none';
+            $('panelColorMode').style.display = mode === 'color' ? 'block' : 'none';
+            $('panelNoteMode').style.display = mode === 'note' ? 'block' : 'none';
+
+            if (mode === 'color') {
+                outputTextView.style.display = 'none';
+                outputColorView.style.display = 'block';
+                renderPalette();
+            } else if (mode === 'note') {
+                outputColorView.style.display = 'none';
+                outputTextView.style.display = 'block';
+                outputTextView.textContent = scratchNote.value || '';
+            } else {
+                outputColorView.style.display = 'none';
+                outputTextView.style.display = 'block';
+                outputTextView.textContent = magicInput.value || '';
+            }
+        }
+
+        document.querySelectorAll('.mode-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+        });
+
+        document.querySelectorAll('.magic-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyMagicAction(btn.dataset.act));
+        });
+
+        magicInput.addEventListener('input', () => {
+            updateStats();
+            if (activeMode === 'text') outputTextView.textContent = magicInput.value;
+        });
+
+        scratchNote.addEventListener('input', () => {
+            try { localStorage.setItem(NOTE_KEY, scratchNote.value); } catch (_) {}
+            if (activeMode === 'note') outputTextView.textContent = scratchNote.value;
+        });
+
+        baseColorPicker.addEventListener('input', renderPalette);
+        sampleHeadline.addEventListener('input', renderPalette);
+
+        $('copyOutBtn').addEventListener('click', () => {
+            const payload = activeMode === 'color' ? baseColorPicker.value.toUpperCase() : outputTextView.textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(payload || '').then(() => setStatus('Copied output to clipboard!'));
+            }
+        });
+
+        $('downloadTxtBtn').addEventListener('click', () => {
+            const content = activeMode === 'color'
+                ? `Base Color: ${baseColorPicker.value.toUpperCase()}\nSample: ${sampleHeadline.value}`
+                : outputTextView.textContent;
+            const blob = new Blob([content || ''], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.download = `magic-tool-${activeMode}.txt`;
+            a.href = url;
+            a.click();
+            URL.revokeObjectURL(url);
+            setStatus('Downloaded .TXT file.');
+        });
+
+        $('clearMagicBtn').addEventListener('click', () => {
+            if (activeMode === 'text') {
+                magicInput.value = '';
+                outputTextView.textContent = '';
+                updateStats();
+            } else if (activeMode === 'color') {
+                baseColorPicker.value = '#2563eb';
+                renderPalette();
+            } else {
+                scratchNote.value = '';
+                localStorage.removeItem(NOTE_KEY);
+                outputTextView.textContent = '';
+            }
+            setStatus('Reset current workspace.');
+        });
+
+        try {
+            const saved = localStorage.getItem(NOTE_KEY);
+            if (saved) scratchNote.value = saved;
+        } catch (_) {}
+
+        updateStats();
+        outputTextView.textContent = magicInput.value;
+    })();
+    </script>
+</body>
+</html>
