@@ -24,12 +24,15 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+:where(.navbar,.footer){background:var(--surface);border-block:1px solid var(--line)}:where(.container){max-width:1180px;margin:auto;padding:14px 18px}:where(.nav-container){display:flex;justify-content:space-between;align-items:center}:where(.logo){font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none}:where(.highlight,.logo-icon){color:var(--accent)}:where(.footer-container){display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}:where(.footer-links ul){list-style:none;padding:0}.tools{margin-bottom:14px}
 :root{--bg:#f6f7f9;--surface:#fff;--text:#15171c;--accent:#4f46e5;--radius:14px;--fh:system-ui,sans-serif;--fb:system-ui,sans-serif;--line:color-mix(in srgb,var(--text) 13%,transparent)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--fb)}
 h1,h2,h3{font-family:var(--fh);line-height:1.2;letter-spacing:-.02em;margin:.2em 0 .5em}a{color:var(--accent)}
-header,main,footer{max-width:1180px;margin:auto;padding:14px 18px}
-header,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header b{margin-right:auto}
+main{max-width:1180px;margin:auto;padding:14px 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button,select,input,textarea{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
 button{cursor:pointer}button:hover{border-color:var(--accent)}.primary{background:var(--accent);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -53,14 +56,24 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 #bar{position:fixed;bottom:12px;left:0;right:0;justify-content:center}
 article{max-width:760px;margin:40px auto}
 @media(max-width:800px){.layout,.split-media .body{grid-template-columns:1fr}}
-@media print{header,footer,aside,article,#show{display:none!important}.layout{display:block}main{padding:0}.card{break-inside:avoid;page-break-after:always;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card:last-child{page-break-after:auto}}
+@media print{.navbar,.footer,.tools,h1,aside,article,#show{display:none!important}.layout{display:block}main{padding:0}.card{break-inside:avoid;page-break-after:always;border:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card:last-child{page-break-after:auto}}
 </style>
 </head>
 <body>
-<header><b><a href="../index.html">OmniKitHub</a> / Presentation Studio</b>
-<select id="palette" aria-label="Color theme"></select><button id="mode">Dark / Light</button><button id="present" class="primary">Present</button></header>
+<header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
 <main>
 <h1>Presentation Studio</h1>
+<div class="row tools"><select id="palette" aria-label="Color theme"></select><button id="mode">Dark / Light</button><button id="present" class="primary">Present</button></div>
 <div class="layout">
 <aside>
 <div class="panel">
@@ -97,12 +110,36 @@ article{max-width:760px;margin:40px auto}
 <h3>How do I save a PDF?</h3><p>Choose Print / PDF, then select Save as PDF.</p>
 </article>
 </main>
-<footer><a href="../pages/about.html">About</a> · <a href="../pages/contact.html">Contact</a> · <a href="../pages/privacy-policy.html">Privacy</a> · <a href="../pages/terms.html">Terms</a></footer>
+<footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+        </div>
+    </footer>
+<script src="../script.js"></script>
 <div id="show" hidden role="dialog" aria-label="Presentation"><div id="stage"></div><p id="notes" class="panel" hidden></p>
 <div id="bar" class="row"><button id="prev">← Previous</button><span id="pos"></span><button id="next">Next →</button><button id="nt">Notes (N)</button><button id="exit">Exit (Esc)</button></div></div>
 <script>
 const $=id=>document.getElementById(id), list=s=>s.split(',');
-const TPL=list('Product launch,Startup pitch,Sales proposal,Marketing plan,Quarterly review,Project kickoff,Status update,Business plan,Class lesson,Research summary,Training session,Onboarding,Case study,Event plan,Portfolio,Annual report,Product roadmap,Strategy meeting,Fundraising,Workshop,Webinar,Retrospective');
+const SEC={"Product launch": "Customer problem|Our solution|Key features|Before and after|Launch timeline|Success metrics|Target users|Pricing|Marketing channels|Launch risks", "Startup pitch": "Problem|Solution|Market size|Competition|Traction roadmap|Key metrics|Business model|Team|Go to market|The ask", "Sales proposal": "Client needs|Proposed solution|What is included|Why choose us|Delivery plan|Expected results|Pricing options|Client proof|Terms|Support", "Marketing plan": "Current situation|Goals|Target segments|Channel mix|Campaign calendar|KPIs|Core message|Budget|Content plan|Risks", "Quarterly review": "Highlights|Goals vs results|Wins|What slipped|Quarter timeline|Key numbers|Customer feedback|Team update|Risks|Next quarter goals", "Project kickoff": "Project goal|Scope|Roles|In and out of scope|Milestones|Success measures|Stakeholders|Budget|Communication|Risks", "Status update": "Summary|Progress|Completed work|Plan vs actual|Upcoming dates|Health metrics|Blockers|Decisions needed|Resources|Risks", "Business plan": "Opportunity|Offering|Customers|Competitors|Growth roadmap|Financial targets|Revenue model|Operations|Team|Risks", "Class lesson": "Learning goals|Key idea|Core concepts|Compare examples|Lesson steps|Quick facts|Practice task|Common mistakes|Discussion|Homework", "Research summary": "Research question|Background|Method|Findings compared|Study timeline|Key results|Limitations|Implications|Recommendations|Future work", "Training session": "Objectives|Why it matters|Core skills|Right and wrong way|Practice steps|Performance targets|Tools|Common questions|Assessment|Resources", "Onboarding": "Welcome|Our mission|Your role|How we work|First 30 days|Success goals|Your team|Tools and access|Policies|Where to get help", "Case study": "Client background|The challenge|Our solution|Before and after|Project timeline|Results|Key decisions|Lessons learned|Client view|Apply this", "Event plan": "Event goal|Audience|Program|Venue options|Run of show|Attendance targets|Budget|Promotion|Team duties|Backup plan", "Portfolio": "About me|Services|Selected work|Project before and after|Career path|Highlights|Skills|Client feedback|Process|Availability", "Annual report": "Year in review|Mission|Major wins|Year on year|Year timeline|Annual numbers|Financial summary|People|Challenges|Outlook", "Product roadmap": "Vision|User needs|Strategic themes|Now vs later|Release timeline|Target metrics|Dependencies|Resources|Feedback loop|Risks", "Strategy meeting": "Where we are|Ambition|Strategic priorities|Options compared|Action plan|Scorecard|Market trends|Capabilities|Trade-offs|Decisions", "Fundraising": "Our cause|The need|Our programs|With and without support|Campaign timeline|Impact targets|Use of funds|Stories of impact|Giving levels|How to help", "Workshop": "Purpose|Ground rules|Exercises|Current vs desired|Agenda|Outcome targets|Materials|Group roles|Share back|Actions", "Webinar": "Welcome|Topic overview|Three takeaways|Myths and facts|Session agenda|Useful numbers|Live demo|Audience questions|Resources|Offer", "Retrospective": "Sprint goal|What went well|What to improve|Start and stop|Sprint timeline|Sprint metrics|Root causes|Team mood|Experiments|Action owners"};
+const TPL=Object.keys(SEC);
 const AUD=list('Customers,Executives,Investors,Team members,Students,Teachers,Developers,Designers,Marketers,Sales teams,Founders,Board members,Partners,New hires,Researchers,Donors,Managers,Freelancers,Community members,General public');
 const TONE=list('Professional,Friendly,Confident,Persuasive,Inspiring,Formal,Casual,Educational,Concise,Bold,Calm,Optimistic,Analytical,Storytelling,Technical,Empathetic,Urgent,Playful,Visionary,Practical');
 const PN=list('Indigo,Ocean,Forest,Plum,Rose,Slate,Teal,Amber,Crimson,Cobalt,Olive,Berry,Graphite,Lagoon,Moss,Violet,Brick,Steel,Pine,Orchid');
@@ -116,10 +153,11 @@ const fill=(el,a)=>$(el).innerHTML=a.map((v,i)=>`<option value="${i}">${esc(v)}<
 function makeCard(title,i,n){
  const t=$('topic').value.trim()||TPL[$('tpl').value], a=AUD[$('aud').value], tone=TONE[$('tone').value];
  const type=i==0?'hero':i==n-1?'callout':LAY[1+(i-1)%5];
- const items={hero:[`For ${a.toLowerCase()}`,`${tone} overview`],'split-media':['Name the main problem','Show who it affects','Explain why it matters now'],'grid-3':['Clarity: one simple promise','Speed: less effort','Trust: visible proof'],comparison:['Today: scattered steps','Proposed: one clear flow','Today: slow feedback','Proposed: quick review'],timeline:['Plan the scope','Test with a small group','Release and learn'],'kpi-row':['100 pilot users (target)','40% weekly use (target)','4.5/5 rating (target)'],callout:['Agree on the next step','Assign an owner and date']}[type];
+ const x=title.toLowerCase();
+ const items={hero:[`For ${a.toLowerCase()}`,`${tone} overview`],'split-media':[`What we know about ${x}`,`Why ${x} matters`,'One real example to add'],'grid-3':[`First: main point on ${x}`,'Second: supporting point','Third: proof to show'],comparison:['Option A: current way','Option B: proposed way','A: known limits','B: expected gains'],timeline:[`Plan ${x}`,'Carry it out','Review the result'],'kpi-row':['100 first target','40% second target','4.5/5 rating target'],callout:['Agree on the next step','Assign an owner and date']}[type];
  return {id:'card-'+Date.now()+'-'+i,title,layoutType:type,content:{headline:i==0?`${t}: a plan for ${a.toLowerCase()}`:`${title} for ${t}`,items:[...items]},visualPrompt:`Simple chart or diagram showing ${title.toLowerCase()} for ${t}`,speakerNotes:`Keep a ${tone.toLowerCase()} tone. Connect ${title.toLowerCase()} to what ${a.toLowerCase()} need.`};
 }
-const titles=n=>{const m=['The challenge','Our approach','Before and after','Roadmap','Success metrics','Audience','Key benefits','Risks and options','Milestones','Budget and goals'];return [$('topic').value.trim()||TPL[$('tpl').value],...m.slice(0,n-2),'Next steps']};
+const titles=n=>[$('topic').value.trim()||TPL[$('tpl').value],...SEC[TPL[$('tpl').value]].split('|').slice(0,n-2),'Next steps'];
 
 function cardHTML(c,i,edit){
  const e=k=>edit?`contenteditable data-i="${i}" data-k="${k}"`:'';
@@ -137,9 +175,11 @@ function render(){
 }
 function theme(){
  const r=document.documentElement.style,d=S.dark,c='#'+PC[S.palette];
- const v={'--bg':d?'#101218':'#f6f7f9','--surface':d?'#191c24':'#fff','--text':d?'#eef0f5':'#15171c','--accent':d?`color-mix(in srgb,${c} 60%,#fff)`:c,'--radius':[8,14,20][S.palette%3]+'px','--fh':S.palette%4==3?'Georgia,serif':'system-ui,sans-serif','--fb':'system-ui,sans-serif'};
+ const v={'--bg':`color-mix(in srgb,${c} 8%,${d?'#101218':'#fff'})`,'--surface':d?'#191c24':'#fff','--text':d?'#eef0f5':'#15171c','--accent':d?`color-mix(in srgb,${c} 60%,#fff)`:c,'--radius':[8,14,20][S.palette%3]+'px','--fh':S.palette%4==3?'Georgia,serif':'system-ui,sans-serif','--fb':'system-ui,sans-serif'};
  for(const k in v)r.setProperty(k,v[k]);
  $('palette').value=S.palette;
+ document.documentElement.dataset.theme=d?'dark':'light';document.body.classList.toggle('dark-theme',d);document.body.classList.toggle('light-theme',!d);
+ try{localStorage.setItem('omnikithub_theme',d?'dark':'light')}catch(e){}
 }
 function outline(){
  $('outline').innerHTML=draft.map((t,i)=>`<div class="ol"><input value="${esc(t)}" data-o="${i}" aria-label="Card ${i+1} title"><button data-a="up" data-n="${i}" aria-label="Move up">↑</button><button data-a="down" data-n="${i}" aria-label="Move down">↓</button><button data-a="del" data-n="${i}" aria-label="Delete">×</button></div>`).join('')+'<div class="row"><button data-a="add">Add card</button><button data-a="build" class="primary">Build deck</button></div>';
@@ -172,7 +212,10 @@ sample();
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.cards?.length)S=v}catch(e){}
 draft=S.cards.map(c=>c.title);outline();render();
 
-$('tpl').onchange=()=>$('topic').value=TPL[$('tpl').value];
+function rebuild(){keep();const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);S.cards=draft.map((t,i)=>makeCard(t,i,n));sel=0;outline();render();$('msg').textContent='Deck updated. Use Undo to go back.'}
+$('tpl').onchange=()=>{$('topic').value=TPL[$('tpl').value];rebuild()};
+['topic','aud','tone','count'].forEach(id=>$(id).onchange=rebuild);
+document.addEventListener('click',e=>{if(!e.target.closest('#theme-toggle'))return;e.stopPropagation();$('mode').click()},true);
 $('gen').onclick=()=>{const n=Math.max(5,Math.min(12,Math.round(+$('count').value)||6));$('count').value=n;draft=titles(n);outline()};
 $('outline').oninput=e=>draft[e.target.dataset.o]=e.target.value;
 $('outline').onclick=e=>{const{a,n}=e.target.dataset,i=+n;if(!a)return;
@@ -187,7 +230,7 @@ $('deck').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;sel=+c.d
 $('deck').addEventListener('focusout',e=>{const{i,k}=e.target.dataset;if(k==null)return;const c=S.cards[i],v=e.target.textContent.trim();
  const old=k=='title'?c.title:k=='head'?c.content.headline:c.content.items[k];if(v==old)return;keep();
  if(k=='title'){c.title=v;draft[i]=v;outline()}else if(k=='head')c.content.headline=v;else c.content.items[k]=v;save()});
-$('ai').onclick=e=>{const k=e.target.dataset.ai;if(!k)return;keep();S.cards.forEach((c,i)=>{if($('scope').value=='all'||i==sel)AI[k](c,i)});render();$('msg').textContent=k+' applied.'};
+$('ai').onclick=e=>{const k=e.target.dataset.ai;if(!k)return;keep();S.cards.forEach((c,i)=>{if($('scope').value=='all'||i==sel)AI[k](c,i)});render();$('msg').textContent=JSON.stringify(S.cards)==undoStack.at(-1)?(undoStack.pop(),'Nothing to change for '+k+'.'):k+' applied.'};
 $('layout').onchange=()=>{const t=LAY[$('layout').value];if([S.cards[sel-1],S.cards[sel+1]].some(c=>c?.layoutType==t)){$('msg').textContent='A neighbor already uses that layout.'}else{keep();S.cards[sel].layoutType=t}render()};
 $('undo').onclick=()=>{if(!undoStack.length)return;S.cards=JSON.parse(undoStack.pop());sel=0;draft=S.cards.map(c=>c.title);outline();render()};
 $('hist').onchange=()=>{const h=S.history[$('hist').value];if(!h)return;keep();S.cards=JSON.parse(JSON.stringify(h.cards));sel=0;draft=S.cards.map(c=>c.title);outline();render()};
