@@ -1,237 +1,261 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BMI, BMR ও দৈনিক পানি ক্যালকুলেটর | OmniKitHub</title>
-<meta name="description" content="উচ্চতা, ওজন, বয়স ও লিঙ্গ অনুযায়ী BMI, BMR, TDEE ক্যালোরি এবং দৈনিক পানির চাহিদা হিসাব করে A4 প্রিন্ট রিপোর্ট তৈরি করুন।">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free BMI, BMR & Water Intake Calculator with Report</title>
+<meta name="description" content="Free BMI, BMR, TDEE and water intake calculator. Metric or imperial, standard or Asian BMI cut-offs, saved history, CSV and printable PDF report.">
+<meta name="keywords" content="BMI calculator, BMR calculator, TDEE calculator, water intake calculator, healthy weight range, Asian BMI cut off, body mass index, maintenance calories">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.omnikithub.com/tools/health-bmi.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OmniKitHub">
+<meta property="og:title" content="Free BMI, BMR & Water Intake Calculator">
+<meta property="og:description" content="Instant BMI, BMR, TDEE and water estimate with a printable report.">
 <meta property="og:url" content="https://www.omnikithub.com/tools/health-bmi.html">
-<meta property="og:title" content="BMI, BMR ও দৈনিক পানি ক্যালকুলেটর – OmniKitHub">
-<meta property="og:description" content="Calculate BMI, BMR, daily calories, and water intake with an A4 printable report.">
-
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free BMI, BMR & Water Intake Calculator">
+<meta name="twitter:description" content="Instant results and a printable report.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"BMI, BMR and Water Intake Calculator","url":"https://www.omnikithub.com/tools/health-bmi.html","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a healthy BMI for adults?","acceptedAnswer":{"@type":"Answer","text":"The standard healthy range is 18.5 to below 25. For many Asian populations, increased risk starts at 23."}},
+{"@type":"Question","name":"What is the difference between BMR and TDEE?","acceptedAnswer":{"@type":"Answer","text":"BMR estimates energy used at complete rest. TDEE multiplies BMR by an activity factor to estimate total daily energy use."}},
+{"@type":"Question","name":"Is BMI accurate for athletes?","acceptedAnswer":{"@type":"Answer","text":"Not always. BMI cannot tell muscle from fat, so muscular people may be classed as overweight."}},
+{"@type":"Question","name":"Can children use this calculator?","acceptedAnswer":{"@type":"Answer","text":"No. People aged 2 to 19 need age and sex specific BMI percentiles. This tool is for adults aged 20 and over."}},
+{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Your settings and history are stored in your browser's local storage and are not uploaded by this tool."}}
+]}]}
+</script>
 <style>
-.h-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px;overflow-wrap:break-word}
-.h-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
-.h-crumbs a:hover{color:var(--accent-color)}
-.h-hero{margin:12px 0 16px}
-.h-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.3;font-weight:800}
-.h-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
-.h-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-@media(max-width:860px){.h-layout{grid-template-columns:1fr}}
-.h-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
-.h-card h2{font-size:1.1rem;color:var(--accent-color);margin-bottom:12px}
-.h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.h-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
-.h-f input,.h-f select,.h-f textarea{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary);outline:none}
-.h-f input:focus,.h-f select:focus,.h-f textarea:focus{border-color:var(--accent-color)}
-.h-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.h-btn{border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--bg-primary);color:var(--text-primary);display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-.h-btn:hover{border-color:var(--accent-color)}
-.h-btn.pri{background:#15803d;color:#fff;border:none}
-.h-msg{margin-top:10px;font-weight:700;color:var(--accent-color);min-height:20px}
-
-#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
-.r-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #15803d;padding-bottom:10px;margin-bottom:12px}
-.r-head h3{color:#15803d;font-size:1.3rem}
-.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
-.r-box{text-align:center;padding:16px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;margin-bottom:12px}
-.r-big{font-size:2.3rem;font-weight:800;color:#15803d;line-height:1.1}
-.h-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:6px}
-.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.danger{background:#fee2e2;color:#b91c1c}
-.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
-.h-rel a{display:inline-block;margin:4px 6px 4px 0;padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.9rem;font-weight:600}
-.h-rel a:hover{background:var(--accent-color);color:#fff}
-
-@media(max-width:650px){.h-wrap{padding:0 12px}.h-card{padding:16px}.r-meta{grid-template-columns:1fr}}
-@page{size:A4;margin:14mm}
-@media print{
-  .no-print,header,footer{display:none!important}
-  body{background:#fff!important;display:block!important}
-  .h-wrap{max-width:100%;margin:0;padding:0}
-  .h-layout{display:block}
-  #report{border:none;padding:0}
-}
+.hx{max-width:1000px;width:100%;margin:0 auto;padding:24px 16px 40px;overflow-wrap:break-word}
+.hx h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:6px}
+.card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:14px;padding:20px;margin:14px 0}
+.card h2{font-size:1.15rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.hx label{display:block;font-size:.85rem;font-weight:600}
+.hx input,.hx select{width:100%;margin-top:4px;padding:10px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:1rem}
+.hx button{padding:9px 14px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-weight:600;cursor:pointer}
+.hx button.pri{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font-size:.82rem;padding:6px 10px;border-radius:99px}
+.hx summary{cursor:pointer;font-weight:600;margin-top:12px}
+.big{font-size:3rem;font-weight:800;line-height:1.1}
+.muted{font-size:.85rem;color:var(--text-secondary);margin-top:8px}
+.hx dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px;margin-top:12px}
+.hx dt{font-size:.8rem;color:var(--text-secondary)}.hx dd{font-weight:700}
+.tw{overflow-x:auto}.hx table{width:100%;border-collapse:collapse;font-size:.9rem}
+.hx th,.hx td{padding:8px;border-bottom:1px solid var(--card-border);text-align:left}
+.art{line-height:1.75}.art h2{margin:24px 0 8px;font-size:1.3rem}.art h3{margin:14px 0 4px;font-size:1.05rem}
+.art p,.art ul,.art ol{margin-bottom:10px}.art ul,.art ol{padding-left:22px}.art a{color:var(--accent-color);text-decoration:underline}
+[hidden]{display:none!important}
+@media print{.np,.navbar,.footer,#omnikit-related-tools{display:none!important}body{background:#fff!important;--text-primary:#000;--text-secondary:#333;--bg-surface:#fff;--card-border:#bbb;color:#000!important}.card{border:0;padding:0}}
 </style>
 </head>
 <body class="light-theme">
-
-<header class="navbar no-print"><div class="container nav-container">
-  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+<script>try{if(localStorage.getItem('omnikithub_theme')==='dark')document.body.className='dark-theme'}catch(e){}</script>
+<header class="navbar"><div class="container nav-container">
+<a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+<div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button></div>
 </div></header>
+<main class="hx">
+<div class="np">
+<h1>Free BMI, BMR and Water Intake Calculator</h1>
+<p>Enter your measurements and get an instant adult health summary.</p>
+<section class="card">
+<h2>Your details</h2>
+<div class="grid">
+<label>Units<select id="units"><option value="m">Metric (cm, kg)</option><option value="i">Imperial (ft, in, lb)</option></select></label>
+<label>BMI cut-offs<select id="std"><option value="s">Standard (WHO/CDC)</option><option value="a">Asian action points</option></select></label>
+<label>Sex (for BMR formula)<select id="sex"><option value="m">Male</option><option value="f">Female</option></select></label>
+<label>Age (20–120)<input type="number" id="age" inputmode="numeric"></label>
+<label data-u="m">Height (cm)<input type="number" id="cm" inputmode="decimal"></label>
+<label data-u="i">Feet<input type="number" id="ft" inputmode="numeric"></label>
+<label data-u="i">Inches<input type="number" id="in" inputmode="decimal"></label>
+<label><span id="wl">Weight (kg)</span><input type="number" id="wt" inputmode="decimal"></label>
+<label>Activity level<select id="act"><option value="1.2">Sedentary</option><option value="1.375">Lightly active</option><option value="1.55">Moderately active</option><option value="1.725">Very active</option><option value="1.9">Extra active</option></select></label>
+<label>Name (optional)<input id="name" maxlength="60"></label>
+<label>Note (optional)<input id="note" maxlength="160"></label>
+</div>
+<details><summary>Height quick picks</summary><div class="row chips" id="heights"></div></details>
+<details><summary>Lifestyle presets (sets activity level)</summary><div class="row chips" id="lives"></div></details>
+<details><summary>Note tags</summary><div class="row chips" id="tags"></div></details>
+<div class="row"><button class="pri" id="save">Save to history</button><button id="reset">Reset</button></div>
+</section>
+</div>
 
-<main class="h-wrap">
-  <nav class="h-crumbs no-print" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Health &amp; BMI</nav>
+<section class="card" id="report">
+<h2>Your health summary</h2>
+<p id="who" class="muted"></p>
+<p class="big" id="bmi">—</p><p><b id="cat"></b></p>
+<dl>
+<div><dt>Healthy weight range</dt><dd id="range">—</dd></div>
+<div><dt>BMR (energy at rest)</dt><dd id="bmr">—</dd></div>
+<div><dt>TDEE (maintenance estimate)</dt><dd id="tdee">—</dd></div>
+<div><dt>Fluid guide (33 mL per kg)</dt><dd id="water">—</dd></div>
+</dl>
+<p class="muted">Estimates for adults, not a diagnosis. Not for pregnancy. Ask a clinician about fluid intake if you have heart or kidney disease.</p>
+<div class="row np"><button id="copy">Copy</button><button id="csv">Download CSV</button><button id="print">Print or save as PDF</button></div>
+<p id="msg" class="muted np" role="status"></p>
+</section>
 
-  <section class="h-hero no-print">
-    <h1>⚖️ BMI, BMR ও দৈনিক পানি ক্যালকুলেটর</h1>
-    <p>উচ্চতা, ওজন, বয়স, লিঙ্গ ও সক্রিয়তার মাত্রা অনুযায়ী BMI, BMR, TDEE ক্যালোরি এবং আনুমানিক দৈনিক পানির হিসাব দেখে A4 রিপোর্ট প্রিন্ট করুন।</p>
-  </section>
+<section class="card np">
+<h2>History</h2>
+<div class="tw"><table><thead><tr><th>Date</th><th>Weight (kg)</th><th>BMI</th><th>Category</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><button id="clear">Delete history</button></div>
+</section>
 
-  <div class="h-layout">
-    <section class="h-card no-print" aria-label="তথ্য দিন">
-      <h2>১. তথ্য ও পরিমাপ দিন</h2>
-      <div class="h-grid">
-        <div class="h-f"><label for="p-name">পূর্ণ নাম</label><input type="text" id="p-name" maxlength="80" placeholder="যেমন: মো. আলিমুল হাসান"></div>
-        <div class="h-f"><label for="p-age">বয়স (বছর)</label><input type="number" id="p-age" min="5" max="120" value="27"></div>
-        <div class="h-f"><label for="p-gender">লিঙ্গ</label><select id="p-gender"><option value="male">পুরুষ</option><option value="female">নারী</option></select></div>
-        <div class="h-f"><label for="height">উচ্চতা (সেমি)</label><input type="number" id="height" min="80" max="250" value="170"></div>
-        <div class="h-f"><label for="weight">ওজন (কেজি)</label><input type="number" id="weight" min="20" max="300" value="68"></div>
-        <div class="h-f"><label for="activity">সক্রিয়তার মাত্রা</label>
-          <select id="activity">
-            <option value="1.2">কম সক্রিয় (Sedentary)</option>
-            <option value="1.375" selected>হালকা সক্রিয় (Light)</option>
-            <option value="1.55">মাঝারি সক্রিয় (Moderate)</option>
-            <option value="1.725">খুব সক্রিয় (Active)</option>
-          </select>
-        </div>
-      </div>
-      <div class="h-f" style="margin-top:12px">
-        <label for="p-note">নোট (ঐচ্ছিক)</label>
-        <textarea id="p-note" rows="2" maxlength="180" placeholder="যেমন: সকালে খালি পেটে ওজন নেওয়া"></textarea>
-      </div>
-      <div class="h-row">
-        <button class="h-btn pri" type="button" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button>
-        <button class="h-btn" type="button" id="resetBtn">↺ রিসেট</button>
-        <a href="../index.html" class="h-btn">🏠 হোমপেজ</a>
-      </div>
-      <div class="h-msg" id="msg" role="status" aria-live="polite"></div>
-    </section>
+<article class="card art np">
+<h2>What this health calculator tells you</h2>
+<p>Numbers on a bathroom scale mean little without context. This free calculator combines your height, weight, age, sex and activity level to show four useful estimates on one screen: body mass index, a healthy weight range for your height, basal metabolic rate and total daily energy expenditure. It also gives a simple fluid guide. Results update as you type, work in metric or imperial units and can be saved, copied or printed.</p>
+<p>The figures are screening estimates. They are a starting point for a conversation with a doctor or dietitian, not a verdict on your health.</p>
 
-    <section id="report" aria-label="A4 রিপোর্ট">
-      <div class="r-head">
-        <div>
-          <h3>OmniKitHub Health Report</h3>
-          <div style="font-size:.88rem;color:#64748b">BMI, BMR ও হাইড্রেশন সামারি</div>
-        </div>
-        <div style="text-align:right;font-size:.85rem;color:#64748b" id="r-date"></div>
-      </div>
-      <div class="r-meta">
-        <div><b>নাম:</b> <span id="r-name">—</span></div>
-        <div><b>বয়স ও লিঙ্গ:</b> <span id="r-age">27 বছর, পুরুষ</span></div>
-        <div><b>BMR (বেসাল):</b> <span id="r-bmr">—</span></div>
-        <div><b>TDEE (দৈনিক ক্যালোরি):</b> <span id="r-tdee">—</span></div>
-        <div><b>আদর্শ ওজন রেঞ্জ:</b> <span id="r-ideal">—</span></div>
-        <div><b>দৈনিক পানি:</b> <span id="r-water">—</span></div>
-      </div>
-      <div class="r-box">
-        <div style="font-size:.9rem;color:#64748b">আপনার BMI</div>
-        <div class="r-big" id="r-bmi">23.5</div>
-        <span class="h-badge ok" id="r-cat">স্বাভাবিক (Normal)</span>
-        <div style="margin-top:8px;font-size:.92rem;color:#334155" id="r-note">—</div>
-      </div>
-      <div class="r-disc">
-        <b>সতর্কবার্তা (Disclaimer):</b> এটি সাধারণ ফিটনেস ও পুষ্টি হিসাবের টুল; ব্যক্তিগত ডায়েট বা চিকিৎসার জন্য পুষ্টিবিদ বা রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।
-      </div>
-    </section>
-  </div>
+<h2>How to use the calculator</h2>
+<ol>
+<li>Choose metric or imperial units.</li>
+<li>Pick standard or Asian BMI cut-offs.</li>
+<li>Enter your sex, age, height and weight.</li>
+<li>Select an activity level, or tap a lifestyle preset that resembles your week.</li>
+<li>Add a note if useful, then save the result to your history.</li>
+</ol>
+<h3>Getting accurate measurements</h3>
+<p>Measure height without shoes, standing straight against a wall. For weight, use the same scale on a flat, hard floor, ideally in the morning and in similar clothing. Consistency matters more than any single reading.</p>
 
-  <section class="h-card no-print" style="margin-top:16px">
-    <h2>Related Tools</h2>
-    <div class="h-rel">
-      <a href="heart-rate.html">Heart Rate</a>
-      <a href="blood-oxygen.html">Blood Oxygen (SpO2)</a>
-      <a href="ecg-viewer.html">ECG Viewer</a>
-      <a href="bp-tracker.html">Blood Pressure</a>
-      <a href="bmi-calorie-calculator.html">BMI &amp; Calorie</a>
-    </div>
-  </section>
+<h2>Understanding BMI</h2>
+<p>BMI equals weight in kilograms divided by height in metres squared. A person who is 1.70 m tall and weighs 68 kg has a BMI of about 23.5.</p>
+<div class="tw"><table><tr><th>Category</th><th>Standard BMI</th><th>Asian action points</th></tr>
+<tr><td>Underweight</td><td>Below 18.5</td><td>Below 18.5</td></tr>
+<tr><td>Healthy</td><td>18.5 to below 25</td><td>18.5 to below 23</td></tr>
+<tr><td>Overweight / increased risk</td><td>25 to below 30</td><td>23 to below 27.5</td></tr>
+<tr><td>Obesity / high risk</td><td>30 and above</td><td>27.5 and above</td></tr></table></div>
+<p>Standard obesity is often divided into class 1 (30 to below 35), class 2 (35 to below 40) and class 3 (40 and above). Lower Asian action points reflect the higher health risk many Asian populations face at a lower BMI. National guidance can differ.</p>
+<p>BMI does not measure body fat directly. It cannot separate muscle from fat or show where fat is carried. Athletes, older adults and some ethnic groups may be misclassified. Waist measurement, blood pressure and blood tests add important information.</p>
+
+<h2>BMR and TDEE explained</h2>
+<p>BMR is the energy your body uses at rest for breathing, circulation and other basic work. This tool uses the Mifflin-St Jeor equation: 10 × weight + 6.25 × height − 5 × age, then plus 5 for men or minus 161 for women. TDEE multiplies BMR by an activity factor from 1.2 to 1.9. Real energy use varies between people, so treat TDEE as an estimate of maintenance energy and not a strict target.</p>
+
+<h2>Water intake guide</h2>
+<p>The fluid figure uses a rough rule of 33 mL per kilogram of body weight. Heat, exercise, pregnancy, breastfeeding, illness and medicines can change your needs. Food and other drinks also supply water. People told to limit fluids should follow their medical advice.</p>
+
+<h2>Making sense of your result</h2>
+<p>Start with the category, then look at the wider picture. A result just outside the healthy range is a prompt to check other measures, not a reason for alarm. A result inside the range does not rule out high blood pressure, high blood sugar or poor fitness. Family history, sleep, smoking, diet quality and daily movement all matter.</p>
+<p>If your weight has changed noticeably without a clear reason, or you are worried about your eating, energy or health, speak with a health professional. Take your saved history with you so the conversation starts from real measurements.</p>
+<h3>Choosing an activity level</h3>
+<p>Sedentary suits a mostly seated day with little planned exercise. Lightly active covers some walking or light exercise a few days a week. Moderately active means regular exercise on most days. Very active and extra active fit demanding training or physical jobs. If you are unsure between two levels, the lower one is often closer to reality.</p>
+<h3>Metric and imperial units</h3>
+<p>Switching units converts the values already entered, so you do not have to type them again. Your choice is remembered on this device for your next visit, along with your cut-off preference and activity level.</p>
+
+<h2>Features</h2>
+<ul>
+<li>Twenty-two height quick picks and twenty-two lifestyle presets.</li>
+<li>Twenty-two note tags for context such as time of weighing.</li>
+<li>Metric and imperial units with automatic conversion.</li>
+<li>Standard and Asian BMI cut-offs.</li>
+<li>History of up to 50 results, CSV export, copy and printable report.</li>
+<li>Light and dark mode on phones, tablets and computers.</li>
+</ul>
+
+<h2>Comparison of common body measures</h2>
+<div class="tw"><table><tr><th>Measure</th><th>What it shows</th><th>Equipment</th><th>Main limit</th></tr>
+<tr><td>BMI</td><td>Weight relative to height</td><td>Scale and tape</td><td>Ignores body composition</td></tr>
+<tr><td>Waist circumference</td><td>Abdominal fat</td><td>Tape</td><td>Technique affects results</td></tr>
+<tr><td>Body fat scale</td><td>Estimated fat share</td><td>Smart scale</td><td>Changes with hydration</td></tr>
+<tr><td>DEXA scan</td><td>Fat, muscle and bone</td><td>Clinic scanner</td><td>Cost and access</td></tr></table></div>
+
+<h2>Use cases</h2>
+<h3>Personal check-ins</h3>
+<p>Save a result every few weeks to notice longer trends. Daily changes mostly reflect fluid and food.</p>
+<h3>Before an appointment</h3>
+<p>Print a summary to share with your doctor, nutritionist or trainer.</p>
+<h3>Learning and teaching</h3>
+<p>Show how height, weight and activity affect each estimate using practice numbers.</p>
+<h3>Wider health tracking</h3>
+<p>Pair your summary with the <a href="bp-tracker.html">blood pressure tracker</a>, <a href="heart-rate.html">heart rate monitor</a>, <a href="blood-oxygen.html">blood oxygen checker</a>, <a href="ecg-viewer.html">ECG viewer</a> or <a href="bmi-calorie-calculator.html">BMI and calorie calculator</a>.</p>
+
+<h2>Privacy</h2>
+<p>Your entries and history stay in your browser’s local storage and are not uploaded by this tool. The page uses Google Analytics to measure visits. Anyone using the same browser profile can see saved results, so delete the history on a shared device. Clearing site data removes it permanently. See the <a href="../pages/privacy-policy.html">privacy policy</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a healthy BMI for adults?</h3><p>The standard healthy range is 18.5 to below 25. For many Asian populations, increased risk starts at 23.</p>
+<h3>What is the difference between BMR and TDEE?</h3><p>BMR estimates energy used at complete rest. TDEE multiplies BMR by an activity factor to estimate total daily energy use.</p>
+<h3>Is BMI accurate for athletes?</h3><p>Not always. BMI cannot tell muscle from fat, so muscular people may be classed as overweight.</p>
+<h3>Can children use this calculator?</h3><p>No. People aged 2 to 19 need age and sex specific BMI percentiles. This tool is for adults aged 20 and over.</p>
+<h3>Is my data uploaded?</h3><p>No. Your settings and history are stored in your browser's local storage and are not uploaded by this tool.</p>
+</article>
 </main>
-
-<footer class="footer no-print">
-  <div class="container footer-container">
-    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-    <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
-    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
-      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
-      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+<footer class="footer">
+<div class="container footer-container">
+<div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
+<p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
+<div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
+<li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
+<li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
+</div>
+<div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
 </footer>
-
 <script src="../script.js"></script>
 <script>
 (function(){
-  const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id),SET='omnikit_health_set',HIS='omnikit_health_history';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const ids=['units','std','sex','age','cm','ft','in','wt','act','name','note'];
+const def={units:'m',std:'s',sex:'m',age:30,cm:170,ft:5,in:7,wt:68,act:'1.375',name:'',note:''};
+let hist=get(HIS,[]),res=null,unit='m';
+if(!Array.isArray(hist))hist=[];
+const say=t=>$('msg').textContent=t,r1=n=>Math.round(n*10)/10;
+const toggle=()=>{document.querySelectorAll('[data-u]').forEach(e=>e.hidden=e.dataset.u!==unit);$('wl').textContent=unit==='m'?'Weight (kg)':'Weight (lb)'};
+function fill(v){ids.forEach(i=>$(i).value=v[i]??def[i]);unit=$('units').value;toggle()}
+function setHeight(cm){const t=Math.round(cm/2.54);$('cm').value=r1(cm);$('ft').value=Math.floor(t/12);$('in').value=t%12}
+const height=()=>unit==='m'?+$('cm').value:($('ft').value*12+ +$('in').value)*2.54;
+const kg=()=>unit==='m'?+$('wt').value:$('wt').value*0.45359237;
+const showW=k=>unit==='m'?r1(k)+' kg':r1(k/0.45359237)+' lb';
 
-  function fmtDate(t){
-    const d = new Date(t);
-    try{ return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }); }
-    catch(_){ return d.toLocaleString(); }
-  }
+function calc(){
+ const h=height(),w=kg(),age=+$('age').value;
+ put(SET,Object.fromEntries(ids.map(i=>[i,$(i).value])));
+ const ok=h>=100&&h<=250&&w>=30&&w<=300&&age>=20&&age<=120;
+ $('who').textContent=[$('name').value,new Date().toLocaleDateString('en',{dateStyle:'medium'}),ok?`${age} years, ${$('sex').value==='m'?'male':'female'}, ${Math.round(h)} cm, ${showW(w)}`:'',$('note').value].filter(Boolean).join(' | ');
+ if(!ok){res=null;['bmi','range','bmr','tdee','water'].forEach(i=>$(i).textContent='—');$('cat').textContent='Enter age 20–120, height 100–250 cm and weight 30–300 kg.';return}
+ const m=h/100,b=r1(w/(m*m)),asian=$('std').value==='a',o=asian?23:25,ob=asian?27.5:30;
+ let cat=b<18.5?'Underweight':b<o?'Healthy range':b<ob?(asian?'Overweight (increased risk)':'Overweight'):(asian?'Obesity (high risk)':'Obesity');
+ if(!asian&&b>=30)cat+=' class '+(b<35?1:b<40?2:3);
+ const bmr=Math.round(10*w+6.25*h-5*age+($('sex').value==='m'?5:-161));
+ res={t:Date.now(),kg:r1(w),bmi:b,cat,bmr,tdee:Math.round(bmr*$('act').value),water:r1(w*.033),range:showW(18.5*m*m)+' to '+showW((o-.1)*m*m)};
+ $('bmi').textContent=b.toFixed(1);$('cat').textContent='BMI: '+cat;
+ $('range').textContent=res.range;$('bmr').textContent=bmr+' kcal/day';$('tdee').textContent=res.tdee+' kcal/day';$('water').textContent=res.water+' L/day';
+}
+function history_(){
+ $('rows').textContent='';
+ if(!hist.length){const c=$('rows').insertRow().insertCell();c.colSpan=4;c.textContent='No saved results yet.';return}
+ hist.forEach(x=>{const tr=$('rows').insertRow();[new Date(x.t).toLocaleDateString('en',{dateStyle:'medium'}),x.kg,x.bmi,x.cat].forEach(v=>tr.insertCell().textContent=v)});
+}
+function chip(box,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{fn();calc()};$(box).appendChild(b)}
+for(let c=148;c<=190;c+=2)chip('heights',c+' cm',()=>setHeight(c));
+const lives={'1.2':'Desk job,Remote work,Long commute,Mostly resting','1.375':'Student,Office with walks,Light housework,Walks 1–3 days,Retired and mobile,Shop counter','1.55':'Teacher,Gym 3–5 days,Busy parent,Cycle commuter,Retail floor,Nurse on shifts','1.725':'Daily training,Farm work,Construction,Delivery on foot','1.9':'Athlete twice daily,Heavy labour plus training'};
+Object.entries(lives).forEach(([f,list])=>list.split(',').forEach(n=>chip('lives',n,()=>{$('act').value=f;say(n+' selected: activity factor '+f)})));
+'Morning,Afternoon,Evening,Before breakfast,After meal,Light clothing,Without shoes,Same scale,New scale,After exercise,Rest day,Travelling,Holiday,Poor sleep,Stressed,Feeling well,Unwell,Clinic visit,Home check,Monthly check,New routine,On medication'.split(',').forEach(n=>chip('tags',n,()=>{const a=$('note').value.split(', ').filter(Boolean);if(!a.includes(n))a.push(n);$('note').value=a.join(', ').slice(0,160)}));
 
-  function updateReport(){
-    const name = $('p-name').value.trim() || '—';
-    const age = Math.max(5, Math.min(120, Number($('p-age').value) || 27));
-    const gender = $('p-gender').value;
-    const h = Math.max(80, Math.min(250, Number($('height').value) || 170));
-    const w = Math.max(20, Math.min(300, Number($('weight').value) || 68));
-    const act = Number($('activity').value) || 1.375;
-    const note = $('p-note').value.trim() || '—';
-
-    const hm = h / 100;
-    const bmi = (w / (hm * hm)).toFixed(1);
-    const bmr = gender === 'male'
-      ? Math.round(10 * w + 6.25 * h - 5 * age + 5)
-      : Math.round(10 * w + 6.25 * h - 5 * age - 161);
-    const tdee = Math.round(bmr * act);
-    const water = (w * 0.033).toFixed(1);
-    const minW = (18.5 * hm * hm).toFixed(1);
-    const maxW = (24.9 * hm * hm).toFixed(1);
-
-    let cat = 'স্বাভাবিক (Normal)', cls = 'ok';
-    if (bmi < 18.5){ cat = 'ওজন কম (Underweight)'; cls = 'warn'; }
-    else if (bmi >= 25 && bmi < 30){ cat = 'অতিরিক্ত ওজন (Overweight)'; cls = 'warn'; }
-    else if (bmi >= 30){ cat = 'স্থূলতা (Obese)'; cls = 'danger'; }
-
-    $('r-name').textContent = name;
-    $('r-age').textContent = `${age} বছর, ${gender === 'male' ? 'পুরুষ' : 'নারী'}`;
-    $('r-bmr').textContent = bmr + ' kcal/দিন';
-    $('r-tdee').textContent = tdee + ' kcal/দিন';
-    $('r-ideal').textContent = `${minW}–${maxW} কেজি`;
-    $('r-water').textContent = water + ' লিটার/দিন';
-    $('r-bmi').textContent = bmi;
-    $('r-cat').className = 'h-badge ' + cls;
-    $('r-cat').textContent = cat;
-    $('r-note').textContent = note;
-    $('r-date').textContent = fmtDate(Date.now());
-    $('msg').textContent = '';
-  }
-
-  ['p-name','p-age','p-gender','height','weight','activity','p-note'].forEach(id => {
-    $(id).addEventListener('input', updateReport);
-    $(id).addEventListener('change', updateReport);
-  });
-
-  $('printBtn').addEventListener('click', () => {
-    updateReport();
-    window.print();
-  });
-
-  $('resetBtn').addEventListener('click', () => {
-    $('p-name').value = '';
-    $('p-age').value = 27;
-    $('p-gender').value = 'male';
-    $('height').value = 170;
-    $('weight').value = 68;
-    $('activity').value = '1.375';
-    $('p-note').value = '';
-    updateReport();
-    $('msg').textContent = 'রিসেট সম্পন্ন হয়েছে।';
-  });
-
-  updateReport();
+ids.forEach(i=>$(i).addEventListener('input',()=>{if(i!=='units')calc()}));
+$('units').onchange=()=>{const h=height(),w=kg();unit=$('units').value;setHeight(h);$('wt').value=r1(unit==='m'?w:w/0.45359237);toggle();calc()};
+$('save').onclick=()=>{if(!res)return say('Fix the details above first.');hist=[res,...hist].slice(0,50);history_();say(put(HIS,hist)?'Saved to history.':'Your browser blocked saving.')};
+$('reset').onclick=()=>{fill(def);calc();say('Form reset.')};
+const text=()=>`Health summary\n${$('who').textContent}\nBMI: ${res.bmi} (${res.cat})\nHealthy range: ${res.range}\nBMR: ${res.bmr} kcal/day\nTDEE: ${res.tdee} kcal/day\nFluid guide: ${res.water} L/day`;
+$('copy').onclick=async()=>{if(!res)return say('Nothing to copy yet.');try{await navigator.clipboard.writeText(text());say('Copied.')}catch(e){say('Your browser blocked copying.')}};
+$('csv').onclick=()=>{
+ const list=hist.length?hist:res?[res]:[];
+ if(!list.length)return say('Nothing to download yet.');
+ const rows=[['Date','Weight kg','BMI','Category','BMR','TDEE','Water L']].concat(list.map(x=>[new Date(x.t).toISOString(),x.kg,x.bmi,x.cat,x.bmr,x.tdee,x.water]));
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));
+ a.href=u;a.download='health-history.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)};
+$('print').onclick=()=>window.print();
+let armed=false;
+$('clear').onclick=()=>{const b=$('clear');if(!armed){armed=true;b.textContent='Tap again to delete';setTimeout(()=>{armed=false;b.textContent='Delete history'},4000);return}armed=false;b.textContent='Delete history';hist=[];put(HIS,hist);history_()};
+fill(get(SET,def));calc();history_();
 })();
 </script>
 </body>
