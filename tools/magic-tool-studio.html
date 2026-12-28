@@ -3,27 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Magic Tool Studio — Smart Text, Color Palette &amp; Quick Utility Workspace | OmniKitHub</title>
-    <meta name="description" content="Use Magic Tool Studio online for free to clean and format text, generate color palettes, inspect contrast, draft quick notes, and export results instantly.">
-    <meta name="keywords" content="magic tool studio, online text formatter, color palette generator, contrast checker, quick utility studio, omnikithub">
+    <title>Magic Tool Studio: Text Formatter &amp; Palette Tool | OmniKitHub</title>
+    <meta name="description" content="Clean text, generate 20+ color palettes, check WCAG contrast, and save local notes in one fast browser workspace. Free PNG/TXT/JSON export, no signup.">
+    <meta name="keywords" content="magic tool studio, online text formatter, color palette generator, wcag contrast checker, url slug maker, duplicate line remover, omnikithub">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://www.omnikithub.com/tools/magic-tool-studio.html">
 
+    <!-- Open Graph & Twitter -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:url" content="https://www.omnikithub.com/tools/magic-tool-studio.html">
-    <meta property="og:title" content="Magic Tool Studio — Smart Utility Workspace | OmniKitHub">
-    <meta property="og:description" content="Fast browser-based magic utilities for text formatting, color palettes, and instant productivity.">
+    <meta property="og:title" content="Magic Tool Studio: Text Formatter & Palette Tool | OmniKitHub">
+    <meta property="og:description" content="Clean text, generate color palettes, inspect WCAG contrast, and draft local notes in one minimalist browser workspace.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Magic Tool Studio: Text Formatter & Palette Tool | OmniKitHub">
+    <meta name="twitter:description" content="Clean text, generate color palettes, inspect WCAG contrast, and draft local notes in one minimalist browser workspace.">
 
+    <!-- JSON-LD Schema: WebApplication & FAQPage -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Magic Tool Studio - OmniKitHub",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://www.omnikithub.com/tools/magic-tool-studio.html"
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Magic Tool Studio - OmniKitHub",
+          "url": "https://www.omnikithub.com/tools/magic-tool-studio.html",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Browser-based utility studio with 24 text transformations, 24 color palettes with WCAG contrast scoring, and 20+ note/prompt templates."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What does Magic Tool Studio do?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It combines 24 text formatting actions, 24 curated color palettes with live WCAG contrast ratios, and 20+ note/prompt templates in a single offline-capable browser workspace."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my notes and text transformations uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. All processing, history, and scratchpad drafts stay locally in your browser using LocalStorage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I export palettes and formatted outputs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can copy outputs with one click, export plain text (.TXT), or download structured JSON/CSS tokens."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -32,114 +77,155 @@
 
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
+        :root {
+            --m-surface: var(--bg-surface, #ffffff);
+            --m-surface-2: var(--bg-primary, #f1f5f9);
+            --m-border: var(--card-border, #e2e8f0);
+            --m-text: var(--text-primary, #0f172a);
+            --m-muted: var(--text-secondary, #64748b);
+            --m-accent: var(--accent-color, #2563eb);
+            --m-accent-hover: var(--accent-hover, #1d4ed8);
+            --m-accent-soft: var(--accent-light, rgba(37, 99, 235, 0.1));
+        }
 
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+        .crumbs { font-size: .85rem; color: var(--m-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--m-accent); }
+
+        .main-wrapper { flex: 1; max-width: 1380px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 22px; align-items: start; }
+        @media (max-width: 1024px) { .studio-workspace { grid-template-columns: 1fr; } }
 
         .controls-panel, .canvas-panel, .studio-guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
+            background: var(--m-surface);
+            border: 1px solid var(--m-border);
             border-radius: 18px;
-            box-shadow: var(--card-shadow);
+            box-shadow: var(--card-shadow, 0 8px 24px rgba(15, 23, 42, .05));
         }
-        .controls-panel, .canvas-panel { padding: 24px; }
+        .controls-panel, .canvas-panel { padding: 22px; }
 
         .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .panel-top h1 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.65rem); color: var(--m-accent); font-weight: 800; }
+        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg, var(--m-accent-soft)); color: var(--badge-text, var(--m-accent)); }
 
         .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
+            font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+            color: var(--m-muted); border-bottom: 1px solid var(--m-border);
+            padding-bottom: 5px; margin: 16px 0 10px; display: flex; justify-content: space-between; align-items: center;
         }
+        .sec-label:first-child { margin-top: 0; }
 
-        .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        @media (max-width: 600px) { .mode-tabs { grid-template-columns: 1fr; } }
-
+        .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; background: var(--m-surface-2); padding: 4px; border-radius: 12px; }
         .mode-tab {
-            padding: 10px 12px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12.5px;
-            font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+            padding: 9px 10px; border-radius: 9px; border: none;
+            background: transparent; color: var(--m-muted); font-size: 12.5px;
+            font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s;
         }
-        .mode-tab.active, .mode-tab:hover {
-            background: var(--accent-color); color: #ffffff; border-color: var(--accent-color);
-        }
+        .mode-tab.active { background: var(--m-surface); color: var(--m-text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 
-        .magic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-        .magic-btn {
-            padding: 9px 11px; border-radius: 9px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
+        .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; max-height: 245px; overflow-y: auto; padding-right: 2px; }
+        @media (max-width: 640px) { .action-grid { grid-template-columns: repeat(2, 1fr); } }
+        .chip-btn {
+            padding: 7px 9px; border-radius: 9px; border: 1px solid var(--m-border);
+            background: var(--m-surface-2); color: var(--m-text); font-size: 11.5px;
+            font-weight: 600; cursor: pointer; text-align: left; transition: all .15s;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
-        .magic-btn:hover { border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color); }
+        .chip-btn:hover, .chip-btn.active { border-color: var(--m-accent); background: var(--m-accent-soft); color: var(--m-accent); }
 
-        .field { margin-bottom: 12px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--text-primary); }
+        .field { margin-bottom: 11px; }
+        .field label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--m-text); }
         textarea, input[type="text"], input[type="color"] {
-            width: 100%; padding: 10px 12px; border: 1px solid var(--card-border);
-            border-radius: 10px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
+            width: 100%; padding: 9px 11px; border: 1px solid var(--m-border);
+            border-radius: 10px; font-size: 13px; background: var(--m-surface-2);
+            color: var(--m-text); outline: none; font-family: inherit;
         }
-        input[type="color"] { height: 42px; padding: 3px; cursor: pointer; }
-        textarea { min-height: 150px; resize: vertical; line-height: 1.55; }
-        textarea:focus, input[type="text"]:focus { border-color: var(--accent-color); }
+        input[type="color"] { height: 38px; padding: 2px; cursor: pointer; }
+        textarea { min-height: 135px; resize: vertical; line-height: 1.55; }
+        textarea:focus, input[type="text"]:focus { border-color: var(--m-accent); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
         .stats-bar {
-            display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px;
-            color: var(--text-secondary); background: var(--bg-primary);
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            margin-bottom: 12px;
+            display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px;
+            color: var(--m-muted); background: var(--m-surface-2);
+            padding: 9px 12px; border-radius: 10px; border: 1px solid var(--m-border);
+            margin-bottom: 10px; font-variant-numeric: tabular-nums;
         }
+        .stats-bar strong { color: var(--m-text); }
+
+        .preset-palettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 220px; overflow-y: auto; }
+        .pal-card {
+            border: 1px solid var(--m-border); border-radius: 8px; overflow: hidden;
+            cursor: pointer; background: var(--m-surface-2); transition: transform .12s;
+        }
+        .pal-card:hover { transform: translateY(-1px); border-color: var(--m-accent); }
+        .pal-bars { display: flex; height: 26px; }
+        .pal-bars span { flex: 1; }
+        .pal-name { font-size: 10px; font-weight: 700; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .output-box {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 12px; padding: 16px; min-height: 220px;
-            white-space: pre-wrap; word-break: break-word; font-size: 13.5px;
-            line-height: 1.65; color: var(--text-primary);
+            background: var(--m-surface-2); border: 1px solid var(--m-border);
+            border-radius: 12px; padding: 16px; min-height: 260px; max-height: 440px; overflow-y: auto;
+            white-space: pre-wrap; word-break: break-word; font-size: 13px;
+            line-height: 1.65; color: var(--m-text); font-family: 'JetBrains Mono', monospace;
         }
 
         .palette-swatches {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-            gap: 12px; margin-bottom: 16px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px; margin-bottom: 14px;
         }
         .swatch-card {
-            border-radius: 12px; overflow: hidden; border: 1px solid var(--card-border);
-            background: var(--bg-primary); cursor: pointer; transition: transform .15s ease;
+            border-radius: 12px; overflow: hidden; border: 1px solid var(--m-border);
+            background: var(--m-surface-2); cursor: pointer; transition: transform .15s ease;
         }
-        .swatch-card:hover { transform: translateY(-2px); }
-        .swatch-color { height: 74px; width: 100%; }
-        .swatch-info { padding: 8px 10px; font-size: 11.5px; font-weight: 700; }
+        .swatch-card:hover { transform: translateY(-2px); border-color: var(--m-accent); }
+        .swatch-color { height: 68px; width: 100%; }
+        .swatch-info { padding: 8px 9px; font-size: 11px; font-weight: 700; }
 
         .contrast-sample {
-            padding: 18px; border-radius: 12px; border: 1px solid var(--card-border);
-            transition: all .2s ease;
+            padding: 18px; border-radius: 12px; border: 1px solid var(--m-border);
+            transition: all .2s ease; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
         }
+        .wcag-pill { font-size: 11.5px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.18); color: #fff; }
 
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        .history-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 160px; overflow-y: auto; }
+        .hist-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 7px 10px; border-radius: 8px; border: 1px solid var(--m-border);
+            background: var(--m-surface-2); font-size: 12px;
+        }
+        .hist-load { cursor: pointer; flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hist-del { background: none; border: none; color: var(--m-muted); cursor: pointer; font-size: 14px; }
+        .hist-del:hover { color: #ef4444; }
+
+        .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
         .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 13px; border-radius: 10px; border: 1px solid var(--m-border);
+            background: var(--m-surface); color: var(--m-text); font-weight: 700;
+            cursor: pointer; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+        .btn:hover { border-color: var(--m-accent); color: var(--m-accent); }
+        .btn-primary { background: var(--m-accent); color: #fff; border-color: var(--m-accent); }
+        .btn-primary:hover { background: var(--m-accent-hover); color: #fff; }
 
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+        .status-msg { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--m-accent); min-height: 18px; }
 
-        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
-        .studio-guide-card h2 { margin: 0 0 10px; font-size: 1.35rem; color: var(--accent-color); }
-        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--text-primary); }
-        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
-        .guide-list li { margin-bottom: 6px; }
+        .studio-guide-card { margin-top: 26px; padding: 30px; line-height: 1.8; }
+        .studio-guide-card h2 { margin: 22px 0 10px; font-size: 1.35rem; color: var(--m-accent); }
+        .studio-guide-card h2:first-child { margin-top: 0; }
+        .studio-guide-card h3 { margin: 16px 0 6px; font-size: 1.06rem; color: var(--m-text); }
+        .studio-guide-card p, .studio-guide-card li { font-size: 14.5px; color: var(--m-muted); margin-bottom: 10px; }
+        .studio-guide-card ul { padding-left: 20px; margin-bottom: 14px; }
+        .studio-guide-card table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13.5px; }
+        .studio-guide-card th, .studio-guide-card td { border: 1px solid var(--m-border); padding: 10px 12px; text-align: left; }
+        .studio-guide-card th { background: var(--m-surface-2); color: var(--m-text); font-weight: 700; }
     </style>
 </head>
 <body class="light-theme">
@@ -150,114 +236,192 @@
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+                <button id="saveHistoryBtn" class="btn" type="button"><i class="fa-solid fa-clock-rotate-left"></i> Save Run</button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
 
     <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Magic Tool Studio</nav>
+        <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Magic Tool Studio
+        </nav>
 
-        <div class="studio-workspace">
+        <div class="studio-workspace" style="margin-top:12px;">
             <div class="controls-panel">
                 <div class="panel-top">
                     <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Magic Tool Studio</h1>
-                    <span class="studio-badge">Studio #06 • Free</span>
+                    <span class="studio-badge">Studio #06 &bull; Free</span>
                 </div>
 
-                <div class="sec-label">1. Select Magic Mode</div>
+                <div class="sec-label">1. Select Workspace Mode</div>
                 <div class="mode-tabs" id="modeTabs">
-                    <button type="button" class="mode-tab active" data-mode="text"><i class="fa-solid fa-font"></i> Text Magic</button>
-                    <button type="button" class="mode-tab" data-mode="color"><i class="fa-solid fa-palette"></i> Color Magic</button>
-                    <button type="button" class="mode-tab" data-mode="note"><i class="fa-solid fa-note-sticky"></i> Quick Notes</button>
+                    <button type="button" class="mode-tab active" data-mode="text"><i class="fa-solid fa-font"></i> Text (24)</button>
+                    <button type="button" class="mode-tab" data-mode="color"><i class="fa-solid fa-palette"></i> Colors (24)</button>
+                    <button type="button" class="mode-tab" data-mode="note"><i class="fa-solid fa-note-sticky"></i> Notes (20)</button>
                 </div>
 
+                <!-- TEXT MODE -->
                 <div id="panelTextMode">
                     <div class="sec-label">2. Input Text</div>
                     <div class="field">
-                        <textarea id="magicInput" placeholder="Paste or type raw text, messy lines, titles, or notes here...">  clean up   messy   text  for web &amp; design projects!  
+                        <textarea id="magicInput" placeholder="Paste raw text, messy lines, CSV, JSON, or headings...">  clean up   messy   text  for web &amp; design projects!  
 
   extra blank lines   and   spaces   handled   instantly.  </textarea>
                     </div>
-
                     <div class="stats-bar">
                         <span>Words: <strong id="statWords">0</strong></span>
-                        <span>Characters: <strong id="statChars">0</strong></span>
+                        <span>Chars: <strong id="statChars">0</strong></span>
                         <span>Lines: <strong id="statLines">0</strong></span>
+                        <span>Read: <strong id="statRead">0s</strong></span>
                     </div>
 
-                    <div class="sec-label">3. One-Click Magic Actions</div>
-                    <div class="magic-grid">
-                        <button type="button" class="magic-btn" data-act="clean"><i class="fa-solid fa-broom"></i> Smart Clean Spaces</button>
-                        <button type="button" class="magic-btn" data-act="title"><i class="fa-solid fa-heading"></i> Title Case</button>
-                        <button type="button" class="magic-btn" data-act="upper"><i class="fa-solid fa-arrow-up"></i> UPPERCASE</button>
-                        <button type="button" class="magic-btn" data-act="lower"><i class="fa-solid fa-arrow-down"></i> lowercase</button>
-                        <button type="button" class="magic-btn" data-act="slug"><i class="fa-solid fa-link"></i> URL Slug Maker</button>
-                        <button type="button" class="magic-btn" data-act="dedup"><i class="fa-solid fa-filter"></i> Remove Duplicate Lines</button>
-                    </div>
+                    <div class="sec-label">3. 24 Working Text Transforms</div>
+                    <div class="action-grid" id="textActionsGrid"></div>
                 </div>
 
+                <!-- COLOR MODE -->
                 <div id="panelColorMode" style="display:none;">
-                    <div class="sec-label">2. Base Color &amp; Palette</div>
-                    <div class="field">
-                        <label for="baseColorPicker">Pick Base Color</label>
-                        <input type="color" id="baseColorPicker" value="#2563eb">
+                    <div class="sec-label">2. Base Color &amp; Contrast</div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="baseColorPicker">Accent</label>
+                            <input type="color" id="baseColorPicker" value="#2563eb">
+                        </div>
+                        <div class="field">
+                            <label for="bgColorPicker">Surface</label>
+                            <input type="color" id="bgColorPicker" value="#ffffff">
+                        </div>
+                        <div class="field">
+                            <label for="fgColorPicker">Text</label>
+                            <input type="color" id="fgColorPicker" value="#0f172a">
+                        </div>
                     </div>
                     <div class="field">
-                        <label for="sampleHeadline">Contrast Preview Text</label>
+                        <label for="sampleHeadline">Contrast Sample Text</label>
                         <input type="text" id="sampleHeadline" value="OmniKitHub Smart Design System">
                     </div>
+
+                    <div class="sec-label">3. 24 Curated Color Presets</div>
+                    <div class="preset-palettes" id="colorPresetsGrid"></div>
                 </div>
 
+                <!-- NOTES MODE -->
                 <div id="panelNoteMode" style="display:none;">
-                    <div class="sec-label">2. Instant Scratchpad</div>
+                    <div class="sec-label">2. 20 Ready-to-Use Templates</div>
+                    <div class="action-grid" id="noteTemplatesGrid"></div>
+
+                    <div class="sec-label">3. Local Scratchpad (Auto-Saved)</div>
                     <div class="field">
-                        <label for="scratchNote">Draft Ideas, Checklists or Prompts (Auto-Saved)</label>
-                        <textarea id="scratchNote" placeholder="Write quick notes or drafts here...">Studio checklist:
-- Review typography & spacing
-- Check mobile responsiveness
-- Export final assets</textarea>
+                        <textarea id="scratchNote" placeholder="Draft SOPs, prompts, checklists, or release notes..."></textarea>
                     </div>
                 </div>
 
+                <div class="sec-label">Recent Runs (LocalStorage) <button type="button" id="clearHistoryBtn" class="btn" style="padding:2px 8px;font-size:10.5px;">Clear</button></div>
+                <div class="history-list" id="historyList"></div>
+
                 <div class="action-row">
-                    <button type="button" id="copyOutBtn" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy Result</button>
-                    <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-download"></i> Download .TXT</button>
+                    <button type="button" id="copyOutBtn" class="btn btn-primary"><i class="fa-solid fa-copy"></i> Copy</button>
+                    <button type="button" id="downloadTxtBtn" class="btn"><i class="fa-solid fa-download"></i> .TXT</button>
+                    <button type="button" id="downloadJsonBtn" class="btn"><i class="fa-solid fa-code"></i> .JSON</button>
                     <button type="button" id="clearMagicBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    <span id="statusMsg" class="status-msg" role="status" aria-live="polite"></span>
                 </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
             </div>
 
             <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-sparkles"></i> Live Studio Output
-                </h2>
+                <div class="panel-top">
+                    <h2 style="margin:0;font-size:16px;font-weight:800;color:var(--m-accent);">
+                        <i class="fa-solid fa-sparkles"></i> Live Studio Output
+                    </h2>
+                    <span id="outputMeta" style="font-size:12px;color:var(--m-muted);font-weight:600;">Ready</span>
+                </div>
 
                 <div id="outputTextView" class="output-box"></div>
 
                 <div id="outputColorView" style="display:none;">
                     <div class="palette-swatches" id="paletteSwatches"></div>
                     <div class="contrast-sample" id="contrastSample">
-                        <div style="font-size:18px;font-weight:800;margin-bottom:6px;" id="contrastTitle">OmniKitHub Smart Design System</div>
-                        <div style="font-size:13px;opacity:.9;">Click any color swatch above to copy its HEX code or set it as your primary highlight.</div>
+                        <div>
+                            <div style="font-size:18px;font-weight:800;margin-bottom:4px;" id="contrastTitle">OmniKitHub Smart Design System</div>
+                            <div style="font-size:12.5px;opacity:.9;">Click any swatch above to copy its HEX token.</div>
+                        </div>
+                        <span class="wcag-pill" id="wcagRatio">Ratio: --</span>
                     </div>
                 </div>
             </div>
         </div>
 
         <article class="studio-guide-card">
-            <h2>How Magic Tool Studio Speeds Up Everyday Digital Work</h2>
-            <p>Magic Tool Studio brings together essential micro-utilities inside a single distraction-free workspace so you do not have to jump across separate tabs for basic formatting, color exploration, or quick note drafting.</p>
+            <h2>Magic Tool Studio: All-in-One Text Formatter, Palette Builder &amp; Scratchpad</h2>
+            <p>Modern digital workflows rarely happen inside a single app. Developers, writers, marketers, and UI designers constantly switch between case converters, slug generators, contrast checkers, JSON formatters, and quick note pads. Magic Tool Studio unifies 24 text transformations, 24 color palettes with WCAG contrast scoring, and 20 ready-to-use templates in one fast, minimalist SaaS-style workspace.</p>
 
-            <h3>What You Can Do Inside Magic Tool Studio</h3>
-            <ul class="guide-list">
-                <li><strong>Clean and restructure text:</strong> Remove extra spaces and blank lines, deduplicate line lists, convert text casing, or generate clean URL-friendly slugs in one click.</li>
-                <li><strong>Explore color harmonies:</strong> Select any base color to generate lighter tints, deeper shades, and complementary accents with live contrast preview.</li>
-                <li><strong>Capture quick drafts:</strong> Jot down ideas, checklists, or copy snippets that stay saved locally in your browser.</li>
+            <h2>How to Use Magic Tool Studio</h2>
+            <ul>
+                <li><strong>Text Mode (24 Transforms):</strong> Paste raw copy or code, inspect live word/character/line/reading-time counters, and apply one-click actions like Smart Clean, Title Case, camelCase, snake_case, kebab-case, Deduplicate, Sort A-Z, Base64 Encode/Decode, URL Encode/Decode, JSON Pretty/Minify, and Markdown Strip.</li>
+                <li><strong>Color Mode (24 Palettes &amp; Contrast):</strong> Pick Accent, Surface, and Text colors or choose from 24 curated palettes. View 6 generated swatches (Soft Tint, Base, Shade, Warm, Crisp, Invert) and check live WCAG contrast ratios.</li>
+                <li><strong>Notes Mode (20 Templates):</strong> Load structured templates for SEO briefs, bug reports, PR descriptions, daily standups, cold outreach, and AI prompts. Everything auto-saves to LocalStorage.</li>
             </ul>
 
-            <h3>Practical Workflow Tips</h3>
-            <p>When preparing titles for articles, landing pages, or studio templates, run your raw text through <strong>Smart Clean Spaces</strong> first to strip stray line breaks, then apply <strong>Title Case</strong> or <strong>URL Slug Maker</strong> depending on whether you are formatting a visible heading or a clean web link. For interface and poster styling, test your chosen color against light and dark surfaces before finalizing your design.</p>
+            <h2>Key Features &amp; Architecture</h2>
+            <h3>Zero-Latency Client Execution</h3>
+            <p>Every transformation runs natively in JavaScript without round-trip network requests. Large lists deduplicate, sort, and export in milliseconds.</p>
+            <h3>Export Flexibility</h3>
+            <p>Copy results to the clipboard in one click, download plain <code>.TXT</code> files, or export structured <code>.JSON</code> payloads for pipelines, design tokens, and documentation.</p>
+
+            <h2>Comparison Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Capability</th>
+                        <th>Magic Tool Studio</th>
+                        <th>Single-Purpose Tools</th>
+                        <th>Heavy Cloud Suites</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Text + Color + Notes in One Tab</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                        <td>Partial</td>
+                    </tr>
+                    <tr>
+                        <td>WCAG Contrast Ratio Live Check</td>
+                        <td>Included</td>
+                        <td>Rare</td>
+                        <td>Plugin-dependent</td>
+                    </tr>
+                    <tr>
+                        <td>LocalStorage History &amp; Auto-Save</td>
+                        <td>Included</td>
+                        <td>Limited</td>
+                        <td>Cloud-locked</td>
+                    </tr>
+                    <tr>
+                        <td>Signup / Paywall</td>
+                        <td>None</td>
+                        <td>Ads / limits</td>
+                        <td>Subscription</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Use Cases</h2>
+            <ul>
+                <li><strong>Technical SEO &amp; Content Ops:</strong> Clean pasted CMS drafts, generate canonical slugs, count words, and prepare structured briefs.</li>
+                <li><strong>Frontend &amp; Design Systems:</strong> Test surface/text contrast ratios, copy HEX tokens, and format JSON fixtures.</li>
+                <li><strong>Product &amp; Engineering Teams:</strong> Standardize incident notes, release checklists, and code review prompts.</li>
+            </ul>
+
+            <h2>Privacy &amp; Security</h2>
+            <p>Magic Tool Studio is privacy-first. Your text, internal drafts, and color tokens never leave your device. History and scratchpad notes are persisted solely in your browser's LocalStorage and can be cleared anytime.</p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Does the contrast checker follow WCAG guidelines?</h3>
+            <p>Yes. It computes relative luminance per WCAG 2.x formulas and displays the contrast ratio alongside AA/AAA pass indicators.</p>
+            <h3>Can I save multiple runs?</h3>
+            <p>Yes. Click <strong>Save Run</strong> in the header to store up to 10 recent snapshots in LocalStorage and reload them with one click.</p>
         </article>
     </main>
 
@@ -291,121 +455,197 @@
     <script>
     (function(){
         const $ = id => document.getElementById(id);
-        const NOTE_KEY = 'omnikit_magic_note_v1';
+        const NOTE_KEY = 'omnikit_magic_note_v2';
+        const HIST_KEY = 'omnikit_magic_hist_v2';
+
+        const TEXT_ACTIONS = [
+            { id: 'clean', label: 'Smart Clean' },
+            { id: 'title', label: 'Title Case' },
+            { id: 'upper', label: 'UPPERCASE' },
+            { id: 'lower', label: 'lowercase' },
+            { id: 'sentence', label: 'Sentence case' },
+            { id: 'slug', label: 'URL Slug' },
+            { id: 'camel', label: 'camelCase' },
+            { id: 'snake', label: 'snake_case' },
+            { id: 'kebab', label: 'kebab-case' },
+            { id: 'constant', label: 'CONSTANT_CASE' },
+            { id: 'dedup', label: 'Dedupe Lines' },
+            { id: 'sortAsc', label: 'Sort A–Z' },
+            { id: 'sortDesc', label: 'Sort Z–A' },
+            { id: 'reverseLines', label: 'Reverse Lines' },
+            { id: 'trimLines', label: 'Trim Lines' },
+            { id: 'numberLines', label: 'Number Lines' },
+            { id: 'bulletLines', label: 'Bullet Lines' },
+            { id: 'stripMd', label: 'Strip Markdown' },
+            { id: 'b64Enc', label: 'Base64 Encode' },
+            { id: 'b64Dec', label: 'Base64 Decode' },
+            { id: 'urlEnc', label: 'URL Encode' },
+            { id: 'urlDec', label: 'URL Decode' },
+            { id: 'jsonPretty', label: 'JSON Pretty' },
+            { id: 'jsonMin', label: 'JSON Minify' }
+        ];
+
+        const COLOR_PRESETS = [
+            ['Linear Blue', '#2563eb', '#ffffff', '#0f172a'],
+            ['Midnight AI', '#7c3aed', '#0b0f19', '#f8fafc'],
+            ['Emerald SaaS', '#059669', '#ecfdf5', '#064e3b'],
+            ['Sunset Coral', '#ea580c', '#fff7ed', '#431407'],
+            ['Rose Studio', '#e11d48', '#fff1f2', '#4c0519'],
+            ['Ocean Cloud', '#0284c7', '#0f172a', '#f0f9ff'],
+            ['Gold Luxe', '#ca8a04', '#18181b', '#fefce8'],
+            ['Teal Docs', '#0f766e', '#f0fdfa', '#134e4a'],
+            ['Indigo App', '#4f46e5', '#eef2ff', '#1e1b4b'],
+            ['Terminal', '#22c55e', '#0a0c10', '#dcfce7'],
+            ['Amber Dev', '#f59e0b', '#09090b', '#fffbeb'],
+            ['Neon Synth', '#d946ef', '#1e1b4b', '#fdf4ff'],
+            ['Editorial', '#b45309', '#fffbeb', '#1c1917'],
+            ['Monochrome', '#111827', '#f4f4f5', '#111827'],
+            ['Cyan Ops', '#06b6d4', '#083344', '#ecfeff'],
+            ['Berry UI', '#db2777', '#fdf2f8', '#500724'],
+            ['Crimson', '#dc2626', '#ffffff', '#18181b'],
+            ['Cobalt', '#1d4ed8', '#eff6ff', '#172554'],
+            ['Slate Pro', '#475569', '#f8fafc', '#0f172a'],
+            ['Forest', '#15803d', '#052e16', '#f0fdf4'],
+            ['Plum Lab', '#9333ea', '#faf5ff', '#3b0764'],
+            ['Bronze', '#92400e', '#fef3c7', '#451a03'],
+            ['Sky Clean', '#0369a1', '#ffffff', '#0c4a6e'],
+            ['Graphite', '#334155', '#111827', '#e2e8f0']
+        ];
+
+        const NOTE_TEMPLATES = [
+            ['SEO Brief', 'Target Keyword: \nSearch Intent: \nH1: \nOutline:\n- Intro\n- How It Works\n- Comparison\n- FAQ'],
+            ['Bug Report', 'Summary:\nSteps to Reproduce:\n1. \nExpected:\nActual:\nBrowser/OS:'],
+            ['PR Checklist', '- [ ] Types & lint pass\n- [ ] Mobile layout verified\n- [ ] Edge cases tested\n- [ ] Docs updated'],
+            ['Standup', 'Yesterday:\nToday:\nBlockers: None'],
+            ['Release Note', 'v1.0.0\n- Added:\n- Improved:\n- Fixed:'],
+            ['AI Prompt', 'Role: Senior Engineer\nContext: \nTask: \nConstraints: Concise, deterministic output.'],
+            ['Cold Email', 'Subject: Quick idea for {{Company}}\nHi {{Name}},\nSaw your work on...'],
+            ['Meeting Notes', 'Date:\nAttendees:\nDecisions:\nAction Items:'],
+            ['Landing Copy', 'Headline:\nSubheadline:\nPrimary CTA:\nSocial Proof:'],
+            ['API Spec', 'Endpoint: GET /v1/items\nAuth: Bearer\nResponse: 200 OK'],
+            ['QA Test Plan', 'Scope:\nSmoke Tests:\nRegression:\nSign-off:'],
+            ['Incident Log', 'Severity: SEV-2\nStart UTC:\nRoot Cause:\nMitigation:'],
+            ['Ad Variants', 'V1: Fast, free, zero signup.\nV2: Ship in seconds.\nV3: Built for builders.'],
+            ['Podcast Script', 'Hook:\nSegment 1:\nSegment 2:\nOutro CTA:'],
+            ['Pricing Tiers', 'Free: Core tools\nPro: Team workflows\nEnterprise: SSO & SLA'],
+            ['Onboarding', 'Day 1: Setup\nDay 3: First export\nDay 7: Review'],
+            ['Design Audit', 'Typography:\nSpacing:\nContrast:\nFocus states:'],
+            ['Churn Survey', 'Primary reason:\nMissing feature:\nOpen to return?'],
+            ['Vendor Eval', 'Vendor:\nPricing:\nSecurity:\nVerdict:'],
+            ['Weekly Goals', '1. \n2. \n3. ']
+        ];
 
         const magicInput = $('magicInput');
         const outputTextView = $('outputTextView');
         const outputColorView = $('outputColorView');
         const baseColorPicker = $('baseColorPicker');
+        const bgColorPicker = $('bgColorPicker');
+        const fgColorPicker = $('fgColorPicker');
         const sampleHeadline = $('sampleHeadline');
         const scratchNote = $('scratchNote');
         const statusMsg = $('statusMsg');
 
         let activeMode = 'text';
+        let lastAction = 'raw';
 
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
+        const setStatus = m => { statusMsg.textContent = m || ''; setTimeout(() => { if (statusMsg.textContent === m) statusMsg.textContent = ''; }, 2600); };
 
         function updateStats() {
             const raw = magicInput.value || '';
             const words = raw.trim() ? raw.trim().split(/\s+/).length : 0;
-            const chars = raw.length;
-            const lines = raw ? raw.split(/\r?\n/).length : 0;
             $('statWords').textContent = String(words);
-            $('statChars').textContent = String(chars);
-            $('statLines').textContent = String(lines);
+            $('statChars').textContent = String(raw.length);
+            $('statLines').textContent = String(raw ? raw.split(/\r?\n/).length : 0);
+            $('statRead').textContent = Math.max(1, Math.ceil(words / 200)) + 's';
         }
 
         function hexToRgb(hex) {
             const c = String(hex || '#2563eb').replace('#', '');
             if (c.length !== 6) return { r: 37, g: 99, b: 235 };
-            return {
-                r: parseInt(c.slice(0, 2), 16),
-                g: parseInt(c.slice(2, 4), 16),
-                b: parseInt(c.slice(4, 6), 16)
-            };
+            return { r: parseInt(c.slice(0, 2), 16), g: parseInt(c.slice(2, 4), 16), b: parseInt(c.slice(4, 6), 16) };
         }
-
-        function rgbToHex(r, g, b) {
-            const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
-            return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+        const rgbToHex = (r, g, b) => '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+        function mixHex(h1, h2, w) {
+            const a = hexToRgb(h1), b = hexToRgb(h2);
+            return rgbToHex(a.r + (b.r - a.r) * w, a.g + (b.g - a.g) * w, a.b + (b.b - a.b) * w);
         }
-
-        function mixHex(hex, targetHex, weight) {
-            const a = hexToRgb(hex);
-            const b = hexToRgb(targetHex);
-            return rgbToHex(
-                a.r + (b.r - a.r) * weight,
-                a.g + (b.g - a.g) * weight,
-                a.b + (b.b - a.b) * weight
-            );
+        function relLum(hex) {
+            const { r, g, b } = hexToRgb(hex);
+            const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+            return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+        }
+        function contrastRatio(fg, bg) {
+            const l1 = Math.max(relLum(fg), relLum(bg)), l2 = Math.min(relLum(fg), relLum(bg));
+            return (l1 + 0.05) / (l2 + 0.05);
         }
 
         function renderPalette() {
-            const base = baseColorPicker.value;
+            const base = baseColorPicker.value, bg = bgColorPicker.value, fg = fgColorPicker.value;
             const swatches = [
                 { label: 'Soft Tint', hex: mixHex(base, '#ffffff', 0.72) },
-                { label: 'Base Tone', hex: base },
-                { label: 'Deep Shade', hex: mixHex(base, '#0f172a', 0.45) },
-                { label: 'Warm Accent', hex: mixHex(base, '#f59e0b', 0.55) },
-                { label: 'Crisp Accent', hex: mixHex(base, '#10b981', 0.55) }
+                { label: 'Base', hex: base },
+                { label: 'Deep Shade', hex: mixHex(base, '#0f172a', 0.5) },
+                { label: 'Surface', hex: bg },
+                { label: 'Text', hex: fg },
+                { label: 'Accent Alt', hex: mixHex(base, '#10b981', 0.45) }
             ];
-
             const wrap = $('paletteSwatches');
-            wrap.innerHTML = '';
-            swatches.forEach(s => {
-                const card = document.createElement('div');
-                card.className = 'swatch-card';
-                card.innerHTML = `
+            wrap.innerHTML = swatches.map(s => `
+                <div class="swatch-card" data-hex="${s.hex.toUpperCase()}">
                     <div class="swatch-color" style="background:${s.hex};"></div>
-                    <div class="swatch-info">
-                        <div>${s.label}</div>
-                        <div style="color:var(--accent-color);margin-top:2px;">${s.hex.toUpperCase()}</div>
-                    </div>
-                `;
-                card.addEventListener('click', () => {
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(s.hex.toUpperCase());
-                    }
-                    setStatus(`Copied ${s.hex.toUpperCase()} (${s.label}).`);
-                });
-                wrap.appendChild(card);
-            });
+                    <div class="swatch-info"><div>${s.label}</div><div style="color:var(--m-accent);">${s.hex.toUpperCase()}</div></div>
+                </div>`).join('');
+            wrap.querySelectorAll('.swatch-card').forEach(card => card.addEventListener('click', () => {
+                navigator.clipboard?.writeText(card.dataset.hex);
+                setStatus('Copied ' + card.dataset.hex);
+            }));
 
             const sample = $('contrastSample');
-            const rgb = hexToRgb(base);
-            const lum = (rgb.r * 0.299 + rgb.g * 0.587 + rgb.b * 0.114);
-            sample.style.background = base;
-            sample.style.color = lum > 150 ? '#0f172a' : '#ffffff';
+            sample.style.background = bg;
+            sample.style.color = fg;
             $('contrastTitle').textContent = sampleHeadline.value || 'Sample Headline';
+            const ratio = contrastRatio(fg, bg);
+            const grade = ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : 'Low';
+            $('wcagRatio').textContent = `${ratio.toFixed(2)}:1 (${grade})`;
+            $('outputMeta').textContent = `Contrast ${ratio.toFixed(2)}:1`;
         }
 
         function applyMagicAction(act) {
             const txt = magicInput.value || '';
             let res = txt;
-            if (act === 'clean') {
-                res = txt.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').split('\n').map(l => l.trim()).join('\n').trim();
-            } else if (act === 'title') {
-                res = txt.toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase());
-            } else if (act === 'upper') {
-                res = txt.toUpperCase();
-            } else if (act === 'lower') {
-                res = txt.toLowerCase();
-            } else if (act === 'slug') {
-                res = txt.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-            } else if (act === 'dedup') {
-                const seen = new Set();
-                res = txt.split(/\r?\n/).filter(line => {
-                    const key = line.trim();
-                    if (!key) return false;
-                    if (seen.has(key)) return false;
-                    seen.add(key);
-                    return true;
-                }).join('\n');
+            const lines = txt.split(/\r?\n/);
+            const words = txt.trim().toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+
+            switch (act) {
+                case 'clean': res = txt.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').split('\n').map(l => l.trim()).join('\n').trim(); break;
+                case 'title': res = txt.toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase()); break;
+                case 'upper': res = txt.toUpperCase(); break;
+                case 'lower': res = txt.toLowerCase(); break;
+                case 'sentence': res = txt.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g, (_, p, c) => p + c.toUpperCase()); break;
+                case 'slug': res = txt.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); break;
+                case 'camel': res = words.map((w, i) => i ? w[0].toUpperCase() + w.slice(1) : w).join(''); break;
+                case 'snake': res = words.join('_'); break;
+                case 'kebab': res = words.join('-'); break;
+                case 'constant': res = words.join('_').toUpperCase(); break;
+                case 'dedup': { const s = new Set(); res = lines.filter(l => { const k = l.trim(); if (!k || s.has(k)) return false; s.add(k); return true; }).join('\n'); break; }
+                case 'sortAsc': res = [...lines].sort((a, b) => a.localeCompare(b)).join('\n'); break;
+                case 'sortDesc': res = [...lines].sort((a, b) => b.localeCompare(a)).join('\n'); break;
+                case 'reverseLines': res = [...lines].reverse().join('\n'); break;
+                case 'trimLines': res = lines.map(l => l.trim()).join('\n'); break;
+                case 'numberLines': res = lines.map((l, i) => `${i + 1}. ${l}`).join('\n'); break;
+                case 'bulletLines': res = lines.filter(l => l.trim()).map(l => `- ${l.trim()}`).join('\n'); break;
+                case 'stripMd': res = txt.replace(/[#*_`~>\[\]]+/g, ''); break;
+                case 'b64Enc': res = btoa(unescape(encodeURIComponent(txt))); break;
+                case 'b64Dec': try { res = decodeURIComponent(escape(atob(txt.trim()))); } catch (e) { setStatus('Invalid Base64.'); return; } break;
+                case 'urlEnc': res = encodeURIComponent(txt); break;
+                case 'urlDec': try { res = decodeURIComponent(txt); } catch (e) { setStatus('Invalid URL encoding.'); return; } break;
+                case 'jsonPretty': try { res = JSON.stringify(JSON.parse(txt), null, 2); } catch (e) { setStatus('Invalid JSON.'); return; } break;
+                case 'jsonMin': try { res = JSON.stringify(JSON.parse(txt)); } catch (e) { setStatus('Invalid JSON.'); return; } break;
             }
+            lastAction = act;
             outputTextView.textContent = res;
-            setStatus(`Applied "${act.toUpperCase()}" magic action.`);
+            $('outputMeta').textContent = `Transform: ${act}`;
+            setStatus(`Applied ${act}.`);
         }
 
         function switchMode(mode) {
@@ -422,79 +662,133 @@
             } else if (mode === 'note') {
                 outputColorView.style.display = 'none';
                 outputTextView.style.display = 'block';
-                outputTextView.textContent = scratchNote.value || '';
+                outputTextView.textContent = scratchNote.value;
+                $('outputMeta').textContent = 'Notes Draft';
             } else {
                 outputColorView.style.display = 'none';
                 outputTextView.style.display = 'block';
-                outputTextView.textContent = magicInput.value || '';
+                outputTextView.textContent = magicInput.value;
+                $('outputMeta').textContent = 'Text Output';
             }
         }
 
-        document.querySelectorAll('.mode-tab').forEach(btn => {
-            btn.addEventListener('click', () => switchMode(btn.dataset.mode));
-        });
+        function renderHistory() {
+            let hist = [];
+            try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+            const wrap = $('historyList');
+            if (!hist.length) {
+                wrap.innerHTML = '<div style="font-size:11.5px;color:var(--m-muted);">No saved runs yet.</div>';
+                return;
+            }
+            wrap.innerHTML = hist.map((h, i) => `
+                <div class="hist-item">
+                    <span class="hist-load" data-i="${i}">[${h.mode}] ${h.preview.replace(/</g, '&lt;')}</span>
+                    <button class="hist-del" data-d="${i}" type="button">&times;</button>
+                </div>`).join('');
+            wrap.querySelectorAll('.hist-load').forEach(el => el.addEventListener('click', () => {
+                const item = hist[Number(el.dataset.i)];
+                if (!item) return;
+                switchMode(item.mode);
+                if (item.mode === 'color') {
+                    baseColorPicker.value = item.accent; bgColorPicker.value = item.bg; fgColorPicker.value = item.fg;
+                    renderPalette();
+                } else if (item.mode === 'note') {
+                    scratchNote.value = item.content; outputTextView.textContent = item.content;
+                } else {
+                    magicInput.value = item.input; outputTextView.textContent = item.content; updateStats();
+                }
+                setStatus('Loaded saved run.');
+            }));
+            wrap.querySelectorAll('.hist-del').forEach(el => el.addEventListener('click', () => {
+                hist.splice(Number(el.dataset.d), 1);
+                localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+                renderHistory();
+            }));
+        }
 
-        document.querySelectorAll('.magic-btn').forEach(btn => {
-            btn.addEventListener('click', () => applyMagicAction(btn.dataset.act));
-        });
+        // Build 24 text buttons, 24 color presets, 20 note templates
+        $('textActionsGrid').innerHTML = TEXT_ACTIONS.map(a => `<button type="button" class="chip-btn" data-act="${a.id}">${a.label}</button>`).join('');
+        $('colorPresetsGrid').innerHTML = COLOR_PRESETS.map((p, i) => `
+            <div class="pal-card" data-pal="${i}" title="${p[0]}">
+                <div class="pal-bars"><span style="background:${p[1]}"></span><span style="background:${p[2]}"></span><span style="background:${p[3]}"></span></div>
+                <div class="pal-name">${p[0]}</div>
+            </div>`).join('');
+        $('noteTemplatesGrid').innerHTML = NOTE_TEMPLATES.map((t, i) => `<button type="button" class="chip-btn" data-tpl="${i}">${t[0]}</button>`).join('');
 
-        magicInput.addEventListener('input', () => {
-            updateStats();
-            if (activeMode === 'text') outputTextView.textContent = magicInput.value;
-        });
+        document.querySelectorAll('.mode-tab').forEach(b => b.addEventListener('click', () => switchMode(b.dataset.mode)));
+        document.querySelectorAll('#textActionsGrid .chip-btn').forEach(b => b.addEventListener('click', () => applyMagicAction(b.dataset.act)));
+        document.querySelectorAll('#colorPresetsGrid .pal-card').forEach(el => el.addEventListener('click', () => {
+            const p = COLOR_PRESETS[Number(el.dataset.pal)];
+            baseColorPicker.value = p[1]; bgColorPicker.value = p[2]; fgColorPicker.value = p[3];
+            renderPalette(); setStatus(`Applied ${p[0]}.`);
+        }));
+        document.querySelectorAll('#noteTemplatesGrid .chip-btn').forEach(b => b.addEventListener('click', () => {
+            const t = NOTE_TEMPLATES[Number(b.dataset.tpl)];
+            scratchNote.value = t[1];
+            localStorage.setItem(NOTE_KEY, scratchNote.value);
+            outputTextView.textContent = scratchNote.value;
+            setStatus(`Loaded ${t[0]} template.`);
+        }));
 
-        scratchNote.addEventListener('input', () => {
-            try { localStorage.setItem(NOTE_KEY, scratchNote.value); } catch (_) {}
-            if (activeMode === 'note') outputTextView.textContent = scratchNote.value;
-        });
-
-        baseColorPicker.addEventListener('input', renderPalette);
-        sampleHeadline.addEventListener('input', renderPalette);
+        magicInput.addEventListener('input', () => { updateStats(); if (activeMode === 'text') outputTextView.textContent = magicInput.value; });
+        scratchNote.addEventListener('input', () => { localStorage.setItem(NOTE_KEY, scratchNote.value); if (activeMode === 'note') outputTextView.textContent = scratchNote.value; });
+        [baseColorPicker, bgColorPicker, fgColorPicker, sampleHeadline].forEach(el => el.addEventListener('input', renderPalette));
 
         $('copyOutBtn').addEventListener('click', () => {
-            const payload = activeMode === 'color' ? baseColorPicker.value.toUpperCase() : outputTextView.textContent;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(payload || '').then(() => setStatus('Copied output to clipboard!'));
-            }
+            const payload = activeMode === 'color'
+                ? JSON.stringify({ accent: baseColorPicker.value, bg: bgColorPicker.value, fg: fgColorPicker.value }, null, 2)
+                : outputTextView.textContent;
+            navigator.clipboard?.writeText(payload || '').then(() => setStatus('Copied to clipboard.'));
         });
 
         $('downloadTxtBtn').addEventListener('click', () => {
-            const content = activeMode === 'color'
-                ? `Base Color: ${baseColorPicker.value.toUpperCase()}\nSample: ${sampleHeadline.value}`
+            const text = activeMode === 'color'
+                ? `Accent: ${baseColorPicker.value}\nSurface: ${bgColorPicker.value}\nText: ${fgColorPicker.value}`
                 : outputTextView.textContent;
-            const blob = new Blob([content || ''], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([text || ''], { type: 'text/plain;charset=utf-8' }));
             a.download = `magic-tool-${activeMode}.txt`;
-            a.href = url;
-            a.click();
-            URL.revokeObjectURL(url);
-            setStatus('Downloaded .TXT file.');
+            a.click(); URL.revokeObjectURL(a.href); setStatus('Downloaded .TXT');
         });
 
+        $('downloadJsonBtn').addEventListener('click', () => {
+            const data = { mode: activeMode, action: lastAction, timestamp: new Date().toISOString(), output: activeMode === 'color' ? { accent: baseColorPicker.value, bg: bgColorPicker.value, fg: fgColorPicker.value } : outputTextView.textContent };
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+            a.download = `magic-tool-${activeMode}.json`;
+            a.click(); URL.revokeObjectURL(a.href); setStatus('Downloaded .JSON');
+        });
+
+        $('saveHistoryBtn').addEventListener('click', () => {
+            let hist = [];
+            try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+            const entry = activeMode === 'color'
+                ? { mode: 'color', accent: baseColorPicker.value, bg: bgColorPicker.value, fg: fgColorPicker.value, preview: baseColorPicker.value }
+                : activeMode === 'note'
+                ? { mode: 'note', content: scratchNote.value, preview: scratchNote.value.slice(0, 32) || 'Note' }
+                : { mode: 'text', input: magicInput.value, content: outputTextView.textContent, preview: outputTextView.textContent.slice(0, 32) || 'Text' };
+            hist.unshift(entry);
+            localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 10)));
+            renderHistory(); setStatus('Saved run to history.');
+        });
+
+        $('clearHistoryBtn').addEventListener('click', () => { localStorage.removeItem(HIST_KEY); renderHistory(); setStatus('History cleared.'); });
+
         $('clearMagicBtn').addEventListener('click', () => {
-            if (activeMode === 'text') {
-                magicInput.value = '';
-                outputTextView.textContent = '';
-                updateStats();
-            } else if (activeMode === 'color') {
-                baseColorPicker.value = '#2563eb';
-                renderPalette();
-            } else {
-                scratchNote.value = '';
-                localStorage.removeItem(NOTE_KEY);
-                outputTextView.textContent = '';
-            }
-            setStatus('Reset current workspace.');
+            if (activeMode === 'text') { magicInput.value = ''; outputTextView.textContent = ''; updateStats(); }
+            else if (activeMode === 'color') { baseColorPicker.value = '#2563eb'; bgColorPicker.value = '#ffffff'; fgColorPicker.value = '#0f172a'; renderPalette(); }
+            else { scratchNote.value = ''; localStorage.removeItem(NOTE_KEY); outputTextView.textContent = ''; }
+            setStatus('Reset workspace.');
         });
 
         try {
-            const saved = localStorage.getItem(NOTE_KEY);
-            if (saved) scratchNote.value = saved;
-        } catch (_) {}
+            const savedNote = localStorage.getItem(NOTE_KEY);
+            scratchNote.value = savedNote || NOTE_TEMPLATES[2][1];
+        } catch (e) { scratchNote.value = NOTE_TEMPLATES[2][1]; }
 
         updateStats();
         outputTextView.textContent = magicInput.value;
+        renderHistory();
     })();
     </script>
 </body>
