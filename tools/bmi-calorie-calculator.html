@@ -3,248 +3,131 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BMI &amp; Calorie Calculator | বিএমআই ক্যালকুলেটর | बीएमआई कैलकुलेटर | OmniKitHub</title>
-<meta name="description" content="Free BMI, BMR and daily calorie (TDEE) calculator with healthy weight range and Asian cut-offs. বিএমআই ক্যালকুলেটর · बीएमआई कैलकुलेटर. Metric or imperial, private, no signup.">
-<meta name="keywords" content="bmi calculator, calorie calculator, tdee calculator, bmr calculator, healthy weight range, বিএমআই ক্যালকুলেটর, ওজন ও উচ্চতার হিসাব, बीएमआई कैलकुलेटर, कैलोरी कैलकुलेटर">
+<title>BMI Calculator with Calorie, TDEE and BMR - Free</title>
+<meta name="description" content="Free BMI calculator with BMR, daily calorie (TDEE) estimate, healthy weight range and waist-to-height ratio. Metric or imperial, private, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.omnikithub.com/tools/bmi-calorie-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="BMI & Calorie Calculator">
+<meta property="og:site_name" content="OmniKitHub">
 <meta property="og:url" content="https://www.omnikithub.com/tools/bmi-calorie-calculator.html">
+<meta property="og:title" content="BMI Calculator with Calorie, TDEE and BMR - Free">
+<meta property="og:description" content="Free BMI calculator with BMR, daily calorie (TDEE) estimate, healthy weight range and waist-to-height ratio. Metric or imperial, private, no sign-up.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BMI Calculator with Calorie, TDEE and BMR - Free">
+<meta name="twitter:description" content="Free BMI calculator with BMR, daily calorie (TDEE) estimate, healthy weight range and waist-to-height ratio. Metric or imperial, private, no sign-up.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "BMI & Calorie Calculator", "url": "https://www.omnikithub.com/tools/bmi-calorie-calculator.html", "description": "Free BMI calculator with BMR, daily calorie (TDEE) estimate, healthy weight range and waist-to-height ratio. Metric or imperial, private, no sign-up.", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is BMI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "BMI is weight in kilograms divided by height in meters squared."}}, {"@type": "Question", "name": "What is a healthy BMI for adults?", "acceptedAnswer": {"@type": "Answer", "text": "The World Health Organization general range is 18.5 to 24.9. Lower action points of 23 and 27.5 have been suggested for many Asian populations."}}, {"@type": "Question", "name": "Is BMI accurate for athletes?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. BMI cannot separate muscle from fat, so very muscular people may be classed as overweight."}}, {"@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": {"@type": "Answer", "text": "BMR estimates the energy your body uses at complete rest. TDEE adds an allowance for daily activity and exercise."}}, {"@type": "Question", "name": "Which formula do you use for calories?", "acceptedAnswer": {"@type": "Answer", "text": "The Mifflin-St Jeor equation, multiplied by a standard activity factor. It is an estimate and individual needs vary."}}, {"@type": "Question", "name": "Can children use this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "The adult categories and calorie estimates are turned off under age 18. Children need age and sex specific growth charts and advice from a health professional."}}, {"@type": "Question", "name": "Is my health data private?", "acceptedAnswer": {"@type": "Answer", "text": "Calculations and saved entries stay in your browser's local storage. Nothing you type is sent to us by this calculator."}}]}]}</script>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"BMI & Calorie Calculator","alternateName":["বিএমআই ক্যালকুলেটর","बीएमआई कैलकुलेटर"],"url":"https://www.omnikithub.com/tools/bmi-calorie-calculator.html","applicationCategory":"HealthApplication","operatingSystem":"Any (Web Browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"BMI & Calorie Calculator","item":"https://www.omnikithub.com/tools/bmi-calorie-calculator.html"}]},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is a healthy BMI?","acceptedAnswer":{"@type":"Answer","text":"For most adults the World Health Organization range for normal weight is a BMI of 18.5 to 24.9. For adults of Asian descent, health guidance often treats a BMI from 23 as the point where risk begins to rise."}},
-{"@type":"Question","name":"How is BMI calculated?","acceptedAnswer":{"@type":"Answer","text":"BMI equals weight in kilograms divided by height in metres squared."}},
-{"@type":"Question","name":"What is TDEE?","acceptedAnswer":{"@type":"Answer","text":"TDEE is total daily energy expenditure, the estimated calories you burn in a day including activity. It is your basal metabolic rate multiplied by an activity factor."}},
-{"@type":"Question","name":"Is BMI accurate for athletes?","acceptedAnswer":{"@type":"Answer","text":"Not always. BMI does not separate muscle from fat, so very muscular people can be classed as overweight even with low body fat."}},
-{"@type":"Question","name":"Can children use this calculator?","acceptedAnswer":{"@type":"Answer","text":"No. Adult BMI categories do not apply under 18. Children are assessed with age and sex based growth charts by a health professional."}},
-{"@type":"Question","name":"Is this medical advice?","acceptedAnswer":{"@type":"Answer","text":"No. It gives general estimates only. Talk to a doctor or registered dietitian before changing your diet or exercise, especially if you have a health condition or are pregnant."}}
-]}]}
-</script>
 <style>
-.crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
-.crumbs a:hover{color:var(--accent-color)}
-.t-hero{padding:18px 0 8px}
-.t-hero h1{font-size:clamp(1.6rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.5px;line-height:1.2}
-.t-hero p{color:var(--text-secondary);max-width:740px;margin-top:8px}
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
-@media(max-width:800px){.calc{grid-template-columns:1fr}}
-.panel,.visual-preview-card,.engagement-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:20px;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f{margin-bottom:14px}
-.f label{display:block;font-size:.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
-.f input,.f select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:1rem}
-.f input:focus-visible,.f select:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
-.chk{display:flex;gap:8px;align-items:center;font-size:.88rem;color:var(--text-secondary)}
-.chk input{width:auto}
-.err{color:#dc2626;font-size:.9rem;min-height:20px}
-.big{font-size:clamp(2.4rem,8vw,3.2rem);font-weight:800;color:var(--accent-color);line-height:1;overflow-wrap:anywhere}
-.cap{font-size:.8rem;font-weight:600;color:var(--text-secondary)}
-.badge{display:inline-block;padding:5px 16px;border-radius:20px;font-weight:700;font-size:.9rem;color:#fff;background:#10b981;margin:8px 0 12px}
-.scale{position:relative;height:12px;border-radius:8px;background:linear-gradient(90deg,#f59e0b 0 14%,#10b981 14% 40%,#f97316 40% 60%,#ef4444 60%);margin:10px 0 18px}
-.scale i{position:absolute;top:-4px;width:6px;height:20px;border-radius:3px;background:var(--text-primary);transform:translateX(-3px);transition:left .3s}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--card-border);font-size:.92rem;break-inside:avoid}
-.kv b{text-align:right;overflow-wrap:anywhere}
-.note{font-size:.82rem;color:var(--text-secondary);margin-top:10px;break-inside:avoid}
-
-.print-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--card-border)}
-.mini-select{padding:7px 11px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.84rem;font-weight:700}
-.btn-mini{padding:7px 13px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.btn-mini:hover{border-color:var(--accent-color);color:var(--accent-color)}
-
-.visual-preview-card{margin:18px 0;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.visual-preview-card .thumb{flex:0 0 110px;height:76px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center}
-.visual-preview-card .meta{flex:1;min-width:220px}
-.visual-preview-card h2{font-size:1.05rem;margin:0 0 4px;color:var(--text-primary)}
-.visual-preview-card p{margin:0;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
-
-.engagement-card{margin:18px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.usage-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--text-secondary)}
-.usage-pill{background:var(--bg-primary);border:1px solid var(--card-border);padding:6px 12px;border-radius:999px;font-weight:700;color:var(--text-primary)}
-.feedback-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.vote-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.vote-btn.active,.vote-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
-
-.article{max-width:820px;padding-bottom:20px}
-.article h2{font-size:1.4rem;margin:30px 0 10px}
-.article p,.article li{color:var(--text-secondary);margin-bottom:10px}
-.article ol,.article ul{padding-left:22px}
-.article table{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0 16px}
-.article th,.article td{border:1px solid var(--card-border);padding:8px 10px;text-align:left;color:var(--text-secondary)}
-.article th{background:var(--accent-light);color:var(--text-primary)}
-.article .scroll{overflow-x:auto}
-.article details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-surface);break-inside:avoid}
-.article summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
-.article details p{margin:8px 0 0}
-.related{max-width:1100px;margin:36px auto 10px}
-.related h2{font-size:1.3rem;margin-bottom:14px}
-.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
-.rel-card{display:flex;flex-direction:column;gap:4px;padding:16px;border:1px solid var(--card-border);border-radius:14px;background:var(--bg-surface);transition:border-color .2s,transform .2s}
-.rel-card:hover{border-color:var(--accent-color);transform:translateY(-3px)}
-.rel-card:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
-.rel-card span{font-size:1.5rem}.rel-card b{font-size:1rem;color:var(--text-primary)}.rel-card small{font-size:.82rem;color:var(--text-secondary)}
+.bm{max-width:980px;margin:0 auto;padding:16px}.bm *{box-sizing:border-box}
+.card{background:var(--bg-surface,#fff);color:var(--text-primary,#172033);border:1px solid var(--card-border,#dde2ea);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:var(--card-shadow,0 8px 30px #1720330d);overflow-wrap:anywhere}
+.bm h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2rem)}.muted{color:var(--text-secondary,#5b6578);font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two>*{min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.bm label{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}.wide{grid-column:1/-1}
+.bm input,.bm select,.bm button{font:inherit;font-size:15px;color:inherit;background:var(--bg-surface,#fff);border:1px solid var(--card-border,#dde2ea);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.bm button{width:auto;cursor:pointer;font-weight:600;transition:transform .12s,border-color .12s}.bm button:hover{border-color:var(--accent-color,#3457d5)}.bm button:active{transform:scale(.97)}
+.bm :focus-visible{outline:2px solid var(--accent-color,#3457d5);outline-offset:2px}
+#bmi{font-size:3rem;font-weight:800;color:var(--accent-color,#3457d5);font-variant-numeric:tabular-nums}
+#scale{position:relative;height:10px;border-radius:8px;margin:8px 0 16px}#ptr{position:absolute;top:-5px;width:4px;height:20px;border-radius:3px;background:currentColor;transform:translateX(-2px)}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--card-border,#dde2ea)}dd{margin:0;font-weight:700;text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#err{color:#c62828;font-weight:600}
+#chart{width:100%;height:140px;color:var(--accent-color,#3457d5)}#drop{border:2px dashed var(--card-border,#dde2ea);border-radius:12px;padding:12px}
+.bm article{line-height:1.7}.scroll{overflow-x:auto}.bm table{border-collapse:collapse;width:100%;font-size:14px}.bm td,.bm th{border:1px solid var(--card-border,#dde2ea);padding:8px;text-align:left}
+[hidden]{display:none!important}
+@media(max-width:700px){.two{grid-template-columns:1fr}.card{padding:16px}}
+@media print{.navbar,.footer,.bm>:not(#report),.row{display:none!important}.card{box-shadow:none}#scale{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body class="light-theme">
-
 <header class="navbar"><div class="container nav-container">
   <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
   <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
 </div></header>
-
-<main class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / BMI &amp; Calorie Calculator</nav>
-  <section class="t-hero">
-    <h1>BMI &amp; Calorie Calculator</h1>
-    <p>Check your body mass index, healthy weight range and daily calorie needs in seconds. Also known as বিএমআই ক্যালকুলেটর and बीएमआई कैलकुलेटर. Metric or imperial, free and private.</p>
-  </section>
-
-  <section class="calc" aria-label="BMI and calorie calculator">
-    <div class="panel">
-      <div class="g2">
-        <div class="f"><label for="unit">Units</label><select id="unit"><option value="m">Metric (cm, kg)</option><option value="i">Imperial (ft, lb)</option></select></div>
-        <div class="f"><label for="sex">Sex</label><select id="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
-      </div>
-      <div class="g2">
-        <div class="f"><label for="age">Age (years)</label><input type="number" id="age" value="25" min="1" max="120" inputmode="numeric"></div>
-        <div class="f" id="wm"><label for="kg">Weight (kg)</label><input type="number" id="kg" value="70" step="0.1" inputmode="decimal"></div>
-        <div class="f" id="wi" hidden><label for="lb">Weight (lb)</label><input type="number" id="lb" value="154" step="0.1" inputmode="decimal"></div>
-      </div>
-      <div class="f" id="hm"><label for="cm">Height (cm)</label><input type="number" id="cm" value="175" step="0.5" inputmode="decimal"></div>
-      <div class="g2" id="hi" hidden>
-        <div class="f"><label for="ft">Height (ft)</label><input type="number" id="ft" value="5" min="1" max="8" inputmode="numeric"></div>
-        <div class="f"><label for="inch">Height (in)</label><input type="number" id="inch" value="9" min="0" max="11.9" step="0.5" inputmode="decimal"></div>
-      </div>
-      <div class="f"><label for="act">Activity level</label>
-        <select id="act"><option value="1.2">Sedentary: little or no exercise</option><option value="1.375">Light: exercise 1 to 3 days a week</option><option value="1.55" selected>Moderate: exercise 3 to 5 days a week</option><option value="1.725">Very active: exercise 6 to 7 days a week</option><option value="1.9">Extra active: hard training or physical job</option></select></div>
-      <label class="chk"><input type="checkbox" id="asia"> Use Asian BMI cut-offs (23 and 27.5)</label>
-      <div class="err" id="err" role="alert"></div>
-
-      <div class="print-bar">
-        <select id="print-margin" class="mini-select" aria-label="Print Margin">
-          <option value="15mm" selected>Margin: Normal</option>
-          <option value="8mm">Margin: Narrow</option>
-          <option value="22mm">Margin: Wide</option>
-        </select>
-        <select id="print-color-mode" class="mini-select" aria-label="Print Color Mode">
-          <option value="color" selected>Color Print</option>
-          <option value="bw">Black &amp; White</option>
-        </select>
-        <button type="button" class="btn-mini" id="print-bmi-btn"><i class="fa-solid fa-print"></i> Print Report</button>
-      </div>
-    </div>
-
-    <div class="panel" id="printable-bmi-report" aria-live="polite">
-      <div class="cap">YOUR BMI</div>
-      <div class="big" id="bmi">–</div>
-      <div class="badge" id="cat">–</div>
-      <div class="scale" aria-hidden="true"><i id="ptr" style="left:50%"></i></div>
-      <div class="kv"><span>Healthy weight for your height</span><b id="hw">–</b></div>
-      <div class="kv"><span>BMR (calories at rest)</span><b id="bmr">–</b></div>
-      <div class="kv"><span>Maintain weight (TDEE)</span><b id="tdee">–</b></div>
-      <div class="kv"><span>Lose about 0.5 kg per week</span><b id="loss">–</b></div>
-      <div class="kv"><span>Gain about 0.5 kg per week</span><b id="gain">–</b></div>
-      <p class="note">Estimates only, not medical advice. Adult BMI categories apply from age 18.</p>
-    </div>
-  </section>
-
-  <div class="visual-preview-card" aria-label="Tool visual preview">
-    <div class="thumb">
-      <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="10" y="6" width="44" height="36" rx="8" stroke="#2563eb" stroke-width="2.5"/>
-        <circle cx="32" cy="18" r="5" stroke="#2563eb" stroke-width="2.2"/>
-        <path d="M22 33C24 28 40 28 42 33" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="meta">
-      <h2>BMI Range &amp; Daily Calorie Targets</h2>
-      <p>Calculates BMI, healthy weight range (including Asian cut-offs), BMR, TDEE, and printable summary cards without layout overflow.</p>
-    </div>
-  </div>
-
-  <div class="engagement-card" aria-label="Tool usage and feedback">
-    <div class="usage-stats">
-      <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
-      <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
-    </div>
-    <div class="feedback-group">
-      <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
-      <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
-    </div>
-  </div>
-
-  <article class="article">
-    <h2>What is BMI?</h2>
-    <p>Body mass index, or BMI, is a simple number that compares your weight with your height. It is calculated by dividing your weight in kilograms by your height in metres squared. Doctors and public health teams use it as a quick screening tool because it needs nothing more than a scale and a tape measure. A BMI result does not diagnose any condition, but it helps show whether your weight is in a range that is generally linked with lower or higher health risks.</p>
-
-    <h2>BMI categories</h2>
-    <p>The World Health Organization groups adult BMI into the ranges below. Because people of Asian descent tend to carry more body fat and face higher metabolic risk at lower BMI values, an expert consultation by the WHO suggested using 23 and 27.5 as additional action points. You can switch to these cut-offs with the checkbox above.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Category</th><th>Standard (WHO)</th><th>Asian cut-offs</th></tr></thead>
-      <tbody>
-        <tr><td>Underweight</td><td>Below 18.5</td><td>Below 18.5</td></tr>
-        <tr><td>Normal</td><td>18.5 to 24.9</td><td>18.5 to 22.9</td></tr>
-        <tr><td>Overweight</td><td>25 to 29.9</td><td>23 to 27.4</td></tr>
-        <tr><td>Obese</td><td>30 and above</td><td>27.5 and above</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>How the BMI is calculated</h2>
-    <p>The formula is BMI = weight (kg) ÷ height (m)². For example, a person who weighs 70 kg and is 1.75 m tall has a BMI of 70 ÷ (1.75 × 1.75), which is about 22.9. If you prefer pounds and inches, the calculator converts them for you, so you do not need to do any arithmetic.</p>
-
-    <h2>What BMI cannot tell you</h2>
-    <p>BMI is a screening measure, not a verdict on your health. It cannot tell muscle from fat, so a strong, muscular person can have a high BMI with low body fat. It does not show where fat is stored, and fat around the waist carries more risk than fat on the hips or thighs. It also ignores age-related muscle loss, which means an older adult can have a normal BMI and still carry too much fat. For a fuller picture, doctors also look at waist size, blood pressure, blood sugar, cholesterol, fitness and family history.</p>
-
-    <h2>Understanding BMR and TDEE</h2>
-    <p>Basal metabolic rate, or BMR, is the energy your body uses at complete rest to keep you breathing, warm and alive. This calculator estimates it with the Mifflin-St Jeor equation: 10 × weight in kg, plus 6.25 × height in cm, minus 5 × age, then plus 5 for men or minus 161 for women. Total daily energy expenditure, or TDEE, multiplies BMR by an activity factor to include everything you do in a day.</p>
-    <div class="scroll"><table>
-      <thead><tr><th>Activity level</th><th>Multiplier</th></tr></thead>
-      <tbody>
-        <tr><td>Sedentary</td><td>1.2</td></tr>
-        <tr><td>Light activity</td><td>1.375</td></tr>
-        <tr><td>Moderate activity</td><td>1.55</td></tr>
-        <tr><td>Very active</td><td>1.725</td></tr>
-        <tr><td>Extra active</td><td>1.9</td></tr>
-      </tbody>
-    </table></div>
-
-    <h2>Using the calorie targets sensibly</h2>
-    <p>The maintenance figure is roughly the number of calories that keeps your weight stable. A daily difference of about 500 calories adds up to roughly half a kilogram a week, which is why the lose and gain targets are set 500 above or below maintenance. These are averages, and real results vary with sleep, stress, hormones and how accurate your activity estimate is. As a safety limit, the loss target never goes below 1,200 calories a day for women or 1,500 for men. Eating below these levels without medical supervision is not recommended. Treat every number as a starting point, track your progress for a few weeks, and adjust gradually.</p>
-
-    <h2>Healthy weight range</h2>
-    <p>The healthy weight shown for your height is the weight that would put your BMI inside the normal range, using the standard or Asian cut-offs you selected. It is a range rather than a single ideal number, because healthy bodies come in different builds.</p>
-
-    <h2>Who should be careful with these results</h2>
-    <ul>
-      <li><strong>Children and teenagers:</strong> BMI is interpreted with age and sex growth charts, so adult categories do not apply under 18.</li>
-      <li><strong>Pregnant or breastfeeding women:</strong> weight and calorie needs change, so follow your doctor or midwife.</li>
-      <li><strong>Athletes and very muscular people:</strong> BMI may overstate body fat.</li>
-      <li><strong>Older adults:</strong> a slightly higher BMI can be protective, and unplanned weight loss deserves a medical check.</li>
-      <li><strong>Anyone with a medical condition or a history of disordered eating:</strong> speak to a health professional before setting weight or calorie goals.</li>
-    </ul>
-
-    <h2>Example: reading a result</h2>
-    <p>Imagine a 30-year-old woman who is 160 cm tall, weighs 62 kg and exercises three times a week. Her BMI is about 24.2, which is normal on the standard scale but already in the overweight band if you use the Asian cut-offs. Her BMR is roughly 1,310 calories, and with a moderate activity factor of 1.55 her maintenance level is around 2,030 calories a day. Seeing both versions side by side shows why the cut-off matters: the same body can fall into different categories depending on which guideline is used, so it is worth discussing your own number with a doctor who knows your history.</p>
-
-    <h2>Habits that matter more than a single number</h2>
-    <p>Regular movement, enough sleep, mostly unprocessed food, and steady routines usually matter more than any one measurement. Small changes that you can keep for months beat crash diets that you abandon in weeks. If your result is outside the normal range, treat it as a reason to start a conversation with a doctor, not as a judgement of yourself.</p>
-
-    <h2>Frequently asked questions</h2>
-    <details><summary>What is a healthy BMI?</summary><p>For most adults the World Health Organization range for normal weight is a BMI of 18.5 to 24.9. For adults of Asian descent, health guidance often treats a BMI from 23 as the point where risk begins to rise.</p></details>
-    <details><summary>How is BMI calculated?</summary><p>BMI equals weight in kilograms divided by height in metres squared.</p></details>
-    <details><summary>What is TDEE?</summary><p>TDEE is total daily energy expenditure, the estimated calories you burn in a day including activity. It is your basal metabolic rate multiplied by an activity factor.</p></details>
-    <details><summary>Is BMI accurate for athletes?</summary><p>Not always. BMI does not separate muscle from fat, so very muscular people can be classed as overweight even with low body fat.</p></details>
-    <details><summary>Can children use this calculator?</summary><p>No. Adult BMI categories do not apply under 18. Children are assessed with age and sex based growth charts by a health professional.</p></details>
-    <details><summary>Is this medical advice?</summary><p>No. It gives general estimates only. Talk to a doctor or registered dietitian before changing your diet or exercise, especially if you have a health condition or are pregnant.</p></details>
-  </article>
-<section class="container related" aria-label="Related tools"><h2>Related tools</h2><div class="rel-grid"><a class="rel-card" href="age-calculator.html"><span>📅</span><b>Age Calculator</b><small>Exact age in years, months and days</small></a><a class="rel-card" href="percentage-calculator.html"><span>％</span><b>Percentage Calculator</b><small>Increase, decrease, discount and markup</small></a><a class="rel-card" href="unit-currency-converter.html"><span>🪙</span><b>Unit & Currency Converter</b><small>Length, weight, temperature and currency</small></a><a class="rel-card" href="emi-loan-calculator.html"><span>📊</span><b>EMI & Loan Calculator</b><small>Monthly instalment and total interest</small></a></div></section>
+<main class="bm">
+<section class="card" id="report">
+<h1>BMI &amp; Calorie Calculator</h1>
+<p class="muted">Body mass index, healthy weight range and estimated daily calories for adults.</p>
+<div class="two"><div class="fields">
+<label>Units<select id="unit"><option value="m">Metric</option><option value="i">Imperial</option></select></label>
+<label>Sex (for calorie formula)<select id="sex"><option value="m">Male</option><option value="f">Female</option></select></label>
+<label class="">Age (years)<input id="age" type="number" inputmode="decimal" step="any" min="2" max="120" value="25"></label><label class="">Weight (kg)<input id="weight" type="number" inputmode="decimal" step="any" min="1" max="900" value="70"></label>
+<label class="wide metric">Height (cm)<input id="cm" type="number" inputmode="decimal" step="any" min="90" max="250" value="175"></label><label class="imp">Height (ft)<input id="ft" type="number" inputmode="decimal" step="any" min="2" max="8" value="5"></label><label class="imp">Height (in)<input id="inch" type="number" inputmode="decimal" step="any" min="0" max="11.9" value="9"></label>
+<label class="wide">Waist (cm), optional<input id="waist" type="number" inputmode="decimal" step="any" min="1" max="300" value=""></label>
+<label class="wide">Activity level<select id="act"><option value="1.2">Sedentary: little exercise</option><option value="1.375">Light: 1 to 3 days a week</option><option value="1.55" selected>Moderate: 3 to 5 days a week</option><option value="1.725">Very active: 6 to 7 days a week</option><option value="1.9">Extra active: physical job or hard training</option></select></label>
+<label class="wide">BMI cut-offs<select id="cut"><option value="who">WHO general (25 and 30)</option><option value="asia">Asian action points (23 and 27.5)</option></select></label>
+</div>
+<div aria-live="polite"><p id="err"></p><div id="out"><div class="muted">Your BMI</div><div id="bmi"></div><b id="cat"></b><div id="scale"><span id="ptr"></span></div><dl id="stats"></dl><p class="muted" id="note"></p></div></div></div>
+<div class="row"><button type="button" id="copy">Copy result</button><button type="button" id="print">Print / PDF</button><button type="button" id="save">Save today’s entry</button></div>
+<div class="muted" id="status" role="status"></div>
+<p class="muted">General information only, not medical advice. Ask a health professional if you are pregnant, have a medical condition or are concerned about your weight or eating.</p>
+</section>
+<section class="card"><h2>Your progress log</h2><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Weight over time"></svg><div class="scroll"><table id="log"></table></div>
+<div class="row"><button type="button" id="export">Download CSV</button><button type="button" id="clear">Clear log</button></div>
+<div id="drop"><label>Restore a CSV backup (drop it here or choose it)<input type="file" id="file" accept=".csv"></label></div></section>
+<article class="card">
+<h2>Free BMI Calculator With Daily Calorie Estimate</h2>
+<p>This free BMI calculator gives adults a quick picture of weight in relation to height, then adds an estimate of daily energy needs. Enter your age, sex, height, weight and activity level to see your body mass index, a healthy weight range, basal metabolic rate (BMR) and total daily energy expenditure (TDEE). Results update as you type, in metric or imperial units.</p>
+<p>These figures are a starting point for a conversation about health, not a diagnosis. Blood pressure, blood sugar, fitness, sleep and family history all matter, and no single number captures them.</p>
+<h2>How to Use the BMI and Calorie Calculator</h2>
+<ol>
+<li><b>Choose your units.</b> Use centimeters and kilograms, or feet, inches and pounds.</li>
+<li><b>Enter your details.</b> Add age, sex, height and weight. Your waist measurement is optional.</li>
+<li><b>Pick an activity level.</b> Be realistic, since this strongly affects the calorie estimate.</li>
+<li><b>Select BMI cut-offs.</b> Keep the general WHO setting or use the Asian action points.</li>
+<li><b>Save or print.</b> Copy the summary, print it, or add it to your private progress log.</li>
+</ol>
+<h2>Key Features</h2>
+<h3>BMI and healthy weight range</h3>
+<p>A color scale shows where your BMI sits, and the matching weight range is calculated for your height.</p>
+<h3>BMR, TDEE and macro ranges</h3>
+<p>See estimated resting and daily energy use, plus broad ranges for carbohydrate, protein and fat. A modest adjustment is shown for gradual change, and no weight-loss figure is offered when BMI is below the healthy range.</p>
+<h3>Waist-to-height ratio</h3>
+<p>Waist size gives information that BMI misses. A common guide is to keep your waist below half of your height. Measure midway between the bottom of the ribs and the top of the hips, after breathing out.</p>
+<h3>Progress log</h3>
+<p>Save one entry a day to see your weight trend over weeks. Download a CSV backup and restore it later, even on another device. Daily weight naturally moves up and down, so look at the longer trend. You do not need to weigh yourself every day.</p>
+<h2>Understanding BMI Categories</h2>
+<div class="scroll"><table><tr><th>Category</th><th>WHO general</th><th>Asian action points</th></tr>
+<tr><td>Underweight</td><td>Below 18.5</td><td>Below 18.5</td></tr>
+<tr><td>Healthy range</td><td>18.5 to 24.9</td><td>18.5 to 22.9</td></tr>
+<tr><td>Overweight</td><td>25 to 29.9</td><td>23 to 27.4</td></tr>
+<tr><td>Obesity</td><td>30 and above</td><td>27.5 and above</td></tr></table></div>
+<p>BMI works reasonably well for studying groups, but less well for individuals. It can overstate risk in muscular people and understate it in those with little muscle. It should not be used in the usual way during pregnancy, and interpretation in older adults needs care.</p>
+<h2>How the Calorie Estimate Works</h2>
+<p>The calculator uses the Mifflin-St Jeor equation. It starts with 10 times weight in kilograms plus 6.25 times height in centimeters minus 5 times age, then adds 5 for men or subtracts 161 for women. That BMR is multiplied by an activity factor between 1.2 and 1.9 to estimate TDEE. Real needs can differ by a few hundred calories, so watch how your body responds and seek advice before making large changes.</p>
+<h2>Our Tool vs. Paid Alternatives</h2>
+<p>Paid health apps may include food diaries, wearable syncing and coaching. This table compares common features; products differ.</p>
+<div class="scroll"><table><tr><th>Feature</th><th>This tool</th><th>Typical paid apps</th></tr>
+<tr><td>Price</td><td>Free</td><td>Subscription</td></tr>
+<tr><td>Account</td><td>Not needed</td><td>Usually required</td></tr>
+<tr><td>BMI, BMR and TDEE</td><td>Yes</td><td>Often included</td></tr>
+<tr><td>Food diary</td><td>No</td><td>Often included</td></tr>
+<tr><td>Wearable sync</td><td>No</td><td>Often available</td></tr>
+<tr><td>Personal coaching</td><td>No</td><td>Sometimes available</td></tr></table></div>
+<h2>Real-World Use Cases</h2>
+<h3>Preparing for a health visit</h3>
+<p>Print your result and take it to a doctor or dietitian, who can put the numbers in context.</p>
+<h3>Starting a fitness routine</h3>
+<p>Use TDEE as a rough guide to fuel your training. Strength, stamina and how you feel are useful measures of progress alongside weight.</p>
+<h3>Learning and teaching</h3>
+<p>Students of health and nutrition can see how height, age and activity change the formulas.</p>
+<h2>Healthy Habits Beyond the Numbers</h2>
+<p>A balanced pattern of eating matters more than any single daily figure. Build meals around vegetables, fruit, whole grains, beans, lean or plant proteins and healthy fats, and drink water regularly. Foods you enjoy can fit into this pattern, and small changes that you can keep are usually more useful than strict rules.</p>
+<p>For physical activity, the World Health Organization advises adults to aim for at least 150 to 300 minutes of moderate activity a week, or 75 to 150 minutes of vigorous activity, plus muscle-strengthening work on two or more days. Start at a comfortable level and increase gradually. Good sleep and stress management support these habits too.</p>
+<p>If tracking numbers starts to cause worry, guilt or changes in how you eat that concern you, step back from the calculator and talk with a doctor or another qualified professional.</p>
+<h2>Privacy and Security</h2>
+<p>Calculations run in your browser. The progress log is stored in local storage on your device and is removed when you press Clear log or delete your browser data. Restored files are read locally. On a shared computer, clear the log when you finish.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>How is BMI calculated?</h3><p>BMI is weight in kilograms divided by height in meters squared.</p>
+<h3>What is a healthy BMI for adults?</h3><p>The World Health Organization general range is 18.5 to 24.9. Lower action points of 23 and 27.5 have been suggested for many Asian populations.</p>
+<h3>Is BMI accurate for athletes?</h3><p>Not always. BMI cannot separate muscle from fat, so very muscular people may be classed as overweight.</p>
+<h3>What is the difference between BMR and TDEE?</h3><p>BMR estimates the energy your body uses at complete rest. TDEE adds an allowance for daily activity and exercise.</p>
+<h3>Which formula do you use for calories?</h3><p>The Mifflin-St Jeor equation, multiplied by a standard activity factor. It is an estimate and individual needs vary.</p>
+<h3>Can children use this calculator?</h3><p>The adult categories and calorie estimates are turned off under age 18. Children need age and sex specific growth charts and advice from a health professional.</p>
+<h3>Is my health data private?</h3><p>Calculations and saved entries stay in your browser's local storage. Nothing you type is sent to us by this calculator.</p>
+</article>
 </main>
-
 <footer class="footer">
   <div class="footer-container">
     <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
@@ -255,113 +138,110 @@
   </div>
   <div class="footer-bottom"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
 </footer>
-
 <script src="../script.js"></script>
 <script>
-(function(){
-  var $=function(i){return document.getElementById(i)};
-  function n(i){var v=$(i).value;return v===''?NaN:+v}
-
-  function todayIso(){
-    var d=new Date();
-    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const get=k=>{try{return JSON.parse(localStorage.getItem('bmi_'+k))}catch{return null}};
+const put=(k,v)=>{try{localStorage.setItem('bmi_'+k,JSON.stringify(v));return true}catch{return false}};
+const ids=['unit','sex','age','weight','cm','ft','inch','waist','act','cut'];
+const LB=.45359237;
+let result=null,unit='m';
+const num=i=>$(i).value===''?NaN:Number($(i).value);
+const r1=v=>Math.round(v*10)/10;
+const kcal=v=>Math.round(v).toLocaleString('en-US')+' kcal';
+const say=t=>$('status').textContent=t;
+const wt=kg=>unit==='i'?r1(kg/LB)+' lb':r1(kg)+' kg';
+function setLabels(){
+  const im=unit==='i';
+  document.querySelectorAll('.imp').forEach(e=>e.hidden=!im);document.querySelector('.metric').hidden=im;
+  $('weight').previousSibling.textContent=im?'Weight (lb)':'Weight (kg)';
+  $('waist').previousSibling.textContent=im?'Waist (in), optional':'Waist (cm), optional';
+}
+function switchUnit(){
+  const next=$('unit').value;if(next===unit)return;
+  if(next==='i'){
+    const total=Math.round(num('cm')/2.54*10)/10;
+    if(total){$('ft').value=Math.floor(total/12);$('inch').value=r1(total%12)}
+    if(num('weight'))$('weight').value=r1(num('weight')/LB);
+    if(num('waist'))$('waist').value=r1(num('waist')/2.54);
+  }else{
+    const total=num('ft')*12+num('inch');
+    if(total)$('cm').value=r1(total*2.54);
+    if(num('weight'))$('weight').value=r1(num('weight')*LB);
+    if(num('waist'))$('waist').value=r1(num('waist')*2.54);
   }
-
-  var TOOL_KEY='bmi_calorie_calculator';
-  var todayKey='omnikit_today_'+TOOL_KEY+'_'+todayIso();
-  var totalKey='omnikit_total_'+TOOL_KEY;
-  var voteKey='omnikit_vote_'+TOOL_KEY;
-  var likesKey='omnikit_likes_'+TOOL_KEY;
-  var dislikesKey='omnikit_dislikes_'+TOOL_KEY;
-
-  function bumpUsage(){
-    var todayVal=(Number(localStorage.getItem(todayKey))||0)+1;
-    var totalVal=(Number(localStorage.getItem(totalKey))||0)+1;
-    localStorage.setItem(todayKey,String(todayVal));
-    localStorage.setItem(totalKey,String(totalVal));
-    $('tool-today-count').textContent=todayVal;
-    $('tool-total-count').textContent=totalVal;
+  unit=next;setLabels();
+}
+function calc(){
+  const im=unit==='i',age=num('age'),kg=num('weight')*(im?LB:1),cm=im?(num('ft')*12+num('inch'))*2.54:num('cm'),waist=num('waist')*(im?2.54:1);
+  let error='';
+  if(!(age>=2&&age<=120))error='Enter an age from 2 to 120.';
+  else if(!(cm>=90&&cm<=250))error='Enter a height from 90 to 250 cm (about 3 ft to 8 ft 2 in).';
+  else if(!(kg>=10&&kg<=400))error='Enter a weight from 10 to 400 kg (22 to 880 lb).';
+  $('err').textContent=error;$('out').hidden=!!error;result=null;
+  if(error)return;
+  const m=cm/100,bmi=kg/(m*m),adult=age>=18,asia=$('cut').value==='asia',over=asia?23:25,obese=asia?27.5:30;
+  const shown=r1(bmi);
+  const cat=!adult?'Adult categories do not apply under 18':shown<18.5?'Underweight':shown<over?'Healthy range':shown<obese?'Overweight':'Obesity';
+  const stats=[];
+  if(adult){
+    stats.push(['Healthy weight range',`${wt(18.5*m*m)} to ${wt((over-.1)*m*m)}`]);
+    if(waist>=30&&waist<=250)stats.push(['Waist-to-height ratio',(waist/cm).toFixed(2)+(waist/cm<.5?' (below 0.5)':' (0.5 or higher)')]);
+    const male=$('sex').value==='m',bmr=10*kg+6.25*cm-5*age+(male?5:-161),tdee=bmr*Number($('act').value),floor=male?1500:1200;
+    stats.push(['BMR (at rest)',kcal(bmr)],['Daily calories (TDEE)',kcal(tdee)]);
+    // Never suggest less than the floor, and never a "loss" figure for underweight users
+    if(shown>=over&&tdee-500>=floor)stats.push(['Gradual weight loss',kcal(tdee-500)]);
+    else if(shown>=over)stats.push(['Weight loss','Ask a dietitian or doctor']);
+    if(shown<over)stats.push(['Gradual weight gain',kcal(tdee+300)]);
+    const g=(lo,hi,per)=>`${Math.round(tdee*lo/per)} to ${Math.round(tdee*hi/per)} g`;
+    stats.push(['Carbohydrate',g(.45,.65,4)],['Protein',g(.1,.35,4)],['Fat',g(.2,.35,9)]);
   }
-
-  function initFeedback(){
-    var likes=Number(localStorage.getItem(likesKey))||0;
-    var dislikes=Number(localStorage.getItem(dislikesKey))||0;
-    var currentVote=localStorage.getItem(voteKey)||'';
-
-    function syncUI(){
-      $('like-count').textContent=likes;
-      $('dislike-count').textContent=dislikes;
-      $('like-btn').classList.toggle('active',currentVote==='like');
-      $('dislike-btn').classList.toggle('active',currentVote==='dislike');
-      $('like-btn').setAttribute('aria-pressed',String(currentVote==='like'));
-      $('dislike-btn').setAttribute('aria-pressed',String(currentVote==='dislike'));
-      localStorage.setItem(likesKey,String(likes));
-      localStorage.setItem(dislikesKey,String(dislikes));
-      localStorage.setItem(voteKey,currentVote);
-    }
-
-    $('like-btn').addEventListener('click',function(){
-      if(currentVote==='like'){currentVote='';likes=Math.max(0,likes-1);}
-      else{if(currentVote==='dislike')dislikes=Math.max(0,dislikes-1);currentVote='like';likes+=1;}
-      syncUI();
-    });
-
-    $('dislike-btn').addEventListener('click',function(){
-      if(currentVote==='dislike'){currentVote='';dislikes=Math.max(0,dislikes-1);}
-      else{if(currentVote==='like')likes=Math.max(0,likes-1);currentVote='dislike';dislikes+=1;}
-      syncUI();
-    });
-
-    syncUI();
-  }
-
-  function printBmiClean(){
-    var target=$('printable-bmi-report');
-    if(!target)return;
-    var margin=$('print-margin')?$('print-margin').value:'15mm';
-    var isBW=$('print-color-mode')?$('print-color-mode').value==='bw':false;
-    var win=window.open('','_blank','width=850,height=650');
-    if(!win){window.print();return;}
-    win.document.open();
-    win.document.write('<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>BMI & Calorie Report</title><style>@page{size:A4;margin:'+margin+';}body{font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;margin:0;padding:0;overflow-wrap:break-word;'+(isBW?'filter:grayscale(100%);':'')+'}.cap{font-size:11px;font-weight:700;color:#475569}.big{font-size:34px;font-weight:800;color:'+(isBW?'#111827':'#2563eb')+';line-height:1.1}.badge{display:inline-block;padding:4px 12px;border-radius:14px;font-size:12px;font-weight:700;border:1px solid #cbd5e1;margin:8px 0 12px}.scale{height:10px;border-radius:6px;background:#e2e8f0;margin-bottom:14px}.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #e2e8f0;font-size:13px;break-inside:avoid}.note{font-size:11px;color:#475569;margin-top:12px}</style></head><body>'+target.innerHTML+'</body></html>');
-    win.document.close();
-    setTimeout(function(){
-      try{win.focus();win.print();}finally{setTimeout(function(){try{win.close();}catch(_){}},200);}
-    },250);
-  }
-
-  function setUnit(){var im=$('unit').value==='i';$('wm').hidden=$('hm').hidden=im;$('wi').hidden=$('hi').hidden=!im;
-    if(im){$('lb').value=Math.round(n('kg')*2.20462*10)/10||'';var c=n('cm')/2.54;$('ft').value=Math.floor(c/12)||'';$('inch').value=Math.round((c%12)*2)/2||''}
-    else{$('kg').value=Math.round(n('lb')*0.453592*10)/10||'';$('cm').value=Math.round((n('ft')*12+n('inch'))*2.54*2)/2||''}
-    calc()}
-  function out(a){['bmi','cat','hw','bmr','tdee','loss','gain'].forEach(function(k){$(k).textContent=a||'–'});if(a){$('cat').style.background='#94a3b8'}}
-  function kcal(v){return Math.round(v).toLocaleString('en-US')+' kcal'}
-  function calc(){
-    var im=$('unit').value==='i',age=n('age'),kg=im?n('lb')*0.45359237:n('kg'),cm=im?(n('ft')*12+n('inch'))*2.54:n('cm'),e=$('err');
-    if(!(age>=1&&age<=120)){e.textContent='Enter an age between 1 and 120.';out();return}
-    if(!(cm>=90&&cm<=250)){e.textContent='Enter a height between 90 and 250 cm (about 3 ft to 8 ft 2 in).';out();return}
-    if(!(kg>=20&&kg<=400)){e.textContent='Enter a weight between 20 and 400 kg (about 44 to 880 lb).';out();return}
-    e.textContent='';
-    var m=cm/100,bmi=kg/(m*m),as=$('asia').checked,lo=18.5,hi=as?22.9:24.9;
-    $('bmi').textContent=bmi.toFixed(1);
-    $('ptr').style.left=Math.max(0,Math.min(100,(bmi-15)/25*100))+'%';
-    function wt(b){var w=b*m*m;return im?Math.round(w*2.20462)+' lb':Math.round(w*10)/10+' kg'}
-    $('hw').textContent=wt(lo)+' to '+wt(hi);
-    if(age<18){$('cat').textContent='Adult categories do not apply under 18';$('cat').style.background='#64748b';['bmr','tdee','loss','gain'].forEach(function(k){$(k).textContent='–'});return}
-    var c=$('cat'),t,col,ov=as?23:25,ob=as?27.5:30;
-    if(bmi<18.5){t='Underweight';col='#f59e0b'}else if(bmi<ov){t='Normal weight';col='#10b981'}else if(bmi<ob){t='Overweight';col='#f97316'}else{t='Obese';col='#ef4444'}
-    c.textContent=t;c.style.background=col;
-    var sx=$('sex').value,bmr=10*kg+6.25*cm-5*age+(sx==='m'?5:-161),td=bmr*parseFloat($('act').value),fl=sx==='m'?1500:1200;
-    $('bmr').textContent=kcal(bmr);$('tdee').textContent=kcal(td);
-    $('loss').textContent=td-500<fl?kcal(fl)+' (safe minimum)':kcal(td-500);
-    $('gain').textContent=kcal(td+500);
-  }
-  $('unit').onchange=setUnit;
-  $('print-bmi-btn').addEventListener('click',printBmiClean);
-  ['sex','age','kg','lb','cm','ft','inch','act','asia'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
-  bumpUsage();
-  initFeedback();
-  calc();
+  $('bmi').textContent=shown.toFixed(1);$('cat').textContent=cat;
+  $('note').textContent=adult?'Macro ranges apply to the maintenance estimate (TDEE).':'For children and teens, use age and sex specific BMI charts with a health professional.';
+  $('scale').hidden=!adult;
+  const at=v=>Math.max(0,Math.min(100,(v-15)/25*100));
+  $('scale').style.background=`linear-gradient(90deg,#f59e0b 0 ${at(18.5)}%,#10b981 0 ${at(over)}%,#f97316 0 ${at(obese)}%,#ef4444 0)`;
+  $('ptr').style.left=at(bmi)+'%';
+  $('stats').replaceChildren(...stats.map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b);return d}));
+  result={bmi:shown,cat,kg,stats};
+  put('last',Object.fromEntries(ids.map(i=>[i,$(i).value])));
+}
+const entries=()=>(get('log')||[]).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.kg>0&&e.bmi>0);
+function drawLog(){
+  const list=entries(),table=$('log');table.replaceChildren();
+  [['Date','Weight','BMI'],...[...list].reverse().slice(0,10).map(e=>[e.date,wt(e.kg),e.bmi])].forEach(row=>{const tr=table.insertRow();row.forEach(c=>tr.insertCell().textContent=c)});
+  const kgs=list.map(e=>e.kg),min=Math.min(...kgs),span=Math.max(...kgs)-min||1;
+  const pts=list.map((e,i)=>`${list.length>1?5+i*290/(list.length-1):150},${90-(e.kg-min)/span*80}`);
+  $('chart').innerHTML=list.length?`<polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" points="${pts.length>1?pts.join(' '):pts[0]+' '+pts[0]}"/>`:'';
+  $('chart').style.display=list.length?'':'none';
+}
+const merge=add=>put('log',[...new Map([...entries(),...add].map(e=>[e.date,e])).values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-730));
+const need=fn=>()=>result?fn():say('Fix the inputs first.');
+$('copy').onclick=need(async()=>{try{await navigator.clipboard.writeText([`BMI ${result.bmi} (${result.cat})`,...result.stats.map(x=>x.join(': '))].join('\n'));say('Copied.')}catch{say('Copy was blocked by the browser.')}});
+$('print').onclick=()=>window.print();
+$('save').onclick=need(()=>{if(num('age')<18)return say('The log is for adults.');const d=new Date(),date=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');say(merge([{date,kg:r1(result.kg),bmi:result.bmi}])?'Saved on this device.':'This browser blocked saving.');drawLog()});
+$('export').onclick=()=>{
+  if(!entries().length)return say('The log is empty.');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['date,weight_kg,bmi',...entries().map(e=>`${e.date},${e.kg},${e.bmi}`)].join('\r\n')],{type:'text/csv'}));a.download='weight-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('clear').onclick=()=>{put('log',[]);drawLog();say('Log cleared.')};
+function restore(f){
+  if(!f)return;if(f.size>2e5)return say('File is too large.');
+  f.text().then(t=>{
+    const rows=t.split(/\r?\n/).map(l=>l.split(',')).map(([date,kg,bmi])=>({date,kg:Number(kg),bmi:Number(bmi)})).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&e.kg>0&&e.bmi>0);
+    if(rows.length){merge(rows);drawLog()}
+    say(rows.length?`${rows.length} entries restored.`:'No valid rows found.');
+  });
+}
+$('file').onchange=e=>restore(e.target.files[0]);
+$('drop').ondragover=e=>e.preventDefault();$('drop').ondrop=e=>{e.preventDefault();restore(e.dataTransfer.files[0])};
+const last=get('last');
+if(last){ids.forEach(i=>{if(typeof last[i]==='string')$(i).value=last[i]});unit=$('unit').value==='i'?'i':'m'}
+setLabels();
+ids.forEach(i=>$(i).oninput=()=>{if(i==='unit')switchUnit();calc();drawLog()});
+calc();drawLog();
 })();
 </script>
 </body>
