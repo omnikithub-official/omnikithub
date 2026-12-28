@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photo Editor Studio — Free Online Photo Editing Workspace | OmniKitHub</title>
-    <meta name="description" content="Edit photos online in a full split-screen studio with live filters, brightness, contrast, saturation, rotation, aspect framing, and instant PNG/JPG export.">
-    <meta name="keywords" content="photo editor studio, online image editor, photo filters, brightness contrast editor, free photo studio, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/photo-editor-studio.html">
+    <title>Free Photo Editor Online — 24 Filters, Crop &amp; Export</title>
+<meta name="description" content="Edit photos free in your browser: 24 filters, crop sizes, frames, straighten, copy and download PNG, JPG or WebP. No signup and no photo uploads.">
+<meta name="keywords" content="free photo editor, online photo editor, image editor online, photo filters, crop image online, add photo border, rotate image, no signup photo editor">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/photo-editor-studio.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="OmniKitHub"><meta property="og:url" content="https://www.omnikithub.com/tools/photo-editor-studio.html">
+<meta property="og:title" content="Free Photo Editor Online — 24 Filters, Crop &amp; Export"><meta property="og:description" content="Edit photos free in your browser: 24 filters, crop sizes, frames, straighten, copy and download PNG, JPG or WebP. No signup and no photo uploads.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free Photo Editor Online — 24 Filters, Crop &amp; Export"><meta name="twitter:description" content="Edit photos free in your browser: 24 filters, crop sizes, frames, straighten, copy and download PNG, JPG or WebP. No signup and no photo uploads.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OmniKitHub Photo Editor", "url": "https://www.omnikithub.com/tools/photo-editor-studio.html", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Edit photos free in your browser: 24 filters, crop sizes, frames, straighten, copy and download PNG, JPG or WebP. No signup and no photo uploads."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this photo editor free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All filters, crop sizes, frames and exports are free, with no account and no added watermark."}}, {"@type": "Question", "name": "Are my photos uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your photo is opened and processed by your own browser and is not sent to us."}}, {"@type": "Question", "name": "Which image formats can I use?", "acceptedAnswer": {"@type": "Answer", "text": "You can open common formats your browser supports, including JPG, PNG, WebP and GIF, and export PNG, JPG or WebP."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The layout adapts to small screens and runs in modern mobile browsers."}}, {"@type": "Question", "name": "Can I undo my changes?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Reset returns every setting to its default while keeping your photo loaded."}}, {"@type": "Question", "name": "Is my editing history saved?", "acceptedAnswer": {"@type": "Answer", "text": "Saved looks are kept in your browser's local storage. They hold settings and a small preview, and you can clear them anytime."}}, {"@type": "Question", "name": "Why is a very large photo exported smaller?", "acceptedAnswer": {"@type": "Answer", "text": "To stay reliable on phones, the longest side is limited to 4096 pixels."}}]}]}</script>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
@@ -18,120 +22,28 @@
     <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
     <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
-
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
-
-        .controls-panel, .canvas-panel, .studio-info-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
-
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
-
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
-
-        .upload-box {
-            border: 2px dashed var(--card-border); border-radius: 12px; padding: 14px;
-            text-align: center; background: var(--bg-primary); cursor: pointer;
-            transition: border-color .15s ease, background .15s ease;
-        }
-        .upload-box:hover { border-color: var(--accent-color); background: var(--accent-light); }
-        .upload-box input[type="file"] { display: none; }
-
-        .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        @media (max-width: 520px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
-
-        .preset-btn {
-            padding: 8px 10px; border-radius: 9px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: center;
-        }
-        .preset-btn.active, .preset-btn:hover {
-            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
-        }
-
-        .slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        @media (max-width: 600px) { .slider-grid { grid-template-columns: 1fr; } }
-
-        .slider-item { background: var(--bg-primary); border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px; }
-        .slider-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
-        .slider-val { color: var(--accent-color); font-variant-numeric: tabular-nums; }
-        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
-
-        .toggle-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-        .toggle-chip {
-            padding: 7px 11px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-        }
-        .toggle-chip.active { background: var(--accent-color); color: #fff; border-color: var(--accent-color); }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-
-        .field { margin-bottom: 10px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        select, input[type="color"] {
-            width: 100%; padding: 8px 10px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary); color: var(--text-primary);
-        }
-        input[type="color"] { height: 36px; padding: 2px; cursor: pointer; }
-
-        .canvas-stage {
-            background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
-            border: 1px solid var(--card-border); border-radius: 14px;
-            padding: 18px; min-height: 440px; display: flex;
-            align-items: center; justify-content: center; overflow: hidden;
-        }
-        [data-theme="dark"] .canvas-stage {
-            background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
-        }
-
-        .canvas-frame-box {
-            max-width: 100%; max-height: 520px; display: flex;
-            align-items: center; justify-content: center; transition: all .2s ease;
-        }
-        #editorCanvas {
-            max-width: 100%; max-height: 490px; width: auto; height: auto;
-            display: block; border-radius: 6px; box-shadow: 0 12px 28px rgba(15, 23, 42, .18);
-        }
-
-        .meta-strip {
-            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-            margin-top: 12px; font-size: 12px; color: var(--text-secondary);
-            background: var(--bg-primary); padding: 10px 14px; border-radius: 10px;
-            border: 1px solid var(--card-border);
-        }
-
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
-
-        .studio-info-card { margin-top: 22px; padding: 24px; line-height: 1.75; }
-        .studio-info-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent-color); }
-        .studio-info-card p { margin: 0 0 10px; color: var(--text-secondary); font-size: 14.5px; }
-    </style>
+.main-wrapper{max-width:1280px;width:100%;margin:0 auto 40px;padding:0 16px;flex:1}
+.crumbs{font-size:.85rem;padding:16px 0;color:var(--text-secondary)}
+h1{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 16px}
+.ws{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:14px;padding:18px}
+.view{position:sticky;top:84px}
+@media(max-width:900px){.ws{grid-template-columns:1fr}.view{position:static;order:-1}}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.b{border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+.b:hover,.b.on{border-color:var(--accent-color);color:var(--accent-color)}
+.b.main{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
+.pane{display:none}.pane.on{display:block}
+.sl{display:block;font-size:12px;font-weight:600;margin:10px 0}.sl input{width:100%;accent-color:var(--accent-color)}
+.stage{display:flex;justify-content:center;align-items:center;min-height:300px;padding:12px;border-radius:10px;background:var(--bg-primary)}
+.stage.drag{outline:2px dashed var(--accent-color)}
+#cv{max-width:100%;max-height:60vh}
+.hist img{height:54px;border-radius:6px;cursor:pointer;display:block}
+article{margin-top:24px;line-height:1.75}article h2{font-size:1.3rem;margin:22px 0 8px}article h3{font-size:1.05rem;margin:14px 0 4px}
+article p,article li{color:var(--text-secondary)}article ul,article ol{padding-left:20px}
+.tw{overflow-x:auto}td,th{border:1px solid var(--card-border);padding:8px 10px;text-align:left}table{border-collapse:collapse;width:100%;font-size:14px}
+</style>
 </head>
 <body class="light-theme">
     <header class="navbar">
@@ -147,141 +59,67 @@
     </header>
 
     <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Photo Editor Studio</nav>
-
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-sliders"></i> Photo Editor Studio</h1>
-                    <span class="studio-badge">Studio #02 • Free</span>
-                </div>
-
-                <div class="sec-label">1. Load Photo</div>
-                <label class="upload-box" for="photoInput">
-                    <input type="file" id="photoInput" accept="image/*">
-                    <div style="font-size:22px;color:var(--accent-color);margin-bottom:4px;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
-                    <div style="font-size:13px;font-weight:700;">Click to upload photo (PNG, JPG, WEBP)</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Or edit the default studio sample right now</div>
-                </label>
-
-                <div class="sec-label">2. Studio Filter Presets</div>
-                <div class="preset-grid" id="presetGrid">
-                    <button type="button" class="preset-btn active" data-preset="original">Original</button>
-                    <button type="button" class="preset-btn" data-preset="vibrant">Vibrant Pop</button>
-                    <button type="button" class="preset-btn" data-preset="cinematic">Cinematic</button>
-                    <button type="button" class="preset-btn" data-preset="warm">Warm Sunset</button>
-                    <button type="button" class="preset-btn" data-preset="bw">Crisp B&amp;W</button>
-                    <button type="button" class="preset-btn" data-preset="vintage">Vintage Film</button>
-                </div>
-
-                <div class="sec-label">3. Fine Adjustments</div>
-                <div class="slider-grid">
-                    <div class="slider-item">
-                        <div class="slider-head"><span>Brightness</span><span class="slider-val" id="valBrightness">100%</span></div>
-                        <input type="range" id="brightness" min="20" max="200" value="100">
-                    </div>
-                    <div class="slider-item">
-                        <div class="slider-head"><span>Contrast</span><span class="slider-val" id="valContrast">100%</span></div>
-                        <input type="range" id="contrast" min="20" max="220" value="100">
-                    </div>
-                    <div class="slider-item">
-                        <div class="slider-head"><span>Saturation</span><span class="slider-val" id="valSaturation">100%</span></div>
-                        <input type="range" id="saturation" min="0" max="240" value="100">
-                    </div>
-                    <div class="slider-item">
-                        <div class="slider-head"><span>Hue Rotate</span><span class="slider-val" id="valHue">0°</span></div>
-                        <input type="range" id="hue" min="0" max="360" value="0">
-                    </div>
-                    <div class="slider-item">
-                        <div class="slider-head"><span>Blur</span><span class="slider-val" id="valBlur">0px</span></div>
-                        <input type="range" id="blur" min="0" max="15" step="0.5" value="0">
-                    </div>
-                    <div class="slider-item">
-                        <div class="slider-head"><span>Opacity</span><span class="slider-val" id="valOpacity">100%</span></div>
-                        <input type="range" id="opacity" min="10" max="100" value="100">
-                    </div>
-                </div>
-
-                <div class="toggle-row">
-                    <button type="button" class="toggle-chip" id="toggleGrayscale"><i class="fa-solid fa-circle-half-stroke"></i> Grayscale</button>
-                    <button type="button" class="toggle-chip" id="toggleSepia"><i class="fa-solid fa-sun"></i> Sepia</button>
-                    <button type="button" class="toggle-chip" id="toggleInvert"><i class="fa-solid fa-wand-magic"></i> Invert</button>
-                </div>
-
-                <div class="sec-label">4. Transform, Ratio &amp; Border</div>
-                <div class="toggle-row" style="margin-bottom:10px;">
-                    <button type="button" class="toggle-chip" id="rotLeftBtn"><i class="fa-solid fa-rotate-left"></i> Rotate -90°</button>
-                    <button type="button" class="toggle-chip" id="rotRightBtn"><i class="fa-solid fa-rotate-right"></i> Rotate +90°</button>
-                    <button type="button" class="toggle-chip" id="flipHBtn"><i class="fa-solid fa-arrows-left-right"></i> Flip H</button>
-                    <button type="button" class="toggle-chip" id="flipVBtn"><i class="fa-solid fa-arrows-up-down"></i> Flip V</button>
-                </div>
-
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="aspectRatio">Aspect Frame</label>
-                        <select id="aspectRatio">
-                            <option value="original" selected>Original Size</option>
-                            <option value="1:1">Square (1:1)</option>
-                            <option value="4:5">Portrait (4:5)</option>
-                            <option value="16:9">Landscape (16:9)</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="borderWidth">Frame Border (px)</label>
-                        <select id="borderWidth">
-                            <option value="0" selected>No Border</option>
-                            <option value="8">Thin Frame (8px)</option>
-                            <option value="16">Studio Frame (16px)</option>
-                            <option value="28">Poster Frame (28px)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="borderColor">Border Color</label>
-                        <input type="color" id="borderColor" value="#ffffff">
-                    </div>
-                    <div class="field">
-                        <label for="cornerRadius">Corner Radius</label>
-                        <select id="cornerRadius">
-                            <option value="0">Sharp (0px)</option>
-                            <option value="12" selected>Soft (12px)</option>
-                            <option value="28">Rounded (28px)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="action-row">
-                    <button type="button" id="dlPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export PNG</button>
-                    <button type="button" id="dlJpgBtn" class="btn"><i class="fa-solid fa-image"></i> Export JPG</button>
-                    <button type="button" id="resetEditsBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset Edits</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
-
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Studio Canvas
-                </h2>
-                <div class="canvas-stage">
-                    <div class="canvas-frame-box">
-                        <canvas id="editorCanvas" width="800" height="520"></canvas>
-                    </div>
-                </div>
-                <div class="meta-strip">
-                    <span>Dimensions: <strong id="metaDims">800 × 520 px</strong></span>
-                    <span>Preset: <strong id="metaPreset">Original</strong></span>
-                    <span>Rotation: <strong id="metaRot">0°</strong></span>
-                </div>
-            </div>
-        </div>
-
-        <article class="studio-info-card">
-            <h2>About Photo Editor Studio</h2>
-            <p>Edit photos directly in your browser with zero uploads to external servers. Apply studio color presets, adjust brightness, contrast, saturation, blur, and hue, rotate or flip orientation, frame aspect ratios, and export crisp PNG or JPG images.</p>
-        </article>
-    </main>
+<nav class="crumbs"><a href="../index.html">Home</a> / Photo Editor</nav>
+<h1>Free Photo Editor — Edit Pictures in Your Browser</h1>
+<div class="ws"><div class="card">
+<label class="b main" style="display:block;text-align:center">Open photo<input type="file" id="file" accept="image/*" hidden></label>
+<div class="tabs" id="tabs"></div><div id="panes"></div>
+<label class="sl">Brightness: <span id="o_br"></span><input type="range" id="br" min="20" max="200" value="100"></label><label class="sl">Contrast: <span id="o_co"></span><input type="range" id="co" min="20" max="220" value="100"></label><label class="sl">Saturation: <span id="o_sa"></span><input type="range" id="sa" min="0" max="240" value="100"></label><label class="sl">Hue: <span id="o_hu"></span><input type="range" id="hu" min="-180" max="180" value="0"></label><label class="sl">Blur: <span id="o_bl"></span><input type="range" id="bl" min="0" max="15" value="0"></label>
+<div class="row"><button class="b" data-act="left">Rotate left</button><button class="b" data-act="right">Rotate right</button><button class="b" data-act="fh">Flip horizontal</button><button class="b" data-act="fv">Flip vertical</button><button class="b" data-act="inv">Invert</button></div>
+</div>
+<div class="card view"><div class="stage" id="stage"><canvas id="cv"></canvas></div>
+<p id="info" role="status" aria-live="polite" style="font-size:12px"></p>
+<div class="row"><button class="b main" data-dl="png">Download PNG</button><button class="b" data-dl="jpeg">JPG</button><button class="b" data-dl="webp">WebP</button><button class="b" id="copy">Copy image</button><button class="b" id="save">Save Look</button><button class="b" id="reset">Reset</button><button class="b" id="clear">Clear History</button></div>
+<div class="row hist" id="hist"></div></div></div>
+<article class="card">
+<h2>A Free Online Photo Editor That Keeps Your Pictures Private</h2>
+<p>Most photos need only a few changes before they are ready to share: a little more light, a cleaner crop, a straight horizon or a simple frame. This free photo editor handles those jobs inside your browser, so there is nothing to install and no account to create. Open a picture, choose a look, fine-tune it and download the result. It works on laptops, tablets and phones, and your original file is never changed.</p>
+<h2>How to Use the Photo Editor</h2>
+<ol>
+<li><strong>Open a photo.</strong> Choose a file or drag it onto the preview. A sample image is shown first so you can try every control.</li>
+<li><strong>Pick a filter.</strong> Start with one of 24 looks, from soft and natural to bold black and white.</li>
+<li><strong>Fix light and color.</strong> Apply a quick fix, then use the sliders for brightness, contrast, saturation, hue and blur.</li>
+<li><strong>Crop and straighten.</strong> Select a ratio for social posts, prints or video covers, then level a tilted shot.</li>
+<li><strong>Add a frame.</strong> Choose a border thickness, color and corner style, or keep the edges clean.</li>
+<li><strong>Export.</strong> Copy the image to your clipboard or download it as PNG, JPG or WebP.</li>
+</ol>
+<h2>Key Features</h2>
+<h3>24 One-Click Filters</h3>
+<p>Each preset sets several values together, including warmth from sepia, color strength, contrast and brightness. Treat a filter as a starting point: every slider stays editable after you apply it, so two people can begin with the same look and finish with very different pictures.</p>
+<h3>20 Quick Fixes</h3>
+<p>Quick fixes solve common problems such as an underexposed indoor shot, a washed-out landscape or harsh midday light. They change only the light and color sliders, which makes it easy to compare a few options and keep the one that looks most natural.</p>
+<h3>Crop Sizes for Every Platform</h3>
+<p>Choose from 22 aspect ratios, including square posts, vertical stories, widescreen covers, classic print shapes and cinematic panoramas. Cropping is taken from the center of the image, so keep your main subject near the middle for the best result.</p>
+<h3>Frames and Straightening</h3>
+<p>Twenty frame styles combine border width, color and rounded corners. Twenty angle presets help you level horizons or give a photo a deliberate tilt. The editor enlarges the picture slightly while rotating so that no empty corners appear.</p>
+<h3>Saved Looks</h3>
+<p>Press Save Look to store your current settings with a small preview. Apply the same look to the next photo in one click, which is useful when a product set or an event album needs a consistent style. Your latest settings are also remembered when you return.</p>
+<h2>Comparison Table</h2>
+<div class="tw"><table><tr><th>Feature</th><th>This editor</th><th>Desktop software</th><th>Typical upload-based editor</th></tr>
+<tr><td>Installation</td><td>None</td><td>Required</td><td>None</td></tr>
+<tr><td>Account</td><td>Not needed</td><td>Often needed</td><td>Often needed</td></tr>
+<tr><td>Photo leaves your device</td><td>No</td><td>Usually no</td><td>Yes</td></tr>
+<tr><td>Layers and retouching</td><td>No</td><td>Yes</td><td>Sometimes</td></tr>
+<tr><td>Best for</td><td>Quick edits</td><td>Complex work</td><td>Varies</td></tr></table></div>
+<h2>Use Cases</h2>
+<ul>
+<li><strong>Social media creators:</strong> crop one picture to square, portrait and story sizes while keeping the same color style.</li>
+<li><strong>Online sellers:</strong> brighten product photos, place them on a clean white frame and export JPG files for listings.</li>
+<li><strong>Students and teachers:</strong> prepare images for slides, assignments and class pages without installing software.</li>
+<li><strong>Small businesses:</strong> create consistent banners, menu photos and announcement graphics.</li>
+<li><strong>Families:</strong> give travel and celebration photos a warm film look before printing them.</li>
+</ul>
+<h2>Tips for Better Results</h2>
+<p>Adjust brightness before contrast, because a dark photo can hide how strong the contrast really is. Keep saturation moderate on portraits so skin tones stay believable. Choose PNG when you need transparent rounded corners, JPG for smaller photo files and WebP for fast web pages. Start from the highest quality original you have, since enlarging a small picture cannot add missing detail.</p>
+<h2>Which Export Format Should You Choose?</h2>
+<p>PNG keeps fine detail without lossy compression and preserves transparent corners, so it suits graphics, screenshots and rounded images. Its files can be large for camera photos. JPG produces much smaller files and is accepted almost everywhere, which makes it a practical choice for email, online forms and marketplace listings. It does not support transparency, so transparent areas are filled with white. WebP usually gives small files with good quality and supports transparency, making it useful for websites. If your browser cannot create a WebP file, it saves a PNG instead. When in doubt, keep a PNG master copy and export a smaller JPG for sharing. Check the downloaded picture at full size before sending it to a printer or client.</p>
+<h2>Privacy</h2>
+<p>Your photo is read and processed locally by your browser. It is not uploaded to OmniKitHub. Saved looks and settings stay in local storage on your device, and the Clear History button removes saved looks. The page itself uses standard website analytics, which do not receive your image. On a shared computer, clear your history when you finish.</p>
+<h2>More Free Tools</h2>
+<p>Create client bills with the <a href="invoice-studio.html">Invoice Generator</a>, combine documents with the <a href="pdf-merger.html">PDF Merger</a>, or type by voice with <a href="speech-to-text.html">Speech to Text</a>.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this photo editor free?</h3><p>Yes. All filters, crop sizes, frames and exports are free, with no account and no added watermark.</p><h3>Are my photos uploaded to a server?</h3><p>No. Your photo is opened and processed by your own browser and is not sent to us.</p><h3>Which image formats can I use?</h3><p>You can open common formats your browser supports, including JPG, PNG, WebP and GIF, and export PNG, JPG or WebP.</p><h3>Does it work on a phone?</h3><p>Yes. The layout adapts to small screens and runs in modern mobile browsers.</p><h3>Can I undo my changes?</h3><p>Yes. Reset returns every setting to its default while keeping your photo loaded.</p><h3>Is my editing history saved?</h3><p>Saved looks are kept in your browser's local storage. They hold settings and a small preview, and you can clear them anytime.</p><h3>Why is a very large photo exported smaller?</h3><p>To stay reliable on phones, the longest side is limited to 4096 pixels.</p></article>
+</main>
 
     <footer class="footer">
         <div class="container footer-container">
@@ -310,288 +148,106 @@
     </footer>
 
     <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const canvas = $('editorCanvas');
-        const ctx = canvas.getContext('2d');
-        const photoInput = $('photoInput');
-        const statusMsg = $('statusMsg');
-
-        let sourceImg = null;
-        let currentPreset = 'original';
-        let rotation = 0;
-        let flipH = false;
-        let flipV = false;
-        let grayscale = false;
-        let sepia = false;
-        let invert = false;
-
-        const controls = {
-            brightness: $('brightness'),
-            contrast: $('contrast'),
-            saturation: $('saturation'),
-            hue: $('hue'),
-            blur: $('blur'),
-            opacity: $('opacity'),
-            aspectRatio: $('aspectRatio'),
-            borderWidth: $('borderWidth'),
-            borderColor: $('borderColor'),
-            cornerRadius: $('cornerRadius')
-        };
-
-        function setStatus(msg) {
-            if (statusMsg) statusMsg.textContent = msg || '';
-        }
-
-        function createDefaultArtwork() {
-            const off = document.createElement('canvas');
-            off.width = 960;
-            off.height = 600;
-            const octx = off.getContext('2d');
-
-            const grad = octx.createLinearGradient(0, 0, 960, 600);
-            grad.addColorStop(0, '#0f172a');
-            grad.addColorStop(0.5, '#1d4ed8');
-            grad.addColorStop(1, '#7c3aed');
-            octx.fillStyle = grad;
-            octx.fillRect(0, 0, 960, 600);
-
-            octx.fillStyle = 'rgba(56, 189, 248, 0.22)';
-            octx.beginPath();
-            octx.arc(240, 220, 150, 0, Math.PI * 2);
-            octx.fill();
-
-            octx.fillStyle = 'rgba(244, 114, 182, 0.22)';
-            octx.beginPath();
-            octx.arc(730, 380, 180, 0, Math.PI * 2);
-            octx.fill();
-
-            octx.fillStyle = '#ffffff';
-            octx.font = 'bold 46px Arial, sans-serif';
-            octx.textAlign = 'center';
-            octx.fillText('OMNIKITHUB PHOTO STUDIO', 480, 275);
-
-            octx.fillStyle = '#bae6fd';
-            octx.font = '600 22px Arial, sans-serif';
-            octx.fillText('Upload any image to start live studio editing', 480, 325);
-
-            const img = new Image();
-            img.onload = () => {
-                sourceImg = img;
-                renderCanvas();
-            };
-            img.src = off.toDataURL('image/png');
-        }
-
-        function updateSliderLabels() {
-            $('valBrightness').textContent = `${controls.brightness.value}%`;
-            $('valContrast').textContent = `${controls.contrast.value}%`;
-            $('valSaturation').textContent = `${controls.saturation.value}%`;
-            $('valHue').textContent = `${controls.hue.value}°`;
-            $('valBlur').textContent = `${controls.blur.value}px`;
-            $('valOpacity').textContent = `${controls.opacity.value}%`;
-            $('metaPreset').textContent = currentPreset.toUpperCase();
-            $('metaRot').textContent = `${((rotation % 360) + 360) % 360}°`;
-        }
-
-        function applyPresetValues(name) {
-            currentPreset = name;
-            document.querySelectorAll('.preset-btn').forEach(b => {
-                b.classList.toggle('active', b.dataset.preset === name);
-            });
-
-            grayscale = false;
-            sepia = false;
-            invert = false;
-            controls.brightness.value = 100;
-            controls.contrast.value = 100;
-            controls.saturation.value = 100;
-            controls.hue.value = 0;
-            controls.blur.value = 0;
-            controls.opacity.value = 100;
-
-            if (name === 'vibrant') {
-                controls.saturation.value = 145;
-                controls.contrast.value = 112;
-                controls.brightness.value = 104;
-            } else if (name === 'cinematic') {
-                controls.contrast.value = 122;
-                controls.saturation.value = 85;
-                controls.brightness.value = 95;
-            } else if (name === 'warm') {
-                sepia = true;
-                controls.saturation.value = 125;
-                controls.brightness.value = 103;
-            } else if (name === 'bw') {
-                grayscale = true;
-                controls.contrast.value = 120;
-            } else if (name === 'vintage') {
-                sepia = true;
-                controls.contrast.value = 92;
-                controls.brightness.value = 96;
-            }
-
-            syncToggles();
-            renderCanvas();
-        }
-
-        function syncToggles() {
-            $('toggleGrayscale').classList.toggle('active', grayscale);
-            $('toggleSepia').classList.toggle('active', sepia);
-            $('toggleInvert').classList.toggle('active', invert);
-        }
-
-        function computeCroppedSourceRect(imgW, imgH, ratioStr) {
-            if (ratioStr === 'original') return { sx: 0, sy: 0, sw: imgW, sh: imgH };
-            const parts = ratioStr.split(':').map(Number);
-            const targetRatio = parts[0] / parts[1];
-            const currentRatio = imgW / imgH;
-            if (currentRatio > targetRatio) {
-                const sw = Math.round(imgH * targetRatio);
-                return { sx: Math.round((imgW - sw) / 2), sy: 0, sw, sh: imgH };
-            } else {
-                const sh = Math.round(imgW / targetRatio);
-                return { sx: 0, sy: Math.round((imgH - sh) / 2), sw: imgW, sh };
-            }
-        }
-
-        function drawRoundedRectPath(c, x, y, w, h, r) {
-            const rad = Math.min(r, w / 2, h / 2);
-            c.beginPath();
-            c.moveTo(x + rad, y);
-            c.arcTo(x + w, y, x + w, y + h, rad);
-            c.arcTo(x + w, y + h, x, y + h, rad);
-            c.arcTo(x, y + h, x, y, rad);
-            c.arcTo(x, y, x + w, y, rad);
-            c.closePath();
-        }
-
-        function renderCanvas(exportMode = false) {
-            updateSliderLabels();
-            if (!sourceImg) return;
-
-            const crop = computeCroppedSourceRect(sourceImg.naturalWidth, sourceImg.naturalHeight, controls.aspectRatio.value);
-            const normRot = ((rotation % 360) + 360) % 360;
-            const swapped = normRot === 90 || normRot === 270;
-
-            let baseW = swapped ? crop.sh : crop.sw;
-            let baseH = swapped ? crop.sw : crop.sh;
-
-            if (!exportMode) {
-                const maxSide = 820;
-                const scale = Math.min(1, maxSide / Math.max(baseW, baseH));
-                baseW = Math.max(120, Math.round(baseW * scale));
-                baseH = Math.max(120, Math.round(baseH * scale));
-            }
-
-            const borderPx = Number(controls.borderWidth.value) || 0;
-            const radiusPx = Number(controls.cornerRadius.value) || 0;
-
-            canvas.width = baseW + borderPx * 2;
-            canvas.height = baseH + borderPx * 2;
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            if (borderPx > 0) {
-                ctx.fillStyle = controls.borderColor.value;
-                drawRoundedRectPath(ctx, 0, 0, canvas.width, canvas.height, radiusPx + 4);
-                ctx.fill();
-            }
-
-            ctx.save();
-            if (radiusPx > 0) {
-                drawRoundedRectPath(ctx, borderPx, borderPx, baseW, baseH, radiusPx);
-                ctx.clip();
-            }
-
-            const filterParts = [
-                `brightness(${controls.brightness.value}%)`,
-                `contrast(${controls.contrast.value}%)`,
-                `saturate(${controls.saturation.value}%)`,
-                `hue-rotate(${controls.hue.value}deg)`,
-                `blur(${controls.blur.value}px)`,
-                `opacity(${Number(controls.opacity.value) / 100})`
-            ];
-            if (grayscale) filterParts.push('grayscale(100%)');
-            if (sepia) filterParts.push('sepia(80%)');
-            if (invert) filterParts.push('invert(100%)');
-            ctx.filter = filterParts.join(' ');
-
-            ctx.translate(borderPx + baseW / 2, borderPx + baseH / 2);
-            ctx.rotate((normRot * Math.PI) / 180);
-            ctx.scale(flipH ? -1 : 1, flipV ? -1 : 1);
-
-            const drawW = swapped ? baseH : baseW;
-            const drawH = swapped ? baseW : baseH;
-            ctx.drawImage(sourceImg, crop.sx, crop.sy, crop.sw, crop.sh, -drawW / 2, -drawH / 2, drawW, drawH);
-            ctx.restore();
-
-            $('metaDims').textContent = `${canvas.width} × ${canvas.height} px`;
-        }
-
-        function exportImage(mime, ext) {
-            if (!sourceImg) return;
-            renderCanvas(true);
-            const link = document.createElement('a');
-            link.download = `omnikit-photo-studio.${ext}`;
-            link.href = canvas.toDataURL(mime, 0.94);
-            link.click();
-            renderCanvas(false);
-            setStatus(`Exported ${ext.toUpperCase()} (${canvas.width} × ${canvas.height} px).`);
-        }
-
-        photoInput.addEventListener('change', e => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const img = new Image();
-                img.onload = () => {
-                    sourceImg = img;
-                    renderCanvas();
-                    setStatus(`Loaded "${file.name}" (${img.naturalWidth} × ${img.naturalHeight} px).`);
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-        });
-
-        document.querySelectorAll('.preset-btn').forEach(btn => {
-            btn.addEventListener('click', () => applyPresetValues(btn.dataset.preset));
-        });
-
-        Object.values(controls).forEach(inp => {
-            inp.addEventListener('input', () => renderCanvas());
-            inp.addEventListener('change', () => renderCanvas());
-        });
-
-        $('toggleGrayscale').addEventListener('click', () => { grayscale = !grayscale; syncToggles(); renderCanvas(); });
-        $('toggleSepia').addEventListener('click', () => { sepia = !sepia; syncToggles(); renderCanvas(); });
-        $('toggleInvert').addEventListener('click', () => { invert = !invert; syncToggles(); renderCanvas(); });
-
-        $('rotLeftBtn').addEventListener('click', () => { rotation -= 90; renderCanvas(); });
-        $('rotRightBtn').addEventListener('click', () => { rotation += 90; renderCanvas(); });
-        $('flipHBtn').addEventListener('click', () => { flipH = !flipH; renderCanvas(); });
-        $('flipVBtn').addEventListener('click', () => { flipV = !flipV; renderCanvas(); });
-
-        $('dlPngBtn').addEventListener('click', () => exportImage('image/png', 'png'));
-        $('dlJpgBtn').addEventListener('click', () => exportImage('image/jpeg', 'jpg'));
-
-        $('resetEditsBtn').addEventListener('click', () => {
-            rotation = 0;
-            flipH = false;
-            flipV = false;
-            controls.aspectRatio.value = 'original';
-            controls.borderWidth.value = '0';
-            controls.borderColor.value = '#ffffff';
-            controls.cornerRadius.value = '12';
-            applyPresetValues('original');
-            setStatus('All studio adjustments reset.');
-        });
-
-        createDefaultArtwork();
-    })();
-    </script>
+<script>
+(function(){
+const $=i=>document.getElementById(i),cv=$('cv'),KEY='omnikit_photo_v2',HK='omnikit_photo_looks';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const DEF={br:100,co:100,sa:100,hu:0,bl:0,gr:0,se:0,inv:0,rot:0,ang:0,fh:1,fv:1,ratio:0,bw:0,bc:'#ffffff',rad:0};
+let s={...DEF,...load(KEY,{})},img;
+/* name br co sa hu gr se */
+const FILTERS='Original,100,100,100,0,0,0;Vivid,104,112,145,0,0,0;Cinematic,95,122,85,-8,0,15;Warm,103,100,120,-8,0,35;Cool,102,104,105,12,0,0;Vintage,96,92,90,0,0,65;Retro,105,90,120,-15,0,40;Mono,100,100,100,0,100,0;Noir,88,145,100,0,100,0;Silver,115,90,100,0,100,0;Sepia,100,100,100,0,0,100;Fade,112,78,85,0,0,10;Matte,106,85,95,0,0,15;Punch,100,135,125,0,0,0;Soft,108,88,95,0,0,8;Bright,120,105,108,0,0,0;Moody,82,120,80,0,0,10;Golden,108,105,130,-10,0,30;Arctic,112,108,75,15,0,0;Forest,95,110,115,18,0,10;Rose,106,98,112,-22,0,12;Dreamy,116,85,120,-5,0,0;Muted,100,95,60,0,0,0;Drama,92,155,110,0,0,0'.split(';').map(x=>x.split(','));
+/* name br co sa */
+const FIXES='Lift Shadows,115,92,100;Brighten,125,100,100;Very Dark Photo,150,108,105;Tame Highlights,85,105,100;Overexposed,75,115,108;Add Contrast,100,125,100;Soften Contrast,102,85,100;Dehaze,96,128,115;Boost Color,100,102,135;Calm Color,100,100,75;Portrait,108,96,95;Landscape,102,115,130;Food,108,112,128;Product,116,112,105;Document,120,165,0;Indoor,118,105,102;Sunny Day,93,112,112;Cloudy Day,110,115,118;Night,135,118,90;Social Ready,106,110,115'.split(';').map(x=>x.split(','));
+const RATIOS=['Original','1:1','4:5','5:4','3:4','4:3','2:3','3:2','9:16','16:9','5:7','7:5','8:10','10:8','1:2','2:1','21:9','9:21','3:1','4:1','1.91:1','1.85:1'];
+/* name width(% of short side) color radius(%) */
+const FRAMES='None,0,#ffffff,0;Thin White,2,#ffffff,0;White,4,#ffffff,0;Gallery,8,#ffffff,0;Thin Black,2,#000000,0;Black,4,#000000,0;Museum,9,#111111,0;Cream,6,#fdf6e3,0;Gold,4,#c9a227,0;Silver,4,#c0c0c0,0;Wood,6,#7c4a21,0;Navy,4,#1e3a8a,0;Forest,4,#14532d,0;Crimson,4,#b91c1c,0;Blush,6,#fbcfe8,0;Sky,6,#bae6fd,0;Rounded,0,#ffffff,6;Very Round,0,#ffffff,18;Card,4,#ffffff,7;Dark Card,4,#0f172a,7'.split(';').map(x=>x.split(','));
+const ANGLES=[0,1,-1,2,-2,3,-3,4,-4,5,-5,7,-7,10,-10,15,-15,20,-20,45];
+const GROUPS=[['Filters',FILTERS.map(f=>[f[0],{br:+f[1],co:+f[2],sa:+f[3],hu:+f[4],gr:+f[5],se:+f[6]}])],
+['Fixes',FIXES.map(f=>[f[0],{br:+f[1],co:+f[2],sa:+f[3]}])],
+['Crop',RATIOS.map((r,i)=>[r,{ratio:i}])],
+['Frames',FRAMES.map(f=>[f[0],{bw:+f[1],bc:f[2],rad:+f[3]}])],
+['Straighten',ANGLES.map(a=>[a+'°',{ang:a}])]];
+GROUPS.forEach(([name,list],g)=>{
+ const t=document.createElement('button');t.className='b'+(g?'':' on');t.textContent=name;
+ const p=document.createElement('div');p.className='pane grid'+(g?'':' on');
+ p.style.display='';
+ list.forEach(([n,v])=>{const b=document.createElement('button');b.className='b';b.textContent=n;b.onclick=()=>{p.querySelectorAll('.b').forEach(x=>x.classList.remove('on'));b.classList.add('on');Object.assign(s,v);draw()};p.appendChild(b)});
+ t.onclick=()=>{document.querySelectorAll('#tabs .b,.pane').forEach(x=>x.classList.remove('on'));t.classList.add('on');p.classList.add('on')};
+ $('tabs').appendChild(t);$('panes').appendChild(p);
+});
+document.head.insertAdjacentHTML('beforeend','<style>.pane.grid{display:none}.pane.grid.on{display:grid}</style>');
+/* Pixel processing: works even where canvas filters are unsupported (e.g. Safari) */
+function colorize(c,w,h){
+ const im=c.getImageData(0,0,w,h),d=im.data,br=s.br/100,co=s.co/100,sa=(s.sa/100)*(1-s.gr/100),se=s.se/100;
+ const a=s.hu*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
+ const m=[.213+cs*.787-sn*.213,.715-cs*.715-sn*.715,.072-cs*.072+sn*.928,.213-cs*.213+sn*.143,.715+cs*.285+sn*.14,.072-cs*.072-sn*.283,.213-cs*.213-sn*.787,.715-cs*.715+sn*.715,.072+cs*.928+sn*.072];
+ for(let i=0;i<d.length;i+=4){
+  let r=(d[i]*br-128)*co+128,g=(d[i+1]*br-128)*co+128,b=(d[i+2]*br-128)*co+128;
+  const l=.213*r+.715*g+.072*b;r=l+(r-l)*sa;g=l+(g-l)*sa;b=l+(b-l)*sa;
+  let R=m[0]*r+m[1]*g+m[2]*b,G=m[3]*r+m[4]*g+m[5]*b,B=m[6]*r+m[7]*g+m[8]*b;
+  if(se){const x=.393*R+.769*G+.189*B,y=.349*R+.686*G+.168*B,z=.272*R+.534*G+.131*B;R+=(x-R)*se;G+=(y-G)*se;B+=(z-B)*se}
+  if(s.inv){R=255-R;G=255-G;B=255-B}
+  d[i]=R;d[i+1]=G;d[i+2]=B;
+ }
+ c.putImageData(im,0,0);
+}
+function render(max){
+ const W=img.width,H=img.height;let sw=W,sh=H;
+ if(s.ratio){const p=RATIOS[s.ratio].split(':'),r=p[0]/p[1];if(W/H>r)sw=H*r;else sh=W/r}
+ const side=s.rot%180!==0,k=Math.min(1,max/Math.max(sw,sh)),w=Math.max(1,Math.round((side?sh:sw)*k)),h=Math.max(1,Math.round((side?sw:sh)*k));
+ const t=document.createElement('canvas');t.width=w;t.height=h;const c=t.getContext('2d');
+ const a=s.ang*Math.PI/180,z=Math.cos(Math.abs(a))+Math.sin(Math.abs(a))*Math.max(w/h,h/w);
+ c.translate(w/2,h/2);c.rotate(a);c.scale(z,z);c.rotate(s.rot*Math.PI/180);c.scale(s.fh,s.fv);
+ const dw=side?h:w,dh=side?w:h;c.drawImage(img,(W-sw)/2,(H-sh)/2,sw,sh,-dw/2,-dh/2,dw,dh);
+ c.setTransform(1,0,0,1,0,0);
+ if(+s.bl){const f=1+s.bl*Math.max(w,h)/1000,u=document.createElement('canvas');u.width=Math.max(1,w/f);u.height=Math.max(1,h/f);u.getContext('2d').drawImage(t,0,0,u.width,u.height);c.imageSmoothingQuality='high';c.clearRect(0,0,w,h);c.drawImage(u,0,0,w,h)}
+ colorize(c,w,h);
+ const m=Math.min(w,h),bw=Math.round(m*s.bw/100),rad=m*s.rad/100;
+ const o=document.createElement('canvas');o.width=w+bw*2;o.height=h+bw*2;const x=o.getContext('2d');
+ const path=(X,Y,w2,h2,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w2,Y,X+w2,Y+h2,r);x.arcTo(X+w2,Y+h2,X,Y+h2,r);x.arcTo(X,Y+h2,X,Y,r);x.arcTo(X,Y,X+w2,Y,r);x.closePath()};
+ if(bw){x.fillStyle=s.bc;path(0,0,o.width,o.height,rad?rad+bw:0);x.fill()}
+ path(bw,bw,w,h,rad);x.clip();x.drawImage(t,bw,bw);
+ return o;
+}
+let timer;
+function draw(){
+ ['br','co','sa','hu','bl'].forEach(i=>{$(i).value=s[i];$('o_'+i).textContent=s[i]});
+ store(KEY,s);cancelAnimationFrame(timer);
+ timer=requestAnimationFrame(()=>{if(!img)return;const o=render(900);cv.width=o.width;cv.height=o.height;cv.getContext('2d').drawImage(o,0,0);$('info').textContent='Original: '+img.width+' × '+img.height+' px'});
+}
+const say=m=>$('info').textContent=m;
+function open(f){
+ if(!f||!f.type.startsWith('image/'))return say('Please choose an image file.');
+ const u=URL.createObjectURL(f),i=new Image();
+ i.onload=()=>{img=i;URL.revokeObjectURL(u);draw()};
+ i.onerror=()=>say('This image format cannot be opened by your browser.');
+ i.src=u;
+}
+$('file').onchange=e=>open(e.target.files[0]);
+const st=$('stage');
+st.ondragover=e=>{e.preventDefault();st.classList.add('drag')};st.ondragleave=()=>st.classList.remove('drag');
+st.ondrop=e=>{e.preventDefault();st.classList.remove('drag');open(e.dataTransfer.files[0])};
+['br','co','sa','hu','bl'].forEach(i=>$(i).oninput=e=>{s[i]=+e.target.value;draw()});
+const ACT={left:()=>s.rot=(s.rot+270)%360,right:()=>s.rot=(s.rot+90)%360,fh:()=>s.fh*=-1,fv:()=>s.fv*=-1,inv:()=>s.inv^=1};
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{ACT[b.dataset.act]();draw()});
+const blob=type=>new Promise((ok,no)=>{let o=render(4096);if(type==='image/jpeg'){const j=document.createElement('canvas');j.width=o.width;j.height=o.height;const c=j.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,j.width,j.height);c.drawImage(o,0,0);o=j}o.toBlob(b=>b?ok(b):no(),type,.93)});
+document.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>{if(!img)return;blob('image/'+b.dataset.dl).then(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);const ext=f.type.split('/')[1].replace('jpeg','jpg');a.download='edited-photo.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);say('Downloaded '+ext.toUpperCase())}).catch(()=>say('Export failed. Try a smaller photo.'))});
+$('copy').onclick=()=>{if(!img)return;try{navigator.clipboard.write([new ClipboardItem({'image/png':blob('image/png')})]).then(()=>say('Image copied.'),()=>say('Copy was blocked. Please download instead.'))}catch(e){say('Copy is not supported here. Please download instead.')}};
+function hist(){
+ const list=load(HK,[]),w=$('hist');w.textContent='';
+ list.forEach(x=>{const i=new Image();i.src=x.t;i.alt='Saved look';i.tabIndex=0;i.onclick=()=>{s={...DEF,...x.s};draw()};i.onkeydown=e=>{if(e.key==='Enter')i.onclick()};w.appendChild(i)});
+}
+$('save').onclick=()=>{if(!img)return;const o=render(90);store(HK,[{s:{...s},t:o.toDataURL('image/jpeg',.7)},...load(HK,[])].slice(0,8));hist();say('Look saved.')};
+$('clear').onclick=()=>{store(HK,[]);hist()};
+$('reset').onclick=()=>{s={...DEF};document.querySelectorAll('.pane .b').forEach(x=>x.classList.remove('on'));draw()};
+const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,800);
+g.addColorStop(0,'#60a5fa');g.addColorStop(1,'#fed7aa');x.fillStyle=g;x.fillRect(0,0,1200,800);
+x.fillStyle='#fde047';x.beginPath();x.arc(880,230,90,0,7);x.fill();
+[['#6366f1',420],['#15803d',560]].forEach(([col,y])=>{x.fillStyle=col;x.beginPath();x.moveTo(0,800);x.lineTo(0,y+90);x.lineTo(330,y-60);x.lineTo(640,y+130);x.lineTo(930,y);x.lineTo(1200,y+110);x.lineTo(1200,800);x.fill()});
+const first=new Image();first.onload=()=>{if(!img){img=first;draw()}};first.src=c.toDataURL();
+hist();draw();
+})();
+</script>
 </body>
 </html>
