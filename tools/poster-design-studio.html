@@ -242,7 +242,10 @@
         align-items: start;
       }
       @media (max-width: 1024px) {
-        .workspace { grid-template-columns: 1fr; }
+        .workspace { grid-template-columns: minmax(0, 1fr); }
+        .stage-panel { order: -1; position: static !important; }
+        .stage-canvas-wrap { min-height: 0 !important; padding: 14px !important; }
+        canvas#posterCanvas { max-height: 55vh !important; }
       }
 
       .panel {
@@ -529,6 +532,13 @@
         .stage-canvas-wrap { background: none; padding: 0; }
         canvas#posterCanvas { max-height: none; box-shadow: none; }
       }
+      .tpl-swatch { height:104px; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:5px; position:relative; }
+      .tpl-swatch::after { content:''; position:absolute; inset:6px; border:1px solid var(--a); opacity:.6; border-radius:4px; }
+      .tpl-swatch.arch::after { border-radius:50% 50% 4px 4px / 45% 45% 4px 4px; }
+      .tpl-swatch b { font-size:12px; line-height:1.3; max-width:85%; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .tpl-swatch i { font-style:normal; font-size:8px; background:var(--a); color:#0f172a; text-shadow:none; padding:2px 7px; border-radius:9px; }
+      .themes { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:10px; }
+      .themes button { height:36px; border-radius:9px; border:2px solid var(--border); cursor:pointer; }
     </style>
 </head>
 <body class="light-theme">
@@ -556,6 +566,7 @@
         <span class="logo-badge">75+ Templates</span>
       </div>
       <div class="studio-toolbar-actions">
+        <button class="btn" id="langBtn" type="button">বাংলা</button>
         <button class="btn" id="saveDraftBtn" type="button"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button>
         <button class="btn" id="copyImgBtn" type="button"><i class="fa-regular fa-copy"></i> Copy PNG</button>
         <button class="btn" id="downloadJpgBtn" type="button">JPG</button>
@@ -611,7 +622,7 @@
               <div class="grid-2">
                 <div class="field">
                   <label for="fPerson">Candidate / Speaker / Author</label>
-                  <input type="text" id="fPerson" value="Tariq Rahman">
+                  <input type="text" id="fPerson" value="Your Name">
                 </div>
                 <div class="field">
                   <label for="fRole">Title / Designation</label>
@@ -654,6 +665,8 @@
                   <option value="2480x3508">A4 High-DPI Print (2480 × 3508)</option>
                 </select>
               </div>
+
+              <div class="section-title">Premium Design</div><div class="grid-2"><div class="field"><label for="fLayout">Design Style</label><select id="fLayout"><option value="glow">Soft Light</option><option value="royal">Royal Frame</option><option value="arch">Mosque Arch</option><option value="ribbon">Ribbon</option><option value="clean">Clean</option></select></div><div class="field"><label for="fEffect">Headline Effect</label><select id="fEffect"><option value="shadow">Soft Shadow</option><option value="gold">Gold Foil</option><option value="neon">Neon Glow</option><option value="outline">Outline</option><option value="flat">Flat</option></select></div><div class="field"><label for="fBorder">Border</label><select id="fBorder"><option value="line">Single Line</option><option value="double">Double Line</option><option value="corner">Corners</option><option value="off">No Border</option></select></div><div class="field"><label for="fFootStyle">Bottom Card</label><select id="fFootStyle"><option value="glass">Glass</option><option value="solid">Solid</option><option value="off">No Card</option></select></div><div class="field"><label for="fSubScale">Subtitle Size</label><input type="range" id="fSubScale" min="60" max="150" value="100"></div><div class="field"><label for="fPortraitScale">Photo Size</label><input type="range" id="fPortraitScale" min="60" max="150" value="100"></div><div class="field"><label for="fLogoScale">Logo Size</label><input type="range" id="fLogoScale" min="60" max="200" value="100"></div></div><div class="section-title">Color Themes</div><div class="themes" id="themes"></div>
 
               <div class="section-title">Typography &amp; Alignment</div>
               <div class="grid-2">
@@ -990,6 +1003,8 @@
         sub: arr[7],
         cta: arr[8],
         pattern: arr[9],
+        layout: arr[0].includes('Ink Paper') ? 'clean' : cat === 'waz' ? (idx % 3 === 2 ? 'royal' : 'arch') : cat === 'hand' ? ['royal','glow','clean'][idx % 3] : ['ribbon','glow','royal'][idx % 3],
+        effect: arr[0].includes('Ink Paper') ? 'flat' : cat === 'waz' || (cat === 'hand' && idx % 3 === 0) ? 'gold' : 'shadow',
         textColor: arr[0].includes('Ink Paper') ? '#0f172a' : '#ffffff',
         font: /[\u0980-\u09FF]/.test(arr[6])
           ? (cat === 'hand' ? "'Galada', cursive" : "'Hind Siliguri', sans-serif")
@@ -1007,7 +1022,78 @@
       let bgImg = null, portraitImg = null, logoImg = null;
       const HISTORY_KEY = 'pds_history_v2';
 
-      function setStatus(msg) { $('statusText').textContent = msg; }
+      const BN = {
+        'Premium Design':'প্রিমিয়াম ডিজাইন','Design Style':'ডিজাইন স্টাইল','Soft Light':'নরম আলো','Royal Frame':'রাজকীয় ফ্রেম','Mosque Arch':'মসজিদ মেহরাব','Ribbon':'রিবন','Clean':'সাধারণ',
+        'Headline Effect':'শিরোনাম ইফেক্ট','Soft Shadow':'হালকা ছায়া','Gold Foil':'সোনালী','Neon Glow':'নিয়ন আলো','Outline':'আউটলাইন','Flat':'সমতল',
+        'Border':'বর্ডার','Single Line':'এক লাইন','Double Line':'দুই লাইন','Corners':'কোণা','No Border':'বর্ডার নেই','Bottom Card':'নিচের কার্ড','Glass':'স্বচ্ছ','Solid':'গাঢ়','No Card':'কার্ড নেই',
+        'Subtitle Size':'উপশিরোনামের আকার','Photo Size':'ছবির আকার','Logo Size':'লোগোর আকার','Color Themes':'রেডিমেড রং',
+        'Poster Design Studio':'পোস্টার ডিজাইন স্টুডিও','75+ Templates':'৭৫+ টেমপ্লেট','Save Draft':'খসড়া সেভ','Copy PNG':'PNG কপি','Download PNG':'PNG ডাউনলোড',
+        'Templates':'টেমপ্লেট','Content':'লেখা','Style & Media':'স্টাইল ও ছবি','History':'ইতিহাস',
+        'Vote (25)':'ভোট (২৫)','Calligraphy (25)':'ক্যালিগ্রাফি (২৫)','Islamic / Waz (25)':'ইসলামিক / ওয়াজ (২৫)','Election':'নির্বাচন','Calligraphy':'ক্যালিগ্রাফি','Islamic / Waz':'ইসলামিক / ওয়াজ',
+        'Search 75 templates...':'৭৫টি টেমপ্লেটে খুঁজুন...','Text Content (Supports English & বাংলা)':'লেখা (বাংলা ও English)',
+        'Top Badge / Label':'উপরের ব্যাজ','Action Pill / Symbol':'বাটনের লেখা','Main Headline':'প্রধান শিরোনাম','Subtitle / Manifesto / Verse':'উপশিরোনাম / বিবরণ',
+        'Candidate / Speaker / Author':'প্রার্থী / বক্তা / লেখক','Title / Designation':'পদবি','Date & Time':'তারিখ ও সময়','Location / Venue':'স্থান','Footer Note / Organizer':'নিচের লেখা / আয়োজক',
+        'Canvas Size (Tiny Sticker to Large Banner)':'পোস্টারের সাইজ','Output Resolution Preset':'রেজোলিউশন',
+        'Tiny Square / Sticker (512 × 512)':'ছোট স্টিকার (512 × 512)','Profile / Badge (800 × 800)':'প্রোফাইল / ব্যাজ (800 × 800)','Instagram Square (1080 × 1080)':'ইনস্টাগ্রাম স্কয়ার (1080 × 1080)',
+        'Poster / Portrait 4:5 (1080 × 1350)':'পোস্টার 4:5 (1080 × 1350)','Story / Reel / Flyer 9:16 (1080 × 1920)':'স্টোরি / রিল 9:16 (1080 × 1920)','Facebook / Link Share (1200 × 630)':'ফেসবুক শেয়ার (1200 × 630)',
+        'YouTube Thumbnail (1280 × 720)':'ইউটিউব থাম্বনেইল (1280 × 720)','Presentation Slide 16:9 (1600 × 900)':'স্লাইড 16:9 (1600 × 900)','A4 Flyer Standard (1414 × 2000)':'A4 ফ্লায়ার (1414 × 2000)',
+        'Large Poster Print (2000 × 2828)':'বড় পোস্টার প্রিন্ট (2000 × 2828)','Wide Event Banner (2400 × 1000)':'চওড়া ব্যানার (2400 × 1000)','A4 High-DPI Print (2480 × 3508)':'A4 হাই-রেজোলিউশন (2480 × 3508)',
+        'Typography & Alignment':'ফন্ট ও অ্যালাইনমেন্ট','Font Family':'ফন্ট','Text Alignment':'লেখার অবস্থান','Center':'মাঝে','Left':'বামে','Right':'ডানে',
+        'Headline Scale':'শিরোনামের আকার','Pattern Overlay':'প্যাটার্ন','None (Clean)':'নেই','Minimal Dots':'ডট','SaaS Grid':'গ্রিড','Islamic Geometric':'ইসলামিক নকশা','Radial Glow':'আলোর আভা',
+        'Colors & Gradient Backdrop':'রং ও ব্যাকগ্রাউন্ড','Start':'শুরু','Middle':'মাঝ','End':'শেষ','Text Color':'লেখার রং','Accent / Pill':'হাইলাইট রং',
+        'Uploads (100% Local & Private)':'ছবি আপলোড (আপনার ডিভাইসেই থাকে)','1. Background Photo':'১. ব্যাকগ্রাউন্ড ছবি','Opacity':'স্বচ্ছতা','Remove BG':'ছবি সরান',
+        '2. Candidate / Speaker Portrait':'২. প্রার্থী / বক্তার ছবি','Circle Frame':'গোল ফ্রেম','Rounded Card':'চারকোনা ফ্রেম','Remove Portrait':'ছবি সরান',
+        '3. Organization / Party Logo':'৩. সংগঠন / দলের লোগো','Top Left':'উপরে বামে','Top Right':'উপরে ডানে','Top Center':'উপরে মাঝে','Remove Logo':'লোগো সরান',
+        'Saved Local Drafts (Max 12)':'সেভ করা খসড়া (সর্বোচ্চ ১২)',"Drafts are stored privately in your browser's LocalStorage. Click Load to restore text, colors, font, and size.":'খসড়া শুধু আপনার ব্রাউজারে থাকে। ফিরিয়ে আনতে "খুলুন" চাপুন।',
+        'Clear All History':'সব মুছুন','No saved drafts yet. Click "Save Draft" above.':'এখনো কোনো খসড়া নেই। উপরের "খসড়া সেভ" চাপুন।','Load':'খুলুন',
+        'Live High-Res Canvas':'লাইভ প্রিভিউ','Print':'প্রিন্ট','Reset':'রিসেট','No watermarks • Instant export':'ওয়াটারমার্ক নেই • সাথে সাথে ডাউনলোড',
+        'Ready • All processing runs locally in your browser.':'প্রস্তুত • সব কাজ আপনার ব্রাউজারেই হয়।',
+        'Applied template':'টেমপ্লেট বসানো হয়েছে','Loaded draft':'খসড়া খোলা হয়েছে','Draft saved to LocalStorage.':'খসড়া সেভ হয়েছে।','Could not save draft.':'খসড়া সেভ করা যায়নি।','History cleared.':'সব খসড়া মুছে ফেলা হয়েছে।',
+        'Background photo loaded privately.':'ব্যাকগ্রাউন্ড ছবি যোগ হয়েছে।','Portrait loaded privately.':'প্রার্থীর ছবি যোগ হয়েছে।','Logo loaded privately.':'লোগো যোগ হয়েছে।',
+        'Background removed.':'ব্যাকগ্রাউন্ড ছবি সরানো হয়েছে।','Portrait removed.':'ছবি সরানো হয়েছে।','Logo removed.':'লোগো সরানো হয়েছে।',
+        'Downloaded high-resolution PNG.':'PNG ডাউনলোড হয়েছে।','Downloaded JPG.':'JPG ডাউনলোড হয়েছে।','Copied poster PNG to clipboard!':'পোস্টার কপি হয়েছে!',
+        'Copy blocked by browser—use Download PNG instead.':'ব্রাউজার কপি করতে দেয়নি, PNG ডাউনলোড করুন।','Studio reset to default.':'সব আগের অবস্থায় ফেরানো হয়েছে।'
+      };
+      let lang = 'en';
+      try { lang = localStorage.getItem('pds_lang') || 'en'; } catch {}
+      const t = k => (lang === 'bn' && BN[k]) || k;
+      const original = new WeakMap();
+
+      // Only the interface is translated; poster text stays as typed.
+      function translateUI() {
+        document.querySelectorAll('.studio-toolbar, .controls-col, .stage-panel').forEach(root => {
+          const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          let n;
+          while ((n = walk.nextNode())) {
+            if (n.parentElement.closest('#statusText, #dimBadge, #langBtn, .tpl-name, .tpl-swatch, .history-item-meta')) continue;
+            if (!original.has(n)) original.set(n, n.nodeValue);
+            const src = original.get(n), key = src.trim().replace(/\s+/g, ' ');
+            if (BN[key]) n.nodeValue = lang === 'bn' ? src.replace(src.trim(), () => BN[key]) : src;
+          }
+        });
+        $('tplSearch').placeholder = t('Search 75 templates...');
+        $('langBtn').textContent = lang === 'bn' ? 'English' : 'বাংলা';
+      }
+
+      function setStatus(msg, extra) { $('statusText').textContent = t(msg) + (extra ? `: ${extra}` : ''); }
+
+      const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+      const DETAIL_IDS = ['fPerson','fRole','fDate','fVenue','fFooter'];
+      const SAMPLES = {
+        en: {
+          vote: ['Your Name', 'Independent Candidate • Ward 05', 'Election Day • Date', 'Your Area', 'Published by the Campaign Committee'],
+          hand: ['Author Name', 'Writer', 'Date', 'Your City', ''],
+          waz:  ['Speaker Name', 'Chief Speaker', 'Friday • After Asr', 'Central Mosque Ground', 'Organized by the Local Committee']
+        },
+        bn: {
+          vote: ['আপনার নাম', 'স্বতন্ত্র প্রার্থী • ওয়ার্ড ০৫', 'নির্বাচনের তারিখ', 'আপনার এলাকা', 'প্রচারে: নির্বাচন পরিচালনা কমিটি'],
+          hand: ['লেখকের নাম', 'লেখক', 'তারিখ', 'আপনার শহর', ''],
+          waz:  ['বক্তার নাম', 'প্রধান বক্তা', 'শুক্রবার • বাদ আসর', 'কেন্দ্রীয় মসজিদ মাঠ', 'আয়োজনে: এলাকাবাসী']
+        }
+      };
+      const edited = new Set();
+      DETAIL_IDS.forEach(id => $(id).addEventListener('input', () => edited.add(id)));
 
       function renderTemplates() {
         const q = $('tplSearch').value.trim().toLowerCase();
@@ -1019,13 +1105,14 @@
 
         $('tplGrid').innerHTML = filtered.map(t => `
           <button type="button" class="tpl-card ${t.id === activeTplId ? 'active' : ''}" data-id="${t.id}">
-            <div class="tpl-swatch" style="background:linear-gradient(135deg, ${t.c1}, ${t.c2}, ${t.c3});">${t.badge}</div>
+            <div class="tpl-swatch ${t.layout}" style="--a:${t.accent};color:${t.textColor};background:linear-gradient(135deg, ${t.c1}, ${t.c2}, ${t.c3});"><i>${t.badge}</i><b>${t.title}</b></div>
             <div class="tpl-meta">
               <div class="tpl-name">${t.name}</div>
               <div class="tpl-sub">${t.cat === 'vote' ? 'Election' : t.cat === 'hand' ? 'Calligraphy' : 'Islamic / Waz'}</div>
             </div>
           </button>
         `).join('');
+        translateUI();
 
         $('tplGrid').querySelectorAll('.tpl-card').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1035,22 +1122,27 @@
         });
       }
 
-      function applyTemplate(t) {
-        activeTplId = t.id;
-        $('fBadge').value = t.badge;
-        $('fTitle').value = t.title;
-        $('fSub').value = t.sub;
-        $('fCta').value = t.cta;
-        $('fC1').value = t.c1;
-        $('fC2').value = t.c2;
-        $('fC3').value = t.c3;
-        $('fAccentColor').value = t.accent;
-        $('fTextColor').value = t.textColor;
-        $('fPattern').value = t.pattern;
-        $('fFont').value = t.font;
+      function applyTemplate(tpl) {
+        activeTplId = tpl.id;
+        $('fBadge').value = tpl.badge;
+        $('fTitle').value = tpl.title;
+        $('fSub').value = tpl.sub;
+        $('fCta').value = tpl.cta;
+        $('fC1').value = tpl.c1;
+        $('fC2').value = tpl.c2;
+        $('fC3').value = tpl.c3;
+        $('fAccentColor').value = tpl.accent;
+        $('fTextColor').value = tpl.textColor;
+        $('fPattern').value = tpl.pattern;
+        $('fFont').value = tpl.font;
+        $('fLayout').value = tpl.layout;
+        $('fEffect').value = tpl.effect;
+        $('fBorder').value = tpl.layout === 'royal' ? 'corner' : tpl.layout === 'arch' ? 'double' : 'line';
+        const set = SAMPLES[/[\u0980-\u09FF]/.test(tpl.title) ? 'bn' : 'en'][tpl.cat];
+        DETAIL_IDS.forEach((id, i) => { if (!edited.has(id)) $(id).value = set[i]; });
         renderTemplates();
         drawPoster();
-        setStatus(`Applied template: ${t.name}`);
+        setStatus('Applied template', tpl.name);
       }
 
       function roundRect(x, y, w, h, r) {
@@ -1122,7 +1214,112 @@
         ctx.restore();
       }
 
+      const UI_FONT = "'Inter', 'Hind Siliguri', sans-serif";
+
+      // Every chosen font falls back to Hind Siliguri for Bangla letters.
+      const stack = f => f.includes('Hind Siliguri') ? f : f.replace(/,\s*(serif|sans-serif|cursive)$/, ", 'Hind Siliguri', $1");
+
+      // Canvas does not wait for web fonts, so load them and draw again.
+      function drawLayout(w, h, m, accent, style) {
+        ctx.save();
+        ctx.strokeStyle = ctx.fillStyle = accent;
+        if (style === 'glow') {
+          [[w * 0.9, h * 0.08], [w * 0.05, h * 0.72]].forEach(([x, y]) => {
+            const g = ctx.createRadialGradient(x, y, 0, x, y, m * 0.65);
+            g.addColorStop(0, accent + '55'); g.addColorStop(1, accent + '00');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          });
+        } else if (style === 'ribbon') {
+          [[0.30, 0.95], [0.37, 0.35], [0.41, 0.18]].forEach(([r, a]) => {
+            ctx.globalAlpha = a; ctx.lineWidth = m * (a > 0.9 ? 0.018 : 0.035);
+            ctx.beginPath(); ctx.moveTo(w - m * r, 0); ctx.lineTo(w, m * r); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(0, h - m * r); ctx.lineTo(m * r, h); ctx.stroke();
+          });
+        } else if (style === 'arch') {
+          [0.045, 0.062].forEach((k, i) => {
+            const x = m * k, top = m * k, mid = w / 2, sh = Math.min(h * 0.3, w * 0.45);
+            ctx.globalAlpha = i ? 0.35 : 0.85; ctx.lineWidth = m * (i ? 0.002 : 0.005);
+            ctx.beginPath(); ctx.moveTo(x, h - x); ctx.lineTo(x, sh);
+            ctx.bezierCurveTo(x, sh * 0.45, mid * 0.65, sh * 0.4, mid, top);
+            ctx.bezierCurveTo(w - mid * 0.65, sh * 0.4, w - x, sh * 0.45, w - x, sh);
+            ctx.lineTo(w - x, h - x); ctx.closePath(); ctx.stroke();
+          });
+        } else if (style === 'royal') {
+          [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) => {
+            [0.17, 0.13, 0.09].forEach((r, i) => {
+              ctx.globalAlpha = 0.25 + i * 0.2; ctx.lineWidth = m * 0.003;
+              ctx.beginPath(); ctx.arc(x, y, m * r, 0, Math.PI * 2); ctx.stroke();
+            });
+          });
+        }
+        ctx.restore();
+      }
+
+      function drawBorder(w, h, m, pad, accent, type) {
+        if (type === 'off') return;
+        ctx.save();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = Math.max(2, m * 0.004);
+        const o = pad * 0.45;
+        if (type === 'corner') {
+          const l = m * 0.11;
+          ctx.lineWidth *= 2;
+          [[o, o, 1, 1], [w - o, o, -1, 1], [o, h - o, 1, -1], [w - o, h - o, -1, -1]].forEach(([x, y, a, b]) => {
+            ctx.beginPath(); ctx.moveTo(x + a * l, y); ctx.lineTo(x, y); ctx.lineTo(x, y + b * l); ctx.stroke();
+          });
+        } else {
+          ctx.globalAlpha = 0.6;
+          roundRect(o, o, w - o * 2, h - o * 2, m * 0.025); ctx.stroke();
+          if (type === 'double') { roundRect(o * 1.35, o * 1.35, w - o * 2.7, h - o * 2.7, m * 0.018); ctx.stroke(); }
+        }
+        ctx.restore();
+      }
+
+      function headline(text, x, y, size, maxW, color) {
+        const fx = $('fEffect').value;
+        ctx.save();
+        ctx.fillStyle = color;
+        if (fx === 'shadow') { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = size * 0.18; ctx.shadowOffsetY = size * 0.07; }
+        if (fx === 'neon') { ctx.shadowColor = $('fAccentColor').value; ctx.shadowBlur = size * 0.45; }
+        if (fx === 'gold') {
+          const g = ctx.createLinearGradient(0, y, 0, y + size);
+          [[0, '#fff6c8'], [0.45, '#f4cf5d'], [0.7, '#c6921f'], [1, '#f7df8a']].forEach(c => g.addColorStop(...c));
+          ctx.fillStyle = g; ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = size * 0.1; ctx.shadowOffsetY = size * 0.05;
+        }
+        if (fx === 'outline') {
+          ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.12; ctx.strokeStyle = 'rgba(0,0,0,0.7)';
+          ctx.strokeText(text, x, y, maxW);
+        }
+        ctx.fillText(text, x, y, maxW);
+        ctx.restore();
+      }
+
+      const THEMES = [['#022c22','#065f46','#0f172a','#facc15'],['#0f172a','#1d4ed8','#0c4a6e','#fbbf24'],['#450a0a','#991b1b','#1c1917','#fcd34d'],['#1e1b4b','#4c1d95','#0f172a','#f0abfc'],['#09090b','#1c1917','#000000','#d4af37'],['#042f2e','#0f766e','#134e4a','#fde68a'],['#4c0519','#be123c','#500724','#fecdd3'],['#431407','#c2410c','#7c2d12','#fef08a'],['#020617','#164e63','#083344','#67e8f9'],['#1a2e05','#3f6212','#14532d','#fef9c3']];
+      $('themes').innerHTML = THEMES.map((c, i) => `<button type="button" data-i="${i}" aria-label="Theme ${i + 1}" style="background:linear-gradient(135deg,${c[1]} 55%,${c[3]} 55%)"></button>`).join('');
+      $('themes').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        ['fC1','fC2','fC3','fAccentColor'].forEach((id, i) => $(id).value = THEMES[b.dataset.i][i]);
+        $('fTextColor').value = '#ffffff';
+        drawPoster();
+      });
+
       function drawPoster() {
+        render();
+        if (!document.fonts) return;
+        const text = ['fBadge','fCta','fTitle','fSub',...DETAIL_IDS].map(id => $(id).value).join(' ') + ' অআকখ Aa';
+        const fams = stack($('fFont').value) + ', ' + UI_FONT;
+        const jobs = fams.split(',').map(f => f.trim()).filter(f => f.startsWith("'"))
+          .flatMap(f => [500, 700, 800].map(w => document.fonts.load(`${w} 40px ${f}`, text)));
+        Promise.allSettled(jobs).then(render);
+      }
+
+      function fitFont(text, weight, size, family, maxW) {
+        ctx.font = `${weight} ${size}px ${family}`;
+        const width = ctx.measureText(text).width;
+        if (width > maxW) ctx.font = `${weight} ${Math.floor(size * maxW / width)}px ${family}`;
+      }
+
+      function render() {
         const [w, h] = $('fSize').value.split('x').map(Number);
         canvas.width = w;
         canvas.height = h;
@@ -1132,7 +1329,7 @@
         const pad = Math.round(minSide * 0.07);
         const innerW = w - pad * 2;
         const align = $('fAlign').value;
-        const fontFam = $('fFont').value;
+        const fontFam = stack($('fFont').value);
         const textColor = $('fTextColor').value;
         const accent = $('fAccentColor').value;
         const titleScale = Number($('fTitleScale').value) / 100;
@@ -1160,16 +1357,11 @@
 
         drawPattern(w, h, $('fPattern').value);
 
-        ctx.save();
-        ctx.strokeStyle = accent;
-        ctx.globalAlpha = 0.35;
-        ctx.lineWidth = Math.max(2, Math.round(minSide * 0.004));
-        roundRect(pad * 0.45, pad * 0.45, w - pad * 0.9, h - pad * 0.9, minSide * 0.025);
-        ctx.stroke();
-        ctx.restore();
+        drawLayout(w, h, minSide, accent, $('fLayout').value);
+        drawBorder(w, h, minSide, pad, accent, $('fBorder').value);
 
         if (logoImg) {
-          const lh = Math.round(minSide * 0.09);
+          const lh = Math.round(minSide * 0.09 * $('fLogoScale').value / 100);
           const lw = (logoImg.width / logoImg.height) * lh;
           const pos = $('fLogoPos').value;
           const lx = pos === 'top-left' ? pad : (pos === 'top-center' ? (w - lw) / 2 : w - pad - lw);
@@ -1180,12 +1372,12 @@
         ctx.textAlign = align;
         ctx.textBaseline = 'top';
 
-        let y = pad + (logoImg && $('fLogoPos').value === 'top-center' ? minSide * 0.12 : 0);
+        let y = pad + ($('fLayout').value === 'arch' ? minSide * 0.07 : 0) + (logoImg && $('fLogoPos').value === 'top-center' ? minSide * 0.12 * $('fLogoScale').value / 100 : 0);
 
         const badgeText = ($('fBadge').value || '').trim().toUpperCase();
         if (badgeText) {
           const bSize = Math.round(minSide * 0.024);
-          ctx.font = `700 ${bSize}px 'Inter', sans-serif`;
+          ctx.font = `700 ${bSize}px ${UI_FONT}`;
           const bw = ctx.measureText(badgeText).width + bSize * 2.2;
           const bh = bSize * 2.1;
           const bx = align === 'left' ? pad : (align === 'right' ? w - pad - bw : (w - bw) / 2);
@@ -1199,28 +1391,45 @@
           y += bh + minSide * 0.04;
         }
 
-        const tSize = Math.round(minSide * 0.082 * titleScale);
-        ctx.font = `800 ${tSize}px ${fontFam}`;
-        ctx.fillStyle = textColor;
-        wrapText($('fTitle').value, innerW).forEach(line => {
-          ctx.fillText(line, anchorX, y);
-          y += tSize * 1.18;
-        });
+        // Shrink headline and subtitle until they clear the footer (and portrait).
+        const bangla = /[\u0980-\u09FF]/.test($('fTitle').value);
+        const lead = bangla ? 1.34 : 1.18;
+        const room = h - pad - minSide * 0.18 - y - (portraitImg ? minSide * 0.22 : 0);
+        const subW = innerW * (align === 'center' ? 0.92 : 1);
+        let fit = 1, tSize, sSize, tLines, sLines;
+        do {
+          tSize = Math.round(minSide * 0.082 * titleScale * fit);
+          sSize = Math.round(minSide * 0.032 * Math.max(fit, 0.7) * $('fSubScale').value / 100);
+          ctx.font = `800 ${tSize}px ${fontFam}`;
+          tLines = wrapText($('fTitle').value, innerW);
+          ctx.font = `500 ${sSize}px ${fontFam}`;
+          sLines = wrapText($('fSub').value, subW);
+          fit -= 0.05;
+        } while (fit > 0.4 && tLines.length * tSize * lead + sLines.length * sSize * 1.45 + minSide * 0.015 > room);
+        // Without a photo, sit the text block nearer the middle.
+        if (!portraitImg) y += Math.max(0, room - tLines.length * tSize * lead - sLines.length * sSize * 1.45) * 0.4;
 
-        y += minSide * 0.015;
-        const sSize = Math.round(minSide * 0.032);
+        ctx.fillStyle = textColor;
+        ctx.font = `800 ${tSize}px ${fontFam}`;
+        tLines.forEach(line => { headline(line, anchorX, y, tSize, innerW, textColor); y += tSize * lead; });
+        // Small ornament between headline and subtitle.
+        const dx = align === 'left' ? pad + minSide * 0.09 : align === 'right' ? w - pad - minSide * 0.09 : w / 2;
+        ctx.fillStyle = accent;
+        ctx.fillRect(dx - minSide * 0.09, y + minSide * 0.012, minSide * 0.072, minSide * 0.003);
+        ctx.fillRect(dx + minSide * 0.018, y + minSide * 0.012, minSide * 0.072, minSide * 0.003);
+        ctx.save(); ctx.translate(dx, y + minSide * 0.0135); ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-minSide * 0.007, -minSide * 0.007, minSide * 0.014, minSide * 0.014); ctx.restore();
+        ctx.fillStyle = textColor;
+        y += minSide * 0.045;
         ctx.font = `500 ${sSize}px ${fontFam}`;
         ctx.globalAlpha = 0.9;
-        wrapText($('fSub').value, innerW * (align === 'center' ? 0.92 : 1)).forEach(line => {
-          ctx.fillText(line, anchorX, y);
-          y += sSize * 1.45;
-        });
+        sLines.forEach(line => { ctx.fillText(line, anchorX, y, subW); y += sSize * 1.45; });
         ctx.globalAlpha = 1;
 
         const footerH = Math.round(minSide * 0.16);
         const availH = (h - pad - footerH) - y;
         if (portraitImg && availH > minSide * 0.12) {
-          const pSize = Math.min(availH * 0.85, minSide * 0.34);
+          const pSize = Math.min(availH * 0.85, minSide * 0.34 * $('fPortraitScale').value / 100);
           const px = align === 'left' ? pad : (align === 'right' ? w - pad - pSize : (w - pSize) / 2);
           const py = y + (availH - pSize) / 2;
 
@@ -1256,33 +1465,23 @@
 
         const fy = h - pad - footerH;
         ctx.save();
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+        const foot = $('fFootStyle').value;
+        ctx.fillStyle = foot === 'solid' ? '#0b1120' : 'rgba(0, 0, 0, 0.38)';
         roundRect(pad, fy, innerW, footerH, minSide * 0.024);
-        ctx.fill();
+        if (foot !== 'off') ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,0.22)';
         ctx.lineWidth = 1.5;
-        ctx.stroke();
+        if (foot !== 'off') ctx.stroke();
         ctx.restore();
 
         const fPad = Math.round(footerH * 0.18);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#ffffff';
-        const pNameSize = Math.round(footerH * 0.21);
-        ctx.font = `700 ${pNameSize}px ${fontFam}`;
-        ctx.fillText($('fPerson').value || '', pad + fPad, fy + fPad);
-
-        ctx.fillStyle = 'rgba(255,255,255,0.82)';
-        const metaSize = Math.round(footerH * 0.145);
-        ctx.font = `500 ${metaSize}px 'Inter', sans-serif`;
-        ctx.fillText($('fRole').value || '', pad + fPad, fy + fPad + pNameSize * 1.25);
-        ctx.fillText(`${$('fDate').value || ''}  •  ${$('fVenue').value || ''}`, pad + fPad, fy + fPad + pNameSize * 1.25 + metaSize * 1.4);
-
         const ctaTxt = ($('fCta').value || '').trim().toUpperCase();
+        const cSize = Math.round(footerH * 0.16);
+        const ch = cSize * 2.4;
+        let cw = 0;
         if (ctaTxt) {
-          const cSize = Math.round(footerH * 0.16);
-          ctx.font = `800 ${cSize}px 'Inter', sans-serif`;
-          const cw = ctx.measureText(ctaTxt).width + cSize * 2;
-          const ch = cSize * 2.4;
+          fitFont(ctaTxt, 800, cSize, UI_FONT, innerW * 0.34);
+          cw = ctx.measureText(ctaTxt).width + cSize * 2;
           const cx = w - pad - fPad - cw;
           const cy = fy + (footerH - ch) / 2;
           ctx.fillStyle = accent;
@@ -1290,16 +1489,32 @@
           ctx.fill();
           ctx.fillStyle = '#0f172a';
           ctx.textAlign = 'center';
-          ctx.fillText(ctaTxt, cx + cw / 2, cy + cSize * 0.65);
+          ctx.textBaseline = 'middle';
+          ctx.fillText(ctaTxt, cx + cw / 2, cy + ch / 2);
+          ctx.textBaseline = 'top';
         }
+
+        const textW = innerW - fPad * (cw ? 3 : 2) - cw;
+        const pNameSize = Math.round(footerH * 0.21);
+        const metaSize = Math.round(footerH * 0.145);
+        const line = (text, weight, size, family, ly) => {
+          fitFont(text, weight, size, family, textW);
+          ctx.fillText(text, pad + fPad, ly);
+        };
+        ctx.textAlign = 'left';
+        ctx.fillStyle = foot === 'off' ? textColor : '#ffffff';
+        line($('fPerson').value, 700, pNameSize, fontFam, fy + fPad);
+        ctx.fillStyle = foot === 'off' ? textColor : 'rgba(255,255,255,0.82)';
+        line($('fRole').value, 500, metaSize, UI_FONT, fy + fPad + pNameSize * 1.25);
+        line([$('fDate').value, $('fVenue').value].filter(Boolean).join('  •  '), 500, metaSize, UI_FONT, fy + fPad + pNameSize * 1.25 + metaSize * 1.4);
 
         const fNote = ($('fFooter').value || '').trim();
         if (fNote) {
           ctx.textAlign = 'center';
           ctx.fillStyle = textColor;
           ctx.globalAlpha = 0.65;
-          ctx.font = `500 ${Math.round(minSide * 0.018)}px 'Inter', sans-serif`;
-          ctx.fillText(fNote, w / 2, h - pad * 0.58);
+          ctx.font = `500 ${Math.round(minSide * 0.018)}px ${UI_FONT}`;
+          ctx.fillText(fNote, w / 2, h - pad * 0.58, innerW);
           ctx.globalAlpha = 1;
         }
       }
@@ -1332,13 +1547,14 @@
         const list = getHistory();
         if (!list.length) {
           $('historyList').innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:12px 0;">No saved drafts yet. Click "Save Draft" above.</div>`;
+          translateUI();
           return;
         }
         $('historyList').innerHTML = list.map((item, i) => `
           <div class="history-item">
             <div class="history-item-meta">
-              <div class="history-item-title">${item.title || 'Untitled Poster'}</div>
-              <div class="history-item-sub">${item.size} • ${item.when}</div>
+              <div class="history-item-title">${esc(item.title || 'Untitled Poster')}</div>
+              <div class="history-item-sub">${esc(item.size)} • ${esc(item.when)}</div>
             </div>
             <div style="display:flex;gap:4px;">
               <button class="btn btn-sm" data-load="${i}">Load</button>
@@ -1346,12 +1562,14 @@
             </div>
           </div>
         `).join('');
+        translateUI();
         $('historyList').querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => {
           const d = getHistory()[b.dataset.load];
           if (!d) return;
           Object.keys(d.fields).forEach(k => { if ($(k)) $(k).value = d.fields[k]; });
+          DETAIL_IDS.forEach(id => edited.add(id));
           drawPoster();
-          setStatus(`Loaded draft: ${d.title}`);
+          setStatus('Loaded draft', d.title);
         }));
         $('historyList').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
           const arr = getHistory();
@@ -1361,13 +1579,14 @@
         }));
       }
 
-      const fieldIds = ['fBadge','fCta','fTitle','fSub','fPerson','fRole','fDate','fVenue','fFooter','fSize','fFont','fAlign','fTitleScale','fPattern','fC1','fC2','fC3','fTextColor','fAccentColor','fBgOp','fPortraitShape','fLogoPos'];
+      const fieldIds = ['fBadge','fCta','fTitle','fSub','fPerson','fRole','fDate','fVenue','fFooter','fSize','fFont','fAlign','fTitleScale','fPattern','fC1','fC2','fC3','fTextColor','fAccentColor','fBgOp','fPortraitShape','fLogoPos','fLayout','fEffect','fBorder','fFootStyle','fSubScale','fPortraitScale','fLogoScale'];
       $('saveDraftBtn').addEventListener('click', () => {
         const fields = {};
         fieldIds.forEach(id => fields[id] = $(id).value);
         const arr = getHistory();
         arr.unshift({ title: $('fTitle').value.slice(0, 42), size: $('fSize').value, when: new Date().toLocaleTimeString(), fields });
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 12)));
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 12))); }
+        catch { setStatus('Could not save draft.'); return; }
         renderHistory();
         setStatus('Draft saved to LocalStorage.');
       });
@@ -1403,6 +1622,12 @@
         $('fSize').value = '1080x1350';
         $('fTitleScale').value = '100';
         $('fAlign').value = 'center';
+        $('fBgOp').value = '30';
+        $('fPortraitShape').value = 'circle';
+        $('fLogoPos').value = 'top-right';
+        edited.clear();
+        ['fSubScale','fPortraitScale','fLogoScale'].forEach(id => $(id).value = '100');
+        $('fFootStyle').value = 'glass';
         applyTemplate(ALL_TEMPLATES[0]);
         setStatus('Studio reset to default.');
       });
@@ -1439,6 +1664,13 @@
       fieldIds.forEach(id => {
         $(id).addEventListener('input', drawPoster);
         $(id).addEventListener('change', drawPoster);
+      });
+
+      $('langBtn').addEventListener('click', () => {
+        lang = lang === 'bn' ? 'en' : 'bn';
+        try { localStorage.setItem('pds_lang', lang); } catch {}
+        translateUI();
+        setStatus('Ready • All processing runs locally in your browser.');
       });
 
       renderTemplates();
