@@ -1,209 +1,373 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WEBP Converter Studio — Free Online Image Converter</title>
-<meta name="description" content="Convert JPG, PNG, and WEBP images online. Resize, tune quality, compare file sizes, preview results, and download privately in your browser.">
-<meta name="keywords" content="WEBP converter, convert JPG to WEBP, PNG to WEBP, WEBP to PNG, WEBP to JPG, image converter online, image resizer, compress images">
-<meta name="author" content="OmniKitHub">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://www.omnikithub.com/tools/webp-converter-studio.html">
-<meta name="theme-color" content="#f7f8fb">
-<link rel="stylesheet" href="../style.css">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.omnikithub.com/tools/webp-converter-studio.html">
-<meta property="og:title" content="WEBP Converter Studio — Free Online Image Converter">
-<meta property="og:description" content="Convert and resize JPG, PNG, and WEBP images in your browser. No uploads required.">
-<meta property="og:site_name" content="OmniKitHub">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="WEBP Converter Studio">
-<meta name="twitter:description" content="A private, browser-based JPG, PNG, and WEBP converter.">
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"WEBP Converter Studio",
-  "url":"https://www.omnikithub.com/tools/webp-converter-studio.html",
-  "applicationCategory":"MultimediaApplication",
-  "operatingSystem":"Any device with a modern web browser",
-  "browserRequirements":"Requires JavaScript and Canvas API",
-  "description":"A free browser-based image converter for WEBP, PNG, and JPEG with resizing and quality controls.",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "featureList":["WEBP, PNG, and JPEG conversion","Image resizing","Quality adjustment","Live preview","File-size comparison","Local browser processing"]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"Is WEBP Converter Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool is free to use in a modern browser."}},
-    {"@type":"Question","name":"Are my images uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion takes place locally in your browser. The page does not upload image files to a conversion server."}},
-    {"@type":"Question","name":"Can I convert WEBP to PNG or JPG?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose PNG or JPG as the output format, then download the converted image."}},
-    {"@type":"Question","name":"Does PNG use the quality slider?","acceptedAnswer":{"@type":"Answer","text":"No. PNG export is lossless, so the quality slider is disabled when PNG is selected."}},
-    {"@type":"Question","name":"Does converting a GIF preserve animation?","acceptedAnswer":{"@type":"Answer","text":"No. Canvas conversion exports a still frame. Animated GIFs and animated WEBP files are not preserved as animations."}}
-  ]
-}
-</script>
-<style>
-:root{color-scheme:light;--bg:#f6f7fb;--panel:#fff;--ink:#172033;--muted:#697386;--line:#e5e9f0;--accent:#635bff;--accent2:#5148e5;--soft:#f0efff;--shadow:0 12px 36px rgba(23,32,51,.07)}
-[data-theme="dark"]{color-scheme:dark;--bg:#0d1220;--panel:#151d2e;--ink:#edf1fb;--muted:#a0abc0;--line:#29344a;--accent:#9b95ff;--accent2:#827aff;--soft:#27264b;--shadow:0 14px 38px rgba(0,0,0,.24)}
-*{box-sizing:border-box}html{min-height:100%;}body{min-height:100vh;display:flex;flex-direction:column;margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-a{color:var(--accent);text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:68px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;align-items:center}.nav{max-width:1180px;width:100%;padding:0 22px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{font-size:19px;font-weight:850;letter-spacing:-.7px;color:var(--ink)}.brand span{color:var(--accent)}.navright{display:flex;gap:10px;align-items:center}.wrap{width:100%;max-width:1180px;flex:1 0 auto;margin:0 auto;padding:24px 22px 60px}.crumb{font-size:12px;color:var(--muted);margin:0 0 20px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(28px,4vw,39px);letter-spacing:-1.7px;line-height:1.12;margin:5px 0 8px}.sub{color:var(--muted);margin:0;max-width:650px}.pill{border:1px solid var(--line);background:var(--panel);padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(300px,.92fr) minmax(0,1.08fr);gap:18px;align-items:start}.panel,.article{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.panel{padding:21px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panelhead h2{font-size:16px;margin:0;letter-spacing:-.3px}.step{color:var(--muted);font-size:11px;font-weight:800}.upload{border:1.5px dashed #aab2c4;border-radius:14px;background:var(--bg);padding:22px 15px;text-align:center;display:block;cursor:pointer;transition:.2s}.upload:hover,.upload.drag{border-color:var(--accent);background:var(--soft)}.upload strong{display:block;font-size:14px}.upload small{color:var(--muted)}.upload input{position:absolute;width:1px;height:1px;opacity:0}.uploadicon{font-size:27px;color:var(--accent);display:block;margin-bottom:5px}.field{margin-top:16px}.field label,.labelrow{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:750;margin-bottom:7px}.hint{color:var(--muted);font-weight:500}.control{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 11px;outline:none}.control:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.range{width:100%;accent-color:var(--accent)}.presetgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.preset{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 4px;border-radius:9px;font-size:11px;font-weight:700}.preset:hover,.preset.active{border-color:var(--accent);background:var(--soft);color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:800}.btn:hover{border-color:var(--accent);color:var(--accent)}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.primary:hover{background:var(--accent2)}.btn:disabled{opacity:.45;cursor:not-allowed}.status{min-height:21px;margin-top:10px;font-size:12px;color:var(--accent);font-weight:650}.previewpanel{min-height:100%}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--bg);min-width:0}.stat span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}.stat b{font-size:14px;display:block;margin-top:3px;overflow-wrap:anywhere}.stage{min-height:365px;border:1px solid var(--line);border-radius:13px;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;background-color:var(--bg);background-image:linear-gradient(45deg,rgba(130,140,160,.10) 25%,transparent 25%),linear-gradient(-45deg,rgba(130,140,160,.10) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,rgba(130,140,160,.10) 75%),linear-gradient(-45deg,transparent 75%,rgba(130,140,160,.10) 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0}.stage img{max-width:100%;max-height:440px;object-fit:contain;border-radius:7px;box-shadow:0 12px 28px #0002}.empty{text-align:center;color:var(--muted);max-width:270px;font-size:13px}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:5px}.history{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}.history h3{font-size:12px;margin:0 0 8px}.historylist{display:flex;gap:6px;flex-wrap:wrap}.historyitem{font-size:10px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.article{margin-top:20px;padding:clamp(20px,4vw,34px);line-height:1.8}.article h2{font-size:23px;line-height:1.3;letter-spacing:-.6px;margin:0 0 10px}.article h3{font-size:17px;margin:23px 0 7px}.article p,.article li{color:var(--muted);font-size:14px}.article ul,.article ol{padding-left:21px}.article table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}.article th,.article td{border:1px solid var(--line);padding:9px;text-align:left}.article th{background:var(--bg);color:var(--ink)}.footer{position:relative;display:block;flex:0 0 auto;width:100%;clear:both;color:var(--muted);font-size:12px;text-align:center;margin:24px 0 0;padding-top:24px;background:var(--panel);border-top:1px solid var(--line)}.footer-container{width:min(100% - 40px,1180px);margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:32px;padding:0 0 22px;text-align:left}.footer-brand{max-width:430px}.footer-brand p{color:var(--muted);line-height:1.7}.footer-links ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}.footer-links a{color:var(--muted)}.footer-links a:hover{color:var(--accent)}.footer-bottom{border-top:1px solid var(--line);padding:12px 20px;text-align:center}.footer-bottom p{margin:0}.kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:5px;padding:2px 5px}
-@media(max-width:850px){.workspace{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.stage{min-height:280px}}@media(max-width:520px){.footer-container{width:calc(100% - 28px);flex-direction:column;gap:16px}.wrap{padding:18px 13px 42px}.nav{padding:0 14px}.panel{padding:15px}.two{grid-template-columns:1fr}.presetgrid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.stage{min-height:230px}.article table{font-size:11px}.article th,.article td{padding:6px}}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBP Converter Studio — Free Online WEBP, PNG &amp; JPG Image Converter | OmniKitHub</title>
+    <meta name="description" content="Convert images to WEBP or convert WEBP to PNG and JPG online for free with quality control, resize options, file size comparison, and instant download.">
+    <meta name="keywords" content="webp converter studio, convert to webp online, webp to png, webp to jpg, image format converter, omnikithub">
+    <meta name="author" content="OmniKitHub">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.omnikithub.com/tools/webp-converter-studio.html">
 
-/* Page-level header/footer and theme overrides: keep the shared site shell stable in both themes. */
-body{width:100%;overflow-x:hidden}
-header.navbar{display:block!important;position:relative!important;inset:auto!important;z-index:20;width:100%;height:auto!important;min-height:68px;margin:0;padding:0;background:var(--panel)!important;color:var(--ink)!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:0 2px 12px rgba(10,20,40,.045)!important}
-header.navbar .nav-container{width:min(100% - 40px,1180px)!important;max-width:1180px!important;min-height:68px;margin:0 auto!important;padding:10px 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
-header.navbar .logo,footer.footer .logo{display:inline-flex!important;align-items:center!important;gap:9px!important;color:var(--ink)!important;text-decoration:none!important;font-weight:800!important;font-size:20px!important;line-height:1.2!important;white-space:nowrap}
-header.navbar .logo-icon,footer.footer .logo-icon{color:var(--accent)!important;font-size:21px!important}
-header.navbar .logo-text,footer.footer .logo-text{color:var(--ink)!important}
-header.navbar .highlight,footer.footer .highlight{color:var(--accent)!important}
-header.navbar .nav-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;margin:0!important}
-header.navbar #themeBtn{width:42px!important;height:42px!important;min-width:42px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;border:1px solid var(--line)!important;border-radius:12px!important;background:var(--bg)!important;color:var(--ink)!important;font-size:19px!important;line-height:1!important;box-shadow:none!important;cursor:pointer!important;transition:background .18s,border-color .18s,color .18s!important}
-header.navbar #themeBtn:hover{background:var(--soft)!important;border-color:var(--accent)!important;color:var(--accent)!important}
-header.navbar #themeBtn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent)!important;outline-offset:2px!important}
-footer.footer{margin-top:28px!important;background:var(--panel)!important;color:var(--muted)!important;border-top:1px solid var(--line)!important}
-footer.footer .footer-container,footer.footer .footer-bottom{color:var(--muted)!important}
-footer.footer .footer-links h4{margin:0 0 8px!important;color:var(--ink)!important;font-size:13px!important}
-footer.footer .footer-links a{color:var(--muted)!important;text-decoration:none!important}
-footer.footer .footer-links a:hover{color:var(--accent)!important}
-footer.footer .footer-bottom{border-color:var(--line)!important}
-[data-theme="dark"] header.navbar,[data-theme="dark"] footer.footer{background:var(--panel)!important;color:var(--ink)!important}
-@media(max-width:520px){header.navbar .nav-container{width:calc(100% - 28px)!important;min-height:62px;padding:8px 0!important}header.navbar .logo{font-size:18px!important}header.navbar #themeBtn{width:40px!important;height:40px!important;min-width:40px!important}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/webp-converter-studio.html">
+    <meta property="og:title" content="WEBP Converter Studio — Free Online WEBP & Image Converter | OmniKitHub">
+    <meta property="og:description" content="Convert to and from WEBP directly in your browser with quality tuning, size comparison, and instant download.">
 
-</style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WEBP Converter Studio - OmniKitHub",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web Browser",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "url": "https://www.omnikithub.com/tools/webp-converter-studio.html"
+    }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+
+    <style>
+        .crumbs { font-size:.85rem; color:var(--text-muted); padding:18px 0 0; }
+        .crumbs a:hover { color:var(--accent-color); }
+        .main-wrapper { flex:1; max-width:1360px; width:100%; margin:16px auto 36px; padding:0 20px; box-sizing:border-box; }
+        .studio-workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:24px; align-items:start; }
+        @media (max-width:980px) { .studio-workspace { grid-template-columns:minmax(0,1fr); } }
+        .controls-panel, .canvas-panel, .studio-guide-card { background:var(--bg-surface); border:1px solid var(--card-border); border-radius:18px; box-shadow:var(--card-shadow); }
+        .controls-panel, .canvas-panel { padding:24px; }
+        .panel-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+        .panel-top h1 { margin:0; font-size:clamp(1.3rem,2.5vw,1.7rem); color:var(--accent-color); font-weight:800; }
+        .studio-badge { font-size:11.5px; font-weight:800; padding:4px 12px; border-radius:999px; background:var(--badge-bg); color:var(--badge-text); }
+        .sec-label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; color:var(--accent-color); border-bottom:1px solid var(--card-border); padding-bottom:5px; margin:18px 0 11px; }
+        .upload-box { display:block; border:2px dashed var(--card-border); border-radius:12px; padding:14px; text-align:center; background:var(--bg-primary); cursor:pointer; }
+        .upload-box:hover, .upload-box.drag, .upload-box:focus-visible { border-color:var(--accent-color); background:var(--accent-light); }
+        .upload-box input[type="file"] { display:none; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+        @media (max-width:620px) { .grid-2 { grid-template-columns:1fr; } }
+        .field { margin-bottom:11px; }
+        .field label { display:block; font-size:12px; font-weight:700; margin-bottom:4px; color:var(--text-primary); }
+        select { width:100%; padding:9px 11px; border:1px solid var(--card-border); border-radius:9px; font-size:13px; background:var(--bg-primary); color:var(--text-primary); outline:none; }
+        select:focus { border-color:var(--accent-color); }
+        .slider-box { background:var(--bg-primary); border:1px solid var(--card-border); border-radius:10px; padding:10px 12px; margin-bottom:11px; }
+        .slider-top { display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-bottom:6px; }
+        .slider-val { color:var(--accent-color); font-variant-numeric:tabular-nums; }
+        input[type="range"] { width:100%; accent-color:var(--accent-color); cursor:pointer; }
+        input[type="range"]:disabled { opacity:.4; cursor:not-allowed; }
+        .compare-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+        @media (max-width:600px) { .compare-strip { grid-template-columns:1fr; } }
+        .compare-card { background:var(--bg-primary); border:1px solid var(--card-border); border-radius:12px; padding:12px; text-align:center; }
+        .compare-card span { display:block; font-size:11px; color:var(--text-muted); text-transform:uppercase; font-weight:700; }
+        .compare-card strong { display:block; font-size:15px; font-weight:800; color:var(--text-primary); margin-top:3px; }
+        .compare-card.highlight strong { color:var(--accent-color); }
+        .preview-stage { background:repeating-conic-gradient(#e2e8f0 0% 25%,#f8fafc 0% 50%) 50% / 20px 20px; border:1px solid var(--card-border); border-radius:14px; padding:18px; min-height:400px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+        [data-theme="dark"] .preview-stage { background:repeating-conic-gradient(#1e293b 0% 25%,#0f172a 0% 50%) 50% / 20px 20px; }
+        #webpPreviewImg { max-width:100%; max-height:440px; border-radius:8px; box-shadow:0 14px 30px rgba(15,23,42,.2); }
+        .action-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+        .btn { padding:10px 14px; border-radius:10px; border:1px solid var(--card-border); background:var(--bg-surface); color:var(--text-primary); font-weight:700; cursor:pointer; font-size:13px; display:inline-flex; align-items:center; gap:7px; }
+        .btn:hover { border-color:var(--accent-color); color:var(--accent-color); }
+        .btn:disabled { opacity:.5; cursor:wait; }
+        .btn-primary { background:var(--accent-color); color:#fff; border:none; }
+        .btn-primary:hover { background:var(--accent-hover); color:#fff; }
+        .status-msg { margin-top:10px; font-size:12.5px; font-weight:700; color:var(--accent-color); min-height:18px; overflow-wrap:anywhere; }
+        .studio-guide-card { margin-top:26px; padding:28px; line-height:1.8; }
+        .studio-guide-card h2 { margin:0 0 10px; font-size:1.35rem; color:var(--accent-color); }
+        .studio-guide-card h3 { margin:16px 0 6px; font-size:1.06rem; color:var(--text-primary); }
+        .studio-guide-card p { margin:0 0 12px; font-size:14px; color:var(--text-secondary); }
+        .guide-list { margin:0 0 14px 20px; color:var(--text-secondary); font-size:14px; }
+        .guide-list li { margin-bottom:6px; }
+    </style>
 </head>
-<body>
-<header class="navbar">
-  <div class="container nav-container">
-    <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-    <div class="nav-actions">
-      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle Theme">☾</button>
-    </div>
-  </div>
-</header>
-<main class="wrap">
-<nav class="crumb"><a href="../index.html">Home</a> / Tools / WEBP Converter Studio</nav>
-<section class="hero"><div><div class="eyebrow">Image utility · Studio 11</div><h1>WEBP Converter Studio</h1><p class="sub">Convert, resize, and optimize images with a live preview. Your files stay in your browser.</p></div><span class="pill">No sign-up · No upload</span></section>
-<section class="workspace" aria-label="Image converter">
-<div class="panel">
-<div class="panelhead"><h2>Conversion settings</h2><span class="step">01 — CONFIGURE</span></div>
-<label class="upload" id="dropZone" for="fileInput"><input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif"><span class="uploadicon">↥</span><strong>Choose an image or drop it here</strong><small>PNG, JPG, WEBP, GIF, BMP or AVIF · one image at a time</small></label>
-<div class="two">
-<div class="field"><label for="format">Output format</label><select class="control" id="format"><option value="image/webp">WEBP</option><option value="image/jpeg">JPG / JPEG</option><option value="image/png">PNG</option></select></div>
-<div class="field"><label for="resize">Resize preset</label><select class="control" id="resize"></select></div>
-</div>
-<div class="field"><div class="labelrow"><label for="quality">Output quality</label><b id="qualityText">85%</b></div><input class="range" id="quality" type="range" min="10" max="100" step="1" value="85"><div class="hint" id="qualityHint">Higher quality usually creates a larger file.</div></div>
-<div class="field"><label for="profile">Quick export profiles <span class="hint">20 ready-to-use combinations</span></label><select class="control" id="profile"><option value="">Choose a profile…</option></select></div>
-<div class="field"><div class="labelrow"><span>Popular quality presets</span><span class="hint">20 levels</span></div><div class="presetgrid" id="qualityPresets"></div></div>
-<div class="actions"><button class="btn primary" id="downloadBtn" disabled>↓ Download image</button><button class="btn" id="copyBtn" disabled>▣ Copy image</button><button class="btn" id="resetBtn">↺ Reset</button></div>
-<div class="status" id="status" role="status" aria-live="polite">Choose an image to begin.</div>
-<div class="history"><h3>Recent conversions <span class="hint">(saved on this device)</span></h3><div class="historylist" id="history"><span class="hint">No conversions yet.</span></div></div>
-</div>
-<div class="panel previewpanel">
-<div class="panelhead"><h2>Live preview</h2><span class="step">02 — REVIEW</span></div>
-<div class="stats"><div class="stat"><span>Original size</span><b id="originalSize">—</b></div><div class="stat"><span>Output size</span><b id="outputSize">—</b></div><div class="stat"><span>Dimensions</span><b id="dimensions">—</b></div></div>
-<div class="stage" id="stage"><div class="empty"><b>Your preview appears here</b>Upload a picture to see the converted result and compare its size.</div></div>
-<div class="actions"><button class="btn" id="copySettingsBtn" type="button">Copy settings summary</button></div>
-<p class="hint" style="font-size:11px;margin:12px 0 0">Note: converting animated GIF or animated WEBP produces a still image. Transparency is retained in WEBP and PNG; JPG uses a white background.</p>
-</div>
-</section>
-<article class="article">
-<h2>Free WEBP Converter: Convert, Resize, and Optimize Images Online</h2>
-<p>WEBP Converter Studio is a simple online image converter for people who need practical control over image formats, dimensions, and output quality. It can convert common image files to WEBP, PNG, or JPEG without requiring a desktop application. The tool runs directly in a modern browser, so the image is processed on your device rather than sent to a conversion server. Use it to prepare images for websites, documents, presentations, online stores, and everyday sharing.</p>
-<h3>Why image format matters</h3>
-<p>Image formats make different trade-offs. WEBP supports lossy and lossless compression and can often reduce file size for web delivery. PNG is useful when you need lossless output or transparent artwork. JPEG is widely supported and is often suitable for photographs where a compact file is important. There is no single best format for every picture: choose based on the content, transparency requirements, compatibility, and intended use.</p>
-<h3>How to use WEBP Converter Studio</h3>
-<ol><li><strong>Select a source image.</strong> Click the upload area or drag a supported image onto it. The browser loads the image locally.</li><li><strong>Choose an output format.</strong> Select WEBP, PNG, or JPG from the format menu.</li><li><strong>Set dimensions.</strong> Pick an original-size option or a practical preset such as a social image, HD image, or thumbnail. The tool keeps the aspect ratio when applying a maximum-width preset.</li><li><strong>Adjust quality.</strong> For WEBP and JPG, choose a quality level. PNG is lossless, so its quality control is disabled.</li><li><strong>Review and export.</strong> Check the preview, output dimensions, and estimated file size. Select Download image to save the result or Copy image where browser clipboard permissions support it.</li></ol>
-<h3>Useful features</h3>
-<ul><li><strong>Three practical output formats:</strong> convert to WEBP, PNG, or JPEG.</li><li><strong>Twenty-four resize presets:</strong> choose common widths and target dimensions for web, profile, social, and presentation use. Presets that specify a maximum width preserve the original proportions.</li><li><strong>Twenty quality levels:</strong> move from compact output to high-quality export without typing a number.</li><li><strong>Twenty quick export profiles:</strong> apply a combination of format, size, and quality in one selection.</li><li><strong>Live preview and size comparison:</strong> inspect the converted image and compare the original and output file sizes.</li><li><strong>Copy and download actions:</strong> save the output file or copy the image when supported by the browser.</li><li><strong>Theme and settings memory:</strong> dark mode and conversion preferences are stored locally for convenience.</li><li><strong>Local conversion:</strong> image processing uses the browser Canvas API. No account is needed.</li></ul>
-<h3>WEBP vs PNG vs JPG: quick comparison</h3>
-<table><thead><tr><th>Format</th><th>Best suited to</th><th>Transparency</th><th>Compression</th></tr></thead><tbody><tr><td>WEBP</td><td>Modern websites and mixed image content</td><td>Yes</td><td>Lossy or lossless</td></tr><tr><td>PNG</td><td>Logos, interface graphics, and crisp artwork</td><td>Yes</td><td>Lossless</td></tr><tr><td>JPG</td><td>Photographs and broad compatibility</td><td>No</td><td>Lossy</td></tr></tbody></table>
-<h3>Common use cases</h3>
-<p><strong>Website owners:</strong> prepare smaller image assets and test WEBP output before adding images to a page. <strong>Designers:</strong> convert transparent logos and interface graphics to PNG or WEBP. <strong>Students and office users:</strong> create JPEG copies for forms, slides, or documents that do not accept WEBP. <strong>Online sellers:</strong> standardize product photos and prepare appropriately sized images for catalog pages. <strong>Content creators:</strong> resize images for thumbnails, posts, and profile artwork.</p>
-<h3>Privacy and security</h3>
-<p>Conversion is performed locally using browser features. This page does not need to upload the selected image to a remote conversion service. The browser may still retain ordinary site data such as locally stored settings and recent conversion labels. Those preferences are kept in local storage on the current device and can be cleared with the Reset control or by clearing this site's browser data. Avoid using a shared device if you do not want other people with access to that browser profile to see locally stored history.</p>
-<h3>Frequently asked questions</h3>
-<h4>Is this image converter free?</h4><p>Yes. WEBP Converter Studio is free to use in a modern browser and does not require registration.</p>
-<h4>Can I convert WEBP to PNG or JPG?</h4><p>Yes. Load the WEBP image, choose PNG or JPG as the output format, and download the converted file.</p>
-<h4>Will the converter keep transparent backgrounds?</h4><p>PNG and WEBP can retain transparency. JPEG does not support transparency, so transparent areas are filled with white when exporting to JPG.</p>
-<h4>Does the quality slider affect PNG?</h4><p>No. PNG output is lossless and does not use the quality slider. The slider is available for WEBP and JPEG.</p>
-<h4>Can I convert an animated GIF?</h4><p>The browser Canvas API exports a still frame, not the original animation. Use an animation-aware converter if you need to preserve multiple frames.</p>
-<h4>Why is the converted file sometimes larger?</h4><p>Output size depends on image content, dimensions, format, and quality. A lossless PNG or high-quality export can be larger than the source. Try a different format or a lower quality setting when smaller output is the priority.</p>
-<h4>Are my images private?</h4><p>The image conversion in this tool happens in your browser. Image files are not uploaded by the conversion code.</p>
-</article>
-</main>
-<footer class="footer">
-  <div class="container footer-container">
-    <div class="footer-brand">
-      <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-      <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-    </div>
-    <div class="footer-links">
-      <h4>Legal &amp; Pages</h4>
-      <ul>
-        <li><a href="../pages/about.html">About Us</a></li>
-        <li><a href="../pages/contact.html">Contact Us</a></li>
-        <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-        <li><a href="../pages/terms.html">Terms of Service</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
-</footer>
-<script>
-(()=> {
-"use strict";
-const $=id=>document.getElementById(id);
-const els={file:$("fileInput"),drop:$("dropZone"),format:$("format"),resize:$("resize"),quality:$("quality"),qualityText:$("qualityText"),qualityHint:$("qualityHint"),profile:$("profile"),download:$("downloadBtn"),copy:$("copyBtn"),reset:$("resetBtn"),status:$("status"),stage:$("stage"),original:$("originalSize"),output:$("outputSize"),dimensions:$("dimensions"),history:$("history"),theme:$("themeBtn")};
-const resizePresets=[
-["Original size",0],["320 px · Tiny",320],["480 px · Small",480],["640 px · Mobile",640],["720 px · HD",720],["800 px · Web",800],["960 px · Medium",960],["1024 px · Tablet",1024],["1200 px · Large",1200],["1280 px · HD",1280],["1366 px · Laptop",1366],["1440 px · Desktop",1440],["1600 px · Wide",1600],["1920 px · Full HD",1920],["2048 px · 2K",2048],["2560 px · QHD",2560],["3000 px · Print",3000],["3840 px · 4K",3840],["Avatar · 256",256],["Square · 512",512],["Square · 1080",1080],["Portrait · 1080",1080],["Story · 1920",1920],["Thumbnail · 400",400]
-];
-const qualityLevels=[10,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,88,90,95,100];
-const profiles=[
-["Web · WEBP · 85%", "image/webp",1280,85],["Web · WEBP · 75%","image/webp",1280,75],["Web · WEBP · 60%","image/webp",1280,60],["High quality WEBP","image/webp",0,95],["Lossless WEBP","image/webp",0,100],
-["Photo · JPG · 85%","image/jpeg",1920,85],["Photo · JPG · 75%","image/jpeg",1920,75],["Compact JPG","image/jpeg",1280,65],["High quality JPG","image/jpeg",0,95],["Small JPG","image/jpeg",800,55],
-["Transparent PNG","image/png",0,100],["Web PNG","image/png",1280,100],["Icon PNG · 256","image/png",256,100],["Logo PNG · 800","image/png",800,100],["HD PNG · 1920","image/png",1920,100],
-["Social WEBP · 1080","image/webp",1080,85],["Thumbnail WEBP · 400","image/webp",400,80],["Avatar WEBP · 256","image/webp",256,85],["Presentation JPG · 1600","image/jpeg",1600,88],["Archive PNG","image/png",0,100]
-];
-let source=null,sourceName="image",originalBytes=0,outputBlob=null,outputUrl="",timer=0,job=0,loadedUrl="";
-const fmtBytes=n=>!n?"—":n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KB`:`${(n/1048576).toFixed(2)} MB`;
-const say=m=>els.status.textContent=m;
-function fillControls(){
- resizePresets.forEach(([label,w],i)=>{const o=document.createElement("option");o.value=String(w);o.textContent=label;els.resize.append(o);if(i===0)o.selected=true;});
- profiles.forEach((p,i)=>{const o=document.createElement("option");o.value=String(i);o.textContent=p[0];els.profile.append(o);});
- qualityLevels.forEach(q=>{const b=document.createElement("button");b.type="button";b.className="preset";b.textContent=q;b.title=`Set quality to ${q}%`;b.addEventListener("click",()=>{els.quality.value=q;els.profile.value="";schedule();});$("qualityPresets").append(b);});
-}
-function settings(){return {format:els.format.value,width:Number(els.resize.value),quality:Number(els.quality.value)};}
-function saveSettings(){try{localStorage.setItem("okh_webp_settings",JSON.stringify(settings()));}catch(e){}}
-function loadSettings(){try{const s=JSON.parse(localStorage.getItem("okh_webp_settings")||"null");if(s){if(["image/webp","image/jpeg","image/png"].includes(s.format))els.format.value=s.format;if(resizePresets.some(x=>x[1]===Number(s.width)))els.resize.value=String(s.width);if(Number.isFinite(Number(s.quality)))els.quality.value=Math.min(100,Math.max(10,Number(s.quality)));}}catch(e){}}
-function getHistory(){try{return JSON.parse(localStorage.getItem("okh_webp_history")||"[]");}catch(e){return [];}}
-function renderHistory(){const list=getHistory();els.history.replaceChildren();if(!list.length){els.history.textContent="No conversions yet.";return;}list.slice(0,6).forEach(item=>{const span=document.createElement("span");span.className="historyitem";span.textContent=`${item.name} · ${item.format} · ${item.size}`;span.title=item.when;els.history.append(span);});}
-function addHistory(){const list=getHistory();list.unshift({name:sourceName,format:outputBlob.type.split("/")[1].toUpperCase(),size:fmtBytes(outputBlob.size),when:new Date().toLocaleString()});try{localStorage.setItem("okh_webp_history",JSON.stringify(list.slice(0,6)));}catch(e){}renderHistory();}
-function clearOutput(){job++;outputBlob=null;if(outputUrl){URL.revokeObjectURL(outputUrl);outputUrl="";}els.download.disabled=true;els.copy.disabled=true;els.output.textContent="—";els.dimensions.textContent="—";}
-function schedule(){saveSettings();els.quality.disabled=els.format.value==="image/png";els.qualityText.textContent=els.format.value==="image/png"?"Lossless":`${els.quality.value}%`;els.qualityHint.textContent=els.format.value==="image/png"?"PNG export is lossless; quality is not adjustable.":"Higher quality usually creates a larger file.";clearTimeout(timer);clearOutput();if(!source)return;const id=++job;timer=setTimeout(()=>convert(id),140);}
-function convert(id){if(!source||id!==job)return;const {format,width,quality}=settings();const w=width&&source.w>width?width:source.w;const h=Math.max(1,Math.round(source.h*w/source.w));const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;const ctx=canvas.getContext("2d",{alpha:true});if(!ctx){say("Canvas is not available in this browser.");return;}if(format==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);}ctx.drawImage(source.el,0,0,w,h);
-canvas.toBlob(blob=>{if(id!==job)return;if(!blob){say("The browser could not create this image. Try a smaller resize preset.");return;}outputBlob=blob;if(outputUrl)URL.revokeObjectURL(outputUrl);outputUrl=URL.createObjectURL(blob);const img=document.createElement("img");img.alt="Converted image preview";img.src=outputUrl;els.stage.replaceChildren(img);els.output.textContent=fmtBytes(blob.size);els.dimensions.textContent=`${w} × ${h} px`;els.download.disabled=false;els.copy.disabled=false;const delta=originalBytes?Math.round((blob.size-originalBytes)/originalBytes*100):null;say(`Ready · ${delta===null?"":`${delta>0?"+":""}${delta}% compared with original`}`);addHistory();},format,quality/100);}
-function loadFile(file){if(!file)return;if(!file.type.startsWith("image/")){say("Please select a valid image file.");return;}if(file.size>100*1024*1024){say("This file is over 100 MB. Choose a smaller image for reliable browser processing.");return;}const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{if(loadedUrl)URL.revokeObjectURL(loadedUrl);loadedUrl=url;source={el:img,w:img.naturalWidth,h:img.naturalHeight};sourceName=(file.name||"image").replace(/\.[^.]+$/,"").replace(/[^\w.-]+/g,"-").slice(0,90)||"image";originalBytes=file.size;els.original.textContent=fmtBytes(file.size);say(`Loaded ${file.name} · ${img.naturalWidth} × ${img.naturalHeight} px`+(file.type==="image/gif"?" · Animation will not be retained.":""));schedule();};img.onerror=()=>{URL.revokeObjectURL(url);say("This image could not be decoded by your browser.");};img.src=url;}
-function download(){if(!outputBlob)return;const ext=outputBlob.type==="image/jpeg"?"jpg":outputBlob.type.split("/")[1]||"png";const a=document.createElement("a");a.href=outputUrl;a.download=`${sourceName}-converted.${ext}`;document.body.append(a);a.click();a.remove();say(`Downloaded ${a.download}`);}
-async function copyImage(){if(!outputBlob)return;try{if(!navigator.clipboard||typeof ClipboardItem==="undefined")throw new Error("Clipboard image access is not supported here.");let blob=outputBlob;if(!["image/png"].includes(blob.type)){const canvas=document.createElement("canvas");canvas.width=source.w;canvas.height=source.h;const ctx=canvas.getContext("2d");if(blob.type==="image/jpeg"){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);}const im=new Image();im.src=outputUrl;await im.decode();ctx.drawImage(im,0,0);blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));}await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);say("Image copied to clipboard.");}catch(e){say("Copy image is unavailable in this browser or page context. Use Download instead.");}}
-function reset(){clearTimeout(timer);clearOutput();source=null;originalBytes=0;sourceName="image";if(loadedUrl){URL.revokeObjectURL(loadedUrl);loadedUrl="";}els.file.value="";els.format.value="image/webp";els.resize.value="0";els.quality.value="85";els.profile.value="";els.original.textContent="—";els.stage.innerHTML='<div class="empty"><b>Your preview appears here</b>Upload a picture to see the converted result and compare its size.</div>';try{localStorage.removeItem("okh_webp_settings");localStorage.removeItem("okh_webp_history");}catch(e){}renderHistory();schedule();say("Settings and local history reset.");}
-function theme(mode){document.documentElement.dataset.theme=mode;document.documentElement.style.colorScheme=mode;try{localStorage.setItem("okh_theme",mode);}catch(e){}els.theme.textContent=mode==="dark"?"☀":"☾";els.theme.setAttribute("aria-label",mode==="dark"?"Switch to light mode":"Switch to dark mode");els.theme.setAttribute("title",mode==="dark"?"Switch to light mode":"Switch to dark mode");}
-fillControls();loadSettings();try{theme(localStorage.getItem("okh_theme")==="dark"?"dark":"light");}catch(e){theme("light");}renderHistory();schedule();
-els.file.addEventListener("change",e=>loadFile(e.target.files[0]));
-["dragenter","dragover"].forEach(type=>els.drop.addEventListener(type,e=>{e.preventDefault();els.drop.classList.add("drag");}));
-["dragleave","drop"].forEach(type=>els.drop.addEventListener(type,e=>{e.preventDefault();els.drop.classList.remove("drag");if(type==="drop")loadFile(e.dataTransfer.files[0]);}));
-[els.format,els.resize].forEach(el=>el.addEventListener("change",()=>{els.profile.value="";schedule();}));
-els.quality.addEventListener("input",()=>{els.profile.value="";schedule();});
-els.profile.addEventListener("change",()=>{const p=profiles[Number(els.profile.value)];if(!p)return;els.format.value=p[1];els.resize.value=String(p[2]);els.quality.value=p[3];schedule();});
-els.download.addEventListener("click",download);els.copy.addEventListener("click",copyImage);els.reset.addEventListener("click",reset);
-els.theme.addEventListener("click",()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
-$("copySettingsBtn").addEventListener("click",async()=>{const s=settings();const text=`WEBP Converter Studio settings\nFormat: ${s.format}\nMax width: ${s.width||"Original"}\nQuality: ${s.format==="image/png"?"Lossless":s.quality+"%"}`;try{await navigator.clipboard.writeText(text);say("Settings summary copied.");}catch(e){say(text);}});
-window.addEventListener("beforeunload",()=>{if(outputUrl)URL.revokeObjectURL(outputUrl);if(loadedUrl)URL.revokeObjectURL(loadedUrl);});
-})();
-</script>
+<body class="light-theme">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / WEBP Converter Studio</nav>
+
+        <div class="studio-workspace">
+            <div class="controls-panel">
+                <div class="panel-top">
+                    <h1><i class="fa-solid fa-repeat"></i> WEBP Converter Studio</h1>
+                    <span class="studio-badge">Studio #11 • Free</span>
+                </div>
+
+                <div class="sec-label">1. Select Image File</div>
+                <label class="upload-box" id="dropBox" for="webpFileInput" tabindex="0">
+                    <input type="file" id="webpFileInput" accept="image/*">
+                    <div style="font-size:22px;color:var(--accent-color);margin-bottom:4px;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <div style="font-size:13px;font-weight:700;">Choose or drop JPG, PNG, WEBP, or GIF</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Starter studio sample active until you upload</div>
+                </label>
+
+                <div class="sec-label">2. Target Format &amp; Resize</div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="outFormat">Convert To</label>
+                        <select id="outFormat">
+                            <option value="image/webp" selected>WEBP (.webp)</option>
+                            <option value="image/png">PNG (.png)</option>
+                            <option value="image/jpeg">JPG (.jpg)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="maxWidthSel">Max Width</label>
+                        <select id="maxWidthSel">
+                            <option value="0" selected>Original Width</option>
+                            <option value="1920">1920px (Full HD)</option>
+                            <option value="1280">1280px (HD)</option>
+                            <option value="800">800px (Web Medium)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="slider-box">
+                    <div class="slider-top"><span>Encoding Quality (WEBP / JPG)</span><span class="slider-val" id="qVal">85%</span></div>
+                    <input type="range" id="qSlider" min="15" max="100" value="85" aria-label="Encoding quality">
+                </div>
+
+                <div class="action-row">
+                    <button type="button" id="dlConvertedBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Download Converted</button>
+                    <button type="button" id="resetWebpBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="canvas-panel">
+                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
+                    <i class="fa-solid fa-eye"></i> Live Conversion Preview &amp; Size Check
+                </h2>
+                <div class="compare-strip">
+                    <div class="compare-card"><span>Original Size</span><strong id="origSizeTxt">Sample</strong></div>
+                    <div class="compare-card highlight"><span>Converted Size</span><strong id="convSizeTxt">-</strong></div>
+                    <div class="compare-card"><span>Output Dimensions</span><strong id="convDimsTxt">-</strong></div>
+                </div>
+                <div class="preview-stage">
+                    <img id="webpPreviewImg" alt="Converted image preview">
+                </div>
+            </div>
+        </div>
+
+        <article class="studio-guide-card">
+            <h2>When to Use WEBP, PNG, or JPG in WEBP Converter Studio</h2>
+            <p>WEBP Converter Studio lets you convert images to and from WEBP directly inside your browser while checking output dimensions and file size before downloading.</p>
+            <h3>Format Selection Tips</h3>
+            <ul class="guide-list">
+                <li><strong>WEBP for web pages and fast loading:</strong> WEBP often delivers smaller files than JPEG and PNG at comparable visual quality, helping pages load faster.</li>
+                <li><strong>PNG for crisp graphics and transparency:</strong> Choose PNG when you need lossless clarity or transparent backgrounds for logos and UI assets.</li>
+                <li><strong>JPG for general sharing and compatibility:</strong> Convert WEBP to JPG when a tool, form, or older device prefers standard JPEG files.</li>
+            </ul>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+    (function(){
+        const $ = id => document.getElementById(id);
+        const fileInput = $('webpFileInput');
+        const outFormat = $('outFormat');
+        const maxWidthSel = $('maxWidthSel');
+        const qSlider = $('qSlider');
+        const dlBtn = $('dlConvertedBtn');
+        const dropBox = $('dropBox');
+        const EXT = { 'image/webp':'webp', 'image/png':'png', 'image/jpeg':'jpg' };
+
+        let source = null;      // { el, w, h, name }
+        let origBytes = 0;
+        let outBlob = null;
+        let outUrl = '';
+        let job = 0;
+        let loadJob = 0;
+        let timer = 0;
+
+        const setStatus = m => { $('statusMsg').textContent = m || ''; };
+
+        function fmtBytes(b) {
+            if (!b) return '-';
+            if (b < 1024) return `${b} B`;
+            if (b < 1048576) return `${(b / 1024).toFixed(1)} KB`;
+            return `${(b / 1048576).toFixed(2)} MB`;
+        }
+
+        // Wait a moment so dragging the slider does not freeze large images
+        function schedule() {
+            const png = outFormat.value === 'image/png';
+            qSlider.disabled = png;
+            $('qVal').textContent = png ? 'Lossless' : `${qSlider.value}%`;
+            clearTimeout(timer);
+            job++;
+            outBlob = null;
+            dlBtn.disabled = true;
+            timer = setTimeout(convert, 150);
+        }
+
+        function convert() {
+            if (!source) return;
+            const id = job;
+            const mime = outFormat.value;
+            const maxW = Number(maxWidthSel.value);
+            const w = maxW && source.w > maxW ? maxW : source.w;
+            const h = Math.max(1, Math.round(source.h * w / source.w));
+
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            if (mime === 'image/jpeg') {
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, w, h);
+            }
+            ctx.drawImage(source.el, 0, 0, w, h);
+
+            c.toBlob(blob => {
+                if (id !== job) return;
+                if (!blob) {
+                    $('convSizeTxt').textContent = '-';
+                    setStatus('Image is too large. Choose a smaller Max Width.');
+                    return;
+                }
+                outBlob = blob;
+                if (outUrl) URL.revokeObjectURL(outUrl);
+                outUrl = URL.createObjectURL(blob);
+                $('webpPreviewImg').src = outUrl;
+                dlBtn.disabled = false;
+                $('convDimsTxt').textContent = `${w} × ${h} px`;
+
+                let label = fmtBytes(blob.size);
+                if (origBytes) {
+                    const diff = Math.round((blob.size - origBytes) / origBytes * 100);
+                    label += ` (${diff > 0 ? '+' : ''}${diff}%)`;
+                }
+                $('convSizeTxt').textContent = label;
+                if (blob.type !== mime) setStatus('This browser cannot create that format, so the file will be PNG.');
+            }, mime, Number(qSlider.value) / 100);
+        }
+
+        function createSample() {
+            const c = document.createElement('canvas');
+            c.width = 900;
+            c.height = 540;
+            const ctx = c.getContext('2d');
+            const g = ctx.createLinearGradient(0, 0, 900, 540);
+            g.addColorStop(0, '#0f172a');
+            g.addColorStop(0.5, '#0284c7');
+            g.addColorStop(1, '#7c3aed');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 900, 540);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 42px Arial, sans-serif';
+            ctx.fillText('WEBP CONVERTER STUDIO', 450, 250);
+            ctx.fillStyle = '#e0f2fe';
+            ctx.font = '600 20px Arial, sans-serif';
+            ctx.fillText('Upload any image to convert to/from WEBP', 450, 300);
+
+            loadJob++;
+            source = { el: c, w: 900, h: 540, name: 'omnikit' };
+            origBytes = 0;
+            $('origSizeTxt').textContent = 'Sample';
+            schedule();
+        }
+
+        function loadFile(f) {
+            if (!f) return;
+            if (!f.type.startsWith('image/')) { setStatus('Please choose an image file.'); return; }
+            const id = ++loadJob;
+            const url = URL.createObjectURL(f);
+            const im = new Image();
+            im.onload = () => {
+                URL.revokeObjectURL(url);
+                if (id !== loadJob) return;
+                source = { el: im, w: im.naturalWidth || 900, h: im.naturalHeight || 540, name: f.name.replace(/\.[^.]+$/, '') };
+                origBytes = f.size;
+                $('origSizeTxt').textContent = fmtBytes(f.size);
+                setStatus(`Loaded "${f.name}" (${source.w} × ${source.h} px).${f.type === 'image/gif' ? ' GIF animation is not kept.' : ''}`);
+                schedule();
+            };
+            im.onerror = () => {
+                URL.revokeObjectURL(url);
+                setStatus('This image could not be opened.');
+            };
+            im.src = url;
+        }
+
+        fileInput.addEventListener('change', () => {
+            loadFile(fileInput.files[0]);
+            fileInput.value = '';
+        });
+        dropBox.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        ['dragover', 'dragleave', 'drop'].forEach(type => dropBox.addEventListener(type, e => {
+            e.preventDefault();
+            dropBox.classList.toggle('drag', type === 'dragover');
+            if (type === 'drop') loadFile(e.dataTransfer.files[0]);
+        }));
+
+        [outFormat, maxWidthSel].forEach(el => el.addEventListener('change', () => { setStatus(''); schedule(); }));
+        qSlider.addEventListener('input', schedule);
+
+        dlBtn.addEventListener('click', () => {
+            if (!outBlob) return;
+            const ext = EXT[outBlob.type] || 'png';
+            const a = document.createElement('a');
+            a.href = outUrl;
+            a.download = `${source.name}-converted.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setStatus(`Downloaded .${ext.toUpperCase()} image.`);
+        });
+
+        $('resetWebpBtn').addEventListener('click', () => {
+            outFormat.value = 'image/webp';
+            maxWidthSel.value = '0';
+            qSlider.value = '85';
+            createSample();
+            setStatus('Reset WEBP Converter Studio.');
+        });
+
+        createSample();
+    })();
+    </script>  
 </body>
 </html>
