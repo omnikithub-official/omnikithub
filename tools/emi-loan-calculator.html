@@ -1,85 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2563eb">
-  <title>EMI, FD &amp; SIP Calculator – Free Online Financial Calculator | OmniKitHub</title>
-  <meta name="description" content="Free online EMI, fixed deposit (FD), and SIP calculator with yearly schedule and CSV export. Calculate loan installments, FD maturity value, and monthly SIP growth in BDT, INR, or USD.">
-  <meta name="keywords" content="EMI calculator, loan calculator, FD calculator, fixed deposit calculator, SIP calculator, financial calculator, কিস্তি ক্যালকুলেটর, ঋণ ক্যালকুলেটর, এফডি ক্যালকুলেটর, এসআইপি ক্যালকুলেটর, ईएमआई कैलकुलेटर, एफडी कैलकुलेटर, एसआईपी कैलकुलेटर">
-  <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://omnikithub.com/tools/financial-calculator.html">
-  <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    .finance-tool{max-width:1050px;margin:32px auto;padding:clamp(18px,3vw,32px);background:var(--bg-surface);border:1px solid var(--card-border);border-radius:20px;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
-    .finance-heading{margin-bottom:24px}.finance-heading h1{font-size:clamp(1.55rem,3vw,2rem);line-height:1.2;margin:0 0 9px;color:var(--text-primary)}.finance-heading p{margin:0;color:var(--text-secondary);line-height:1.65}
-    .finance-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0;border-bottom:1px solid var(--card-border);padding-bottom:14px}
-    .finance-tab{border:1px solid var(--card-border);border-radius:999px;padding:10px 17px;background:var(--bg-primary);color:var(--text-secondary);font-weight:700;cursor:pointer;transition:.2s}
-    .finance-tab[aria-selected="true"]{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
-    .finance-tab:focus-visible,.finance-btn:focus-visible,.finance-input:focus-visible,.tenure-chip:focus-visible,.vote-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent-color) 35%,transparent);outline-offset:2px}
-    .finance-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-    .finance-panel{min-width:0}.finance-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-    .finance-field{margin-bottom:17px}.finance-field.full{grid-column:1/-1}.finance-field label{display:block;font-size:.92rem;font-weight:650;color:var(--text-primary);margin-bottom:7px}
-    .finance-input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font:inherit}
-    .finance-input:focus{border-color:var(--accent-color);outline:none}.finance-help{display:block;font-size:.78rem;color:var(--text-secondary);margin-top:5px}
-    .tenure-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-    .tenure-chip{border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-secondary);border-radius:8px;padding:4px 9px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.15s}
-    .tenure-chip:hover,.tenure-chip.active{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
-    .finance-error{display:none;padding:11px 13px;border:1px solid #ef4444;border-radius:10px;color:#b91c1c;background:rgba(239,68,68,.07);font-size:.9rem;margin:0 0 14px}
-    .finance-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.finance-btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-    .finance-btn.primary{background:var(--accent-color);color:#fff;flex:1}.finance-btn.secondary{background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--card-border)}
-    .finance-results{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-width:0}
-    .finance-results h2{font-size:1.12rem;margin:0 0 15px;color:var(--text-primary)}
-    .finance-main-result{padding:16px;border-radius:12px;background:color-mix(in srgb,var(--accent-color) 9%,var(--bg-surface));margin-bottom:12px;break-inside:avoid}
-    .finance-main-result span{display:block;color:var(--text-secondary);font-size:.86rem;margin-bottom:5px}.finance-main-result strong{font-size:clamp(1.45rem,3vw,1.9rem);color:var(--accent-color);overflow-wrap:anywhere}
-    .finance-result-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px dashed var(--card-border);color:var(--text-secondary);font-size:.92rem;break-inside:avoid}
-    .finance-result-row strong{text-align:right;color:var(--text-primary);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-    .finance-result-row:last-of-type{border-bottom:0}.finance-note{font-size:.8rem;color:var(--text-secondary);line-height:1.55;margin:14px 0 0;break-inside:avoid}
-
-    .schedule-wrap{margin-top:24px;padding-top:20px;border-top:1px solid var(--card-border)}
-    .schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-    .schedule-head h2{font-size:1.1rem;margin:0;color:var(--text-primary)}
-    .table-scroll{overflow-x:auto;border:1px solid var(--card-border);border-radius:12px;background:var(--bg-primary)}
-    .schedule-table{width:100%;border-collapse:collapse;font-size:.88rem}
-    .schedule-table th,.schedule-table td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--card-border);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .schedule-table tr{break-inside:avoid;page-break-inside:avoid}
-    .schedule-table th:first-child,.schedule-table td:first-child{text-align:left}
-    .schedule-table th{background:var(--bg-surface);color:var(--text-primary);font-weight:700}
-    .schedule-table td{color:var(--text-secondary)}
-    .schedule-table tr:last-child td{border-bottom:0}
-
-    .visual-preview-card,.engagement-card{max-width:1050px;margin:18px auto;padding:18px 22px;background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;box-shadow:var(--card-shadow);overflow-wrap:break-word;word-wrap:break-word}
-    .visual-preview-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-    .visual-preview-card .thumb{flex:0 0 110px;height:76px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;align-items:center;justify-content:center}
-    .visual-preview-card .meta{flex:1;min-width:220px}
-    .visual-preview-card h2{font-size:1.05rem;margin:0 0 4px;color:var(--text-primary)}
-    .visual-preview-card p{margin:0;font-size:.88rem;color:var(--text-secondary);line-height:1.5}
-
-    .engagement-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-    .usage-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;color:var(--text-secondary)}
-    .usage-pill{background:var(--bg-primary);border:1px solid var(--card-border);padding:6px 12px;border-radius:999px;font-weight:700;color:var(--text-primary)}
-    .feedback-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .vote-btn{padding:7px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-    .vote-btn.active,.vote-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
-
-    .finance-disclaimer{max-width:1050px;margin:0 auto 26px;padding:0 16px;color:var(--text-secondary);font-size:.83rem;line-height:1.6}
-    .finance-seo{max-width:1050px;margin:28px auto;padding:clamp(18px,3vw,30px);background:var(--bg-surface);border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--card-shadow);line-height:1.75}
-    .finance-seo h2{font-size:1.35rem;color:var(--accent-color);margin:0 0 10px}.finance-seo h3{font-size:1.05rem;color:var(--text-primary);margin:20px 0 7px}.finance-seo p,.finance-seo li{color:var(--text-secondary);font-size:.94rem}.finance-seo ul,.finance-seo ol{padding-left:22px}
-    .finance-faq details{border-top:1px solid var(--card-border);padding:12px 0;break-inside:avoid}.finance-faq summary{cursor:pointer;font-weight:650;color:var(--text-primary)}.finance-faq details p{margin:8px 0 0}
-    @media(max-width:760px){.finance-grid{grid-template-columns:1fr}.finance-results{order:2}.finance-tabs{gap:7px}.finance-tab{flex:1 1 auto;padding:10px 12px;font-size:.88rem}}
-    @media(max-width:430px){.finance-fields{grid-template-columns:1fr}.finance-field.full{grid-column:auto}.finance-actions .finance-btn{width:100%}.finance-result-row{font-size:.86rem}}
-    @page{size:A4;margin:14mm;}
-    @media print{
-      header,footer,.finance-tabs,.finance-panel,.finance-actions,.visual-preview-card,.engagement-card,.finance-disclaimer,.finance-seo{display:none!important}
-      .finance-tool{box-shadow:none;border:0;margin:0;padding:0;max-width:100%}
-      .finance-grid{display:block}
-      .table-scroll{overflow:visible;border:1px solid #cbd5e1}
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<title>EMI Calculator - Loan, FD & SIP Calculator Online Free</title>
+<meta name="description" content="Free EMI calculator with prepayment savings, loan comparison and amortization schedule, plus FD and SIP calculators. Instant, private, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/emi-loan-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:url" content="https://www.omnikithub.com/tools/emi-loan-calculator.html">
+<meta property="og:title" content="EMI Calculator - Loan, FD & SIP Calculator Online Free">
+<meta property="og:description" content="Free EMI calculator with prepayment savings, loan comparison and amortization schedule, plus FD and SIP calculators. Instant, private, no sign-up.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="EMI Calculator - Loan, FD & SIP Calculator Online Free">
+<meta name="twitter:description" content="Free EMI calculator with prepayment savings, loan comparison and amortization schedule, plus FD and SIP calculators. Instant, private, no sign-up.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "EMI, FD & SIP Calculator", "url": "https://www.omnikithub.com/tools/emi-loan-calculator.html", "description": "Free EMI calculator with prepayment savings, loan comparison and amortization schedule, plus FD and SIP calculators. Instant, private, no sign-up.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an EMI?", "acceptedAnswer": {"@type": "Answer", "text": "EMI stands for equated monthly installment, a fixed monthly payment that covers both interest and principal on a loan."}}, {"@type": "Question", "name": "How is EMI calculated?", "acceptedAnswer": {"@type": "Answer", "text": "EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is the loan amount, r is the annual rate divided by 12 and n is the number of months. With a zero rate, EMI is P divided by n."}}, {"@type": "Question", "name": "Does prepayment reduce my EMI or my loan term?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator keeps the EMI the same and shortens the term. Some lenders lower the EMI instead or charge a prepayment fee, so ask yours."}}, {"@type": "Question", "name": "Why does my lender show a different figure?", "acceptedAnswer": {"@type": "Answer", "text": "Lenders may use daily interest, a different first payment date, rounding, insurance, taxes or a rate that changes during the term."}}, {"@type": "Question", "name": "Are FD and SIP results guaranteed?", "acceptedAnswer": {"@type": "Answer", "text": "No. FD results depend on the bank's terms and taxes. SIP results assume one constant return, while real market returns rise and fall."}}, {"@type": "Question", "name": "Does changing the currency convert my money?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only changes how the numbers are labelled and formatted."}}, {"@type": "Question", "name": "Is my financial information uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "The calculations run in your browser. Your last inputs and saved loans are kept in this browser's local storage."}}]}]}</script>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{if(localStorage.getItem('omnikithub_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<style>
+.fc{max-width:1000px;margin:0 auto;padding:16px}.fc *{box-sizing:border-box}
+.card{background:var(--bg-surface,#fff);color:var(--text-primary,#172033);border:1px solid var(--card-border,#dde2ea);border-radius:18px;padding:24px;margin-bottom:18px;box-shadow:var(--card-shadow,0 8px 30px #1720330d)}
+.fc h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2rem)}
+.muted{color:var(--text-secondary,#5b6578);font-size:13.5px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two>*{min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fc label{display:grid;gap:5px;font-size:13px;font-weight:600;align-content:start;min-width:0}
+.fc input,.fc select,.fc button{font:inherit;font-size:15px;color:inherit;background:var(--bg-surface,#fff);border:1px solid var(--card-border,#dde2ea);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+.fc input[type=range]{padding:0}.fc button{width:auto;cursor:pointer;font-weight:600;transition:transform .12s,border-color .12s}
+.fc button:hover{border-color:var(--accent-color,#3457d5)}.fc button:active{transform:scale(.97)}
+.fc :focus-visible{outline:2px solid var(--accent-color,#3457d5);outline-offset:2px}
+.fc button[aria-pressed=true]{background:var(--accent-color,#3457d5);color:#fff}
+#main{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:800;color:var(--accent-color,#3457d5);overflow-wrap:anywhere}
+dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--card-border,#dde2ea)}dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+.bar{height:12px;border-radius:9px;overflow:hidden;background:#f59e0b}.bar i{display:block;height:100%;background:var(--accent-color,#3457d5)}
+#error{color:#c62828;font-weight:600}
+.scroll{overflow:auto;max-height:440px}
+.fc table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.fc td,.fc th{border-bottom:1px solid var(--card-border,#dde2ea);padding:8px;text-align:right}.fc td:first-child,.fc th:first-child{text-align:left}
+.fc article{line-height:1.7;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:720px){.two{grid-template-columns:1fr}.card{padding:16px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}}
+@media print{.navbar,.footer,.fc article,#inputs,#savedBox,.row{display:none!important}.two{display:block}.scroll{max-height:none;overflow:visible}.card{box-shadow:none}}
+</style>
 </head>
 <body class="light-theme">
-  <header class="navbar">
+<header class="navbar">
     <div class="container nav-container">
       <a href="../index.html" class="logo" aria-label="OmniKitHub home">
         <i class="fa-solid fa-toolbox logo-icon" aria-hidden="true"></i>
@@ -92,174 +61,86 @@
       </div>
     </div>
   </header>
-
-  <main class="container">
-    <section class="finance-tool" aria-labelledby="page-title">
-      <div class="finance-heading">
-        <h1 id="page-title">EMI, FD &amp; SIP Financial Calculator</h1>
-        <p>Calculate loan installments, fixed deposit maturity value, and estimated monthly SIP growth with yearly breakdown. হিসাব করুন সহজেই — EMI, FD ও SIP ক্যালকুলেটর।</p>
-      </div>
-
-      <div class="finance-tabs" role="tablist" aria-label="Choose calculator">
-        <button class="finance-tab" id="tab-emi" type="button" role="tab" aria-controls="calculator-panel" aria-selected="true" data-mode="emi">Loan EMI</button>
-        <button class="finance-tab" id="tab-fd" type="button" role="tab" aria-controls="calculator-panel" aria-selected="false" data-mode="fd">Fixed Deposit (FD)</button>
-        <button class="finance-tab" id="tab-sip" type="button" role="tab" aria-controls="calculator-panel" aria-selected="false" data-mode="sip">Monthly SIP</button>
-      </div>
-
-      <div id="calculator-panel" role="tabpanel" aria-labelledby="tab-emi">
-        <div class="finance-grid">
-          <section class="finance-panel" aria-label="Calculator inputs">
-            <div class="finance-fields">
-              <div class="finance-field full">
-                <label for="currency">Currency</label>
-                <select id="currency" class="finance-input">
-                  <option value="BDT" selected>Bangladeshi Taka (৳ BDT)</option>
-                  <option value="INR">Indian Rupee (₹ INR)</option>
-                  <option value="USD">US Dollar ($ USD)</option>
-                </select>
-              </div>
-              <div class="finance-field full">
-                <label id="amount-label" for="amount">Loan amount</label>
-                <input class="finance-input" id="amount" type="number" min="0.01" max="1000000000000" step="any" value="100000" inputmode="decimal">
-              </div>
-              <div class="finance-field">
-                <label for="rate">Annual interest / expected return (%)</label>
-                <input class="finance-input" id="rate" type="number" min="0" max="1000" step="any" value="8.5" inputmode="decimal">
-              </div>
-              <div class="finance-field">
-                <label for="tenure">Duration (years)</label>
-                <input class="finance-input" id="tenure" type="number" min="0.01" max="100" step="any" value="5" inputmode="decimal">
-                <div class="tenure-presets" id="tenure-presets" aria-label="Quick duration presets"></div>
-              </div>
-              <div class="finance-field full" id="frequency-field" hidden>
-                <label for="frequency">FD compounding frequency</label>
-                <select class="finance-input" id="frequency">
-                  <option value="1">Annually</option>
-                  <option value="2">Half-yearly</option>
-                  <option value="4" selected>Quarterly</option>
-                  <option value="12">Monthly</option>
-                </select>
-              </div>
-              <div class="finance-field">
-                <label for="print-margin">Print margin</label>
-                <select class="finance-input" id="print-margin">
-                  <option value="14mm" selected>Normal (14mm)</option>
-                  <option value="8mm">Narrow (8mm)</option>
-                  <option value="20mm">Wide (20mm)</option>
-                </select>
-              </div>
-              <div class="finance-field">
-                <label for="print-color-mode">Print color mode</label>
-                <select class="finance-input" id="print-color-mode">
-                  <option value="color" selected>Color Print</option>
-                  <option value="bw">Black &amp; White</option>
-                </select>
-              </div>
-            </div>
-            <p class="finance-error" id="input-error" role="alert"></p>
-            <div class="finance-actions">
-              <button class="finance-btn primary" id="calculate-btn" type="button"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Calculate</button>
-              <button class="finance-btn secondary" id="reset-btn" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
-            </div>
-          </section>
-
-          <section class="finance-results" id="printable-finance-report" aria-live="polite" aria-atomic="true">
-            <h2><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Calculation breakdown</h2>
-            <div class="finance-main-result">
-              <span id="main-result-label">Monthly EMI</span>
-              <strong id="main-result">৳0.00</strong>
-            </div>
-            <div class="finance-result-row"><span id="row1-label">Principal amount</span><strong id="row1-value">৳0.00</strong></div>
-            <div class="finance-result-row"><span id="row2-label">Total interest</span><strong id="row2-value">৳0.00</strong></div>
-            <div class="finance-result-row"><span id="row3-label">Total payment</span><strong id="row3-value">৳0.00</strong></div>
-            <div class="finance-result-row"><span>Total tenure</span><strong id="tenure-summary">60 months</strong></div>
-            <p class="finance-note" id="calculation-note">Estimates are for planning purposes. Actual lender or bank terms may differ.</p>
-            <div class="finance-actions">
-              <button class="finance-btn secondary" id="copy-btn" type="button"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy result</button>
-              <button class="finance-btn secondary" id="download-btn" type="button"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CSV</button>
-              <button class="finance-btn secondary" id="print-btn" type="button"><i class="fa-solid fa-print" aria-hidden="true"></i> Print</button>
-            </div>
-          </section>
-        </div>
-
-        <div class="schedule-wrap" id="printable-finance-schedule">
-          <div class="schedule-head">
-            <h2><i class="fa-solid fa-table" aria-hidden="true"></i> Year-by-Year Breakdown</h2>
-            <span class="finance-help" id="schedule-caption">Showing annual progression</span>
-          </div>
-          <div class="table-scroll">
-            <table class="schedule-table" aria-label="Year-by-year breakdown">
-              <thead>
-                <tr>
-                  <th>Year</th>
-                  <th id="th-col2">Principal / Invested</th>
-                  <th id="th-col3">Interest / Return</th>
-                  <th id="th-col4">Ending Balance</th>
-                </tr>
-              </thead>
-              <tbody id="schedule-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="visual-preview-card" aria-label="Tool visual preview">
-      <div class="thumb">
-        <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="8" y="8" width="48" height="32" rx="6" stroke="#2563eb" stroke-width="2.4"/>
-          <path d="M18 31L27 22L34 27L46 16" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="meta">
-        <h2>EMI, FD &amp; SIP Growth Schedule</h2>
-        <p>Instant installment, compound maturity, and SIP wealth projections with year-by-year breakdown, CSV export, and clean print layout.</p>
-      </div>
-    </div>
-
-    <div class="engagement-card" aria-label="Tool usage and feedback">
-      <div class="usage-stats">
-        <span class="usage-pill"><i class="fa-solid fa-sun"></i> Today: <span id="tool-today-count">0</span></span>
-        <span class="usage-pill"><i class="fa-solid fa-chart-line"></i> Total: <span id="tool-total-count">0</span></span>
-      </div>
-      <div class="feedback-group">
-        <button type="button" class="vote-btn" id="like-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-up"></i> Like <span id="like-count">0</span></button>
-        <button type="button" class="vote-btn" id="dislike-btn" aria-pressed="false"><i class="fa-regular fa-thumbs-down"></i> Dislike <span id="dislike-count">0</span></button>
-      </div>
-    </div>
-
-    <p class="finance-disclaimer">Disclaimer: This calculator provides estimates, not financial, investment, tax, or lending advice. Actual results may vary due to fees, taxes, payment dates, rate changes, and institution-specific calculation methods.</p>
-
-    <section class="finance-seo">
-      <h2>About the Free EMI, FD &amp; SIP Calculator</h2>
-      <p>OmniKitHub’s free online financial calculator helps you estimate loan EMI (Equated Monthly Installment), fixed deposit (FD) returns, and systematic investment plan (SIP) growth in one place. Select BDT, INR, or USD, enter your amount, annual rate, and duration, and see an instant breakdown with a year-by-year table.</p>
-      <h3>1. Loan EMI Calculator</h3>
-      <p>The EMI calculator estimates the fixed monthly installment for a reducing-balance loan. It shows the monthly payment, total interest payable, total amount repaid, and remaining loan balance year by year. It also supports a zero-interest calculation.</p>
-      <h3>2. Fixed Deposit (FD) Calculator</h3>
-      <p>The FD calculator estimates the maturity value of a one-time deposit using compound interest. You can choose annual, half-yearly, quarterly, or monthly compounding. Actual bank FD products may use different day-count rules, tax deductions, or payout options.</p>
-      <h3>3. Monthly SIP Calculator</h3>
-      <p>The SIP calculator estimates the future value of regular monthly investments using a constant assumed annual return. Contributions are assumed to be made at the end of each month. Market-linked returns are not guaranteed, and actual investment values can be higher or lower.</p>
-      <h3>How to use this financial calculator</h3>
-      <ol>
-        <li>Choose Loan EMI, Fixed Deposit, or Monthly SIP.</li>
-        <li>Select your currency: Bangladeshi Taka (BDT), Indian Rupee (INR), or US Dollar (USD).</li>
-        <li>Enter the principal or monthly contribution, annual interest/return rate, and duration (or pick a quick year preset).</li>
-        <li>For FD, select the compounding frequency.</li>
-        <li>Review the breakdown and yearly table. Use Copy result, Download CSV, or Print to save the estimate.</li>
-      </ol>
-      <h3>Frequently asked questions</h3>
-      <div class="finance-faq">
-        <details><summary>What does EMI mean?</summary><p>EMI means Equated Monthly Installment: the regular monthly payment made toward a loan, including principal and interest.</p></details>
-        <details><summary>How is FD maturity calculated?</summary><p>This tool uses compound interest: maturity value = principal × (1 + annual rate ÷ compounding periods) raised to the total number of compounding periods.</p></details>
-        <details><summary>Are SIP returns guaranteed?</summary><p>No. SIP projections use an assumed constant return for illustration. Actual market-linked investment returns fluctuate and are not guaranteed.</p></details>
-        <details><summary>Can I use this calculator in Bangladesh and India?</summary><p>Yes. Choose BDT for Bangladeshi Taka or INR for Indian Rupees. USD is also available. Currency selection changes the display format; it does not convert exchange rates.</p></details>
-      </div>
-      <p lang="bn">বাংলা: এই অনলাইন EMI, FD ও SIP ক্যালকুলেটর দিয়ে ঋণের মাসিক কিস্তি, ফিক্সড ডিপোজিটের মেয়াদ শেষে প্রাপ্ত অর্থ এবং মাসিক বিনিয়োগের সম্ভাব্য ভবিষ্যৎ মূল্য হিসাব করতে পারবেন।</p>
-      <p lang="hi">हिन्दी: इस ऑनलाइन EMI, FD और SIP कैलकुलेटर से आप मासिक ऋण किस्त, फिक्स्ड डिपॉजिट की मैच्योरिटी राशि और मासिक निवेश की अनुमानित भविष्य की वैल्यू की गणना कर सकते हैं।</p>
-    </section>
-  </main>
-
-  <footer class="footer">
+<main class="fc">
+<section class="card">
+<h1>EMI, FD &amp; SIP Calculator</h1>
+<p class="muted">Results update as you type.</p>
+<div class="row" id="tabs"><button type="button" data-mode="emi">Loan EMI</button><button type="button" data-mode="fd">Fixed deposit</button><button type="button" data-mode="sip">Monthly SIP</button></div>
+<div class="two">
+<div id="inputs"><div class="fields">
+<label class="">Currency<select id="currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="INR">INR</option><option value="BDT">BDT</option><option value="PKR">PKR</option><option value="AED">AED</option><option value="SAR">SAR</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="SGD">SGD</option><option value="JPY">JPY</option></select></label>
+<label class=""><span id="l-amount">Loan amount</span><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="100000" ></label>
+<label class=""><span id="l-rate">Annual rate (%)</span><input id="rate" type="number" inputmode="decimal" min="0" step="any" value="8.5" ></label>
+<label class=""><span id="l-tenure">Duration</span><input id="tenure" type="number" inputmode="decimal" min="0" step="any" value="5" ></label>
+<label class="">Duration unit<select id="unit"><option value="12">Years</option><option value="1">Months</option></select></label>
+<div class="fields" id="emiOnly" style="grid-column:1/-1"><label class=""><span id="l-extra">Extra payment per month</span><input id="extra" type="number" inputmode="decimal" min="0" step="any" value="0" ></label><label class=""><span id="l-fee">Processing fee</span><input id="fee" type="number" inputmode="decimal" min="0" step="any" value="0" ></label></div>
+<div id="fdOnly"><label class="">Compounding<select id="freq"><option value="4">Quarterly</option><option value="12">Monthly</option><option value="2">Half-yearly</option><option value="1">Annually</option></select></label></div>
+<div class="fields" id="sipOnly" style="grid-column:1/-1"><label class=""><span id="l-step">Yearly step-up (%)</span><input id="step" type="number" inputmode="decimal" min="0" step="any" value="0" ></label><label class=""><span id="l-inflation">Inflation (%)</span><input id="inflation" type="number" inputmode="decimal" min="0" step="any" value="0" ></label><label class="">Deposit timing<select id="timing"><option value="0">End of month</option><option value="1">Start of month</option></select></label></div>
+</div><input id="slider" type="range" min="1000" max="1000000" step="1000" aria-label="Adjust amount" style="margin-top:14px"></div>
+<div><p id="error" role="alert"></p><div id="out" aria-live="polite"><span class="muted" id="mainLabel"></span><div id="main"></div><div class="bar"><i id="bar"></i></div><p class="muted" id="barText"></p><dl id="stats"></dl></div>
+<div class="row"><button type="button" id="copy">Copy result</button><button type="button" id="link">Copy link</button><button type="button" id="csv">Download CSV</button><button type="button" id="print">Print / PDF</button><button type="button" id="save">Save to compare</button><button type="button" id="reset">Reset</button></div><div class="muted" id="status" role="status"></div></div>
+</div>
+</section>
+<section class="card" id="savedBox" hidden><h2>Compare loans</h2><div class="scroll"><table id="compare"></table></div><div class="row"><button type="button" id="clear">Clear comparison</button></div></section>
+<section class="card" id="afford"><h2>How much can I borrow?</h2><label>Monthly budget<input id="budget" type="number" min="0" step="any" placeholder="Uses the rate and duration above"></label><p><b id="maxLoan"></b></p></section>
+<section class="card"><h2>Schedule</h2><div class="row"><button type="button" id="yearly" aria-pressed="true">Yearly</button><button type="button" id="monthly" aria-pressed="false">Monthly</button></div><div class="scroll"><table id="schedule"></table></div><p class="muted">Estimates only, not financial or lending advice. Fees, taxes and lender rules can change the result.</p></section>
+<article class="card">
+<h2>Free Online EMI Calculator for Smarter Borrowing</h2>
+<p>This free EMI calculator shows the monthly payment on a home, car, personal or education loan before you apply. Enter the loan amount, annual interest rate and duration to see your installment, total interest and total repayment at once. The same page includes a fixed deposit calculator and a SIP calculator, so you can plan borrowing and saving together.</p>
+<p>A lower monthly payment is not always a cheaper loan. A longer term spreads the cost out, but usually adds much more interest. Seeing both numbers side by side helps you choose with confidence.</p>
+<h2>How to Use the Calculator</h2>
+<ol>
+<li><b>Pick a calculator.</b> Choose Loan EMI, Fixed deposit or Monthly SIP.</li>
+<li><b>Enter your figures.</b> Add the amount, yearly rate and duration in years or months. Drag the slider for quick changes.</li>
+<li><b>Add optional details.</b> For loans, include an extra monthly payment and the processing fee.</li>
+<li><b>Review the result.</b> Check the totals, the split bar and the yearly or monthly schedule.</li>
+<li><b>Save or export.</b> Copy the summary, share a link, download a CSV file or print to PDF.</li>
+</ol>
+<h2>Key Features</h2>
+<h3>Prepayment savings</h3>
+<p>Type an extra monthly payment to see how much interest you could save and how many months earlier the loan could end. The EMI stays the same and the extra money goes straight to principal.</p>
+<h3>True cost with fees</h3>
+<p>Enter a processing fee to see an estimated annual percentage rate. It reflects the fee being taken from the money you receive, so two offers with different fees are easier to compare. It does not include insurance or taxes, and official APR rules vary by country.</p>
+<h3>Loan comparison and borrowing limit</h3>
+<p>Save up to four loan setups and view their EMI, interest and total cost in one table. You can also enter a monthly budget to estimate the largest loan it supports at your chosen rate and term.</p>
+<h3>Amortization schedule</h3>
+<p>The schedule shows how each payment divides into principal and interest. Early payments carry more interest because the balance is still high. Switch to the monthly view for every installment.</p>
+<h3>FD and SIP planning</h3>
+<p>The FD view applies monthly, quarterly, half-yearly or annual compounding. The SIP view supports a yearly step-up, start or end of month deposits and an inflation-adjusted value in today’s money.</p>
+<h2>Our Tool vs. Paid Alternatives</h2>
+<p>Paid financial planning software may offer account linking, tax planning and professional reports. This table compares common features; check each product for exact terms.</p>
+<div class="scroll"><table><tr><th>Feature</th><th>This tool</th><th>Typical paid software</th></tr>
+<tr><td>Price</td><td>Free</td><td>Subscription or license</td></tr>
+<tr><td>Account</td><td>Not needed</td><td>Often required</td></tr>
+<tr><td>EMI and amortization</td><td>Yes</td><td>Often included</td></tr>
+<tr><td>Prepayment estimate</td><td>Fixed monthly extra</td><td>Often more flexible</td></tr>
+<tr><td>Bank account linking</td><td>No</td><td>Often available</td></tr>
+<tr><td>Tax planning</td><td>No</td><td>Sometimes included</td></tr></table></div>
+<h2>Real-World Use Cases</h2>
+<h3>Buying a home or a car</h3>
+<p>Try different down payments by lowering the loan amount, then compare short and long terms. Make sure the installment still leaves room for repairs, insurance and emergencies.</p>
+<h3>Checking a bank offer</h3>
+<p>Enter the quoted rate and fee and compare the result with the lender’s statement. If the lender quotes a flat rate, do not enter it here as it is: this tool uses the reducing balance method, and a flat rate costs considerably more than the same reducing rate.</p>
+<h3>Saving for a goal</h3>
+<p>Use the SIP view for education, travel or retirement estimates, and the FD view for a lump sum you want to set aside. Test a lower return as well as a hopeful one.</p>
+<h2>Tips to Lower the Cost of a Loan</h2>
+<p>Borrow only what you need, because every unit of principal earns interest for the lender until it is repaid. A larger down payment reduces both the installment and the total cost. Choose the shortest term you can comfortably afford, then use the calculator to see what one or two extra years would really add.</p>
+<p>Before signing, ask whether the rate is fixed or floating and what fees apply to early repayment. For a floating rate, run the numbers again with a rate one or two points higher. If that payment would strain your budget, consider a smaller loan or a bigger down payment.</p>
+<h2>Understanding the Formulas</h2>
+<p>Loan payments use the reducing balance formula, where interest is charged each month on the amount still owed. Fixed deposits use compound interest: the principal grows by the periodic rate once in every compounding period. SIP estimates add each monthly deposit and apply one twelfth of the annual return every month. Small differences from a bank’s figure usually come from rounding or dates.</p>
+<h2>Privacy and Security</h2>
+<p>Calculations happen in your browser. Your last inputs and saved comparisons stay in local storage on your device, so clear them if you use a shared computer. A copied link keeps your figures after the # symbol, which browsers do not send to the web server. Anyone you give the link to can read them.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What is an EMI?</h3><p>EMI stands for equated monthly installment, a fixed monthly payment that covers both interest and principal on a loan.</p>
+<h3>How is EMI calculated?</h3><p>EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is the loan amount, r is the annual rate divided by 12 and n is the number of months. With a zero rate, EMI is P divided by n.</p>
+<h3>Does prepayment reduce my EMI or my loan term?</h3><p>This calculator keeps the EMI the same and shortens the term. Some lenders lower the EMI instead or charge a prepayment fee, so ask yours.</p>
+<h3>Why does my lender show a different figure?</h3><p>Lenders may use daily interest, a different first payment date, rounding, insurance, taxes or a rate that changes during the term.</p>
+<h3>Are FD and SIP results guaranteed?</h3><p>No. FD results depend on the bank's terms and taxes. SIP results assume one constant return, while real market returns rise and fall.</p>
+<h3>Does changing the currency convert my money?</h3><p>No. It only changes how the numbers are labelled and formatted.</p>
+<h3>Is my financial information uploaded?</h3><p>The calculations run in your browser. Your last inputs and saved loans are kept in this browser's local storage.</p>
+</article>
+</main>
+<footer class="footer">
     <div class="container footer-container">
       <div class="footer-brand">
         <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon" aria-hidden="true"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
@@ -277,443 +158,135 @@
     </div>
     <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
   </footer>
-
-  <script src="../script.js"></script>
-  <script>
-  (() => {
-    'use strict';
-
-    const defaults = {
-      emi: { amount: 100000, rate: 8.5, tenure: 5, presets: [1, 3, 5, 10, 20] },
-      fd:  { amount: 50000, rate: 7, tenure: 3, presets: [1, 2, 3, 5, 10] },
-      sip: { amount: 2000, rate: 12, tenure: 10, presets: [3, 5, 10, 15, 20] }
-    };
-
-    const state = { mode: 'emi', result: null };
-    const $ = (id) => document.getElementById(id);
-    const fields = {
-      amount: $('amount'),
-      rate: $('rate'),
-      tenure: $('tenure'),
-      currency: $('currency'),
-      frequency: $('frequency')
-    };
-
-    function todayIso() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    const TOOL_KEY = 'emi_fd_sip_financial_calculator';
-    const todayKey = `omnikit_today_${TOOL_KEY}_${todayIso()}`;
-    const totalKey = `omnikit_total_${TOOL_KEY}`;
-    const voteKey = `omnikit_vote_${TOOL_KEY}`;
-    const likesKey = `omnikit_likes_${TOOL_KEY}`;
-    const dislikesKey = `omnikit_dislikes_${TOOL_KEY}`;
-
-    function bumpUsage() {
-      const todayVal = (Number(localStorage.getItem(todayKey)) || 0) + 1;
-      const totalVal = (Number(localStorage.getItem(totalKey)) || 0) + 1;
-      localStorage.setItem(todayKey, String(todayVal));
-      localStorage.setItem(totalKey, String(totalVal));
-      $('tool-today-count').textContent = String(todayVal);
-      $('tool-total-count').textContent = String(totalVal);
-    }
-
-    function initFeedback() {
-      let likes = Number(localStorage.getItem(likesKey)) || 0;
-      let dislikes = Number(localStorage.getItem(dislikesKey)) || 0;
-      let currentVote = localStorage.getItem(voteKey) || '';
-
-      function syncUI() {
-        $('like-count').textContent = String(likes);
-        $('dislike-count').textContent = String(dislikes);
-        $('like-btn').classList.toggle('active', currentVote === 'like');
-        $('dislike-btn').classList.toggle('active', currentVote === 'dislike');
-        $('like-btn').setAttribute('aria-pressed', String(currentVote === 'like'));
-        $('dislike-btn').setAttribute('aria-pressed', String(currentVote === 'dislike'));
-        localStorage.setItem(likesKey, String(likes));
-        localStorage.setItem(dislikesKey, String(dislikes));
-        localStorage.setItem(voteKey, currentVote);
-      }
-
-      $('like-btn').addEventListener('click', () => {
-        if (currentVote === 'like') { currentVote = ''; likes = Math.max(0, likes - 1); }
-        else { if (currentVote === 'dislike') dislikes = Math.max(0, dislikes - 1); currentVote = 'like'; likes += 1; }
-        syncUI();
-      });
-
-      $('dislike-btn').addEventListener('click', () => {
-        if (currentVote === 'dislike') { currentVote = ''; dislikes = Math.max(0, dislikes - 1); }
-        else { if (currentVote === 'like') likes = Math.max(0, likes - 1); currentVote = 'dislike'; dislikes += 1; }
-        syncUI();
-      });
-
-      syncUI();
-    }
-
-    const currencyConfig = {
-      BDT: { locale: 'en-BD', currency: 'BDT' },
-      INR: { locale: 'en-IN', currency: 'INR' },
-      USD: { locale: 'en-US', currency: 'USD' }
-    };
-
-    function money(value) {
-      const config = currencyConfig[fields.currency.value] || currencyConfig.BDT;
-      if (!Number.isFinite(value)) return '—';
-      try {
-        return new Intl.NumberFormat(config.locale, {
-          style: 'currency',
-          currency: config.currency,
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        }).format(value);
-      } catch {
-        return `${config.currency} ${value.toFixed(2)}`;
-      }
-    }
-
-    function readInputs() {
-      const amount = Number(fields.amount.value);
-      const rate = Number(fields.rate.value);
-      const years = Number(fields.tenure.value);
-      if (fields.amount.value.trim() === '' || !Number.isFinite(amount) || amount <= 0 || amount > 1e12) {
-        throw new Error('Please enter an amount greater than 0 and no more than 1,000,000,000,000.');
-      }
-      if (fields.rate.value.trim() === '' || !Number.isFinite(rate) || rate < 0 || rate > 1000) {
-        throw new Error('Please enter an annual rate from 0% to 1,000%.');
-      }
-      if (fields.tenure.value.trim() === '' || !Number.isFinite(years) || years <= 0 || years > 100) {
-        throw new Error('Please enter a duration greater than 0 and no more than 100 years.');
-      }
-      const months = years * 12;
-      if (!Number.isFinite(months) || months > 1200) throw new Error('The selected duration is too long.');
-      return { amount, rate, years, months };
-    }
-
-    function buildSchedule({ amount, rate, years, months }) {
-      const annualRate = rate / 100;
-      const totalYears = Math.max(1, Math.ceil(years));
-      const rows = [];
-
-      if (state.mode === 'emi') {
-        const monthlyRate = annualRate / 12;
-        const emi = monthlyRate === 0
-          ? amount / months
-          : amount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
-        let balance = amount;
-        for (let y = 1; y <= totalYears; y++) {
-          const startMonth = (y - 1) * 12;
-          const endMonth = Math.min(months, y * 12);
-          let yearPrincipal = 0;
-          let yearInterest = 0;
-          for (let m = startMonth + 1; m <= endMonth; m++) {
-            const interestPart = monthlyRate === 0 ? 0 : balance * monthlyRate;
-            const principalPart = Math.min(balance, Math.max(0, emi - interestPart));
-            yearPrincipal += principalPart;
-            yearInterest += interestPart;
-            balance = Math.max(0, balance - principalPart);
-          }
-          rows.push({
-            year: `Year ${y}`,
-            col2: yearPrincipal,
-            col3: yearInterest,
-            col4: balance
-          });
-        }
-        return {
-          headers: ['Principal Paid', 'Interest Paid', 'Remaining Balance'],
-          rows
-        };
-      }
-
-      if (state.mode === 'fd') {
-        const frequency = Number(fields.frequency.value);
-        for (let y = 1; y <= totalYears; y++) {
-          const effectiveYears = Math.min(years, y);
-          const maturity = amount * Math.pow(1 + annualRate / frequency, effectiveYears * frequency);
-          const interestEarned = maturity - amount;
-          rows.push({
-            year: `Year ${y}`,
-            col2: amount,
-            col3: interestEarned,
-            col4: maturity
-          });
-        }
-        return {
-          headers: ['Principal Deposit', 'Interest Earned', 'Maturity Value'],
-          rows
-        };
-      }
-
-      const monthlyRate = annualRate / 12;
-      for (let y = 1; y <= totalYears; y++) {
-        const activeMonths = Math.min(months, y * 12);
-        const invested = amount * activeMonths;
-        const fv = monthlyRate === 0
-          ? invested
-          : amount * (Math.pow(1 + monthlyRate, activeMonths) - 1) / monthlyRate;
-        const gain = Math.max(0, fv - invested);
-        rows.push({
-          year: `Year ${y}`,
-          col2: invested,
-          col3: gain,
-          col4: fv
-        });
-      }
-      return {
-        headers: ['Total Invested', 'Est. Returns', 'Future Value'],
-        rows
-      };
-    }
-
-    function calculateValues({ amount, rate, years, months }) {
-      const annualRate = rate / 100;
-      const schedule = buildSchedule({ amount, rate, years, months });
-
-      if (state.mode === 'emi') {
-        const monthlyRate = annualRate / 12;
-        const payment = monthlyRate === 0
-          ? amount / months
-          : amount * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
-        const total = payment * months;
-        return {
-          mainLabel: 'Monthly EMI',
-          main: payment,
-          rows: [
-            ['Principal amount', amount],
-            ['Total interest payable', Math.max(0, total - amount)],
-            ['Total amount payable', total]
-          ],
-          note: `Based on a fixed rate and ${months.toLocaleString()} monthly payments using the reducing-balance EMI formula.`,
-          schedule
-        };
-      }
-
-      if (state.mode === 'fd') {
-        const frequency = Number(fields.frequency.value);
-        const periods = years * frequency;
-        const maturity = amount * Math.pow(1 + annualRate / frequency, periods);
-        const interest = maturity - amount;
-        return {
-          mainLabel: 'Estimated maturity value',
-          main: maturity,
-          rows: [
-            ['Initial deposit', amount],
-            ['Interest earned', interest],
-            ['Total maturity value', maturity]
-          ],
-          note: `Compound interest is calculated ${frequency === 1 ? 'annually' : frequency === 2 ? 'half-yearly' : frequency === 4 ? 'quarterly' : 'monthly'}. Taxes and bank-specific terms are not included.`,
-          schedule
-        };
-      }
-
-      const monthlyRate = annualRate / 12;
-      const totalInvested = amount * months;
-      const futureValue = monthlyRate === 0
-        ? totalInvested
-        : amount * (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
-      return {
-        mainLabel: 'Estimated future value',
-        main: futureValue,
-        rows: [
-          ['Monthly investment', amount],
-          ['Total amount invested', totalInvested],
-          ['Estimated returns', Math.max(0, futureValue - totalInvested)]
-        ],
-        note: `Assumes ${months.toLocaleString()} end-of-month contributions and a constant assumed annual return compounded monthly. Returns are not guaranteed.`,
-        schedule
-      };
-    }
-
-    function renderSchedule(schedule, years) {
-      $('th-col2').textContent = schedule.headers[0];
-      $('th-col3').textContent = schedule.headers[1];
-      $('th-col4').textContent = schedule.headers[2];
-      $('schedule-caption').textContent = `${schedule.rows.length} year(s) breakdown for ${years} year(s) duration`;
-      $('schedule-body').innerHTML = schedule.rows.map(r =>
-        `<tr><td>${r.year}</td><td>${money(r.col2)}</td><td>${money(r.col3)}</td><td><strong>${money(r.col4)}</strong></td></tr>`
-      ).join('');
-    }
-
-    function renderTenurePresets() {
-      const presets = defaults[state.mode]?.presets || [1, 3, 5, 10];
-      const currentVal = Number(fields.tenure.value);
-      $('tenure-presets').innerHTML = presets.map(yr =>
-        `<button type="button" class="tenure-chip${currentVal === yr ? ' active' : ''}" data-yr="${yr}">${yr}Y</button>`
-      ).join('');
-      $('tenure-presets').querySelectorAll('.tenure-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          fields.tenure.value = btn.dataset.yr;
-          render();
-        });
-      });
-    }
-
-    function showError(message) {
-      const error = $('input-error');
-      error.textContent = message;
-      error.style.display = 'block';
-    }
-
-    function clearError() {
-      $('input-error').textContent = '';
-      $('input-error').style.display = 'none';
-    }
-
-    function render() {
-      clearError();
-      renderTenurePresets();
-      try {
-        const values = readInputs();
-        const result = calculateValues(values);
-        if (!Object.values(result).every(value => typeof value !== 'number' || Number.isFinite(value))) {
-          throw new Error('This combination is too large to calculate. Please use smaller values.');
-        }
-        state.result = result;
-        $('main-result-label').textContent = result.mainLabel;
-        $('main-result').textContent = money(result.main);
-        result.rows.forEach((row, index) => {
-          $(`row${index + 1}-label`).textContent = row[0];
-          $(`row${index + 1}-value`).textContent = money(row[1]);
-        });
-        $('tenure-summary').textContent = `${values.months.toLocaleString()} months (${values.years} yr)`;
-        $('calculation-note').textContent = result.note;
-        renderSchedule(result.schedule, values.years);
-      } catch (error) {
-        state.result = null;
-        showError(error.message || 'Unable to calculate. Please check your inputs.');
-        $('main-result').textContent = '—';
-        ['row1-value', 'row2-value', 'row3-value', 'tenure-summary'].forEach(id => $(id).textContent = '—');
-        $('schedule-body').innerHTML = '';
-      }
-    }
-
-    function switchMode(mode, reset = true) {
-      if (!defaults[mode]) return;
-      state.mode = mode;
-      document.querySelectorAll('.finance-tab').forEach(tab => {
-        const active = tab.dataset.mode === mode;
-        tab.setAttribute('aria-selected', String(active));
-        tab.tabIndex = active ? 0 : -1;
-      });
-      $('calculator-panel').setAttribute('aria-labelledby', `tab-${mode}`);
-      $('amount-label').textContent = mode === 'emi'
-        ? 'Loan amount'
-        : mode === 'fd' ? 'One-time deposit amount' : 'Monthly investment amount';
-      $('frequency-field').hidden = mode !== 'fd';
-      $('main-result-label').textContent = mode === 'emi' ? 'Monthly EMI' : 'Estimated value';
-      if (reset) {
-        fields.amount.value = defaults[mode].amount;
-        fields.rate.value = defaults[mode].rate;
-        fields.tenure.value = defaults[mode].tenure;
-      }
-      render();
-    }
-
-    function resetCurrent() {
-      const values = defaults[state.mode];
-      fields.amount.value = values.amount;
-      fields.rate.value = values.rate;
-      fields.tenure.value = values.tenure;
-      fields.currency.value = 'BDT';
-      fields.frequency.value = '4';
-      render();
-    }
-
-    function getSummaryText() {
-      if (!state.result) return '';
-      const result = state.result;
-      const lines = [
-        'OmniKitHub Financial Calculator',
-        `Calculator: ${state.mode.toUpperCase()}`,
-        `Currency: ${fields.currency.value}`,
-        `${result.mainLabel}: ${money(result.main)}`,
-        ...result.rows.map(row => `${row[0]}: ${money(row[1])}`),
-        `Note: ${result.note}`
-      ];
-      return lines.join('\n');
-    }
-
-    async function copyResult() {
-      const text = getSummaryText();
-      if (!text) return showError('Calculate a valid result before copying.');
-      try {
-        await navigator.clipboard.writeText(text);
-        $('copy-btn').innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Copied';
-        window.setTimeout(() => {
-          $('copy-btn').innerHTML = '<i class="fa-regular fa-copy" aria-hidden="true"></i> Copy result';
-        }, 1600);
-      } catch {
-        showError('Clipboard access was blocked by your browser. You can select and copy the result manually.');
-      }
-    }
-
-    function downloadCSV() {
-      if (!state.result) return showError('Calculate a valid result before downloading.');
-      const result = state.result;
-      const rows = [
-        ['OmniKitHub Financial Calculator'],
-        ['Calculator', state.mode.toUpperCase()],
-        ['Currency', fields.currency.value],
-        ['Annual rate (%)', fields.rate.value],
-        ['Duration (years)', fields.tenure.value],
-        ['Main result', result.mainLabel, result.main],
-        ...result.rows.map(row => [row[0], '', row[1]]),
-        ['Calculation note', result.note],
-        [],
-        ['Year', result.schedule.headers[0], result.schedule.headers[1], result.schedule.headers[2]],
-        ...result.schedule.rows.map(r => [r.year, r.col2.toFixed(2), r.col3.toFixed(2), r.col4.toFixed(2)])
-      ];
-      const csv = rows.map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `omnikithub-${state.mode}-calculation.csv`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    function printReportClean() {
-      if (!state.result) return showError('Calculate a valid result before printing.');
-      const margin = $('print-margin') ? $('print-margin').value : '14mm';
-      const isBW = $('print-color-mode') ? $('print-color-mode').value === 'bw' : false;
-      const reportHtml = $('printable-finance-report') ? $('printable-finance-report').outerHTML : '';
-      const scheduleHtml = $('printable-finance-schedule') ? $('printable-finance-schedule').outerHTML : '';
-      const win = window.open('', '_blank', 'width=900,height=700');
-      if (!win) {
-        if (typeof printElementClean === 'function') printElementClean('#printable-finance-report', 'Financial Calculation');
-        else window.print();
-        return;
-      }
-      win.document.open();
-      win.document.write(`<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Financial Calculation Report</title><style>@page{size:A4;margin:${margin};}body{font-family:Arial,Helvetica,sans-serif;color:#111827;background:#fff;margin:0;padding:0;overflow-wrap:break-word;${isBW ? 'filter:grayscale(100%);' : ''}}.finance-results{border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin-bottom:18px}.finance-main-result{padding:12px;border-radius:8px;background:${isBW ? '#f1f5f9' : '#eff6ff'};margin-bottom:10px;break-inside:avoid}.finance-main-result span{display:block;font-size:12px;color:#475569}.finance-main-result strong{font-size:24px;color:${isBW ? '#111827' : '#2563eb'}}.finance-result-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #cbd5e1;font-size:13px;break-inside:avoid}.finance-note{font-size:11px;color:#475569;margin-top:10px}.finance-actions,.finance-help{display:none}.table-scroll{border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}.schedule-table{width:100%;border-collapse:collapse;font-size:12px}.schedule-table th,.schedule-table td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right}.schedule-table th:first-child,.schedule-table td:first-child{text-align:left}.schedule-table tr{break-inside:avoid}</style></head><body>${reportHtml}${scheduleHtml}</body></html>`);
-      win.document.close();
-      setTimeout(() => {
-        try { win.focus(); win.print(); } finally { setTimeout(() => { try { win.close(); } catch (_) {} }, 200); }
-      }, 250);
-    }
-
-    document.querySelectorAll('.finance-tab').forEach(tab => {
-      tab.addEventListener('click', () => switchMode(tab.dataset.mode));
-    });
-    Object.values(fields).forEach(input => {
-      input.addEventListener('input', render);
-      input.addEventListener('change', render);
-    });
-    $('calculate-btn').addEventListener('click', render);
-    $('reset-btn').addEventListener('click', resetCurrent);
-    $('copy-btn').addEventListener('click', copyResult);
-    $('download-btn').addEventListener('click', downloadCSV);
-    $('print-btn').addEventListener('click', printReportClean);
-
-    bumpUsage();
-    initFeedback();
-    render();
-  })();
-  </script>  
+<script src="../script.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('fc_'+k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem('fc_'+k,JSON.stringify(v))}catch{}};
+const ids=['currency','amount','rate','tenure','unit','extra','fee','freq','step','inflation','timing'];
+const initial=Object.fromEntries(ids.map(i=>[i,$(i).value]));
+const presets={emi:{amount:100000,rate:8.5,tenure:5},fd:{amount:50000,rate:7,tenure:3},sip:{amount:2000,rate:12,tenure:10}};
+let mode='emi',view=12,result=null;
+const money=v=>new Intl.NumberFormat($('currency').value==='INR'?'en-IN':'en-US',{style:'currency',currency:$('currency').value,currencyDisplay:'code'}).format(v);
+const emiOf=(p,r,n)=>r?p*r/(1-(1+r)**-n):p/n;
+// Returns monthly rows: [month, principal or deposit, interest or gain, balance]
+function loan(p,r,n,extra){
+  const pay=emiOf(p,r,n),rows=[];let bal=p;
+  for(let m=1;m<=n&&bal>0;m++){
+    const int=bal*r;let pr=Math.min(bal,pay-int+extra);
+    if(m===n||bal-pr<.005)pr=bal;
+    bal-=pr;rows.push([m,pr,int,bal]);
+  }
+  return{pay,rows,interest:rows.reduce((a,x)=>a+x[2],0)};
+}
+// Annual rate that makes the payments equal the money actually received
+function apr(net,rows){
+  let lo=0,hi=1;
+  for(let i=0;i<80;i++){const r=(lo+hi)/2;const pv=rows.reduce((a,x)=>a+(x[1]+x[2])/(1+r)**x[0],0);pv>net?lo=r:hi=r}
+  return lo*1200;
+}
+function read(id,min,max,label){
+  const v=$(id).value.trim()===''?NaN:Number($(id).value);
+  if(!(v>=min&&v<=max))throw Error(`${label} must be from ${min.toLocaleString('en-US')} to ${max.toLocaleString('en-US')}.`);
+  return v;
+}
+function compute(){
+  const P=read('amount',1,1e12,'Amount'),rate=read('rate',0,100,'Rate');
+  const n=Math.round(read('tenure',.01,1200,'Duration')*+$('unit').value);
+  if(n<1||n>600)throw Error('Duration must be from 1 to 600 months (50 years).');
+  const r=rate/1200;
+  if(mode==='emi'){
+    const extra=read('extra',0,1e12,'Extra payment'),fee=read('fee',0,P*.5,'Fee');
+    const base=loan(P,r,n,0),x=extra?loan(P,r,n,extra):base;
+    const stats=[['Total interest',money(x.interest)],['Total payment (with fee)',money(P+x.interest+fee)],['Loan ends after',`${x.rows.length} months`]];
+    if(extra)stats.push(['Interest saved',money(base.interest-x.interest)],['Months saved',String(n-x.rows.length)]);
+    if(fee)stats.push(['Estimated APR with fee',apr(P-fee,x.rows).toFixed(2)+'%']);
+    return{label:'Monthly EMI',main:base.pay,part:P,gain:x.interest,names:['Principal','Interest','Balance'],rows:x.rows,stats,n};
+  }
+  const rows=[];
+  if(mode==='fd'){
+    const f=+$('freq').value,val=m=>P*(1+rate/100/f)**(f*m/12);
+    for(let m=1;m<=n;m++)rows.push([m,m===1?P:0,val(m)-val(m-1),val(m)]);
+    const end=val(n);
+    return{label:'Maturity value',main:end,part:P,gain:end-P,names:['Deposit','Interest','Value'],rows,n,stats:[['Deposit',money(P)],['Interest earned',money(end-P)]]};
+  }
+  const step=read('step',0,100,'Step-up'),inf=read('inflation',0,100,'Inflation'),start=+$('timing').value;
+  let bal=0,invested=0;
+  for(let m=1;m<=n;m++){
+    const dep=P*(1+step/100)**Math.floor((m-1)/12),gain=(bal+dep*start)*r;
+    bal+=dep+gain;invested+=dep;rows.push([m,dep,gain,bal]);
+  }
+  const stats=[['Total invested',money(invested)],['Estimated returns',money(bal-invested)]];
+  if(inf)stats.push(['Value in today’s money',money(bal/(1+inf/100)**(n/12))]);
+  return{label:'Future value',main:bal,part:invested,gain:bal-invested,names:['Invested','Returns','Value'],rows,stats,n};
+}
+function table(el,head,rows){
+  el.replaceChildren();
+  [head,...rows].forEach((row,i)=>{const tr=el.insertRow();row.forEach(c=>{const cell=document.createElement(i?'td':'th');cell.textContent=c;tr.append(cell)})});
+}
+function grouped(){
+  if(view===1)return result.rows;
+  const out=[];
+  for(const[m,a,b,bal]of result.rows){const y=Math.ceil(m/12)-1;out[y]??=[y+1,0,0,0];out[y][1]+=a;out[y][2]+=b;out[y][3]=bal}
+  return out;
+}
+function drawSchedule(){table($('schedule'),result?[view===1?'Month':'Year',...result.names]:[],result?grouped().map(x=>[x[0],money(x[1]),money(x[2]),money(x[3])]):[])}
+function render(){
+  $('emiOnly').hidden=$('afford').hidden=mode!=='emi';$('fdOnly').hidden=mode!=='fd';$('sipOnly').hidden=mode!=='sip';$('save').hidden=mode!=='emi';
+  $('l-amount').textContent={emi:'Loan amount',fd:'Deposit amount',sip:'Monthly investment'}[mode];
+  $('l-rate').textContent=mode==='sip'?'Expected annual return (%)':'Annual interest rate (%)';
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  try{result=compute();$('error').textContent=''}catch(e){result=null;$('error').textContent=e.message}
+  $('out').hidden=!result;
+  if(result){
+    $('mainLabel').textContent=result.label;$('main').textContent=money(result.main);
+    const share=result.part/(result.part+result.gain)*100;
+    $('bar').style.width=share+'%';$('barText').textContent=`Blue: ${mode==='sip'?'invested':'principal'} ${share.toFixed(1)}%. Orange: ${mode==='emi'?'interest':'returns'} ${(100-share).toFixed(1)}%.`;
+    $('stats').replaceChildren(...result.stats.map(([k,v])=>{const d=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;d.append(a,b);return d}));
+    put('last',{mode,...Object.fromEntries(ids.map(i=>[i,$(i).value]))});
+  }
+  drawSchedule();borrow();compare();
+}
+function borrow(){
+  const b=Number($('budget').value),r=Number($('rate').value)/1200,n=result?.n;
+  $('maxLoan').textContent=b>0&&n&&mode==='emi'?`Largest loan: about ${money(r?b*(1-(1+r)**-n)/r:b*n)} over ${n} months.`:'';
+}
+function compare(){
+  const list=get('loans',[]);$('savedBox').hidden=mode!=='emi'||!list.length;
+  table($('compare'),['Loan','EMI','Interest','Total'],list.map(x=>[x.name,x.emi,x.interest,x.total]));
+}
+const say=t=>$('status').textContent=t;
+const need=fn=>()=>result?fn():say('Fix the inputs first.');
+async function copy(t){try{await navigator.clipboard.writeText(t);say('Copied.')}catch{say('Copy was blocked by the browser.')}}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;for(const[k,v]of Object.entries(presets[mode]))$(k).value=v;$('unit').value='12';$('slider').value=$('amount').value;render()});
+ids.forEach(i=>$(i).oninput=()=>{if(i==='amount')$('slider').value=$(i).value;render()});
+$('slider').oninput=e=>{$('amount').value=e.target.value;render()};
+$('budget').oninput=borrow;
+for(const[id,v]of[['yearly',12],['monthly',1]])$(id).onclick=()=>{view=v;$('yearly').setAttribute('aria-pressed',v===12);$('monthly').setAttribute('aria-pressed',v===1);drawSchedule()};
+$('copy').onclick=need(()=>copy([`${result.label}: ${money(result.main)}`,...result.stats.map(x=>x.join(': ')),`Rate: ${$('rate').value}% | Duration: ${result.n} months`].join('\n')));
+$('link').onclick=need(()=>copy(`${location.origin}${location.pathname}#${new URLSearchParams({mode,...Object.fromEntries(ids.map(i=>[i,$(i).value]))})}`));
+$('csv').onclick=need(()=>{
+  const lines=[['Month',...result.names,'Currency'],...result.rows.map(x=>[x[0],x[1].toFixed(2),x[2].toFixed(2),x[3].toFixed(2),$('currency').value])];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.map(l=>l.join(',')).join('\r\n')],{type:'text/csv'}));a.download=`${mode}-schedule.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+$('print').onclick=()=>window.print();
+$('save').onclick=need(()=>{
+  const list=get('loans',[]);
+  list.push({name:`${money(+$('amount').value)} at ${$('rate').value}% for ${result.n} months`+(+$('extra').value?`, +${$('extra').value} extra`:''),emi:money(result.main),interest:result.stats[0][1],total:result.stats[1][1]});
+  put('loans',list.slice(-4));compare();say('Added to comparison.');
+});
+$('clear').onclick=()=>{put('loans',[]);compare()};
+$('reset').onclick=()=>{mode='emi';ids.forEach(i=>$(i).value=initial[i]);$('slider').value=initial.amount;$('budget').value='';render()};
+// A shared link takes priority over the last saved inputs
+const shared=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+const start=shared.mode?shared:get('last',{});
+if(presets[start.mode])mode=start.mode;
+ids.forEach(i=>{const el=$(i),v=start[i];if(v!==undefined&&(el.tagName!=='SELECT'||[...el.options].some(o=>o.value===v)))el.value=v});
+$('slider').value=$('amount').value;
+render();
+})();
+</script>
 </body>
 </html>
