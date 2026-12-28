@@ -257,7 +257,7 @@ try {
    <h2 class="panel-heading"><i class="fa-solid fa-sliders"></i> Card Editor</h2>
 
    <div class="section-title">1. Design Presets — 20 Styles</div>
-   <div class="preset-grid" id="presetGrid"></div>
+   <div class="field"><select id="presetGrid" aria-label="Design preset"><option value="">Select a design</option></select></div>
 
    <div class="section-title">1A. Card Templates — 10 Layouts</div>
    <div class="template-grid" id="templateGrid"></div>
@@ -353,7 +353,7 @@ try {
 
    <div class="field">
     <label>Text Styles — 12 Typography Presets</label>
-    <div class="text-style-grid" id="textStyleGrid"></div>
+    <select id="textStyleGrid" aria-label="Text style"><option value="">Select a text style</option></select>
    </div>
    <div class="two-col">
     <div class="field">
@@ -367,7 +367,7 @@ try {
      <label for="bcNameWeight">Name Weight</label>
      <select id="bcNameWeight">
       <option value="500">Medium</option><option value="650">Semi Bold</option>
-      <option value="800" selected>Bold</option><option value="900">Extra Bold</option>
+      <option value="700">Bold 700</option><option value="750">Bold 750</option><option value="800" selected>Bold</option><option value="900">Extra Bold</option>
      </select>
     </div>
    </div>
@@ -390,7 +390,7 @@ try {
 
    <div class="field">
     <label>Color Themes — 20 Palettes</label>
-    <div class="preset-grid" id="paletteGrid"></div>
+    <select id="paletteGrid" aria-label="Color theme"><option value="">Select a color theme</option></select>
    </div>
 
    <div class="three-col">
@@ -682,15 +682,15 @@ const templates = [
 const textStyles = [
  ["Modern Sans","Arial, sans-serif","800","0"],
  ["Elegant Serif","Georgia, serif","700",".5px"],
- ["Editorial","'Times New Roman', serif","700","0"],
- ["Tech Mono","'Courier New', monospace","700",".5px"],
+ ["Editorial","Times New Roman, serif","700","0"],
+ ["Tech Mono","Courier New, monospace","700",".5px"],
  ["Heavy Impact","Impact, sans-serif","500","0"],
- ["Classic","'Palatino Linotype', serif","700","0"],
+ ["Classic","Palatino Linotype, serif","700","0"],
  ["Clean UI","system-ui, sans-serif","750","0"],
  ["Wide Caps","Arial, sans-serif","900","1px"],
- ["Soft Rounded","'Trebuchet MS', sans-serif","700","0"],
+ ["Soft Rounded","Trebuchet MS, sans-serif","700","0"],
  ["Luxury","Garamond, serif","700","1px"],
- ["Creative","'Comic Sans MS', cursive","700","0"],
+ ["Creative","Comic Sans MS, cursive","700","0"],
  ["Minimal","Helvetica, sans-serif","500",".5px"]
 ];
 
@@ -774,40 +774,28 @@ function updateImagePreviews(){
  outLogo.style.display = logoData ? "block" : "none";
 }
 
+function fillSelect(id,list,onPick){
+ const select=$(id);
+ list.forEach((item,index)=>select.add(new Option(item[0],String(index))));
+ select.addEventListener("change",()=>{ if(select.value!=="") onPick(Number(select.value)); });
+}
+
+function sameColors(p){
+ return !!p && p[1]===$("bcAccent").value && p[2]===$("bcFrontBg").value && p[3]===$("bcBackBg").value;
+}
+
 function makePresetButtons(){
- const grid = $("presetGrid");
- presets.forEach((p,index)=>{
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "preset-btn";
-  button.dataset.index = index;
-  button.innerHTML =
-   '<span class="preset-swatch" style="background:linear-gradient(90deg,'+
-   p[2]+' 0 50%,'+p[3]+' 50% 100%);border:2px solid '+p[1]+'"></span>'+
-   p[0];
-  button.addEventListener("click",()=>applyPreset(index));
-  grid.appendChild(button);
- });
+ fillSelect("presetGrid",presets,applyPreset);
 }
 
 function makePaletteButtons(){
- const grid = $("paletteGrid");
- palettes.forEach((p,index)=>{
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "preset-btn";
-  button.innerHTML =
-   '<span class="preset-swatch" style="background:linear-gradient(90deg,'+
-   p[2]+' 0 50%,'+p[3]+' 50% 100%);border:2px solid '+p[1]+'"></span>'+
-   p[0];
-  button.addEventListener("click",()=>{
-   $("bcAccent").value=p[1];
-   $("bcFrontBg").value=p[2];
-   $("bcBackBg").value=p[3];
-   render();
-   status("Applied "+p[0]+" color palette.");
-  });
-  grid.appendChild(button);
+ fillSelect("paletteGrid",palettes,index=>{
+  const p=palettes[index];
+  $("bcAccent").value=p[1];
+  $("bcFrontBg").value=p[2];
+  $("bcBackBg").value=p[3];
+  render();
+  status("Applied "+p[0]+" color palette.");
  });
 }
 
@@ -832,30 +820,24 @@ function updateActiveTemplate(){
  document.querySelectorAll(".template-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.template===activeTemplate));
 }
 function makeTextStyleButtons(){
- const grid=$("textStyleGrid");
- textStyles.forEach(([name,font,weight,spacing],index)=>{
-  const button=document.createElement("button");
-  button.type="button";button.className="text-style-btn";
-  button.innerHTML="<strong style='font-family:"+font+";font-weight:"+weight+";letter-spacing:"+spacing+"'>Aa</strong><small>"+name+"</small>";
-  button.addEventListener("click",()=>{
-   activeTextStyle=index;
-   $("bcFont").value=font;
-   $("bcNameWeight").value=weight;
-   $("bcLetterSpacing").value=spacing;
-   updateActiveTextStyle();render();
-   status("Applied "+name+" text style.");
-  });
-  grid.appendChild(button);
+ fillSelect("textStyleGrid",textStyles,index=>{
+  const [name,font,weight,spacing]=textStyles[index];
+  activeTextStyle=index;
+  $("bcFont").value=font;
+  $("bcNameWeight").value=weight;
+  $("bcLetterSpacing").value=spacing;
+  render();
+  status("Applied "+name+" text style.");
  });
 }
 function updateActiveTextStyle(){
- document.querySelectorAll(".text-style-btn").forEach((btn,index)=>btn.classList.toggle("active",index===activeTextStyle));
+ $("textStyleGrid").value=activeTextStyle>=0?String(activeTextStyle):"";
 }
 
 function updateActivePreset(){
- document.querySelectorAll("#presetGrid .preset-btn").forEach((button,index)=>{
-  button.classList.toggle("active",index===currentPreset);
- });
+ $("presetGrid").value=sameColors(presets[currentPreset])?String(currentPreset):"";
+ const match=palettes.findIndex(sameColors);
+ $("paletteGrid").value=match>=0?String(match):"";
 }
 
 function applyPreset(index){
@@ -966,6 +948,7 @@ function render(){
  $("outName").style.letterSpacing=$("bcLetterSpacing").value;
  ["fontWeight","textTransform","letterSpacing","fontSize"].forEach(k=>$("outBackName").style[k]=$("outName").style[k]);
  updateActiveTextStyle();
+ updateActivePreset();
 
  const useCentered=(layout==="centered" || activeTemplate==="center");
  front.style.textAlign=useCentered?"center":"left";
