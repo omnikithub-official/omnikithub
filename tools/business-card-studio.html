@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,12 +263,12 @@ try {
 
    <div class="section-title">2. Profile & Identity</div>
    <div class="two-col">
-    <div class="field"><label for="bcName">Full Name</label><input id="bcName" value="Alex Morgan" maxlength="48"></div>
-    <div class="field"><label for="bcRole">Job Title / Role</label><input id="bcRole" value="Creative Director" maxlength="55"></div>
+    <div class="field"><label for="bcName">Full Name</label><input id="bcName" placeholder="Alex Morgan" maxlength="48"></div>
+    <div class="field"><label for="bcRole">Job Title / Role</label><input id="bcRole" placeholder="Creative Director" maxlength="55"></div>
    </div>
    <div class="two-col">
-    <div class="field"><label for="bcCompany">Company / Brand</label><input id="bcCompany" value="North Creative" maxlength="45"></div>
-    <div class="field"><label for="bcTagline">Tagline</label><input id="bcTagline" value="Ideas into meaningful experiences" maxlength="75"></div>
+    <div class="field"><label for="bcCompany">Company / Brand</label><input id="bcCompany" placeholder="North Creative" maxlength="45"></div>
+    <div class="field"><label for="bcTagline">Tagline</label><input id="bcTagline" placeholder="Ideas into meaningful experiences" maxlength="75"></div>
    </div>
    <div class="two-col">
     <div class="field">
@@ -286,11 +285,11 @@ try {
 
    <div class="section-title">3. Contact Details</div>
    <div class="two-col">
-    <div class="field"><label for="bcPhone">Phone</label><input id="bcPhone" type="tel" value="+1 555 010 2020"></div>
-    <div class="field"><label for="bcEmail">Email</label><input id="bcEmail" type="email" value="hello@example.com"></div>
+    <div class="field"><label for="bcPhone">Phone</label><input id="bcPhone" type="tel" placeholder="+1 555 010 2020"></div>
+    <div class="field"><label for="bcEmail">Email</label><input id="bcEmail" type="email" placeholder="hello@example.com"></div>
    </div>
    <div class="two-col">
-    <div class="field"><label for="bcWeb">Website</label><input id="bcWeb" type="url" value="https://example.com"></div>
+    <div class="field"><label for="bcWeb">Website</label><input id="bcWeb" type="url" placeholder="https://example.com"></div>
     <div class="field"><label for="bcWhatsApp">WhatsApp</label><input id="bcWhatsApp" type="tel" placeholder="+1 555 010 2020"></div>
    </div>
 
@@ -423,7 +422,7 @@ try {
    <div class="section-title">8. QR Code</div>
    <div class="field">
     <label for="bcQrValue">QR Code Content</label>
-    <input id="bcQrValue" value="https://www.omnikithub.com" placeholder="Enter a website URL or text">
+    <input id="bcQrValue" value="" placeholder="Enter a website URL or text">
    </div>
    <div class="qr-box">
     <div id="qrCode" aria-label="QR code preview"></div>
@@ -473,12 +472,12 @@ try {
      <div class="card-top">
       <div class="card-identity">
        <img class="card-avatar" id="outPhoto" alt="Profile" style="display:none">
-       <h3 class="card-name" id="outName">Alex Morgan</h3>
-       <p class="card-role" id="outRole">Creative Director</p>
+       <h3 class="card-name" id="outName"></h3>
+       <p class="card-role" id="outRole"></p>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
        <img class="card-logo" id="outLogo" alt="Company logo" style="display:none">
-       <span class="card-company" id="outCompany">North Creative</span>
+       <span class="card-company" id="outCompany"></span>
       </div>
      </div>
      <div>
@@ -494,11 +493,11 @@ try {
 
     <div class="card-label">Back Side</div>
     <div class="business-card back" id="cardBack">
-     <div class="back-brand" id="outBackCompany">North Creative</div>
-     <div class="back-tagline" id="outTagline">Ideas into meaningful experiences</div>
-     <div class="back-website" id="outBackWeb">https://example.com</div>
+     <div class="back-brand" id="outBackCompany"></div>
+     <div class="back-tagline" id="outTagline"></div>
+     <div class="back-website" id="outBackWeb"></div>
      <div class="qr-preview" id="outQr"></div>
-     <div class="card-back-footer" id="outBackFooter">Connect with us</div>
+     <div class="card-back-footer" id="outBackFooter"></div>
     </div>
    </div>
    <p class="small-muted" style="margin:12px 2px 0">Tip: For best print results, use concise text and check the card at actual size before printing.</p>
@@ -610,15 +609,15 @@ const fieldIds = [
 ];
 
 const defaults = {
- bcName:"Alex Morgan",bcRole:"Creative Director",bcCompany:"North Creative",
- bcTagline:"Ideas into meaningful experiences",bcPhone:"+1 555 010 2020",
- bcEmail:"hello@example.com",bcWeb:"https://example.com",bcWhatsApp:"",
+ bcName:"",bcRole:"",bcCompany:"",
+ bcTagline:"",bcPhone:"",
+ bcEmail:"",bcWeb:"",bcWhatsApp:"",
  bcAddress:"",bcCity:"",bcCountry:"",bcInstagram:"",bcFacebook:"",
  bcLinkedin:"",bcX:"",bcYoutube:"",bcTiktok:"",bcPinterest:"",bcGithub:"",
  bcPortfolio:"",bcBooking:"",bcBehance:"",bcDribbble:"",
  bcFont:"Arial, sans-serif",bcAccent:"#2563eb",bcFrontBg:"#ffffff",
  bcBackBg:"#0f172a",bcLayout:"standard",bcShape:"13px",
- bcQrValue:"https://www.omnikithub.com",bcNameSize:"22",bcNameWeight:"800",
+ bcQrValue:"",bcNameSize:"22",bcNameWeight:"800",
  bcNameTransform:"none",bcLetterSpacing:"0"
 };
 
@@ -747,7 +746,13 @@ function safeSave(){
 function loadDraft(){
  try{
   const raw = localStorage.getItem(DRAFT_KEY);
-  if(raw) applyData(JSON.parse(raw));
+  if(!raw) return;
+  const data=JSON.parse(raw);
+  const demo={bcName:"Alex Morgan",bcRole:"Creative Director",bcCompany:"North Creative",
+   bcTagline:"Ideas into meaningful experiences",bcPhone:"+1 555 010 2020",
+   bcEmail:"hello@example.com",bcWeb:"https://example.com",bcQrValue:"https://www.omnikithub.com"};
+  Object.keys(demo).forEach(k=>{ if(data[k]===demo[k]) data[k]=""; });
+  applyData(data);
  }catch(e){}
 }
 
@@ -907,9 +912,9 @@ function renderSocial(){
 }
 
 function render(){
- const name=cleanText($("bcName").value)||"Your Name";
- const role=cleanText($("bcRole").value)||"Your Role";
- const company=cleanText($("bcCompany").value)||"Your Company";
+ const name=cleanText($("bcName").value);
+ const role=cleanText($("bcRole").value);
+ const company=cleanText($("bcCompany").value);
  const tagline=cleanText($("bcTagline").value);
  const phone=cleanText($("bcPhone").value);
  const email=cleanText($("bcEmail").value);
@@ -931,7 +936,7 @@ function render(){
  $("outBackCompany").textContent=company;
  $("outTagline").textContent=tagline;
  $("outBackWeb").textContent=web;
- $("outBackFooter").textContent=phone || email || "Connect with us";
+ $("outBackFooter").textContent=phone || email;
 
  const front=$("cardFront");
  const back=$("cardBack");
@@ -988,8 +993,23 @@ function render(){
 
  renderSocial();
  updateImagePreviews();
+ if(!cleanText($("bcQrValue").value)) $("qrCode").replaceChildren();
  renderQrPreview();
+ hideEmpty();
  safeSave();
+}
+
+// Card e shudhu seta-i dekhabe ja user add koreche
+function hideEmpty(){
+ const show=(el,on)=>el.style.display=on?"":"none";
+ ["outName","outRole","outCompany","outBackCompany","outTagline","outBackWeb","outBackFooter"]
+  .forEach(id=>show($(id),$(id).textContent!==""));
+ ["outPhone","outEmail","outWeb","outLocation"]
+  .forEach(id=>show($(id).parentElement,$(id).textContent!==""));
+ show(document.querySelector(".card-contact-grid"),
+  ["outPhone","outEmail","outWeb","outLocation"].some(id=>$(id).textContent!==""));
+ show($("outSocial"),$("outSocial").children.length>0);
+ show($("outQr"),$("outQr").children.length>0);
 }
 
 function isLight(hex){
@@ -1309,7 +1329,7 @@ makePaletteButtons();
 bindEvents();
 loadDraft();
 renderHistory();
-if(!$("qrCode").children.length) generateQr();
+if(!$("qrCode").children.length && cleanText($("bcQrValue").value)) generateQr();
 render();
 updateActivePreset();
 
