@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Image Art Studio — Free Online Photo Frame &amp; Visual Art Maker | OmniKitHub</title>
-    <meta name="description" content="Turn photos into artistic frames, gallery cards, polaroid mounts, and stylized visuals online for free with live preview and instant high-res PNG export.">
+    <meta name="description" content="Turn photos into artistic frames, gallery cards, polaroid mounts, and stylized visuals online for free with live preview and instant PNG/JPG/WebP export.">
     <meta name="keywords" content="image art studio, online photo frame maker, polaroid frame generator, artistic image border, free photo art tool, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.omnikithub.com/tools/image-art-studio.html">
     <meta property="og:title" content="Image Art Studio — Free Photo Frame & Visual Art Maker | OmniKitHub">
-    <meta property="og:description" content="Create framed art cards, polaroid mounts, and styled visual posts in your browser with instant PNG export.">
+    <meta property="og:description" content="Create framed art cards, polaroid mounts, and styled visual posts in your browser with instant PNG, JPG, and WebP export.">
 
     <script type="application/ld+json">
     {
@@ -154,7 +154,7 @@
                     <input type="file" id="artPhotoInput" accept="image/*">
                     <div style="font-size:22px;color:var(--accent-color);margin-bottom:4px;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
                     <div style="font-size:13px;font-weight:700;">Choose an image (JPG, PNG, WEBP)</div>
-                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Starter visual loaded automatically</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">100% browser-based • No API key needed</div>
                 </label>
 
                 <div class="sec-label">2. Art Frame Presets</div>
@@ -204,14 +204,33 @@
                         </select>
                     </div>
                     <div class="field">
-                        <label for="artPadding">Frame Margin (<span id="padVal">48</span>px)</label>
-                        <input type="range" id="artPadding" min="24" max="90" value="48">
+                        <label for="artPadding">Frame Margin (<span id="padVal">52</span>px)</label>
+                        <input type="range" id="artPadding" min="24" max="90" value="52">
+                    </div>
+                </div>
+
+                <div class="sec-label">5. Fine Adjustments</div>
+                <div class="grid-3">
+                    <div class="field">
+                        <label for="artBright">Brightness (<span id="brightVal">100</span>%)</label>
+                        <input type="range" id="artBright" min="60" max="150" value="100">
+                    </div>
+                    <div class="field">
+                        <label for="artContrast">Contrast (<span id="contrastVal">100</span>%)</label>
+                        <input type="range" id="artContrast" min="60" max="150" value="100">
+                    </div>
+                    <div class="field">
+                        <label for="artRadius">Corner (<span id="radiusVal">12</span>px)</label>
+                        <input type="range" id="artRadius" min="0" max="48" value="12">
                     </div>
                 </div>
 
                 <div class="action-row">
-                    <button type="button" id="dlArtPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export Art PNG</button>
-                    <button type="button" id="resetArtBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset Style</button>
+                    <button type="button" id="rotateBtn" class="btn"><i class="fa-solid fa-rotate-right"></i> Rotate 90°</button>
+                    <button type="button" id="dlArtPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> PNG</button>
+                    <button type="button" id="dlArtJpgBtn" class="btn"><i class="fa-solid fa-file-image"></i> JPG</button>
+                    <button type="button" id="dlArtWebpBtn" class="btn"><i class="fa-solid fa-bolt"></i> WebP</button>
+                    <button type="button" id="resetArtBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
                 </div>
                 <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
             </div>
@@ -221,7 +240,7 @@
                     <i class="fa-solid fa-eye"></i> Live Art Canvas
                 </h2>
                 <div class="art-stage">
-                    <canvas id="artCanvas" width="900" height="900"></canvas>
+                    <canvas id="artCanvas" width="900" height="960"></canvas>
                 </div>
             </div>
         </div>
@@ -234,7 +253,7 @@
             <ul class="guide-list">
                 <li><strong>Balance mount margins and photo size:</strong> Wider frame margins create breathing room for captions and highlights, while tighter margins keep focus on the image itself.</li>
                 <li><strong>Match backdrop and accent tones:</strong> Soft neutral backdrops work well for clean Polaroid or gallery cards, while deeper tones paired with vibrant accents add contrast for social highlights.</li>
-                <li><strong>Choose subtle mood filters:</strong> Light warmth, vivid saturation, or classic black-and-white can unify photos taken under different lighting conditions.</li>
+                <li><strong>Choose the right export format:</strong> Use PNG for sharp graphics, JPG for smaller photo files, and WebP for fast web loading.</li>
             </ul>
         </article>
     </main>
@@ -279,10 +298,14 @@
         const artAccent = $('artAccent');
         const artFilter = $('artFilter');
         const artPadding = $('artPadding');
+        const artBright = $('artBright');
+        const artContrast = $('artContrast');
+        const artRadius = $('artRadius');
         const statusMsg = $('statusMsg');
 
         let imgObj = null;
         let artStyle = 'polaroid';
+        let rotationDeg = 0;
 
         const stylePresets = {
             polaroid: { bg1: '#f1f5f9', bg2: '#cbd5e1', accent: '#2563eb', pad: 52 },
@@ -330,10 +353,11 @@
         }
 
         function getFilterCss() {
-            if (artFilter.value === 'warm') return 'sepia(35%) saturate(125%) brightness(103%)';
-            if (artFilter.value === 'vivid') return 'saturate(145%) contrast(112%)';
-            if (artFilter.value === 'bw') return 'grayscale(100%) contrast(118%)';
-            return 'none';
+            const base = `brightness(${artBright.value}%) contrast(${artContrast.value}%)`;
+            if (artFilter.value === 'warm') return `${base} sepia(35%) saturate(125%)`;
+            if (artFilter.value === 'vivid') return `${base} saturate(145%)`;
+            if (artFilter.value === 'bw') return `${base} grayscale(100%)`;
+            return base;
         }
 
         function isLightHex(hex) {
@@ -345,11 +369,26 @@
             return (r * 0.299 + g * 0.587 + b * 0.114) > 145;
         }
 
+        function roundedRectPath(x, y, w, h, r) {
+            const rr = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + rr, y);
+            ctx.arcTo(x + w, y, x + w, y + h, rr);
+            ctx.arcTo(x + w, y + h, x, y + h, rr);
+            ctx.arcTo(x, y + h, x, y, rr);
+            ctx.arcTo(x, y, x + w, y, rr);
+            ctx.closePath();
+        }
+
         function renderArt() {
             $('padVal').textContent = artPadding.value;
+            $('brightVal').textContent = artBright.value;
+            $('contrastVal').textContent = artContrast.value;
+            $('radiusVal').textContent = artRadius.value;
             if (!imgObj) return;
 
             const pad = Number(artPadding.value) || 48;
+            const radius = Number(artRadius.value) || 0;
             const totalW = 900;
             const totalH = 960;
             canvas.width = totalW;
@@ -365,9 +404,13 @@
             const availW = totalW - pad * 2;
             const availH = totalH - pad * 2 - captionSpace;
 
-            const ratio = Math.min(availW / imgObj.naturalWidth, availH / imgObj.naturalHeight);
-            const dw = Math.round(imgObj.naturalWidth * ratio);
-            const dh = Math.round(imgObj.naturalHeight * ratio);
+            const isRotated = rotationDeg % 180 !== 0;
+            const srcW = isRotated ? imgObj.naturalHeight : imgObj.naturalWidth;
+            const srcH = isRotated ? imgObj.naturalWidth : imgObj.naturalHeight;
+
+            const ratio = Math.min(availW / srcW, availH / srcH);
+            const dw = Math.round(srcW * ratio);
+            const dh = Math.round(srcH * ratio);
             const dx = Math.round((totalW - dw) / 2);
             const dy = pad + Math.round((availH - dh) / 2);
 
@@ -378,21 +421,35 @@
 
             if (artStyle === 'polaroid') {
                 ctx.fillStyle = '#ffffff';
-                ctx.fillRect(dx - 16, dy - 16, dw + 32, dh + 86);
+                roundedRectPath(dx - 16, dy - 16, dw + 32, dh + 86, Math.max(4, radius));
+                ctx.fill();
             } else if (artStyle === 'gallery') {
                 ctx.strokeStyle = artAccent.value;
                 ctx.lineWidth = 6;
-                ctx.strokeRect(dx - 10, dy - 10, dw + 20, dh + 20);
+                roundedRectPath(dx - 10, dy - 10, dw + 20, dh + 20, radius);
+                ctx.stroke();
             } else if (artStyle === 'neon') {
                 ctx.strokeStyle = artAccent.value;
                 ctx.lineWidth = 4;
-                ctx.strokeRect(dx - 6, dy - 6, dw + 12, dh + 12);
+                roundedRectPath(dx - 6, dy - 6, dw + 12, dh + 12, radius);
+                ctx.stroke();
             }
             ctx.restore();
 
             ctx.save();
+            roundedRectPath(dx, dy, dw, dh, radius);
+            ctx.clip();
             ctx.filter = getFilterCss();
-            ctx.drawImage(imgObj, dx, dy, dw, dh);
+
+            const cx = dx + dw / 2;
+            const cy = dy + dh / 2;
+            ctx.translate(cx, cy);
+            ctx.rotate((rotationDeg * Math.PI) / 180);
+            if (isRotated) {
+                ctx.drawImage(imgObj, -dh / 2, -dw / 2, dh, dw);
+            } else {
+                ctx.drawImage(imgObj, -dw / 2, -dh / 2, dw, dh);
+            }
             ctx.restore();
 
             const lightBg = isLightHex(artBg1.value);
@@ -409,6 +466,15 @@
             ctx.fillText((artSub.value || '').toUpperCase(), totalW / 2, totalH - pad - 14);
         }
 
+        function exportCanvas(mime, ext, quality) {
+            renderArt();
+            const a = document.createElement('a');
+            a.download = `omnikit-image-art.${ext}`;
+            a.href = canvas.toDataURL(mime, quality);
+            a.click();
+            setStatus(`Exported ${ext.toUpperCase()} image.`);
+        }
+
         artPhotoInput.addEventListener('change', e => {
             const f = e.target.files && e.target.files[0];
             if (!f) return;
@@ -417,6 +483,7 @@
                 const im = new Image();
                 im.onload = () => {
                     imgObj = im;
+                    rotationDeg = 0;
                     renderArt();
                     setStatus(`Loaded "${f.name}" into Image Art Studio.`);
                 };
@@ -441,22 +508,27 @@
             });
         });
 
-        [artCaption, artSub, artBg1, artBg2, artAccent, artFilter, artPadding].forEach(el => {
+        [artCaption, artSub, artBg1, artBg2, artAccent, artFilter, artPadding, artBright, artContrast, artRadius].forEach(el => {
             el.addEventListener('input', renderArt);
             el.addEventListener('change', renderArt);
         });
 
-        $('dlArtPngBtn').addEventListener('click', () => {
+        $('rotateBtn').addEventListener('click', () => {
+            rotationDeg = (rotationDeg + 90) % 360;
             renderArt();
-            const a = document.createElement('a');
-            a.download = 'omnikit-image-art.png';
-            a.href = canvas.toDataURL('image/png');
-            a.click();
-            setStatus('Exported Image Art PNG.');
+            setStatus(`Rotated image to ${rotationDeg}°.`);
         });
+
+        $('dlArtPngBtn').addEventListener('click', () => exportCanvas('image/png', 'png'));
+        $('dlArtJpgBtn').addEventListener('click', () => exportCanvas('image/jpeg', 'jpg', 0.92));
+        $('dlArtWebpBtn').addEventListener('click', () => exportCanvas('image/webp', 'webp', 0.92));
 
         $('resetArtBtn').addEventListener('click', () => {
             artFilter.value = 'none';
+            artBright.value = 100;
+            artContrast.value = 100;
+            artRadius.value = 12;
+            rotationDeg = 0;
             artCaption.value = 'Golden Hour Moments';
             artSub.value = 'OMNIKITHUB ART STUDIO';
             document.querySelector('.style-btn[data-art="polaroid"]').click();
