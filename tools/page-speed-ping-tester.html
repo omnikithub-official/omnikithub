@@ -247,11 +247,34 @@ main article details{border-top:1px solid var(--line);padding:12px 0}main articl
 main article table{margin:8px 0 14px}
 @media(max-width:640px){main.wrap{padding:0 12px}main .card{padding:15px}main article{padding:18px}main .scores{grid-template-columns:repeat(2,1fr)}main .grade{grid-column:1/-1;border:0}main .btn.primary{width:100%}}
 @media(prefers-reduced-motion:reduce){main .bar i{animation:none;width:100%}}
+main .console{--card:#1b1e31;--soft:#101322;--line:#343852;--text:#f6f7fb;--muted:#b0b4c8;--accent:#6366f1;--on:#fff;background:radial-gradient(120% 140% at 50% 0,#272a52 0,#12142a 60%,#0d0f1d 100%);color:var(--text);border-radius:20px;padding:6px 24px 24px;margin-top:14px}
+main .console .hero{padding:34px 0 22px}
+main .console h1{color:#fff;font-size:clamp(28px,5vw,44px)}
+main .console .card{max-width:820px;margin:0 auto}
+main .report{display:flex;gap:16px;align-items:flex-start}
+main .report img{width:110px;max-height:150px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;flex:none}
+main .report>div{min-width:0;flex:1}
+main .summary{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:14px;margin-top:14px}
+main .summary>.card{margin:0}
+main .gradebox{display:flex;gap:18px;align-items:center}
+main .letter{width:104px;height:104px;flex:none;border-radius:18px;background:var(--c);color:var(--card);display:grid;place-items:center;font-size:62px;font-weight:800}
+main .big{display:block;font-size:34px;font-weight:700;line-height:1.15;color:var(--c);letter-spacing:-.03em}
+main .vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+main .vital{border-top:4px solid var(--c);background:var(--soft);border-radius:10px;padding:12px}
+main .others{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:14px}
+main .others b{color:var(--c);font-size:18px;margin-right:6px}
+main .tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-top:22px;position:sticky;top:0;background:var(--card);border-radius:12px 12px 0 0;padding:0 6px;z-index:2}
+main .tabs button{border:0;border-bottom:3px solid transparent;background:none;padding:13px 14px 10px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
+main .tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+main .trend{width:100%;height:90px;display:block;color:var(--accent)}
+@media(max-width:900px){main .summary{grid-template-columns:1fr}}
+@media(max-width:640px){main .console{padding:2px 10px 10px;border-radius:14px}main .report img{width:64px}main .vitals{gap:6px}main .vital{padding:9px 7px}main .big{font-size:23px}main .letter{width:84px;height:84px;font-size:48px}main .tabs button{padding:12px 10px 9px}}
 @page{size:A4;margin:12mm}
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{display:block!important;background:#fff!important;--card:#fff;--soft:#f4f4f6;--line:#ddd;--text:#000;--muted:#444;--good:#0a7d4f;--avg:#a15c00;--bad:#c4242b}
 .navbar,.footer,main>*:not(#results),main .noprint,main .toast{display:none!important}
+main .panel[hidden]{display:block!important}main .tabs{display:none!important}main .summary{grid-template-columns:1fr}
 main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
 }
 </style>
@@ -264,9 +287,10 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
 
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Website Speed Test</nav>
+  <div class="console">
   <div class="hero">
     <h1>Website Speed Test</h1>
-    <p>Measure Core Web Vitals with Google Lighthouse, get a clear A–F grade, and see what to fix first. Free, no sign-up.</p>
+    <p>How fast is your site? Measure Core Web Vitals with Google Lighthouse, get a clear A–F grade, and see what to fix first. Free, no sign-up.</p>
   </div>
 
   <form class="card" id="form" novalidate>
@@ -291,6 +315,7 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
       <span class="small">Leave blank to use the built-in key. Your key is saved only in this browser.</span>
     </details>
   </form>
+  </div>
 
   <div class="card" id="progress" hidden aria-live="polite">
     <strong id="progressMsg">Running Lighthouse…</strong>
@@ -421,7 +446,7 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
   const validDev = d => d === 'mobile' || d === 'desktop' || d === 'both';
 
   let device = validDev(store.get(DEV)) ? store.get(DEV) : 'mobile';
-  let results = {}, errors = [], active = 'mobile', filter = 'All', pingData = null, job = null, clock = 0;
+  let results = {}, errors = [], active = 'mobile', filter = 'All', view = 'summary', pingData = null, job = null, clock = 0;
 
   /* ---------- Input ---------- */
   function normalize(raw) {
@@ -612,31 +637,50 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
     return card('Page weight and waterfall', html);
   }
 
+  function trendCard(s) {
+    const runs = history_().filter(x => x.u === s.url && x.d === s.strategy && Number.isFinite(x.p)).slice(0, 12).reverse();
+    if (runs.length < 2) return card('Your score trend', '<p class="muted">Test this page again after making a change. A graph of your performance score will appear here.</p>');
+    const pts = runs.map((r, i) => [6 + i * 588 / (runs.length - 1), 84 - Math.max(0, Math.min(100, r.p)) * 0.78]);
+    const change = runs[runs.length - 1].p - runs[runs.length - 2].p;
+    return card('Your score trend', '<svg class="trend" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Performance scores, oldest to newest: ' + runs.map(r => Number(r.p)).join(', ') + '"><polyline fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke" points="' + pts.map(p => p.join(',')).join(' ') + '"/></svg>' +
+      '<p class="small">Last ' + runs.length + ' runs: ' + runs.map(r => Number(r.p)).join(' → ') + ' · change since previous: ' + (change > 0 ? '+' : '') + change + '</p>');
+  }
+
   function render() {
     const s = results[active];
     if (!s) { $('results').innerHTML = pingCard(pingData); return; }
     const done = Object.keys(results), perf = s.scores.performance;
     const actions = [['retest', 'Re-test'], ['copy', 'Copy summary'], ['link', 'Share link'], ['csv', 'CSV'], ['json', 'JSON'], ['print', 'Print / PDF']];
-    let html = '<div class="card"><div class="row between"><div><strong style="overflow-wrap:anywhere">' + esc(s.finalUrl) + '</strong><div class="small">' + devName(s.strategy) + ' · Lighthouse ' + esc(s.version) + ' · ' + esc(new Date(s.time).toLocaleString('en-US')) + '</div></div>' +
-      (done.length > 1 ? '<div class="seg noprint">' + done.map(d => '<button type="button" data-act="tab" data-tab="' + d + '" aria-pressed="' + (d === active) + '">' + devName(d) + '</button>').join('') + '</div>' : '') +
-      '</div><div class="row noprint" style="margin-top:12px">' + actions.map(a => '<button type="button" class="btn" data-act="' + a[0] + '">' + a[1] + '</button>').join('') + '</div>' +
+    const num = v => v == null ? '–' : v;
+    let html = '<div class="card"><div class="report">' + (s.shot ? '<img src="' + esc(s.shot) + '" alt="Screenshot of the tested page">' : '') +
+      '<div><span class="small">Performance report for</span><br><strong style="font-size:18px;overflow-wrap:anywhere">' + esc(s.finalUrl) + '</strong><div class="small">' + devName(s.strategy) + ' · Lighthouse ' + esc(s.version) + ' · ' + esc(new Date(s.time).toLocaleString('en-US')) + '</div>' +
+      (done.length > 1 ? '<div class="seg noprint" style="margin-top:10px">' + done.map(d => '<button type="button" data-act="tab" data-tab="' + d + '" aria-pressed="' + (d === active) + '">' + devName(d) + '</button>').join('') + '</div>' : '') +
+      '</div></div><div class="row noprint" style="margin-top:14px">' + actions.map(x => '<button type="button" class="btn" data-act="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>' +
       errors.concat(s.warnings).map(w => '<div class="warn">' + esc(w) + '</div>').join('') + '</div>';
-    html += '<div class="card scores"><div class="score grade ' + tone(perf) + '"><b>' + letter(perf) + '</b><span>Speed grade</span></div>' +
-      CATS.map(c => '<div class="score ' + tone(s.scores[c[0]]) + '"><b>' + (s.scores[c[0]] == null ? '–' : s.scores[c[0]]) + '</b><span>' + c[1] + '</span></div>').join('') + '</div>';
-    if (results.mobile && results.desktop) html += card('Mobile vs. desktop', '<div class="scroll"><table><thead><tr><th>Measure</th><th>Mobile</th><th>Desktop</th></tr></thead><tbody>' +
-      CATS.map(c => [c[1], results.mobile.scores[c[0]], results.desktop.scores[c[0]]].map((v, i) => i ? '<td><span class="c ' + tone(v) + '">' + (v == null ? '–' : v) + '</span></td>' : '<td>' + v + '</td>').join('')).map(r => '<tr>' + r + '</tr>').join('') +
+    html += '<div class="summary"><div class="card"><h2>Speed grade</h2><div class="gradebox ' + tone(perf) + '"><div class="letter">' + letter(perf) + '</div><div><span class="big">' + num(perf) + (perf == null ? '' : '%') + '</span><span class="small">Performance</span></div></div></div>' +
+      '<div class="card"><h2>Key lab vitals</h2><div class="vitals">' + s.metrics.filter(m => /^(LCP|TBT|CLS)$/.test(m.short)).map(m => '<div class="vital ' + m.tone + '"><span class="small">' + m.short + '</span><span class="big">' + esc(m.value) + '</span></div>').join('') + '</div>' +
+      '<div class="others">' + CATS.slice(1).map(c => '<span class="' + tone(s.scores[c[0]]) + '"><b>' + num(s.scores[c[0]]) + '</b><span class="small">' + c[1] + '</span></span>').join('') + '</div></div></div>';
+
+    const views = [['summary', 'Summary'], ['fixes', 'Fixes (' + s.opps.length + ')'], ['waterfall', 'Waterfall'], ['field', 'Real users'], ['audits', 'Audits']];
+    html += '<div class="tabs" role="tablist">' + views.map(v => '<button type="button" role="tab" data-act="view" data-view="' + v[0] + '" aria-selected="' + (v[0] === view) + '">' + v[1] + '</button>').join('') + '</div>';
+    const panel = (id, body) => '<div class="panel" role="tabpanel" data-panel="' + id + '"' + (id === view ? '' : ' hidden') + '>' + body + '</div>';
+
+    let overview = '';
+    if (results.mobile && results.desktop) overview += card('Mobile vs. desktop', '<div class="scroll"><table><thead><tr><th>Measure</th><th>Mobile</th><th>Desktop</th></tr></thead><tbody>' +
+      CATS.map(c => '<tr><td>' + c[1] + '</td>' + [results.mobile, results.desktop].map(r => '<td><span class="c ' + tone(r.scores[c[0]]) + '">' + num(r.scores[c[0]]) + '</span></td>').join('') + '</tr>').join('') +
       results.mobile.metrics.map((m, i) => '<tr><td>' + m.short + '</td><td>' + esc(m.value) + '</td><td>' + esc(results.desktop.metrics[i].value) + '</td></tr>').join('') + '</tbody></table></div>');
-    html += card('Lab metrics', '<div class="grid">' + s.metrics.map(m => '<div class="tile ' + m.tone + '"><span class="small"><i class="dot"></i>' + m.short + ' · ' + ({ good: 'Good', avg: 'Needs work', bad: 'Poor', na: 'No score' })[m.tone] + '</span><b>' + esc(m.value) + '</b><strong>' + m.name + '</strong></div>').join('') + '</div>' +
-      (s.shot ? '<div class="shots"><img class="final" src="' + esc(s.shot) + '" alt="Screenshot of the loaded page">' + s.film.map(f => '<figure><img src="' + esc(f.data) + '" alt="">' + fmtMs(f.timing) + '</figure>').join('') + '</div>' : ''));
+    overview += card('All lab metrics', '<div class="grid">' + s.metrics.map(m => '<div class="tile ' + m.tone + '"><span class="small"><i class="dot"></i>' + m.short + ' · ' + ({ good: 'Good', avg: 'Needs work', bad: 'Poor', na: 'No score' })[m.tone] + '</span><b>' + esc(m.value) + '</b><strong>' + m.name + '</strong></div>').join('') + '</div>' +
+      (s.film.length ? '<div class="shots">' + s.film.map(f => '<figure><img src="' + esc(f.data) + '" alt="">' + fmtMs(f.timing) + '</figure>').join('') + '</div>' : ''));
+    overview += trendCard(s) + pingCard(pingData);
+    html += panel('summary', overview);
+    html += panel('fixes', card('Opportunities', s.opps.length ? findingList(s.opps) : '<p class="muted">Lighthouse reported no sizeable savings.</p>') + (s.diag.length ? card('Diagnostics', findingList(s.diag)) : ''));
+    html += panel('waterfall', requestsCard(s) || card('Waterfall', '<p class="muted">No request data was returned.</p>'));
+
     const f = s.field;
-    html += card('Real-user data (CrUX)', f ? '<p class="' + f.verdict[0] + '" style="font-weight:700;color:var(--c);margin-bottom:10px">' + f.verdict[1] + '</p>' + (f.origin ? '<p class="small" style="margin-bottom:10px">Showing data for the whole site because this page has too little traffic.</p>' : '') +
+    html += panel('field', card('Real-user data (CrUX)', f ? '<p class="' + f.verdict[0] + '" style="font-weight:700;color:var(--c);margin-bottom:10px">' + f.verdict[1] + '</p>' + (f.origin ? '<p class="small" style="margin-bottom:10px">Showing data for the whole site because this page has too little traffic.</p>' : '') +
       '<div class="grid">' + f.items.map(i => '<div class="tile ' + i.tone + '"><span class="small">' + i.name + '</span><b>' + i.value + '</b>' + (i.dist.length === 3 ? '<div class="dist"><i style="width:' + i.dist[0] + '%;background:var(--good)"></i><i style="width:' + i.dist[1] + '%;background:var(--avg)"></i><i style="width:' + i.dist[2] + '%;background:var(--bad)"></i></div><span class="small">' + i.dist[0] + '% good · ' + i.dist[1] + '% fair · ' + i.dist[2] + '% poor</span>' : '') + '</div>').join('') + '</div>'
-      : '<p class="muted">Google does not have enough real-user data for this page yet. Use the lab metrics.</p>');
-    html += pingCard(pingData);
-    html += card('Opportunities', s.opps.length ? findingList(s.opps) : '<p class="muted">Lighthouse reported no sizeable savings.</p>');
-    if (s.diag.length) html += card('Diagnostics', findingList(s.diag));
-    html += requestsCard(s);
-    if (s.audits.length) html += card('Accessibility, best practices and SEO findings', s.audits.map(g => '<details class="item"><summary>' + g.name + ' (' + g.items.length + ')</summary>' + g.items.map(i => '<div class="item"><strong>' + esc(i.title) + '</strong><p>' + esc(i.text) + '</p></div>').join('') + '</details>').join(''));
+      : '<p class="muted">Google does not have enough real-user data for this page yet. Use the lab metrics.</p>'));
+    html += panel('audits', card('Accessibility, best practices and SEO', s.audits.length ? s.audits.map(g => '<details class="item"><summary>' + g.name + ' (' + g.items.length + ')</summary>' + g.items.map(i => '<div class="item"><strong>' + esc(i.title) + '</strong><p>' + esc(i.text) + '</p></div>').join('') + '</details>').join('') : '<p class="muted">No failed checks were reported.</p>'));
     $('results').innerHTML = html;
   }
 
@@ -695,7 +739,7 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
     const key = $('key').value.trim();
     if (key) store.set(KEY, key); else store.del(KEY);
     const mine = job = new AbortController(), signal = mine.signal;
-    results = {}; errors = []; pingData = null; filter = 'All';
+    results = {}; errors = []; pingData = null; filter = 'All'; view = 'summary';
     showError(''); render();
     busy(true, pingOnly ? 'Checking latency…' : 'Running Lighthouse on Google’s servers…');
     const pinging = ping(url, signal);
@@ -746,6 +790,11 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
     if (!b) return;
     const act = b.dataset.act, s = results[active];
     if (act === 'tab') { active = b.dataset.tab; filter = 'All'; render(); }
+    else if (act === 'view') {
+      view = b.dataset.view;
+      document.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.view === view)));
+      document.querySelectorAll('[data-panel]').forEach(x => { x.hidden = x.dataset.panel !== view; });
+    }
     else if (act === 'filter') { filter = b.dataset.type; render(); }
     else if (act === 'again') { if (job) return toast('A test is already running.'); $('url').value = b.dataset.url; setDevice(b.dataset.dev); window.scrollTo(0, 0); start(false); }
     else if (!s) return;
