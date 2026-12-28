@@ -159,7 +159,7 @@
 :where(body){margin:0;background:var(--f-bg);color:var(--f-text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
 :where(.navbar){border-bottom:1px solid var(--f-line)}
 :where(.container){max-width:1040px;margin:0 auto;padding:0 20px}
-:where(.nav-container){display:flex;justify-content:space-between;align-items:center;min-height:60px}
+:where(.nav-container){display:flex;justify-content:space-between;align-items:center}
 :where(.logo){color:inherit;text-decoration:none;font-weight:700;font-size:18px;display:inline-flex;gap:8px;align-items:center}
 :where(.highlight,.logo-icon){color:var(--f-accent)}
 :where(.icon-btn){background:none;border:1px solid var(--f-line);color:inherit;border-radius:9px;width:38px;height:38px;cursor:pointer}
@@ -269,6 +269,11 @@ main .tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:va
 main .trend{width:100%;height:90px;display:block;color:var(--accent)}
 @media(max-width:900px){main .summary{grid-template-columns:1fr}}
 @media(max-width:640px){main .console{padding:2px 10px 10px;border-radius:14px}main .report img{width:64px}main .vitals{gap:6px}main .vital{padding:9px 7px}main .big{font-size:23px}main .letter{width:84px;height:84px;font-size:48px}main .tabs button{padding:12px 10px 9px}}
+main.wrap{max-width:1200px}
+main .tabs{top:66px}
+main #results{scroll-margin-top:76px}
+@media(max-width:380px){main .tabs{top:62px}}
+@media(max-width:640px){main .wf{min-width:0}main .wr{grid-template-columns:105px 1fr 52px;gap:6px}}
 @page{size:A4;margin:12mm}
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -404,8 +409,6 @@ main .card{break-inside:auto}main .tile,main .item,main tr{break-inside:avoid}
 <details><summary>Why does my score change between tests?</summary><p>Server load, network routes, ads and third-party scripts differ from run to run. Run several tests and compare the middle result.</p></details>
 <details><summary>Can I test a local or password-protected page?</summary><p>No. Google's servers must be able to open the page publicly. Use Lighthouse in Chrome DevTools for private pages.</p></details>
 <details><summary>Can I export or share a report?</summary><p>Yes. You can copy a summary, share a test link, download JSON or CSV, or print to PDF. A shared link runs a new test, so its results may differ.</p></details>
-<h3>Related tools</h3>
-<p><a href="internet-speed-test.html">Internet Speed Test</a> · <a href="speed-test.html">Meta &amp; Source Inspector</a> · <a href="image-compressor.html">Image Compressor</a> · <a href="webp-converter-studio.html">WebP Converter</a></p>
   </article>
 </main>
 
