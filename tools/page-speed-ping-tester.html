@@ -2,776 +2,763 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Website Speed Test &amp; Core Web Vitals Checker Tool</title>
-<meta name="description" content="Test any website speed free with Google Lighthouse. Get Core Web Vitals, GTmetrix-style grade, waterfall, ping test &amp; exact fixes for mobile and desktop.">
-<meta name="keywords" content="website speed test, page speed test, core web vitals checker, website performance test, lighthouse score checker, mobile page speed test, gtmetrix alternative, pagespeed insights alternative, website ping test, check website load time">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Speed Test &amp; Core Web Vitals Checker</title>
+<meta name="description" content="Free website speed test powered by Google Lighthouse. Check Core Web Vitals, get an A–F grade, view the request waterfall and see what to fix first.">
+<meta name="keywords" content="website speed test, page speed test, core web vitals checker, lighthouse score checker, mobile page speed test, website performance test, check LCP INP CLS, ttfb checker, request waterfall, gtmetrix alternative">
 <meta name="author" content="OmniKitHub">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#2563eb">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://www.omnikithub.com/tools/page-speed-ping-tester.html">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OmniKitHub">
+<meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://www.omnikithub.com/tools/page-speed-ping-tester.html">
-<meta property="og:title" content="Free Website Speed Test &amp; Core Web Vitals Checker Tool">
-<meta property="og:description" content="Run a real Google Lighthouse speed test on any URL. Get an A–F performance grade, Core Web Vitals, filterable waterfall, ping test, and actionable fixes.">
+<meta property="og:title" content="Website Speed Test &amp; Core Web Vitals Checker">
+<meta property="og:description" content="Run a Google Lighthouse test on any public URL: A–F grade, Core Web Vitals, waterfall, latency check and prioritized fixes.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Website Speed Test &amp; Core Web Vitals Checker">
+<meta name="twitter:description" content="Free Lighthouse speed test with A–F grade, Core Web Vitals, waterfall and exports.">
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Website Speed Test &amp; Core Web Vitals Checker Tool">
-<meta name="twitter:description" content="Free GTmetrix alternative powered by Google Lighthouse. Instant A–F grade, Core Web Vitals, waterfall, ping test, CSV/JSON export, and PDF report.">
-
-<!-- Analytics -->
+<script>
+/* Runs before analytics: keeps the tested URL out of the address that analytics records. */
+(function () {
+  var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  var src = h.get('url') ? h : q;
+  window.__shared = { url: src.get('url'), device: src.get('device') };
+  if (window.__shared.url) {
+    var hadHashUrl = h.has('url');
+    q.delete('url'); q.delete('device');
+    var rest = q.toString();
+    try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + (hadHashUrl ? '' : location.hash)); } catch (e) {}
+  }
+  try {
+    var t = localStorage.getItem('omnikithub_theme');
+    if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-<!-- Site Styles & Icons -->
-<link rel="stylesheet" href="../style.css?v=3">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
-<!-- JSON-LD Structured Data -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebApplication",
+      "@id": "https://www.omnikithub.com/tools/page-speed-ping-tester.html#app",
       "name": "Website Speed Test & Core Web Vitals Checker",
       "url": "https://www.omnikithub.com/tools/page-speed-ping-tester.html",
       "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Any (Web Browser)",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
       "inLanguage": "en",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "OmniKitHub",
+        "url": "https://www.omnikithub.com/"
+      },
       "featureList": [
-        "GTmetrix-style A to F overall performance grade",
-        "Google Lighthouse Performance, Accessibility, Best Practices, and SEO scores",
-        "Core Web Vitals lab metrics and Chrome UX Report field data",
-        "Filterable request waterfall and page weight breakdown",
-        "Mobile, Desktop, and side-by-side comparison modes",
-        "Browser ping and latency tester with jitter calculation",
-        "One-click CSV export, JSON download, copy summary, and print to PDF",
-        "Local browser test history with score delta tracking"
+        "Google Lighthouse scores",
+        "A to F performance grade",
+        "Core Web Vitals lab and field data",
+        "Request waterfall",
+        "Latency check",
+        "CSV, JSON and PDF export",
+        "Browser test history"
       ]
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.omnikithub.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Website Speed Test", "item": "https://www.omnikithub.com/tools/page-speed-ping-tester.html" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.omnikithub.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Website Speed Test",
+          "item": "https://www.omnikithub.com/tools/page-speed-ping-tester.html"
+        }
       ]
     },
     {
       "@type": "FAQPage",
+      "@id": "https://www.omnikithub.com/tools/page-speed-ping-tester.html#faq",
       "mainEntity": [
-        { "@type": "Question", "name": "Is this website speed test completely free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is 100% free with no account required, no hidden paywalls, and no watermarks on printed PDF or exported reports." } },
-        { "@type": "Question", "name": "How is the A to F performance grade calculated?", "acceptedAnswer": { "@type": "Answer", "text": "The grade maps directly to your Google Lighthouse performance score: A (90-100), B (80-89), C (65-79), D (50-64), E (30-49), and F (0-29)." } },
-        { "@type": "Question", "name": "Why is my mobile score lower than desktop?", "acceptedAnswer": { "@type": "Answer", "text": "The mobile test emulates a mid-range smartphone on a throttled 4G network with slower CPU processing, matching Google's mobile-first indexing environment." } },
-        { "@type": "Question", "name": "What is the difference between Lab Data and Field Data?", "acceptedAnswer": { "@type": "Answer", "text": "Lab data comes from a single simulated Lighthouse run ideal for debugging. Field data comes from real Chrome users over the past 28 days via the Chrome UX Report." } },
-        { "@type": "Question", "name": "Do you store the URLs I test on your servers?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your URL is sent directly from your browser to Google's PageSpeed Insights API. Test history is stored strictly in your own browser's LocalStorage." } },
-        { "@type": "Question", "name": "Can I export or share my speed report?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can export the raw Lighthouse JSON, download the network request breakdown as CSV, print a clean watermark-free PDF, copy a summary, or share a direct test link." } }
+        {
+          "@type": "Question",
+          "name": "Is this website speed test free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It needs no account and adds no watermark to reports. Tests use Google's PageSpeed Insights API, which has usage limits, so during busy periods you may need to wait or add your own API key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my mobile score lower than my desktop score?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mobile test simulates a mid-range phone on a slower network with a slower processor, so large images and heavy JavaScript cost more time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between lab data and field data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lab data comes from one simulated Lighthouse visit. Field data summarizes real Chrome users over a rolling 28-day period and is available only for pages or sites with enough traffic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my score change between tests?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Server load, network routes, ads and third-party scripts differ from run to run. Run several tests and compare the middle result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I test a local or password-protected page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Google's servers must be able to open the page publicly. Use Lighthouse in Chrome DevTools for private pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I export or share a report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can copy a summary, share a test link, download JSON or CSV, or print to PDF. A shared link runs a new test, so its results may differ."
+          }
+        }
       ]
     }
   ]
 }
 </script>
-
 <style>
+:root{--bg:#fbfbfd;--card:#fff;--soft:#f4f4f6;--line:#e6e6ea;--text:#141417;--muted:#62626b;--accent:#4f46e5;--on:#fff;--good:#0a7d4f;--avg:#a15c00;--bad:#c4242b;--na:#85858f;color-scheme:light}
+[data-theme=dark]{--bg:#0b0b0d;--card:#131316;--soft:#1b1b20;--line:#29292f;--text:#f2f2f4;--muted:#a0a0aa;--accent:#8b85ff;--on:#0b0b0d;--good:#3fd393;--avg:#f5b544;--bad:#ff6b70;--na:#8b8b95;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-.sp{flex:1;max-width:1200px;width:100%;margin:0 auto;padding:0 20px 56px;overflow-wrap:break-word;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-.sp-crumbs{font-size:.82rem;color:var(--text-muted);padding:18px 0 0;display:flex;gap:6px;align-items:center}
-.sp-crumbs a:hover{color:var(--accent-color)}
-
-/* Hero */
-.sp-hero{text-align:center;padding:34px 0 10px}
-.sp-badge{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;padding:5px 13px;border-radius:999px;background:color-mix(in srgb,var(--accent-color) 11%,transparent);color:var(--accent-color);border:1px solid color-mix(in srgb,var(--accent-color) 25%,transparent);margin-bottom:14px}
-.sp-hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--text-primary)}
-.sp-hero h1 span{background:linear-gradient(120deg,var(--accent-color),#7c3aed 65%,#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sp-hero p{max-width:680px;margin:14px auto 0;color:var(--text-secondary);font-size:1.05rem;line-height:1.6}
-
-/* Command Input Card */
-.sp-test{max-width:920px;margin:26px auto 0;padding:20px;border-radius:22px;background:color-mix(in srgb,var(--bg-surface) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--card-border);box-shadow:0 24px 60px -28px rgba(15,23,42,.28),0 0 0 1px rgba(255,255,255,.04) inset}
-.sp-row{display:flex;gap:10px;flex-wrap:wrap}
-.sp-in-wrap{flex:1;min-width:250px;position:relative;display:flex;align-items:center}
-.sp-in-wrap i{position:absolute;left:16px;color:var(--text-muted);font-size:.95rem;pointer-events:none}
-.sp-in{width:100%;padding:15px 16px 15px 42px;font-size:1rem;font-weight:500;border:1px solid var(--card-border);border-radius:14px;background:var(--bg-primary);color:var(--text-primary);outline:none;transition:border-color .15s,box-shadow .15s}
-.sp-in:focus{border-color:var(--accent-color);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent-color) 16%,transparent)}
-
-/* Buttons */
-.sp-btn{padding:13px 20px;border-radius:13px;border:1px solid var(--card-border);background:var(--bg-surface);color:var(--text-primary);font-weight:700;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s}
-.sp-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--accent-color);box-shadow:0 6px 18px -10px rgba(37,99,235,.4)}
-.sp-btn:disabled{opacity:.55;cursor:not-allowed}
-.sp-btn.pri{background:linear-gradient(135deg,var(--accent-color),#6d28d9);color:#fff;border:none;padding:15px 28px;font-size:.96rem;box-shadow:0 12px 28px -10px rgba(37,99,235,.65)}
-.sp-btn.sm{padding:8px 13px;font-size:.8rem;border-radius:10px}
-.sp-btn.on{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
-
-.sp-opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:14px}
-.sp-opts-l{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sp-seg{display:inline-flex;background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:3px}
-.sp-seg button{border:0;background:none;padding:7px 15px;border-radius:9px;font-weight:700;font-size:.82rem;color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
-.sp-seg button.on{background:var(--accent-color);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
-
-.sp-adv{margin-top:12px;font-size:.83rem;color:var(--text-secondary);border-top:1px dashed var(--card-border);padding-top:10px}
-.sp-adv summary{cursor:pointer;font-weight:700;user-select:none}
-.sp-adv input{margin-top:8px;width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85rem}
-.sp-note{margin-top:8px;font-size:.78rem;color:var(--text-muted);line-height:1.45}
-
-/* Progress & Alerts */
-.sp-err{max-width:920px;margin:14px auto 0;padding:14px 16px;border-radius:14px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:600;font-size:.9rem}
-.sp-prog{max-width:920px;margin:20px auto 0;padding:22px;border-radius:18px;background:var(--bg-surface);border:1px solid var(--card-border);text-align:center}
-.sp-bar{height:7px;border-radius:99px;background:var(--card-border);overflow:hidden;margin:14px 0 8px}
-.sp-bar i{display:block;height:100%;width:38%;border-radius:99px;background:linear-gradient(90deg,var(--accent-color),#7c3aed,#06b6d4);animation:sl 1.35s ease-in-out infinite}
-@keyframes sl{0%{margin-left:-38%}100%{margin-left:100%}}
-
-/* Cards & Report Header */
-.sp-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:20px;padding:22px;box-shadow:var(--card-shadow);margin-top:18px}
-.sp-card h2{font-size:1.12rem;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
-.sp-muted{color:var(--text-secondary);font-size:.88rem}
-.sp-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
-.sp-url{font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
-.sp-sub{font-size:.8rem;color:var(--text-muted);margin-top:3px}
-.sp-acts{display:flex;gap:7px;flex-wrap:wrap}
-.sp-warn{margin-top:12px;padding:10px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:.82rem}
-
-/* GTmetrix-Style Summary Banner */
-.sp-gt-grid{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center}
-@media(max-width:720px){.sp-gt-grid{grid-template-columns:1fr;text-align:center}}
-.sp-grade-box{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 10px;border-radius:18px;border:2px solid var(--gc);background:color-mix(in srgb,var(--gc) 10%,transparent)}
-.sp-grade-letter{font-size:3.2rem;font-weight:900;line-height:1;color:var(--gc)}
-.sp-grade-lbl{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-top:4px}
-.sp-gauges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
-@media(max-width:560px){.sp-gauges{grid-template-columns:repeat(2,1fr)}}
-.sp-gauge div{font-size:.82rem;font-weight:700;margin-top:4px}
-.gp{animation:gf 1s ease-out}@keyframes gf{from{stroke-dashoffset:263.9}}
-
-/* Comparison Banner */
-.sp-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
-.sp-cmp-item{padding:12px 14px;border-radius:12px;background:var(--bg-primary);border:1px solid var(--card-border);display:flex;flex-direction:column;gap:4px}
-.sp-cmp-row{display:flex;justify-content:space-between;font-weight:800;font-size:1rem}
-
-/* Screenshot & Metrics */
-.sp-two{display:grid;grid-template-columns:250px 1fr;gap:20px;align-items:start}
-@media(max-width:800px){.sp-two{grid-template-columns:1fr}}
-.sp-shot{width:100%;border-radius:14px;border:1px solid var(--card-border);display:block;box-shadow:0 10px 24px -16px rgba(0,0,0,.35)}
-.sp-film{display:flex;gap:5px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
-.sp-film figure{flex:0 0 auto;text-align:center;font-size:.66rem;color:var(--text-muted);margin:0}
-.sp-film img{height:66px;border:1px solid var(--card-border);border-radius:6px;display:block}
-.sp-mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px}
-.sp-m{padding:14px 16px;border-radius:14px;background:var(--bg-primary);border:1px solid var(--card-border);border-top:3px solid var(--c)}
-.sp-m.good{--c:#10b981}.sp-m.avg{--c:#f59e0b}.sp-m.bad{--c:#ef4444}.sp-m.na{--c:#94a3b8}
-.sp-mn{font-size:.7rem;font-weight:800;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase}
-.sp-mv{font-size:1.55rem;font-weight:800;color:var(--c);margin:4px 0 2px}
-.sp-ml{font-size:.82rem;font-weight:700}.sp-md{font-size:.74rem;color:var(--text-muted);margin-top:3px;line-height:1.35}
-
-/* Field Data */
-.sp-assess{padding:11px 14px;border-radius:12px;font-weight:800;font-size:.9rem;margin-bottom:14px;display:flex;gap:8px;align-items:center}
-.sp-assess.good{background:#dcfce7;color:#166534}.sp-assess.avg{background:#fef3c7;color:#92400e}.sp-assess.bad{background:#fee2e2;color:#b91c1c}.sp-assess.na{background:var(--bg-primary);color:var(--text-secondary)}
-.sp-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.sp-f{padding:14px;border-radius:14px;background:var(--bg-primary);border:1px solid var(--card-border)}
-.sp-fv{font-size:1.35rem;font-weight:800;margin:4px 0}.sp-fv.good{color:#059669}.sp-fv.avg{color:#d97706}.sp-fv.bad{color:#dc2626}
-.sp-dist{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:8px 0 5px}.sp-dist i{display:block;height:100%}
-.sp-dl{font-size:.7rem;color:var(--text-muted)}
-.sp-pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-
-/* Opportunities & Diagnostics */
-.sp-list{display:flex;flex-direction:column;gap:9px}
-.sp-item{padding:13px 15px;border-radius:13px;background:var(--bg-primary);border:1px solid var(--card-border)}
-.sp-it{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:.93rem}
-.sp-sv{font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:99px;background:#fef3c7;color:#92400e;white-space:nowrap}
-.sp-id{font-size:.83rem;color:var(--text-secondary);margin-top:5px;line-height:1.5}.sp-id a{color:var(--accent-color);font-weight:700}
-
-/* Page Weight & Filterable Waterfall */
-.sp-stack{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:8px 0 12px}.sp-stack i{display:block;height:100%}
-.sp-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--text-secondary)}.sp-leg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-.sp-wf-tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 10px}
-.sp-tw{overflow-x:auto}
-table.sp-t{width:100%;border-collapse:collapse;font-size:.82rem}
-.sp-t th,.sp-t td{padding:9px 10px;border-bottom:1px solid var(--card-border);text-align:left;white-space:nowrap}
-.sp-t td.u{white-space:normal;overflow-wrap:anywhere;min-width:190px}.sp-t th{background:var(--bg-primary);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
-.sp-wf{font-size:.73rem;overflow-x:auto}
-.sp-wr{display:grid;grid-template-columns:210px minmax(300px,1fr) 64px;gap:10px;align-items:center;padding:3px 0;border-bottom:1px dashed color-mix(in srgb,var(--card-border) 50%,transparent)}
-.sp-wl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp-wb{position:relative;height:12px;background:var(--bg-primary);border-radius:4px;overflow:hidden}.sp-wb i{position:absolute;top:0;height:100%;border-radius:4px}
-.sp-wt{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-muted)}
-
-/* Accordion & History */
-.sp-acc details{border:1px solid var(--card-border);border-radius:12px;padding:11px 15px;margin-bottom:8px;background:var(--bg-primary)}.sp-acc summary{cursor:pointer;font-weight:700}
-.sp-acc ul{margin:8px 0 0 18px;font-size:.84rem;color:var(--text-secondary)}.sp-acc li{margin-bottom:6px}
-.sp-d{font-weight:800}.up{color:#059669}.dn{color:#dc2626}
-
-/* SEO Article */
-.sp-art{padding:34px;line-height:1.8}
-.sp-art h2{font-size:1.45rem;color:var(--accent-color);margin:28px 0 10px;letter-spacing:-.015em}.sp-art h2:first-child{margin-top:0}
-.sp-art h3{font-size:1.08rem;margin:18px 0 6px;color:var(--text-primary)}
-.sp-art p,.sp-art li{font-size:15px;color:var(--text-secondary);margin-bottom:10px}.sp-art ul,.sp-art ol{padding-left:22px}
-.sp-art details{border:1px solid var(--card-border);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--bg-primary)}
-.sp-art summary{cursor:pointer;font-weight:700;color:var(--text-primary)}.sp-art details p{margin:8px 0 0}
-.sp-art table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0 18px}.sp-art th,.sp-art td{border:1px solid var(--card-border);padding:10px 12px;text-align:left;color:var(--text-secondary)}.sp-art th{background:var(--bg-primary);color:var(--text-primary);font-weight:700}
-.sp-rel a{display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.88rem;font-weight:600;transition:all .15s}.sp-rel a:hover{background:var(--accent-color);color:#fff;border-color:var(--accent-color)}
-
-@media(max-width:650px){.sp{padding:0 12px 32px}.sp-art{padding:20px}.sp-test{padding:14px}}
-@media(prefers-reduced-motion:reduce){.sp-bar i,.gp{animation:none}}
+body{background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{font-weight:700;color:var(--text);letter-spacing:-.02em}.brand span{color:var(--accent)}
+.crumbs{font-size:13px;color:var(--muted);padding-top:16px}
+.hero{text-align:center;padding:44px 0 26px}
+h1{font-size:clamp(30px,5.5vw,48px);letter-spacing:-.04em;line-height:1.08;font-weight:700}
+.hero p{color:var(--muted);max-width:600px;margin:14px auto 0;font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:14px;min-width:0}
+h2{font-size:16px;letter-spacing:-.01em;margin-bottom:14px}
+.muted{color:var(--muted)}.small{font-size:12.5px;color:var(--muted)}
+button,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on);padding:0 22px;font-size:14px;min-height:46px}
+.btn.primary:hover:not(:disabled){background:var(--accent);filter:brightness(1.08)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+input[type=url],input[type=password]{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:46px}
+.url{flex:1;min-width:220px}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+details summary{cursor:pointer;font-weight:600}
+.key{margin-top:14px;font-size:13px}.key input{margin:8px 0}
+.msg{border-color:var(--bad);color:var(--bad);font-weight:600;font-size:14px}
+.warn{border-left:3px solid var(--avg);padding:6px 12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;width:35%;height:100%;background:var(--accent);animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;z-index:9;max-width:90vw}
+.good{--c:var(--good)}.avg{--c:var(--avg)}.bad{--c:var(--bad)}.na{--c:var(--na)}
+.scores{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center}
+.score b{display:block;font-size:38px;line-height:1.2;color:var(--c);letter-spacing:-.03em}
+.score span{font-size:12.5px;color:var(--muted)}
+.grade{border-right:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.tile{background:var(--soft);border-radius:10px;padding:13px 14px}
+.tile b{display:block;font-size:22px;color:var(--c,var(--text));letter-spacing:-.02em}
+.tile strong{font-size:13px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.shots{display:flex;gap:8px;overflow-x:auto;margin-top:14px;align-items:flex-end}
+.shots img{height:90px;border:1px solid var(--line);border-radius:6px;display:block}
+.shots img.final{height:220px}
+.shots figure{flex:none;text-align:center;font-size:11px;color:var(--muted)}
+.dist{display:flex;height:6px;border-radius:4px;overflow:hidden;margin:6px 0;background:var(--line)}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .row{justify-content:space-between;font-weight:600;font-size:14px}
+.pill{font-size:12px;background:var(--soft);border-radius:99px;padding:2px 10px;color:var(--avg);font-weight:700}
+.item p{font-size:13px;color:var(--muted);margin-top:4px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.u{min-width:200px;overflow-wrap:anywhere}
+td .c{font-weight:700;color:var(--c)}
+.wf{min-width:520px;font-size:12px}
+.wr{display:grid;grid-template-columns:180px 1fr 70px;gap:10px;align-items:center;padding:3px 0}
+.wl{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wt{position:relative;height:9px;background:var(--soft);border-radius:3px;overflow:hidden}
+.wt i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:3px}
+.wr>:last-child{text-align:right;color:var(--muted)}
+article{margin-top:40px;padding:34px}
+article h2{font-size:22px;margin:30px 0 10px}article h2:first-child{margin-top:0}
+article h3{font-size:16px;margin:18px 0 6px}
+article p,article li{color:var(--muted);margin-bottom:10px}
+article ul,article ol{padding-left:20px}
+article details{border-top:1px solid var(--line);padding:12px 0}article details p{margin:8px 0 0}
+article table{margin:8px 0 14px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted)}
+footer a{margin-right:14px;color:var(--muted)}
+@media(max-width:640px){.wrap{padding:0 12px}.card{padding:15px}article{padding:18px}.scores{grid-template-columns:repeat(2,1fr)}.grade{grid-column:1/-1;border:0}.btn.primary{width:100%}}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}
 @page{size:A4;margin:12mm}
 @media print{
-  body>*:not(main),main>*:not(#spRes){display:none!important}
-  .sp{padding:0}.sp-acts,.sp-wf-tools{display:none!important}.sp-card{box-shadow:none;break-inside:avoid}
-  body{background:#fff!important;display:block!important}
+:root,[data-theme=dark]{--bg:#fff;--card:#fff;--soft:#f4f4f6;--line:#ddd;--text:#000;--muted:#444;--good:#0a7d4f;--avg:#a15c00;--bad:#c4242b}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,footer,main>*:not(#results),.noprint,.toast{display:none!important}
+.card{break-inside:auto}.tile,.item,tr{break-inside:avoid}
 }
 </style>
 </head>
-<body class="light-theme">
-
-<header class="navbar"><div class="container nav-container">
-  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../index.html">OmniKit<span>Hub</span></a>
+  <button type="button" class="btn" id="theme" aria-label="Switch between dark and light theme">Dark</button>
 </div></header>
 
-<main class="sp">
-  <nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> <span>/</span> <span>Website Speed Test</span></nav>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Website Speed Test</nav>
+  <div class="hero">
+    <h1>Website Speed Test</h1>
+    <p>Measure Core Web Vitals with Google Lighthouse, get a clear A–F grade, and see what to fix first. Free, no sign-up.</p>
+  </div>
 
-  <section class="sp-hero">
-    <div class="sp-badge"><i class="fa-solid fa-bolt"></i> Powered by Google Lighthouse &amp; CrUX</div>
-    <h1><span>Website Speed Test</span> &amp; Core Web Vitals</h1>
-    <p>A fast, modern alternative to GTmetrix. Run a full Lighthouse audit on any URL to get an instant A–F grade, Core Web Vitals, filterable request waterfall, live ping latency, and prioritized fixes.</p>
-  </section>
-
-  <section class="sp-test" aria-label="Speed test form">
-    <form id="spForm" novalidate>
-      <div class="sp-row">
-        <div class="sp-in-wrap">
-          <i class="fa-solid fa-globe"></i>
-          <input class="sp-in" type="url" id="spUrl" inputmode="url" autocomplete="url" placeholder="https://example.com" aria-label="Page URL" value="https://www.omnikithub.com">
-        </div>
-        <button type="submit" class="sp-btn pri" id="spRun"><i class="fa-solid fa-gauge-high"></i> Analyze Site</button>
-      </div>
-      <div class="sp-opts">
-        <div class="sp-opts-l">
-          <div class="sp-seg" role="group" aria-label="Device">
-            <button type="button" data-dev="mobile" class="on" aria-pressed="true"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
-            <button type="button" data-dev="desktop" aria-pressed="false"><i class="fa-solid fa-desktop"></i> Desktop</button>
-            <button type="button" data-dev="both" aria-pressed="false"><i class="fa-solid fa-columns"></i> Compare Both</button>
-          </div>
-          <button type="button" class="sp-btn sm" id="spPing"><i class="fa-solid fa-satellite-dish"></i> Ping Only</button>
-          <button type="button" class="sp-btn sm" id="spCancel" hidden><i class="fa-solid fa-xmark"></i> Cancel</button>
-        </div>
-        <span class="sp-note" style="margin:0"><i class="fa-regular fa-clock"></i> Full audit: ~15–40s</span>
-      </div>
-      <details class="sp-adv"><summary><i class="fa-solid fa-key"></i> Custom API key (optional override)</summary>
-        <input type="text" id="spKey" placeholder="Leave blank to use built-in API key, or paste your own Google PSI key" autocomplete="off" spellcheck="false" aria-label="Optional API key">
-        <div class="sp-note">A built-in PageSpeed Insights API key is already configured. Use this field only if you want to test with your own key (saved locally in your browser).</div>
-      </details>
-    </form>
-  </section>
-
-  <section class="sp-prog" id="spProg" hidden aria-live="polite">
-    <div style="font-weight:700" id="spMsg">Connecting to Google Lighthouse…</div>
-    <div class="sp-bar"><i></i></div>
-    <div class="sp-note" id="spEl">0 s elapsed</div>
-  </section>
-  <div class="sp-err" id="spErr" role="alert" hidden></div>
-
-  <section id="spRes" aria-label="Test results"></section>
-
-  <section class="sp-card" id="spHistCard" aria-label="Test history">
-    <div class="sp-head">
-      <h2 style="margin:0"><i class="fa-solid fa-clock-rotate-left"></i> Recent Test History <span class="sp-muted" style="font-weight:500;font-size:.82rem">(LocalStorage)</span></h2>
-      <button type="button" class="sp-btn sm" id="spClear"><i class="fa-solid fa-trash-can"></i> Clear</button>
+  <form class="card" id="form" novalidate>
+    <div class="row">
+      <div class="url"><input type="url" id="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" aria-label="Page URL"></div>
+      <button type="submit" class="btn primary" id="run">Analyze</button>
     </div>
-    <div class="sp-tw" id="spHist" style="margin-top:12px"></div>
+    <div class="row between" style="margin-top:12px">
+      <div class="seg" id="devices" role="group" aria-label="Device">
+        <button type="button" data-dev="mobile" aria-pressed="true">Mobile</button>
+        <button type="button" data-dev="desktop" aria-pressed="false">Desktop</button>
+        <button type="button" data-dev="both" aria-pressed="false">Both</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="cancel" hidden>Cancel</button>
+        <button type="button" class="btn" id="pingBtn">Ping only</button>
+        <button type="button" class="btn" id="reset">Reset</button>
+      </div>
+    </div>
+    <details class="key"><summary>Use your own API key (optional)</summary>
+      <input type="password" id="key" autocomplete="off" spellcheck="false" placeholder="Google PageSpeed Insights API key" aria-label="PageSpeed Insights API key">
+      <span class="small">Leave blank to use the built-in key. Your key is saved only in this browser.</span>
+    </details>
+  </form>
+
+  <div class="card" id="progress" hidden aria-live="polite">
+    <strong id="progressMsg">Running Lighthouse…</strong>
+    <div class="bar"><i></i></div>
+    <span class="small"><span id="elapsed" aria-hidden="true">0</span><span aria-hidden="true"> s elapsed. </span>Tests often take 15–60 seconds.</span>
+  </div>
+  <div class="card msg" id="error" role="alert" hidden></div>
+  <section id="results" aria-label="Test results"></section>
+
+  <section class="card" aria-label="Test history">
+    <div class="row between"><h2 style="margin:0">Recent tests</h2>
+      <button type="button" class="btn" id="clear">Clear history</button></div>
+    <div class="scroll" id="history" style="margin-top:10px"></div>
   </section>
 
-  <!-- 1000-Word SEO Article -->
-  <article class="sp-card sp-art">
-    <h2>What Is a Website Speed Test &amp; Why Does It Matter?</h2>
-    <p>A <strong>website speed test</strong> analyzes how rapidly a web page downloads, renders, and becomes interactive for real visitors. Powered directly by the Google Lighthouse engine and the PageSpeed Insights API, this free performance checker gives you enterprise-grade metrics without requiring an account, subscription, or browser extension. You receive a GTmetrix-style A–F performance grade, Core Web Vitals lab diagnostics, real-world Chrome UX Report (CrUX) field data, a live ping latency check, a filterable request waterfall, and prioritized optimization recommendations.</p>
-    <p>Page speed directly affects search engine rankings, user engagement, and conversion rates. Google uses Core Web Vitals as part of its page experience ranking signals, meaning slow websites routinely lose organic traffic to faster competitors. Even a single extra second of load time on mobile devices can increase bounce rates and lower e-commerce revenue.</p>
+  <article class="card">
+<h2>What Is a Website Speed Test?</h2>
+<p>A website speed test loads a page under controlled conditions and records how quickly it becomes visible, stable and usable. This free checker sends your public URL to Google's PageSpeed Insights API, which runs a Lighthouse audit on Google's servers. You get an overall letter grade, four Lighthouse scores, lab metrics, real-user data when Google has it, a request waterfall and a ranked list of improvements.</p>
+<p>Speed matters for two reasons. Visitors leave slow pages, especially on phones and weak networks. Google also uses Core Web Vitals in its ranking systems. Relevant, helpful content still matters most, but a fast page removes friction for both readers and search engines.</p>
 
-    <h2>How to Use This Website Speed Test (Step-by-Step)</h2>
-    <ol>
-      <li><strong>Enter your target URL:</strong> Paste the exact public page you want to audit (homepage, blog post, SaaS landing page, or product page).</li>
-      <li><strong>Select your test device:</strong> Start with <em>Mobile</em> to reflect Google's mobile-first indexing, pick <em>Desktop</em> for broadband benchmarks, or select <em>Compare Both</em> for a side-by-side comparison.</li>
-      <li><strong>Click Analyze Site:</strong> Our tool queries Google's PageSpeed Insights API while running a simultaneous browser ping test from your local network. Results typically arrive in 15 to 40 seconds.</li>
-      <li><strong>Review your A–F Grade &amp; Core Web Vitals:</strong> Inspect your Performance, Accessibility, Best Practices, and SEO gauges alongside LCP, TBT, CLS, FCP, Speed Index, and TTFB.</li>
-      <li><strong>Filter the Waterfall &amp; Apply Quick Wins:</strong> Use the interactive type filters (Script, Image, Stylesheet, Font) to isolate heavy assets, then follow the prioritized Opportunities list to reclaim load time.</li>
-      <li><strong>Export or Re-Test:</strong> Download the raw JSON report, export requests to CSV, print a watermark-free PDF, or track your progress inside the automatic LocalStorage history table.</li>
-    </ol>
+<h2>How to Use the Speed Test</h2>
+<ol>
+<li><strong>Enter a public URL.</strong> Test the exact page you care about, such as a product page or a blog post, not only the homepage. Pages behind a login or on a local network cannot be reached.</li>
+<li><strong>Choose a device.</strong> Mobile is the best starting point because Google indexes the mobile version of sites. Desktop shows the wide-screen experience, and Both runs the two tests together.</li>
+<li><strong>Select Analyze.</strong> A test often takes 15 to 60 seconds. You can cancel it at any time.</li>
+<li><strong>Read the grade and metrics.</strong> Start with any metric marked red, then work through the amber ones.</li>
+<li><strong>Apply the top fixes.</strong> Opportunities are ordered by estimated time saved, then by bytes saved.</li>
+<li><strong>Test again.</strong> The history table shows how your performance score changed since the previous run of the same page on the same device.</li>
+</ol>
 
-    <h2>Key Features Built for Developers &amp; SEOs</h2>
-    <ul>
-      <li><strong>GTmetrix-Style A–F Grade Badge:</strong> Instantly evaluate overall site health with an unmistakable letter grade mapped directly to Lighthouse scoring.</li>
-      <li><strong>Full Lighthouse Audit Suite:</strong> Measure Performance, Accessibility, Best Practices, and SEO on a 0–100 scale.</li>
-      <li><strong>Real-User Field Data (CrUX):</strong> Automatically displays 28-day real-world Core Web Vitals distributions when Google has sufficient traffic data.</li>
-      <li><strong>Interactive Filterable Request Waterfall:</strong> Slice network requests by resource type to pinpoint render-blocking JavaScript, oversized images, or slow third-party scripts.</li>
-      <li><strong>Built-In Ping &amp; Jitter Tester:</strong> Measures cold DNS/TLS connection time, warm server response average, fastest/slowest spikes, jitter, and failed requests from your device.</li>
-      <li><strong>One-Click Exports &amp; Share Links:</strong> Export CSV network logs, download full Lighthouse JSON, copy a concise stakeholder summary, share a pre-filled test URL, or print a clean PDF with zero watermarks.</li>
-    </ul>
+<h2>Key Features</h2>
+<h3>Lighthouse scores and A–F grade</h3>
+<p>See Performance, Accessibility, Best Practices and SEO on a 0–100 scale. The letter grade is based only on the Performance score: A is 90 to 100, B is 80 to 89, C is 65 to 79, D is 50 to 64, E is 30 to 49 and F is below 30. The grade is our own shorthand, not an official Google rating.</p>
+<h3>Lab data and field data</h3>
+<p>Lab metrics come from a single simulated visit, which makes them useful for debugging. Field data comes from the Chrome User Experience Report and reflects real Chrome users over a rolling 28-day period. Low-traffic pages may show data for the whole site, or none at all.</p>
+<h3>Waterfall, latency and exports</h3>
+<p>The waterfall shows when each request started, how long it took and how large it was. Filter it by scripts, images, stylesheets or fonts to find heavy files. The latency check times five requests from your own device, so it reflects your connection rather than Google's test server. Copy a short summary, share a test link, download the raw JSON or a CSV of requests, or print the report to PDF.</p>
 
-    <h2>Understanding Core Web Vitals Thresholds</h2>
-    <p>To earn a passing Core Web Vitals assessment and maintain strong SEO visibility, aim to stay in the green zone for each key metric:</p>
-    <table>
-      <thead><tr><th>Metric</th><th>Good (Pass)</th><th>Needs Improvement</th><th>Poor (Fail)</th></tr></thead>
-      <tbody>
-        <tr><td>Largest Contentful Paint (LCP)</td><td>2.5 s or less</td><td>2.5 to 4.0 s</td><td>Over 4.0 s</td></tr>
-        <tr><td>Interaction to Next Paint (INP)</td><td>200 ms or less</td><td>200 to 500 ms</td><td>Over 500 ms</td></tr>
-        <tr><td>Cumulative Layout Shift (CLS)</td><td>0.1 or less</td><td>0.1 to 0.25</td><td>Over 0.25</td></tr>
-        <tr><td>Total Blocking Time (TBT)</td><td>200 ms or less</td><td>200 to 600 ms</td><td>Over 600 ms</td></tr>
-        <tr><td>First Contentful Paint (FCP)</td><td>1.8 s or less</td><td>1.8 to 3.0 s</td><td>Over 3.0 s</td></tr>
-        <tr><td>Time to First Byte (TTFB)</td><td>800 ms or less</td><td>800 to 1,800 ms</td><td>Over 1,800 ms</td></tr>
-      </tbody>
-    </table>
+<h2>Core Web Vitals and Lab Metric Thresholds</h2>
+<p>The three Core Web Vitals are Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift. They are assessed at the 75th percentile of real visits.</p>
+<div class="scroll"><table>
+<thead><tr><th>Metric</th><th>Good</th><th>Needs improvement</th><th>Poor</th></tr></thead>
+<tbody>
+<tr><td>LCP (main content appears)</td><td>Up to 2.5 s</td><td>2.5 to 4 s</td><td>Over 4 s</td></tr>
+<tr><td>INP (response to input)</td><td>Up to 200 ms</td><td>200 to 500 ms</td><td>Over 500 ms</td></tr>
+<tr><td>CLS (layout stability)</td><td>Up to 0.1</td><td>0.1 to 0.25</td><td>Over 0.25</td></tr>
+<tr><td>FCP (first content appears)</td><td>Up to 1.8 s</td><td>1.8 to 3 s</td><td>Over 3 s</td></tr>
+<tr><td>TTFB (server response)</td><td>Up to 800 ms</td><td>800 ms to 1.8 s</td><td>Over 1.8 s</td></tr>
+</tbody></table></div>
+<p>A lab test has no real user clicking, so it cannot measure INP. Total Blocking Time is the usual lab clue that interactions may feel slow.</p>
 
-    <h2>Our Tool vs. Paid Speed Testing Alternatives</h2>
-    <table>
-      <thead><tr><th>Feature</th><th>OmniKitHub Speed Test</th><th>Paid Alternatives (GTmetrix Pro, Pingdom, etc.)</th></tr></thead>
-      <tbody>
-        <tr><td>Price</td><td>100% Free Forever</td><td>Limited free tier; $10–$100+/month</td></tr>
-        <tr><td>Signup Required</td><td>No account needed</td><td>Required for reports and history</td></tr>
-        <tr><td>Overall Grade</td><td>A–F Grade + 4 Lighthouse Gauges</td><td>A–F Grade (varies by plan)</td></tr>
-        <tr><td>Test Engine</td><td>Google Lighthouse + CrUX API</td><td>Lighthouse or proprietary engine</td></tr>
-        <tr><td>Mobile vs. Desktop Compare</td><td>Built-in one-click side-by-side</td><td>Often locked behind paid plans</td></tr>
-        <tr><td>CSV / JSON / PDF Export</td><td>Free, zero watermarks</td><td>Restricted or watermarked</td></tr>
-        <tr><td>Test History</td><td>Unlimited in Browser LocalStorage</td><td>Cloud history with retention caps</td></tr>
-        <tr><td>Scheduled Alerts</td><td>Not included</td><td>Included on paid plans</td></tr>
-      </tbody>
-    </table>
+<h2>Speed Testing Tools Compared</h2>
+<div class="scroll"><table>
+<thead><tr><th>Feature</th><th>This tool</th><th>PageSpeed Insights website</th><th>Lighthouse in Chrome DevTools</th></tr></thead>
+<tbody>
+<tr><td>Where the test runs</td><td>Google's servers</td><td>Google's servers</td><td>Your computer</td></tr>
+<tr><td>Real-user field data</td><td>Yes, when available</td><td>Yes, when available</td><td>Not part of the Lighthouse report</td></tr>
+<tr><td>Letter grade</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Mobile and desktop from one click</td><td>Yes, with a side-by-side table</td><td>Yes, in separate tabs</td><td>Separate runs</td></tr>
+<tr><td>Saved score history</td><td>In your browser</td><td>No history table</td><td>Saved reports for the session</td></tr>
+<tr><td>Local or logged-in pages</td><td>No</td><td>No</td><td>Yes</td></tr>
+<tr><td>Scheduled monitoring</td><td>No</td><td>No</td><td>No</td></tr>
+</tbody></table></div>
+<p>Use DevTools for private pages and deep debugging. If you need alerts or daily tracking, choose a dedicated monitoring service.</p>
 
-    <h2>Real-World Use Cases</h2>
-    <ul>
-      <li><strong>WordPress &amp; Blog Owners:</strong> Identify heavy plugins, unoptimized hero images, and slow themes dragging down mobile scores.</li>
-      <li><strong>E-Commerce Stores:</strong> Keep product, cart, and checkout pages razor-fast to reduce abandonment and maximize conversions.</li>
-      <li><strong>SEO Agencies &amp; Freelancers:</strong> Generate clean, watermark-free PDF reports and shareable links for client audits.</li>
-      <li><strong>Web Developers:</strong> Benchmark deployments before and after optimization using the built-in history delta column.</li>
-      <li><strong>Hosting Evaluators:</strong> Compare server response times (TTFB) and ping latency across shared, VPS, and cloud hosts.</li>
-    </ul>
+<h2>Practical Use Cases</h2>
+<ul>
+<li><strong>Blog and WordPress owners:</strong> find oversized hero images, heavy themes and plugin scripts that delay the first view.</li>
+<li><strong>Online stores:</strong> check product and category pages before a campaign, when slow loading can cost sales.</li>
+<li><strong>Freelancers and agencies:</strong> give clients a before-and-after PDF and a plain-language summary.</li>
+<li><strong>Developers:</strong> compare a staging page that is publicly reachable with the live one before release.</li>
+<li><strong>Site owners comparing hosts:</strong> watch server response time across several runs.</li>
+</ul>
 
-    <h2>Privacy, Security &amp; Accuracy Assurance</h2>
-    <p>We respect your privacy. OmniKitHub does <strong>not</strong> log, store, or sell the URLs you test or your performance reports on any server. URLs are transmitted directly from your browser to Google's official PageSpeed Insights API to perform the Lighthouse audit, and the ping test executes entirely from your local browser. Your test history is saved exclusively inside your browser's <code>localStorage</code> and can be permanently erased at any time using the Clear button. Because live network conditions fluctuate, run two or three tests and compare median results for the highest accuracy.</p>
+<h3>Quick ways to improve a slow page</h3>
+<p>Compress and resize images, and serve modern formats such as WebP or AVIF. Do not lazy-load the main image at the top of the page. Defer scripts that are not needed for the first view, remove unused third-party tags, set width and height on media, and cache static files. Change one thing at a time, so you know what helped.</p>
 
-    <h2>Frequently Asked Questions</h2>
-    <details><summary>Is this website speed test completely free?</summary><p>Yes. It is 100% free with no account required, no hidden paywalls, and no watermarks on printed PDF or exported reports.</p></details>
-    <details><summary>How is the A to F performance grade calculated?</summary><p>The grade maps directly to your Google Lighthouse performance score: A (90–100), B (80–89), C (65–79), D (50–64), E (30–49), and F (0–29).</p></details>
-    <details><summary>Why is my mobile score lower than desktop?</summary><p>The mobile test emulates a mid-range smartphone on a throttled 4G network with slower CPU processing, matching Google's mobile-first indexing environment.</p></details>
-    <details><summary>What is the difference between Lab Data and Field Data?</summary><p>Lab data comes from a single simulated Lighthouse run ideal for debugging. Field data comes from real Chrome users over the past 28 days via the Chrome UX Report.</p></details>
-    <details><summary>Do you store the URLs I test on your servers?</summary><p>No. Your URL is sent directly from your browser to Google's PageSpeed Insights API. Test history is stored strictly in your own browser's LocalStorage.</p></details>
-    <details><summary>Can I export or share my speed report?</summary><p>Yes. You can export the raw Lighthouse JSON, download the network request breakdown as CSV, print a clean watermark-free PDF, copy a summary, or share a direct test link.</p></details>
+<h2>Privacy and Accuracy</h2>
+<p>The URL you test is sent from your browser to Google's PageSpeed Insights API, so Google's terms and privacy policy apply to that request. The latency check contacts the tested site directly, which means that site sees your IP address. Test history, device choice, theme and any custom API key stay in your browser's local storage. This page uses Google Analytics to count visits, and it removes a shared test URL from the address before analytics loads. Never test private links that contain passwords or access tokens.</p>
+<p>Scores vary between runs because servers, networks and third-party scripts change. Run three tests and compare the middle result before drawing conclusions.</p>
 
-    <h3>Related Tools</h3>
-    <div class="sp-rel">
-      <a href="internet-speed-test.html">Internet Speed Test</a>
-      <a href="speed-test.html">Meta &amp; Source Inspector</a>
-      <a href="image-compressor.html">Image Compressor</a>
-      <a href="webp-converter-studio.html">WEBP Converter</a>
-    </div>
+<h2>Frequently Asked Questions</h2>
+<details><summary>Is this website speed test free?</summary><p>Yes. It needs no account and adds no watermark to reports. Tests use Google's PageSpeed Insights API, which has usage limits, so during busy periods you may need to wait or add your own API key.</p></details>
+<details><summary>Why is my mobile score lower than my desktop score?</summary><p>The mobile test simulates a mid-range phone on a slower network with a slower processor, so large images and heavy JavaScript cost more time.</p></details>
+<details><summary>What is the difference between lab data and field data?</summary><p>Lab data comes from one simulated Lighthouse visit. Field data summarizes real Chrome users over a rolling 28-day period and is available only for pages or sites with enough traffic.</p></details>
+<details><summary>Why does my score change between tests?</summary><p>Server load, network routes, ads and third-party scripts differ from run to run. Run several tests and compare the middle result.</p></details>
+<details><summary>Can I test a local or password-protected page?</summary><p>No. Google's servers must be able to open the page publicly. Use Lighthouse in Chrome DevTools for private pages.</p></details>
+<details><summary>Can I export or share a report?</summary><p>Yes. You can copy a summary, share a test link, download JSON or CSV, or print to PDF. A shared link runs a new test, so its results may differ.</p></details>
+<h3>Related tools</h3>
+<p><a href="internet-speed-test.html">Internet Speed Test</a> · <a href="speed-test.html">Meta &amp; Source Inspector</a> · <a href="image-compressor.html">Image Compressor</a> · <a href="webp-converter-studio.html">WebP Converter</a></p>
   </article>
 </main>
 
-<footer class="footer">
-  <div class="container footer-container">
-    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-    <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
-    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
-      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
-      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
-</footer>
+<footer><div class="wrap">
+  <a href="../pages/about.html">About</a><a href="../pages/contact.html">Contact</a><a href="../pages/privacy-policy.html">Privacy</a><a href="../pages/terms.html">Terms</a>
+  <span>© 2026 OmniKitHub.com</span>
+</div></footer>
 
-<script src="../script.js"></script>
 <script>
-(function(){
+(function () {
   'use strict';
-  /* Built-in referrer-restricted Google PageSpeed Insights API key */
-  const PSI_API_KEY = 'AIzaSyA-j9So0nCpuTd6WwcqLmGe2ABmpOl1bg0';
-  const PSI = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
-  const HK = 'omnikit_speed_hist_v2', KK = 'omnikit_psi_key';
+  /* Public browser key. In Google Cloud Console, restrict it to your domain AND to the PageSpeed Insights API only. */
+  const API_KEY = 'AIzaSyA-j9So0nCpuTd6WwcqLmGe2ABmpOl1bg0';
+  const API = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
+  const HIST = 'omnikit_speed_hist_v2', KEY = 'omnikit_psi_key', DEV = 'omnikit_speed_dev', THEME = 'omnikithub_theme';
+  const CATS = [['performance', 'Performance'], ['accessibility', 'Accessibility'], ['best-practices', 'Best Practices'], ['seo', 'SEO']];
 
   const $ = id => document.getElementById(id);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
-  const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
-
-  const COL = { good:'#10b981', avg:'#f59e0b', bad:'#ef4444', na:'#94a3b8' };
-  const TCOL = { Document:'#3b82f6', Script:'#f59e0b', Stylesheet:'#8b5cf6', Image:'#10b981', Font:'#ec4899', Media:'#06b6d4', Other:'#94a3b8' };
-  const grade = s => s == null ? 'na' : s >= .9 ? 'good' : s >= .5 ? 'avg' : 'bad';
-  const gradeP = p => p == null ? 'na' : p >= 90 ? 'good' : p >= 50 ? 'avg' : 'bad';
-  const letterGrade = p => {
-    if (p == null) return { l:'–', c:COL.na, t:'N/A' };
-    if (p >= 90) return { l:'A', c:'#10b981', t:'Excellent' };
-    if (p >= 80) return { l:'B', c:'#22c55e', t:'Good' };
-    if (p >= 65) return { l:'C', c:'#f59e0b', t:'Average' };
-    if (p >= 50) return { l:'D', c:'#f97316', t:'Below Avg' };
-    if (p >= 30) return { l:'E', c:'#ef4444', t:'Poor' };
-    return { l:'F', c:'#dc2626', t:'Critical' };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (_) {} }
   };
-  const fmtB = b => b >= 1048576 ? (b/1048576).toFixed(2)+' MB' : b >= 1024 ? Math.round(b/1024)+' KB' : Math.round(b)+' B';
-  const fmtMs = ms => ms >= 1000 ? (ms/1000).toFixed(2)+' s' : Math.round(ms)+' ms';
-  const mdText = s => String(s || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-  const mdLink = s => { const m = String(s || '').match(/\]\((https?:\/\/[^)\s]+)\)/); return m ? m[1] : ''; };
-  const short = s => { const t = mdText(s).split(/\.\s/)[0]; return t.length > 210 ? t.slice(0,207)+'...' : (/[.!?]$/.test(t) ? t : t+'.'); };
-  const typeOf = t => TCOL[t] ? t : 'Other';
-  const nameOf = u => { try { const x = new URL(u); const p = x.pathname.split('/').filter(Boolean).pop(); return (p || x.hostname).slice(0,44); } catch (_) { return String(u).slice(0,44); } };
+  const fmtB = b => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : b >= 1024 ? Math.round(b / 1024) + ' KB' : Math.round(b) + ' B';
+  const fmtMs = ms => ms >= 1000 ? (ms / 1000).toFixed(2) + ' s' : Math.round(ms) + ' ms';
+  const tone = p => p == null ? 'na' : p >= 90 ? 'good' : p >= 50 ? 'avg' : 'bad';
+  const letter = p => p == null ? '–' : p >= 90 ? 'A' : p >= 80 ? 'B' : p >= 65 ? 'C' : p >= 50 ? 'D' : p >= 30 ? 'E' : 'F';
+  const devName = d => d === 'mobile' ? 'Mobile' : 'Desktop';
+  const validDev = d => d === 'mobile' || d === 'desktop' || d === 'both';
 
-  let dev = 'mobile', results = {}, active = 'mobile', wfFilter = 'All', lastPing = null, busy = false, cancelled = false, ctl = null, tick = 0, mtick = 0;
+  let device = validDev(store.get(DEV)) ? store.get(DEV) : 'mobile';
+  let results = {}, errors = [], active = 'mobile', filter = 'All', pingData = null, job = null, clock = 0;
 
+  /* ---------- Input ---------- */
   function normalize(raw) {
     let v = String(raw || '').trim();
-    if (!v) return '';
-    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    if (!v || /\s/.test(v)) return '';
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(v)) v = 'https://' + v;
     try {
-      const u = new URL(v);
-      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes('.')) return '';
-      if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.)/.test(u.hostname)) return '';
+      const u = new URL(v), h = u.hostname;
+      if (!/^https?:$/.test(u.protocol) || u.username || u.password) return '';
+      if (!h.includes('.') || h.startsWith('[') || /\.(local|localhost|internal)$/i.test(h)) return '';
+      if (/^(0|10|127)\.|^192\.168\.|^169\.254\.|^172\.(1[6-9]|2\d|3[01])\./.test(h)) return '';
+      u.hash = '';
       return u.href;
     } catch (_) { return ''; }
   }
 
-  function friendly(e) {
+  /* ---------- PageSpeed Insights ---------- */
+  async function request(url, strategy, key, signal) {
+    const p = new URLSearchParams({ url, strategy, locale: 'en' });
+    CATS.forEach(c => p.append('category', c[0]));
+    p.set('key', key || API_KEY);
+    const ctl = new AbortController();
+    const stop = () => ctl.abort();
+    const timer = setTimeout(stop, 120000);
+    signal.addEventListener('abort', stop);
+    try {
+      const r = await fetch(API + '?' + p, { signal: ctl.signal });
+      let body = null;
+      try { body = await r.json(); } catch (e) { if (ctl.signal.aborted) throw e; }
+      if (!r.ok || !body) {
+        const e = new Error((body && body.error && body.error.message) || 'HTTP ' + r.status);
+        e.status = r.status; throw e;
+      }
+      return body;
+    } finally { clearTimeout(timer); signal.removeEventListener('abort', stop); }
+  }
+
+  function explain(e) {
     const m = String((e && e.message) || '');
-    if (e && e.name === 'AbortError') return cancelled ? 'Test cancelled.' : 'The test timed out. Please try again.';
-    if (e && (e.status === 429 || /quota|rate limit/i.test(m))) return 'API quota limit reached temporarily. Please wait a minute and try again, or enter your own API key above.';
-    if (/API key not valid|referer|blocked/i.test(m)) return 'The API key is invalid or blocked for this domain. Check HTTP referrer restrictions in Google Cloud Console.';
-    if (/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS_FAILURE|NO_FCP|unable to (load|reliably)|Lighthouse returned error/i.test(m)) return 'Google could not load this page. Ensure the URL is public, online, and not blocking bots.';
-    if (e && e.status === 400) return 'Invalid URL or request rejected by Google PageSpeed Insights.';
-    if (e && e.status >= 500) return 'Google PageSpeed Insights server experienced a temporary error. Please retry shortly.';
-    if (e instanceof TypeError) return 'Network error. Check your internet connection or ad-blocker settings.';
+    if (e && e.name === 'AbortError') return 'The test timed out. Please try again.';
+    if (e && (e.status === 429 || /quota|rate limit/i.test(m))) return 'The API quota is used up for now. Wait and retry, or add your own API key.';
+    if (/API key|referer|referrer|are blocked|has not been used|is disabled/i.test(m)) return 'The API key was rejected. Check that it is valid and allowed for this domain and for the PageSpeed Insights API.';
+    if (/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS_FAILURE|NO_FCP|unable to (load|reliably)|Lighthouse returned error/i.test(m)) return 'Google could not load this page. Check that it is public, online and not blocking bots.';
+    if (e && e.status >= 500) return 'PageSpeed Insights had a temporary server error. Please retry.';
+    if (e instanceof TypeError && /fetch|network|load failed/i.test(m)) return 'Network error. Check your connection or ad blocker.';
     return 'Test failed: ' + (m || 'unknown error');
   }
 
-  async function runPSI(url, strategy, customKey, signal) {
-    const p = new URLSearchParams({ url, strategy, locale: 'en' });
-    ['performance','accessibility','best-practices','seo'].forEach(c => p.append('category', c));
-    const key = customKey || PSI_API_KEY;
-    if (key) p.set('key', key);
-    const c2 = new AbortController(), to = setTimeout(() => c2.abort(), 110000);
-    signal.addEventListener('abort', () => c2.abort());
-    try {
-      const r = await fetch(PSI + '?' + p.toString(), { signal: c2.signal });
-      const j = await r.json().catch(() => null);
-      if (!r.ok) { const e = new Error((j && j.error && j.error.message) || ('HTTP ' + r.status)); e.status = r.status; throw e; }
-      return j;
-    } finally { clearTimeout(to); }
-  }
+  /* ---------- Parsing ---------- */
+  const plain = s => String(s || '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`/g, '');
+  const firstSentence = s => { const t = plain(s).split(/\.\s/)[0]; return t.length > 220 ? t.slice(0, 217) + '…' : t.replace(/[.!?]?$/, '.'); };
+  const docLink = s => { const m = String(s || '').match(/\]\((https:\/\/[^)\s]+)\)/); return m ? m[1] : ''; };
 
-  function extractField(j) {
-    const has = x => x && x.metrics && Object.keys(x.metrics).length;
-    const le = j.loadingExperience, ole = j.originLoadingExperience;
-    const src = has(le) ? le : (has(ole) ? ole : null);
-    if (!src) return null;
-    const D = [
-      ['LARGEST_CONTENTFUL_PAINT_MS','LCP','Largest Contentful Paint', v => (v/1000).toFixed(1)+' s'],
-      ['INTERACTION_TO_NEXT_PAINT','INP','Interaction to Next Paint', v => Math.round(v)+' ms'],
-      ['CUMULATIVE_LAYOUT_SHIFT_SCORE','CLS','Cumulative Layout Shift', v => (v/100).toFixed(2)],
-      ['FIRST_CONTENTFUL_PAINT_MS','FCP','First Contentful Paint', v => (v/1000).toFixed(1)+' s'],
-      ['EXPERIMENTAL_TIME_TO_FIRST_BYTE','TTFB','Time to First Byte', v => Math.round(v)+' ms']
-    ];
-    const items = D.filter(d => src.metrics[d[0]]).map(d => {
-      const m = src.metrics[d[0]];
-      return { s:d[1], n:d[2], v:d[3](m.percentile), cat:m.category, dist:(m.distributions||[]).map(x => Math.round((x.proportion||0)*100)) };
+  /* Handles both Lighthouse 13 "insight" audits and classic "opportunity" audits. */
+  function findings(audits, refs) {
+    const opps = [], diag = [];
+    refs.filter(r => r.group === 'insights' || r.group === 'diagnostics').forEach(r => {
+      const a = audits[r.id];
+      if (!a || a.score == null || a.score >= 1 || /notApplicable|manual|error/.test(a.scoreDisplayMode || '')) return;
+      const d = a.details || {}, ms = a.metricSavings || {};
+      let time = Number(d.overallSavingsMs) || 0, metric = '';
+      ['LCP', 'FCP', 'TBT'].forEach(k => { if (ms[k] > time) { time = ms[k]; metric = k; } });
+      const bytes = Number(d.overallSavingsBytes) || Number(d.debugData && d.debugData.wastedBytes) || 0;
+      const item = { title: plain(a.title), text: firstSentence(a.description), link: docLink(a.description), value: a.displayValue || '', time, metric, bytes };
+      if (time >= 10 || bytes >= 4096) opps.push(item);
+      else if (a.score < 0.9) diag.push(item);
     });
-    return { assess:src.overall_category||null, origin:src!==le||!!src.origin_fallback, items };
+    opps.sort((x, y) => y.time - x.time || y.bytes - x.bytes);
+    return { opps: opps.slice(0, 10), diag: diag.slice(0, 10) };
   }
 
-  function extract(j, url, strat) {
-    const L = j && j.lighthouseResult;
+  function fieldData(json) {
+    const has = x => x && x.metrics && Object.keys(x.metrics).length;
+    const page = json.loadingExperience, origin = json.originLoadingExperience;
+    const src = has(page) ? page : has(origin) ? origin : null;
+    if (!src) return null;
+    const secs = v => (v / 1000).toFixed(1) + ' s', ms = v => Math.round(v) + ' ms';
+    const items = [
+      ['LARGEST_CONTENTFUL_PAINT_MS', 'LCP', secs], ['INTERACTION_TO_NEXT_PAINT', 'INP', ms],
+      ['CUMULATIVE_LAYOUT_SHIFT_SCORE', 'CLS', v => (v / 100).toFixed(2)],
+      ['FIRST_CONTENTFUL_PAINT_MS', 'FCP', secs], ['EXPERIMENTAL_TIME_TO_FIRST_BYTE', 'TTFB', ms]
+    ].filter(d => src.metrics[d[0]] && src.metrics[d[0]].percentile != null).map(d => {
+      const m = src.metrics[d[0]];
+      return { name: d[1], value: d[2](m.percentile), tone: { FAST: 'good', AVERAGE: 'avg', SLOW: 'bad' }[m.category] || 'na', dist: (m.distributions || []).map(x => Math.round((x.proportion || 0) * 100)) };
+    });
+    /* The assessment uses only the Core Web Vitals. INP may be missing on quiet pages. */
+    const vital = n => items.find(i => i.name === n);
+    let verdict = ['na', 'Not enough data for a Core Web Vitals assessment'];
+    if (vital('LCP') && vital('CLS')) {
+      const tones = ['LCP', 'INP', 'CLS'].map(vital).filter(Boolean).map(i => i.tone);
+      verdict = tones.every(t => t === 'good') ? ['good', 'Core Web Vitals: passed'] : [tones.includes('bad') ? 'bad' : 'avg', 'Core Web Vitals: not passed'];
+    }
+    return { items, verdict, origin: src !== page || !!src.origin_fallback };
+  }
+
+  function parse(json, url, strategy) {
+    const L = json && json.lighthouseResult;
     if (!L) throw new Error('No Lighthouse result was returned.');
     const A = L.audits || {}, C = L.categories || {};
-    if (L.runtimeError && (!C.performance || C.performance.score == null)) throw new Error((L.runtimeError.code||'ERROR')+': '+(L.runtimeError.message||''));
-    const sc = {};
-    ['performance','accessibility','best-practices','seo'].forEach(k => { sc[k] = C[k] && C[k].score != null ? Math.round(C[k].score*100) : null; });
+    if (L.runtimeError && L.runtimeError.code !== 'NO_ERROR' && (!C.performance || C.performance.score == null)) throw new Error(L.runtimeError.code + ': ' + (L.runtimeError.message || ''));
+    const scores = {};
+    CATS.forEach(c => { const s = C[c[0]] && C[c[0]].score; scores[c[0]] = s == null ? null : Math.round(s * 100); });
     const metrics = [
-      ['first-contentful-paint','First Contentful Paint','FCP','Time until first text or image renders.'],
-      ['largest-contentful-paint','Largest Contentful Paint','LCP','Time until the largest visible element renders.'],
-      ['total-blocking-time','Total Blocking Time','TBT','Time main thread is blocked from user input.'],
-      ['cumulative-layout-shift','Cumulative Layout Shift','CLS','Visual stability score during page load.'],
-      ['speed-index','Speed Index','SI','How quickly page content populates visually.'],
-      ['server-response-time','Server Response Time','TTFB','Initial server response time (Time to First Byte).']
+      ['first-contentful-paint', 'FCP', 'First Contentful Paint'], ['largest-contentful-paint', 'LCP', 'Largest Contentful Paint'],
+      ['total-blocking-time', 'TBT', 'Total Blocking Time'], ['cumulative-layout-shift', 'CLS', 'Cumulative Layout Shift'],
+      ['speed-index', 'SI', 'Speed Index'], ['server-response-time', 'TTFB', 'Server response time']
     ].map(x => {
-      const a = A[x[0]] || {};
-      return { n:x[1], s:x[2], d:x[3], g:grade(a.score), v:x[0]==='server-response-time' && a.numericValue != null ? fmtMs(a.numericValue) : (a.displayValue||'n/a') };
+      const a = A[x[0]] || {}, n = a.numericValue;
+      let value = a.displayValue || 'n/a', t = a.score == null ? 'na' : tone(a.score * 100);
+      if (x[1] === 'TTFB' && n != null) { value = fmtMs(n); t = n <= 800 ? 'good' : n <= 1800 ? 'avg' : 'bad'; }
+      return { short: x[1], name: x[2], value, tone: t };
     });
-    const refs = (C.performance && C.performance.auditRefs) || [];
-    const opps = refs.map(r => A[r.id]).filter(a => a && a.details && a.details.type === 'opportunity' && ((a.details.overallSavingsMs||0) > 0 || (a.details.overallSavingsBytes||0) > 0))
-      .sort((a, b) => (b.details.overallSavingsMs||0) - (a.details.overallSavingsMs||0)).slice(0, 10)
-      .map(a => ({ t:a.title, d:short(a.description), l:mdLink(a.description), ms:a.details.overallSavingsMs||0, b:a.details.overallSavingsBytes||0 }));
-    const diag = refs.filter(r => /^(diagnostics|insights)$/.test(r.group||'')).map(r => A[r.id])
-      .filter(a => a && a.score != null && a.score < .9 && !/notApplicable|informative|manual/.test(a.scoreDisplayMode||'') && !(a.details && a.details.type === 'opportunity'))
-      .sort((a, b) => a.score - b.score).slice(0, 10)
-      .map(a => ({ t:a.title, d:short(a.description), l:mdLink(a.description), v:a.displayValue||'' }));
-    const nd = A['network-requests'] && A['network-requests'].details;
-    const net = ((nd && nd.items) || []).map(i => ({ u:i.url||'', t:i.resourceType||'Other', sz:i.transferSize||0, s:i.networkRequestTime!=null?i.networkRequestTime:i.startTime, e:i.networkEndTime!=null?i.networkEndTime:i.endTime, st:i.statusCode }));
-    const okImg = d => /^data:image\//.test(d||'');
-    const fs = A['final-screenshot'] && A['final-screenshot'].details && A['final-screenshot'].details.data;
-    const th = ((A['screenshot-thumbnails'] && A['screenshot-thumbnails'].details && A['screenshot-thumbnails'].details.items) || []).filter(x => okImg(x.data)).map(x => ({ t:x.timing, d:x.data }));
-    const issues = {};
-    [['accessibility','Accessibility'],['best-practices','Best Practices'],['seo','SEO']].forEach(k => {
-      const refs2 = (C[k[0]] && C[k[0]].auditRefs) || [];
-      issues[k[1]] = refs2.map(r => ({ a:A[r.id], w:r.weight||0 })).filter(o => o.a && o.a.score != null && o.a.score < 1 && /binary|numeric/.test(o.a.scoreDisplayMode||''))
-        .sort((x, y) => y.w - x.w).slice(0, 12).map(o => ({ t:o.a.title, d:short(o.a.description) }));
-    });
-    return { url, strategy:strat, finalUrl:L.finalDisplayedUrl||L.finalUrl||url, lh:L.lighthouseVersion||'', time:L.fetchTime||new Date().toISOString(), scores:sc, metrics, field:extractField(j), opps, diag, net, shot:okImg(fs)?fs:'', thumbs:th.slice(0,10), issues, warn:L.runWarnings||[], raw:j };
+    const net = ((A['network-requests'] && A['network-requests'].details && A['network-requests'].details.items) || []).map(i => ({
+      url: String(i.url || ''), type: ['Document', 'Script', 'Stylesheet', 'Image', 'Font', 'Media'].includes(i.resourceType) ? i.resourceType : 'Other',
+      size: Number(i.transferSize) || 0, start: i.networkRequestTime, end: i.networkEndTime, status: i.statusCode
+    }));
+    const isImage = d => /^data:image\//.test(d || '');
+    const shot = A['final-screenshot'] && A['final-screenshot'].details && A['final-screenshot'].details.data;
+    const film = ((A['screenshot-thumbnails'] && A['screenshot-thumbnails'].details && A['screenshot-thumbnails'].details.items) || []).filter(x => isImage(x.data));
+    const audits = CATS.slice(1).map(c => ({
+      name: c[1],
+      items: ((C[c[0]] && C[c[0]].auditRefs) || []).filter(r => A[r.id] && A[r.id].score != null && A[r.id].score < 1 && /binary|numeric|metricSavings/.test(A[r.id].scoreDisplayMode))
+        .sort((a, b) => (b.weight || 0) - (a.weight || 0)).slice(0, 12).map(r => ({ title: plain(A[r.id].title), text: firstSentence(A[r.id].description) }))
+    })).filter(g => g.items.length);
+    return Object.assign({
+      url, strategy, finalUrl: L.finalDisplayedUrl || L.finalUrl || url, version: L.lighthouseVersion || '', time: L.fetchTime || new Date().toISOString(),
+      scores, metrics, net, audits, field: fieldData(json), shot: isImage(shot) ? shot : '', film: film.slice(0, 10),
+      warnings: (L.runWarnings || []).slice(0, 3), raw: json
+    }, findings(A, (C.performance && C.performance.auditRefs) || []));
   }
 
-  async function ping(url) {
-    const n = 5, ok = []; let fail = 0;
-    for (let i = 0; i < n; i++) {
-      if (cancelled) break;
-      const u = new URL(url); u.searchParams.set('_omnikit', Date.now()+'_'+i);
-      const c = new AbortController(), to = setTimeout(() => c.abort(), 8000), t0 = performance.now();
-      try { await fetch(u.href, { mode:'no-cors', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:c.signal }); ok.push(performance.now() - t0); }
-      catch (_) { fail++; }
-      finally { clearTimeout(to); }
-      await sleep(150);
+  /* ---------- Latency check ---------- */
+  async function ping(url, signal) {
+    const total = 5, times = [];
+    let failed = 0;
+    for (let i = 0; i < total && !signal.aborted; i++) {
+      const u = new URL(url); u.searchParams.set('_omnikit', Date.now() + '-' + i);
+      const ctl = new AbortController(), stop = () => ctl.abort(), timer = setTimeout(stop, 8000), t0 = performance.now();
+      signal.addEventListener('abort', stop);
+      try {
+        await fetch(u.href, { mode: 'no-cors', cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl.signal });
+        times.push(performance.now() - t0);
+      } catch (_) { failed++; }
+      clearTimeout(timer); signal.removeEventListener('abort', stop);
+      await new Promise(r => setTimeout(r, 150));
     }
-    return { ok, fail, n };
+    return { times, failed, total, insecure: location.protocol === 'https:' && url.startsWith('http:') };
   }
 
-  function pingHtml(p) {
+  /* ---------- Rendering ---------- */
+  const card = (title, body) => '<div class="card"><h2>' + title + '</h2>' + body + '</div>';
+  const tile = (label, value, t) => '<div class="tile ' + (t || '') + '"><span class="small">' + label + '</span><b>' + esc(value) + '</b></div>';
+
+  function pingCard(p) {
     if (!p) return '';
-    if (!p.ok.length) return '<h2><i class="fa-solid fa-satellite-dish"></i> Ping &amp; Latency Test</h2><p class="sp-muted">All requests failed. The server may be unreachable or blocking cross-origin requests.</p>';
-    const warm = p.ok.length > 1 ? p.ok.slice(1) : p.ok;
-    const avg = warm.reduce((a,b) => a+b, 0) / warm.length;
-    const mn = Math.min(...warm), mx = Math.max(...warm);
-    const g = avg < 150 ? 'good' : avg < 500 ? 'avg' : 'bad', loss = Math.round(p.fail / p.n * 100);
-    const box = (n, v, c) => '<div class="sp-m '+(c||'na')+'"><div class="sp-mn">'+n+'</div><div class="sp-mv" style="font-size:1.25rem">'+v+'</div></div>';
-    return '<h2><i class="fa-solid fa-satellite-dish"></i> Ping &amp; Latency Test <span class="sp-muted" style="font-weight:500">(from your device)</span></h2><div class="sp-pgrid">'
-      + box('COLD (DNS+TLS)', fmtMs(p.ok[0]), 'na') + box('AVG (WARM)', fmtMs(avg), g) + box('FASTEST', fmtMs(mn), 'na')
-      + box('SLOWEST', fmtMs(mx), 'na') + box('JITTER', fmtMs(mx-mn), 'na') + box('PACKET LOSS', loss+'%', loss ? 'bad' : 'good') + '</div>';
+    if (!p.times.length) return card('Latency from your device', '<p class="muted">' + (p.insecure ? 'Browsers block HTTP requests from an HTTPS page. Try the https:// address.' : 'All requests failed. The site may be unreachable, or an extension or security policy blocked them.') + '</p>');
+    const warm = p.times.length > 1 ? p.times.slice(1) : p.times;
+    const avg = warm.reduce((a, b) => a + b, 0) / warm.length, min = Math.min(...warm), max = Math.max(...warm);
+    return card('Latency from your device', '<div class="grid">' + tile('First request', fmtMs(p.times[0])) + tile('Average (warm)', fmtMs(avg), avg < 300 ? 'good' : avg < 800 ? 'avg' : 'bad') +
+      tile('Fastest', fmtMs(min)) + tile('Slowest', fmtMs(max)) + tile('Spread', fmtMs(max - min)) + tile('Failed', p.failed + ' of ' + p.total, p.failed ? 'bad' : 'good') +
+      '</div><p class="small" style="margin-top:10px">Full HTTP request times from your browser, not an ICMP network ping.</p>');
   }
 
-  function gauge(label, score) {
-    const g = gradeP(score), c = 263.9, off = score == null ? c : c * (1 - score/100);
-    return '<div class="sp-gauge"><svg viewBox="0 0 96 96" width="102" height="102" role="img" aria-label="'+esc(label)+' score '+(score==null?'N/A':score)+'"><circle cx="48" cy="48" r="42" fill="none" stroke="var(--card-border)" stroke-width="7"/><circle class="gp" cx="48" cy="48" r="42" fill="none" stroke="'+COL[g]+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 48 48)"/><text x="48" y="56" text-anchor="middle" font-size="26" font-weight="800" fill="'+COL[g]+'">'+(score==null?'–':score)+'</text></svg><div>'+esc(label)+'</div></div>';
+  const findingList = items => items.map(o => {
+    const saving = o.time >= 10 ? '~' + fmtMs(o.time) + (o.metric ? ' ' + o.metric : '') : o.bytes >= 4096 ? '~' + fmtB(o.bytes) : o.value;
+    return '<div class="item"><div class="row"><span>' + esc(o.title) + '</span>' + (saving ? '<span class="pill">' + esc(saving) + '</span>' : '') + '</div><p>' + esc(o.text) +
+      (o.link ? ' <a href="' + esc(o.link) + '" target="_blank" rel="noopener noreferrer">How to fix</a>' : '') + '</p></div>';
+  }).join('');
+
+  function requestsCard(s) {
+    if (!s.net.length) return '';
+    const types = {};
+    s.net.forEach(r => { const t = types[r.type] || (types[r.type] = { n: 0, size: 0 }); t.n++; t.size += r.size; });
+    if (filter !== 'All' && !types[filter]) filter = 'All';
+    const list = filter === 'All' ? s.net : s.net.filter(r => r.type === filter);
+    const timed = list.filter(r => Number.isFinite(r.start) && Number.isFinite(r.end)).sort((a, b) => a.start - b.start);
+    const t0 = timed.length ? timed[0].start : 0, span = Math.max(1, ...timed.map(r => r.end - t0));
+    const name = u => { if (u.startsWith('data:')) return 'inline data'; try { const x = new URL(u); return x.pathname.split('/').filter(Boolean).pop() || x.hostname; } catch (_) { return u.slice(0, 60); } };
+    const total = s.net.reduce((a, r) => a + r.size, 0);
+    let html = '<p class="muted" style="margin-bottom:12px">' + fmtB(total) + ' transferred in ' + s.net.length + ' requests</p><div class="row noprint">' +
+      ['All', ...Object.keys(types).sort((a, b) => types[b].size - types[a].size)].map(t => '<button type="button" class="btn" data-act="filter" data-type="' + t + '" aria-pressed="' + (t === filter) + '"' + (t === filter ? ' style="border-color:var(--accent);color:var(--accent)"' : '') + '>' + t + (types[t] ? ' · ' + fmtB(types[t].size) : '') + '</button>').join('') + '</div>';
+    if (timed.length) html += '<div class="scroll" style="margin-top:12px"><div class="wf">' + timed.slice(0, 60).map(r => {
+      const left = Math.min(99, (r.start - t0) / span * 100), width = Math.min(100 - left, Math.max(0.8, (r.end - r.start) / span * 100));
+      return '<div class="wr" title="' + esc(r.url.slice(0, 300)) + '"><span class="wl">' + esc(name(r.url)) + '</span><span class="wt"><i style="left:' + left.toFixed(2) + '%;width:' + width.toFixed(2) + '%"></i></span><span>' + fmtB(r.size) + '</span></div>';
+    }).join('') + '</div></div><p class="small">Showing ' + Math.min(60, timed.length) + ' of ' + timed.length + ' requests over ' + fmtMs(span) + '.</p>';
+    html += '<h2 style="margin:18px 0 6px">Heaviest requests</h2><div class="scroll"><table><thead><tr><th>URL</th><th>Type</th><th>Size</th><th>Status</th></tr></thead><tbody>' +
+      list.slice().sort((a, b) => b.size - a.size).slice(0, 10).map(r => '<tr><td class="u">' + esc(r.url.length > 100 ? r.url.slice(0, 97) + '…' : r.url) + '</td><td>' + r.type + '</td><td>' + fmtB(r.size) + '</td><td>' + esc(r.status) + '</td></tr>').join('') + '</tbody></table></div>';
+    return card('Page weight and waterfall', html);
   }
 
-  function compareCard() {
-    if (!results.mobile || !results.desktop) return '';
-    const m = results.mobile.s.scores, d = results.desktop.s.scores;
-    const row = (lbl, mv, dv) => '<div class="sp-cmp-item"><span class="sp-mn">'+lbl+'</span><div class="sp-cmp-row"><span style="color:'+COL[gradeP(mv)]+'">M: '+(mv??'–')+'</span><span style="color:'+COL[gradeP(dv)]+'">D: '+(dv??'–')+'</span></div></div>';
-    return '<div class="sp-card"><h2><i class="fa-solid fa-columns"></i> Mobile vs. Desktop Comparison</h2><div class="sp-cmp">'
-      + row('Performance', m.performance, d.performance) + row('Accessibility', m.accessibility, d.accessibility)
-      + row('Best Practices', m['best-practices'], d['best-practices']) + row('SEO', m.seo, d.seo) + '</div></div>';
+  function render() {
+    const s = results[active];
+    if (!s) { $('results').innerHTML = pingCard(pingData); return; }
+    const done = Object.keys(results), perf = s.scores.performance;
+    const actions = [['retest', 'Re-test'], ['copy', 'Copy summary'], ['link', 'Share link'], ['csv', 'CSV'], ['json', 'JSON'], ['print', 'Print / PDF']];
+    let html = '<div class="card"><div class="row between"><div><strong style="overflow-wrap:anywhere">' + esc(s.finalUrl) + '</strong><div class="small">' + devName(s.strategy) + ' · Lighthouse ' + esc(s.version) + ' · ' + esc(new Date(s.time).toLocaleString('en-US')) + '</div></div>' +
+      (done.length > 1 ? '<div class="seg noprint">' + done.map(d => '<button type="button" data-act="tab" data-tab="' + d + '" aria-pressed="' + (d === active) + '">' + devName(d) + '</button>').join('') + '</div>' : '') +
+      '</div><div class="row noprint" style="margin-top:12px">' + actions.map(a => '<button type="button" class="btn" data-act="' + a[0] + '">' + a[1] + '</button>').join('') + '</div>' +
+      errors.concat(s.warnings).map(w => '<div class="warn">' + esc(w) + '</div>').join('') + '</div>';
+    html += '<div class="card scores"><div class="score grade ' + tone(perf) + '"><b>' + letter(perf) + '</b><span>Speed grade</span></div>' +
+      CATS.map(c => '<div class="score ' + tone(s.scores[c[0]]) + '"><b>' + (s.scores[c[0]] == null ? '–' : s.scores[c[0]]) + '</b><span>' + c[1] + '</span></div>').join('') + '</div>';
+    if (results.mobile && results.desktop) html += card('Mobile vs. desktop', '<div class="scroll"><table><thead><tr><th>Measure</th><th>Mobile</th><th>Desktop</th></tr></thead><tbody>' +
+      CATS.map(c => [c[1], results.mobile.scores[c[0]], results.desktop.scores[c[0]]].map((v, i) => i ? '<td><span class="c ' + tone(v) + '">' + (v == null ? '–' : v) + '</span></td>' : '<td>' + v + '</td>').join('')).map(r => '<tr>' + r + '</tr>').join('') +
+      results.mobile.metrics.map((m, i) => '<tr><td>' + m.short + '</td><td>' + esc(m.value) + '</td><td>' + esc(results.desktop.metrics[i].value) + '</td></tr>').join('') + '</tbody></table></div>');
+    html += card('Lab metrics', '<div class="grid">' + s.metrics.map(m => '<div class="tile ' + m.tone + '"><span class="small"><i class="dot"></i>' + m.short + ' · ' + ({ good: 'Good', avg: 'Needs work', bad: 'Poor', na: 'No score' })[m.tone] + '</span><b>' + esc(m.value) + '</b><strong>' + m.name + '</strong></div>').join('') + '</div>' +
+      (s.shot ? '<div class="shots"><img class="final" src="' + esc(s.shot) + '" alt="Screenshot of the loaded page">' + s.film.map(f => '<figure><img src="' + esc(f.data) + '" alt="">' + fmtMs(f.timing) + '</figure>').join('') + '</div>' : ''));
+    const f = s.field;
+    html += card('Real-user data (CrUX)', f ? '<p class="' + f.verdict[0] + '" style="font-weight:700;color:var(--c);margin-bottom:10px">' + f.verdict[1] + '</p>' + (f.origin ? '<p class="small" style="margin-bottom:10px">Showing data for the whole site because this page has too little traffic.</p>' : '') +
+      '<div class="grid">' + f.items.map(i => '<div class="tile ' + i.tone + '"><span class="small">' + i.name + '</span><b>' + i.value + '</b>' + (i.dist.length === 3 ? '<div class="dist"><i style="width:' + i.dist[0] + '%;background:var(--good)"></i><i style="width:' + i.dist[1] + '%;background:var(--avg)"></i><i style="width:' + i.dist[2] + '%;background:var(--bad)"></i></div><span class="small">' + i.dist[0] + '% good · ' + i.dist[1] + '% fair · ' + i.dist[2] + '% poor</span>' : '') + '</div>').join('') + '</div>'
+      : '<p class="muted">Google does not have enough real-user data for this page yet. Use the lab metrics.</p>');
+    html += pingCard(pingData);
+    html += card('Opportunities', s.opps.length ? findingList(s.opps) : '<p class="muted">Lighthouse reported no sizeable savings.</p>');
+    if (s.diag.length) html += card('Diagnostics', findingList(s.diag));
+    html += requestsCard(s);
+    if (s.audits.length) html += card('Accessibility, best practices and SEO findings', s.audits.map(g => '<details class="item"><summary>' + g.name + ' (' + g.items.length + ')</summary>' + g.items.map(i => '<div class="item"><strong>' + esc(i.title) + '</strong><p>' + esc(i.text) + '</p></div>').join('') + '</details>').join(''));
+    $('results').innerHTML = html;
   }
 
-  function fieldHtml(f) {
-    if (!f) return '<h2><i class="fa-solid fa-users"></i> Real-User Field Data (CrUX)</h2><p class="sp-muted">Insufficient Chrome UX Report traffic data for this URL yet. Rely on the lab metrics above.</p>';
-    const map = { FAST:['good','Core Web Vitals Assessment: PASSED'], AVERAGE:['avg','Core Web Vitals Assessment: NEEDS IMPROVEMENT'], SLOW:['bad','Core Web Vitals Assessment: FAILED'] };
-    const a = map[f.assess] || ['na','Core Web Vitals Assessment: Not Available'];
-    const cls = { FAST:'good', AVERAGE:'avg', SLOW:'bad' };
-    return '<h2><i class="fa-solid fa-users"></i> Real-User Field Data (CrUX)</h2><div class="sp-assess '+a[0]+'">'+esc(a[1])+'</div>'
-      + (f.origin ? '<p class="sp-note" style="margin:-6px 0 12px">Showing origin-level data because this specific URL has low traffic volume.</p>' : '')
-      + '<div class="sp-fgrid">' + f.items.map(i => {
-          const d = i.dist.length === 3 ? i.dist : [0,0,0];
-          return '<div class="sp-f"><div class="sp-mn">'+esc(i.s)+' • '+esc(i.n)+'</div><div class="sp-fv '+(cls[i.cat]||'')+'">'+esc(i.v)+'</div><div class="sp-dist"><i style="width:'+d[0]+'%;background:'+COL.good+'"></i><i style="width:'+d[1]+'%;background:'+COL.avg+'"></i><i style="width:'+d[2]+'%;background:'+COL.bad+'"></i></div><div class="sp-dl">'+d[0]+'% good • '+d[1]+'% needs work • '+d[2]+'% poor</div></div>';
-        }).join('') + '</div>';
+  /* ---------- History ---------- */
+  function history_() {
+    try { const h = JSON.parse(store.get(HIST) || '[]'); return Array.isArray(h) ? h.filter(x => x && typeof x.u === 'string') : []; } catch (_) { return []; }
+  }
+  function saveHistory(s) {
+    const h = history_(), c = s.scores;
+    h.unshift({ u: s.url, d: s.strategy, p: c.performance, a: c.accessibility, b: c['best-practices'], s: c.seo, t: Date.now() });
+    store.set(HIST, JSON.stringify(h.slice(0, 40)));
+  }
+  function renderHistory() {
+    const h = history_();
+    $('clear').hidden = !h.length;
+    if (!h.length) { $('history').innerHTML = '<p class="muted">No tests yet. Results are saved in this browser.</p>'; return; }
+    const num = v => Number.isFinite(v) ? v : null;
+    const cell = v => '<td><span class="c ' + tone(num(v)) + '">' + (num(v) == null ? '–' : num(v)) + '</span></td>';
+    $('history').innerHTML = '<table><thead><tr><th>URL</th><th>Device</th><th>Grade</th><th>Perf</th><th>A11y</th><th>Best</th><th>SEO</th><th>Change</th><th>Date</th><th></th></tr></thead><tbody>' +
+      h.slice(0, 15).map((x, i) => {
+        const prev = h.slice(i + 1).find(y => y.u === x.u && y.d === x.d);
+        const diff = prev && num(prev.p) != null && num(x.p) != null ? x.p - prev.p : null;
+        return '<tr><td class="u">' + esc(x.u) + '</td><td>' + devName(x.d) + '</td><td><span class="c ' + tone(num(x.p)) + '">' + letter(num(x.p)) + '</span></td>' + cell(x.p) + cell(x.a) + cell(x.b) + cell(x.s) +
+          '<td>' + (diff == null ? '–' : (diff > 0 ? '+' : '') + diff) + '</td><td>' + esc(new Date(x.t).toLocaleDateString('en-US')) + '</td><td><button type="button" class="btn" data-act="again" data-url="' + esc(x.u) + '" data-dev="' + (x.d === 'desktop' ? 'desktop' : 'mobile') + '">Test</button></td></tr>';
+      }).join('') + '</tbody></table>';
   }
 
-  function oppHtml(s) {
-    if (!s.opps.length) return '<h2><i class="fa-solid fa-wand-magic-sparkles"></i> Optimization Opportunities</h2><p class="sp-muted">Great job! No significant time-saving opportunities were detected.</p>';
-    return '<h2><i class="fa-solid fa-wand-magic-sparkles"></i> Top Optimization Opportunities</h2><div class="sp-list">'
-      + s.opps.map(o => '<div class="sp-item"><div class="sp-it"><span>'+esc(o.t)+'</span><span class="sp-sv">'+(o.ms>0?'Save ~'+fmtMs(o.ms):'Save ~'+fmtB(o.b))+'</span></div><div class="sp-id">'+esc(o.d)+(o.l?' <a href="'+esc(o.l)+'" target="_blank" rel="noopener noreferrer">Docs →</a>':'')+'</div></div>').join('') + '</div>';
+  /* ---------- Actions ---------- */
+  function setDevice(d) {
+    device = d; store.set(DEV, d);
+    document.querySelectorAll('#devices button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === d)));
   }
-
-  function diagHtml(s) {
-    if (!s.diag.length) return '';
-    return '<div class="sp-card"><h2><i class="fa-solid fa-stethoscope"></i> Diagnostics</h2><div class="sp-list">'
-      + s.diag.map(o => '<div class="sp-item"><div class="sp-it"><span>'+esc(o.t)+'</span>'+(o.v?'<span class="sp-sv">'+esc(o.v)+'</span>':'')+'</div><div class="sp-id">'+esc(o.d)+(o.l?' <a href="'+esc(o.l)+'" target="_blank" rel="noopener noreferrer">Learn more →</a>':'')+'</div></div>').join('') + '</div></div>';
+  function showError(m) { $('error').textContent = m || ''; $('error').hidden = !m; }
+  let toastTimer = 0;
+  function toast(m) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = m; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2500);
   }
-
-  function weightHtml(s) {
-    const net = s.net; if (!net.length) return '';
-    const by = {}, cnt = {}; let total = 0;
-    net.forEach(i => { const t = typeOf(i.t); by[t] = (by[t]||0)+i.sz; cnt[t] = (cnt[t]||0)+1; total += i.sz; });
-    const types = Object.keys(by).sort((a,b) => by[b]-by[a]);
-    const stack = total ? '<div class="sp-stack">'+types.map(t => '<i title="'+t+'" style="width:'+(by[t]/total*100).toFixed(1)+'%;background:'+TCOL[t]+'"></i>').join('')+'</div>' : '';
-    const leg = '<div class="sp-leg">'+types.map(t => '<span><b style="background:'+TCOL[t]+'"></b>'+t+': '+fmtB(by[t])+' ('+cnt[t]+')</span>').join('')+'</div>';
-
-    const filtered = wfFilter === 'All' ? net : net.filter(i => typeOf(i.t) === wfFilter);
-    const filterBtns = '<div class="sp-wf-tools"><span class="sp-note" style="margin:0 4px 0 0;font-weight:700">Filter:</span>'
-      + ['All', ...types].map(t => '<button type="button" class="sp-btn sm'+(wfFilter===t?' on':'')+'" data-act="wff" data-t="'+t+'">'+t+'</button>').join('') + '</div>';
-
-    const w = filtered.filter(i => isFinite(i.s) && isFinite(i.e)).sort((a,b) => a.s-b.s);
-    let wf = '';
-    if (w.length) {
-      const min = w[0].s, max = Math.max(...w.map(i => i.e)), span = Math.max(1, max - min);
-      wf = '<h3 style="margin:14px 0 6px;font-size:.96rem">Request Waterfall <span class="sp-muted" style="font-weight:500">('+Math.min(w.length,45)+' of '+w.length+' shown)</span></h3><div class="sp-wf">'
-        + w.slice(0,45).map(i => {
-            const l = ((i.s - min)/span*100).toFixed(2), wd = Math.max(.8, (i.e - i.s)/span*100).toFixed(2);
-            return '<div class="sp-wr" title="'+esc(i.u)+'"><div class="sp-wl"><b style="color:'+TCOL[typeOf(i.t)]+'">●</b> '+esc(nameOf(i.u))+'</div><div class="sp-wb"><i style="left:'+l+'%;width:'+wd+'%;background:'+TCOL[typeOf(i.t)]+'"></i></div><div class="sp-wt">'+fmtB(i.sz)+'</div></div>';
-          }).join('') + '</div><p class="sp-note">Filtered timeline span: '+fmtMs(span)+'</p>';
-    }
-
-    const top = filtered.slice().sort((a,b) => b.sz-a.sz).slice(0,10);
-    const tbl = '<h3 style="margin:18px 0 8px;font-size:.96rem">Heaviest Requests</h3><div class="sp-tw"><table class="sp-t"><thead><tr><th>Resource URL</th><th>Type</th><th>Size</th><th>Status</th></tr></thead><tbody>'
-      + top.map(i => '<tr><td class="u">'+esc(i.u.length>105?i.u.slice(0,102)+'...':i.u)+'</td><td>'+esc(typeOf(i.t))+'</td><td>'+fmtB(i.sz)+'</td><td>'+esc(i.st==null?'':i.st)+'</td></tr>').join('') + '</tbody></table></div>';
-
-    return '<div class="sp-card"><h2><i class="fa-solid fa-layer-group"></i> Page Weight &amp; Request Waterfall</h2><div class="sp-assess na" style="margin-bottom:10px">'+fmtB(total)+' total transferred • '+net.length+' requests</div>'+stack+leg+filterBtns+wf+tbl+'</div>';
-  }
-
-  function issuesHtml(s) {
-    const keys = Object.keys(s.issues).filter(k => s.issues[k].length);
-    if (!keys.length) return '';
-    return '<div class="sp-card sp-acc"><h2><i class="fa-solid fa-list-check"></i> Additional Audit Findings</h2>'
-      + keys.map(k => '<details><summary>'+esc(k)+' ('+s.issues[k].length+' items)</summary><ul>'+s.issues[k].map(i => '<li><strong>'+esc(i.t)+'</strong><br>'+esc(i.d)+'</li>').join('')+'</ul></details>').join('') + '</div>';
-  }
-
-  function renderResult() {
-    const r = results[active]; if (!r) return;
-    const s = r.s, sc = s.scores, g = letterGrade(sc.performance);
-    const devs = Object.keys(results).filter(k => k !== 'errs');
-    const tabs = devs.length > 1 ? '<div class="sp-seg" role="tablist">'+devs.map(d => '<button type="button" data-act="tab" data-d="'+d+'" class="'+(d===active?'on':'')+'">'+(d==='mobile'?'Mobile':'Desktop')+'</button>').join('')+'</div>' : '';
-    const errs = (results.errs||[]).map(e => '<div class="sp-warn">'+esc(e)+'</div>').join('');
-    const warns = s.warn.slice(0,3).map(w => '<div class="sp-warn">'+esc(w)+'</div>').join('');
-    const sh = s.shot ? '<div><img class="sp-shot" src="'+s.shot+'" alt="Final rendered page screenshot">'+(s.thumbs.length?'<div class="sp-film">'+s.thumbs.map(t => '<figure><img src="'+t.d+'" alt="" loading="lazy"><figcaption>'+fmtMs(t.t)+'</figcaption></figure>').join('')+'</div>':'')+'</div>' : '';
-
-    $('spRes').innerHTML =
-      '<div class="sp-card"><div class="sp-head"><div><div class="sp-url">'+esc(s.finalUrl)+'</div><div class="sp-sub">'+(s.strategy==='mobile'?'Mobile':'Desktop')+' • Lighthouse '+esc(s.lh)+' • '+esc(new Date(s.time).toLocaleString())+'</div></div>'+tabs
-      + '<div class="sp-acts">'
-      + '<button type="button" class="sp-btn sm" data-act="retest"><i class="fa-solid fa-rotate"></i> Re-Test</button>'
-      + '<button type="button" class="sp-btn sm" data-act="csv"><i class="fa-solid fa-file-csv"></i> CSV</button>'
-      + '<button type="button" class="sp-btn sm" data-act="json"><i class="fa-solid fa-code"></i> JSON</button>'
-      + '<button type="button" class="sp-btn sm" data-act="print"><i class="fa-solid fa-print"></i> PDF</button>'
-      + '<button type="button" class="sp-btn sm" data-act="link"><i class="fa-solid fa-link"></i> Share</button>'
-      + '<button type="button" class="sp-btn sm" data-act="copy"><i class="fa-solid fa-copy"></i> Copy</button>'
-      + '</div></div>'+errs+warns+'</div>'
-      + '<div class="sp-card"><div class="sp-gt-grid">'
-      + '<div class="sp-grade-box" style="--gc:'+g.c+'"><div class="sp-grade-letter">'+g.l+'</div><div class="sp-grade-lbl">'+g.t+'</div></div>'
-      + '<div class="sp-gauges">'+gauge('Performance',sc.performance)+gauge('Accessibility',sc.accessibility)+gauge('Best Practices',sc['best-practices'])+gauge('SEO',sc.seo)+'</div>'
-      + '</div></div>'
-      + compareCard()
-      + '<div class="sp-card"><h2><i class="fa-solid fa-gauge-simple-high"></i> Core Web Vitals &amp; Loading Metrics (Lab Data)</h2><div class="sp-two">'+(sh||'<div></div>')+'<div class="sp-mgrid">'+s.metrics.map(m => '<div class="sp-m '+m.g+'"><div class="sp-mn">'+m.s+'</div><div class="sp-mv">'+esc(m.v)+'</div><div class="sp-ml">'+esc(m.n)+'</div><div class="sp-md">'+esc(m.d)+'</div></div>').join('')+'</div></div></div>'
-      + '<div class="sp-card">'+fieldHtml(s.field)+'</div>'
-      + (lastPing ? '<div class="sp-card">'+pingHtml(lastPing)+'</div>' : '')
-      + '<div class="sp-card">'+oppHtml(s)+'</div>'
-      + diagHtml(s) + weightHtml(s) + issuesHtml(s);
-  }
-
-  const hist = () => { try { const h = JSON.parse(lsGet(HK)||'[]'); return Array.isArray(h) ? h : []; } catch (_) { return []; } };
-  function pushHist(s) {
-    const h = hist();
-    h.unshift({ u:s.url, d:s.strategy, p:s.scores.performance, a:s.scores.accessibility, b:s.scores['best-practices'], s:s.scores.seo, t:Date.now() });
-    lsSet(HK, JSON.stringify(h.slice(0, 40)));
-  }
-  function renderHist() {
-    const h = hist(), box = $('spHist');
-    if (!h.length) { box.innerHTML = '<p class="sp-muted">No tests recorded yet. Your audits will appear here automatically.</p>'; return; }
-    const cell = v => '<td style="font-weight:800;color:'+COL[gradeP(v)]+'">'+(v==null?'–':v)+'</td>';
-    box.innerHTML = '<table class="sp-t"><thead><tr><th>URL</th><th>Device</th><th>Grade</th><th>Perf</th><th>Access.</th><th>Best Pr.</th><th>SEO</th><th>Delta</th><th>Date</th><th></th></tr></thead><tbody>'
-      + h.slice(0, 12).map((it, i) => {
-          const prev = h.slice(i+1).find(x => x.u === it.u && x.d === it.d);
-          const g = letterGrade(it.p);
-          let ch = '<td>–</td>';
-          if (prev && it.p != null && prev.p != null) { const d = it.p - prev.p; ch = '<td class="sp-d '+(d>0?'up':d<0?'dn':'')+'">'+(d>0?'▲ +':d<0?'▼ ':'= ')+d+'</td>'; }
-          return '<tr><td class="u">'+esc(it.u)+'</td><td>'+(it.d==='mobile'?'Mobile':'Desktop')+'</td><td style="font-weight:900;color:'+g.c+'">'+g.l+'</td>'+cell(it.p)+cell(it.a)+cell(it.b)+cell(it.s)+ch+'<td>'+esc(new Date(it.t).toLocaleDateString())+'</td><td><button type="button" class="sp-btn sm" data-act="hre" data-u="'+esc(it.u)+'" data-d="'+esc(it.d)+'">Re-test</button></td></tr>';
-        }).join('') + '</tbody></table>';
-  }
-
-  function showErr(m) { const e = $('spErr'); e.textContent = m||''; e.hidden = !m; }
-  function flash(m) {
-    const e = $('spErr'); e.style.background='#ecfdf5'; e.style.borderColor='#a7f3d0'; e.style.color='#065f46';
-    e.textContent = m; e.hidden = false;
-    setTimeout(() => { e.hidden = true; e.removeAttribute('style'); }, 2600);
-  }
-  function progress(on) {
-    $('spProg').hidden = !on; $('spRun').disabled = on; $('spPing').disabled = on; $('spCancel').hidden = !on;
-    clearInterval(tick); clearInterval(mtick);
+  function busy(on, message) {
+    $('progress').hidden = !on; $('cancel').hidden = !on; $('run').disabled = on; $('pingBtn').disabled = on;
+    clearInterval(clock);
     if (!on) return;
-    const msgs = ['Connecting to Google Lighthouse…','Rendering page in headless Chrome…','Measuring Core Web Vitals…','Mapping request waterfall & weights…','Compiling optimization report…'];
-    let i = 0, t0 = Date.now(); $('spMsg').textContent = msgs[0];
-    mtick = setInterval(() => { i = Math.min(i+1, msgs.length-1); $('spMsg').textContent = msgs[i]; }, 6500);
-    tick = setInterval(() => { $('spEl').textContent = Math.round((Date.now()-t0)/1000)+' s elapsed'; }, 500);
+    const start = Date.now();
+    $('progressMsg').textContent = message; $('elapsed').textContent = '0';
+    clock = setInterval(() => { $('elapsed').textContent = Math.round((Date.now() - start) / 1000); }, 1000);
   }
+  function abortJob() { if (job) { job.abort(); job = null; busy(false); } }
 
-  async function run() {
-    if (busy) return;
-    const url = normalize($('spUrl').value);
-    if (!url) { showErr('Please enter a valid public URL, e.g., https://example.com'); return; }
-    $('spUrl').value = url; lsSet(KK, $('spKey').value.trim());
-    busy = true; cancelled = false; ctl = new AbortController(); showErr(''); results = {}; wfFilter = 'All'; lastPing = null; $('spRes').innerHTML = ''; progress(true);
-    const devs = dev === 'both' ? ['mobile','desktop'] : [dev], customKey = $('spKey').value.trim();
-    const pp = ping(url).then(p => { lastPing = p; }).catch(() => {});
-    const out = await Promise.allSettled(devs.map(d => runPSI(url, d, customKey, ctl.signal).then(j => extract(j, url, d))));
-    await pp;
-    progress(false); busy = false;
-    const errs = []; let firstErr = null;
+  async function start(pingOnly) {
+    if (job) return;
+    const url = normalize($('url').value);
+    if (!url) { showError('Enter a valid public web address, for example https://example.com'); $('url').focus(); return; }
+    $('url').value = url;
+    const key = $('key').value.trim();
+    if (key) store.set(KEY, key); else store.del(KEY);
+    const mine = job = new AbortController(), signal = mine.signal;
+    results = {}; errors = []; pingData = null; filter = 'All';
+    showError(''); render();
+    busy(true, pingOnly ? 'Checking latency…' : 'Running Lighthouse on Google’s servers…');
+    const pinging = ping(url, signal);
+    if (pingOnly) {
+      const p = await pinging;
+      if (job !== mine) return;
+      pingData = p; job = null; busy(false); render(); return;
+    }
+    const wanted = device === 'both' ? ['mobile', 'desktop'] : [device];
+    const [p, out] = await Promise.all([pinging, Promise.allSettled(wanted.map(d => request(url, d, key, signal).then(j => parse(j, url, d))))]);
+    if (job !== mine) return; /* cancelled or reset */
+    job = null; busy(false); pingData = p;
+    let firstError = '';
     out.forEach((o, i) => {
-      if (o.status === 'fulfilled') { results[devs[i]] = { s:o.value }; pushHist(o.value); }
-      else { firstErr = firstErr || o.reason; errs.push((devs[i]==='mobile'?'Mobile':'Desktop')+' test failed: '+friendly(o.reason)); }
+      if (o.status === 'fulfilled') { results[wanted[i]] = o.value; saveHistory(o.value); }
+      else { const m = explain(o.reason); firstError = firstError || m; errors.push(devName(wanted[i]) + ': ' + m); }
     });
-    if (!Object.keys(results).length) { showErr(friendly(firstErr)); return; }
-    if (errs.length) results.errs = errs;
-    active = devs.find(d => results[d]);
-    renderResult(); renderHist();
-    $('spRes').scrollIntoView({ behavior:'smooth', block:'start' });
+    active = wanted.find(d => results[d]) || 'mobile';
+    if (!Object.keys(results).length) showError(firstError);
+    render(); renderHistory();
+    if (results[active]) $('results').scrollIntoView({ block: 'start' });
   }
 
-  async function pingOnly() {
-    if (busy) return;
-    const url = normalize($('spUrl').value);
-    if (!url) { showErr('Please enter a valid public URL, e.g., https://example.com'); return; }
-    $('spUrl').value = url; busy = true; cancelled = false; showErr(''); results = {}; $('spRes').innerHTML = '';
-    $('spPing').disabled = true; $('spRun').disabled = true; $('spPing').innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Pinging…';
-    try { lastPing = await ping(url); } catch (_) { lastPing = null; }
-    busy = false; $('spPing').disabled = false; $('spRun').disabled = false; $('spPing').innerHTML = '<i class="fa-solid fa-satellite-dish"></i> Ping Only';
-    $('spRes').innerHTML = '<div class="sp-card">'+pingHtml(lastPing)+'</div>';
+  function download(name, text, type) {
+    const url = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a');
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
-
-  function exportCsv(s) {
-    const rows = [['URL','Type','Size (Bytes)','Status','Duration (ms)']];
-    s.net.forEach(i => {
-      const dur = isFinite(i.s) && isFinite(i.e) ? Math.round(i.e - i.s) : '';
-      rows.push(['"'+String(i.u).replace(/"/g,'""')+'"', typeOf(i.t), Math.round(i.sz), i.st??'', dur]);
-    });
-    const u = URL.createObjectURL(new Blob([rows.map(r => r.join(',')).join('\n')], { type:'text/csv;charset=utf-8;' }));
-    const a = document.createElement('a'); a.href = u; a.download = 'network-waterfall-'+s.strategy+'.csv';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500);
+  function csv(s) {
+    const cell = v => { let t = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    const rows = [['URL', 'Type', 'Size (bytes)', 'Status', 'Duration (ms)']].concat(s.net.map(r => [r.url, r.type, Math.round(r.size), r.status, Number.isFinite(r.end - r.start) ? Math.round(r.end - r.start) : '']));
+    return rows.map(r => r.map(cell).join(',')).join('\r\n');
   }
-
-  function summaryText(s) {
-    const m = {}; s.metrics.forEach(x => { m[x.s] = x.v; });
-    const g = letterGrade(s.scores.performance).l;
-    return `Speed Report for ${s.finalUrl} (${s.strategy==='mobile'?'Mobile':'Desktop'}) — Grade: ${g} | Performance: ${s.scores.performance}, Accessibility: ${s.scores.accessibility}, Best Practices: ${s.scores['best-practices']}, SEO: ${s.scores.seo} | LCP: ${m.LCP}, TBT: ${m.TBT}, CLS: ${m.CLS} | Tested via OmniKitHub`;
+  function summary(s) {
+    const c = s.scores, n = v => v == null ? 'n/a' : v;
+    return 'Speed report: ' + s.finalUrl + ' (' + devName(s.strategy) + ')\nGrade ' + letter(c.performance) + ' | Performance ' + n(c.performance) + ' | Accessibility ' + n(c.accessibility) + ' | Best Practices ' + n(c['best-practices']) + ' | SEO ' + n(c.seo) +
+      '\n' + s.metrics.map(m => m.short + ' ' + m.value).join(' | ') + (s.opps.length ? '\nTop fixes: ' + s.opps.slice(0, 3).map(o => o.title).join('; ') : '');
   }
-
-  async function copy(t, ok) { try { await navigator.clipboard.writeText(t); flash(ok); } catch (_) { flash('Copy failed. Please copy manually.'); } }
+  async function copy(text, done) {
+    try { await navigator.clipboard.writeText(text); toast(done); return; } catch (_) {}
+    const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+    t.remove(); toast(ok ? done : 'Copy failed. Your browser blocked clipboard access.');
+  }
 
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]'); if (!b) return;
-    const a = b.dataset.act, r = results[active];
-    if (a === 'tab') { active = b.dataset.d; wfFilter = 'All'; renderResult(); }
-    else if (a === 'wff') { wfFilter = b.dataset.t; renderResult(); }
-    else if (a === 'retest' && r) { $('spUrl').value = r.s.url; dev = r.s.strategy; syncSeg(); run(); }
-    else if (a === 'print') { window.print(); }
-    else if (a === 'csv' && r) { exportCsv(r.s); flash('CSV exported.'); }
-    else if (a === 'json' && r) {
-      const u = URL.createObjectURL(new Blob([JSON.stringify(r.s.raw, null, 2)], { type:'application/json' }));
-      const l = document.createElement('a'); l.href = u; l.download = 'lighthouse-report-'+r.s.strategy+'.json';
-      document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1500);
-    }
-    else if (a === 'link' && r) { copy(location.origin+location.pathname+'?url='+encodeURIComponent(r.s.url)+'&device='+r.s.strategy, 'Shareable link copied.'); }
-    else if (a === 'copy' && r) { copy(summaryText(r.s), 'Summary copied to clipboard.'); }
-    else if (a === 'hre') { $('spUrl').value = b.dataset.u; dev = b.dataset.d; syncSeg(); window.scrollTo({ top:0, behavior:'smooth' }); run(); }
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const act = b.dataset.act, s = results[active];
+    if (act === 'tab') { active = b.dataset.tab; filter = 'All'; render(); }
+    else if (act === 'filter') { filter = b.dataset.type; render(); }
+    else if (act === 'again') { if (job) return toast('A test is already running.'); $('url').value = b.dataset.url; setDevice(b.dataset.dev); window.scrollTo(0, 0); start(false); }
+    else if (!s) return;
+    else if (act === 'retest') { $('url').value = s.url; setDevice(s.strategy); window.scrollTo(0, 0); start(false); }
+    else if (act === 'copy') copy(summary(s), 'Summary copied');
+    else if (act === 'link') copy(location.href.split(/[?#]/)[0] + '#' + new URLSearchParams({ url: s.url, device: s.strategy }), 'Link copied');
+    else if (act === 'csv') { download('requests-' + s.strategy + '.csv', '\ufeff' + csv(s), 'text/csv;charset=utf-8'); toast('CSV downloaded'); }
+    else if (act === 'json') { download('lighthouse-' + s.strategy + '.json', JSON.stringify(s.raw, null, 2), 'application/json'); toast('JSON downloaded'); }
+    else if (act === 'print') window.print();
   });
 
-  function syncSeg() {
-    document.querySelectorAll('.sp-seg [data-dev]').forEach(x => {
-      const on = x.dataset.dev === dev; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on));
-    });
-  }
-  document.querySelectorAll('.sp-seg [data-dev]').forEach(x => x.addEventListener('click', () => { dev = x.dataset.dev; syncSeg(); }));
-  $('spForm').addEventListener('submit', e => { e.preventDefault(); run(); });
-  $('spPing').addEventListener('click', pingOnly);
-  $('spCancel').addEventListener('click', () => { cancelled = true; if (ctl) ctl.abort(); });
-  $('spClear').addEventListener('click', () => { lsSet(HK, '[]'); renderHist(); });
+  const themeLabel = () => { $('theme').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark'; };
+  $('theme').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next; store.set(THEME, next); themeLabel();
+  });
+  $('devices').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDevice(b.dataset.dev); });
+  $('form').addEventListener('submit', e => { e.preventDefault(); start(false); });
+  $('pingBtn').addEventListener('click', () => start(true));
+  $('cancel').addEventListener('click', () => { abortJob(); toast('Test cancelled'); });
+  $('reset').addEventListener('click', () => {
+    abortJob(); results = {}; errors = []; pingData = null; filter = 'All';
+    $('url').value = ''; showError(''); setDevice('mobile'); render(); $('url').focus();
+  });
+  $('clear').addEventListener('click', () => { if (confirm('Delete all saved test history?')) { store.del(HIST); renderHistory(); } });
 
-  const savedKey = lsGet(KK); if (savedKey) $('spKey').value = savedKey;
-  renderHist();
-  const q = new URLSearchParams(location.search);
-  if (q.get('url')) {
-    $('spUrl').value = q.get('url');
-    const d = q.get('device'); if (d === 'desktop' || d === 'both') dev = d; syncSeg();
-    setTimeout(run, 300);
+  themeLabel(); setDevice(device); renderHistory();
+  $('key').value = store.get(KEY) || '';
+  const shared = window.__shared || {};
+  if (shared.url) {
+    $('url').value = shared.url;
+    if (validDev(shared.device)) setDevice(shared.device);
+    start(false);
   }
 })();
 </script>
