@@ -1,600 +1,1214 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poster Design Studio — Free Online Poster &amp; Flyer Maker | OmniKitHub</title>
-    <meta name="description" content="Design eye-catching posters, flyers, event banners, and promo graphics online with live canvas preview, ready templates, custom fonts, and instant PNG export.">
-    <meta name="keywords" content="poster design studio, online poster maker, flyer generator, event poster template, free design studio, omnikithub">
-    <meta name="author" content="OmniKitHub">
+    <title>Poster Design Studio — Free Online Poster &amp; Banner Maker</title>
+    <meta name="description" content="Create stunning election posters, calligraphy typography, and Islamic event flyers online with 75+ ready templates, custom photos, logos & instant PNG export.">
+    <meta name="keywords" content="online poster maker, free poster design studio, election poster template, calligraphy poster maker, islamic event flyer generator, banner maker online">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/poster-design-studio.html">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Montserrat:wght@600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Mina:wght@400;700&family=Montserrat:wght@600;700;800;900&family=Noto+Serif+Bengali:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@500;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+
+    <script>
+      try {
+        const saved = localStorage.getItem('pds_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch(e){}
+    </script>
 
     <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #64748b;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --accent-soft: rgba(37, 99, 235, 0.1);
+        --danger: #ef4444;
+        --success: #10b981;
+        --radius: 12px;
+        --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      }
 
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+      [data-theme="dark"] {
+        --bg: #09090b;
+        --surface: #121215;
+        --surface-2: #1c1c21;
+        --border: #27272a;
+        --text: #f4f4f5;
+        --text-muted: #a1a1aa;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
 
-        .controls-panel, .canvas-panel, .studio-info-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
 
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+      /* Top Navigation */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 24px;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+      }
+      .brand-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        font-weight: 800;
+      }
+      .brand span.badge {
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 99px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        letter-spacing: 0.04em;
+      }
+      .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
+      /* Buttons */
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.15s ease;
+        font-family: inherit;
+      }
+      .btn:hover { background: var(--surface-2); border-color: var(--text-muted); }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
-        .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .tpl-btn {
-            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
-        }
-        .tpl-btn.active, .tpl-btn:hover {
-            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
-        }
+      /* Main Workspace Layout */
+      .workspace {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 18px 20px 40px;
+        display: grid;
+        grid-template-columns: 440px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+      @media (max-width: 1024px) {
+        .workspace { grid-template-columns: 1fr; }
+      }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
 
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        input[type="text"], input[type="color"], textarea, select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-        input:focus, textarea:focus, select:focus { border-color: var(--accent-color); }
-        textarea { height: 68px; resize: vertical; }
-        input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
+      /* Left Sidebar Tabs */
+      .ctrl-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-2);
+        padding: 4px;
+        gap: 4px;
+      }
+      .ctrl-tab {
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 8px 6px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.15s ease;
+        font-family: inherit;
+      }
+      .ctrl-tab.active {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      }
 
-        .file-mini {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 10px; padding: 9px 11px; font-size: 12px;
-        }
+      .ctrl-body {
+        padding: 16px;
+        max-height: calc(100vh - 150px);
+        overflow-y: auto;
+      }
+      @media (max-width: 1024px) { .ctrl-body { max-height: none; } }
 
-        .stage-wrap {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 20px; display: flex;
-            align-items: center; justify-content: center; min-height: 520px;
-        }
+      .tab-pane { display: none; }
+      .tab-pane.active { display: block; }
 
-        .poster-preview {
-            width: 420px; max-width: 100%; aspect-ratio: 4 / 5;
-            border-radius: 18px; padding: 32px 28px; color: #ffffff;
-            display: flex; flex-direction: column; justify-content: space-between;
-            position: relative; overflow: hidden;
-            background: linear-gradient(135deg, #0f172a 0%, #2563eb 55%, #7c3aed 100%);
-            box-shadow: 0 20px 45px rgba(15, 23, 42, .28);
-            transition: aspect-ratio .2s ease, background .2s ease;
-        }
-        .poster-preview.ratio-9-16 { aspect-ratio: 9 / 16; max-height: 620px; width: auto; }
-        .poster-preview.ratio-1-1 { aspect-ratio: 1 / 1; }
+      /* Category Pills */
+      .cat-pills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .cat-pill {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text-muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 7px 6px;
+        border-radius: 8px;
+        cursor: pointer;
+        text-align: center;
+      }
+      .cat-pill.active {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
 
-        .poster-bg-photo {
-            position: absolute; inset: 0; width: 100%; height: 100%;
-            object-fit: cover; opacity: 0.25; pointer-events: none; z-index: 0;
-        }
-        .poster-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+      .search-box {
+        width: 100%;
+        padding: 8px 11px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 12.5px;
+        margin-bottom: 12px;
+        outline: none;
+      }
+      .search-box:focus { border-color: var(--accent); }
 
-        .poster-tag {
-            display: inline-block; align-self: flex-start; padding: 6px 13px;
-            border-radius: 999px; font-size: 11px; font-weight: 800;
-            letter-spacing: .8px; text-transform: uppercase;
-            background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-        .poster-title { margin: 0; font-size: 32px; font-weight: 900; line-height: 1.12; }
-        .poster-sub { margin: 8px 0 0; font-size: 14px; line-height: 1.5; opacity: .92; }
+      /* Template Grid */
+      .tpl-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .tpl-card {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        text-align: left;
+        padding: 0;
+        transition: transform 0.12s ease, border-color 0.12s ease;
+      }
+      .tpl-card:hover { transform: translateY(-1px); border-color: var(--accent); }
+      .tpl-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .tpl-swatch {
+        height: 44px;
+        padding: 6px 8px;
+        display: flex;
+        align-items: flex-end;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+      }
+      .tpl-meta { padding: 7px 8px; }
+      .tpl-name { font-size: 11.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .tpl-sub { font-size: 10px; color: var(--text-muted); }
 
-        .poster-footer-box {
-            background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 12px;
-            padding: 12px 14px; display: flex; justify-content: space-between;
-            align-items: center; gap: 10px; flex-wrap: wrap;
-        }
-        .poster-meta-txt { font-size: 12px; line-height: 1.45; }
-        .poster-cta-pill {
-            padding: 7px 14px; border-radius: 999px; font-size: 12px;
-            font-weight: 800; background: #ffffff; color: #0f172a;
-        }
+      /* Form Fields */
+      .section-title {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin: 14px 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child { margin-top: 0; }
+      .field { margin-bottom: 10px; }
+      .field label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .field input[type="text"],
+      .field textarea,
+      .field select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 12.5px;
+        font-family: inherit;
+        outline: none;
+      }
+      .field textarea { resize: vertical; min-height: 62px; }
+      .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+      .field input[type="color"] {
+        width: 100%;
+        height: 34px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 2px;
+        background: var(--bg);
+        cursor: pointer;
+      }
+      .field input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+      .upload-box {
+        border: 1px dashed var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        background: var(--surface-2);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11.5px;
+      }
+      .upload-box input[type="file"] { font-size: 11px; max-width: 100%; }
 
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
+      /* Right Canvas Stage */
+      .stage-panel {
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 72px;
+      }
+      .stage-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .dim-badge {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        background: var(--surface-2);
+        padding: 4px 10px;
+        border-radius: 99px;
+      }
+      .stage-canvas-wrap {
+        padding: 24px;
+        min-height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-image: radial-gradient(var(--border) 1px, transparent 1px);
+        background-size: 18px 18px;
+        overflow: auto;
+      }
+      canvas#posterCanvas {
+        max-width: 100%;
+        max-height: 70vh;
+        width: auto;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        background: #0f172a;
+      }
+      .stage-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-top: 1px solid var(--border);
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .status-text { font-size: 12px; color: var(--accent); font-weight: 600; }
 
-        .studio-info-card { margin-top: 22px; padding: 24px; line-height: 1.75; }
-        .studio-info-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent-color); }
-        .studio-info-card p { margin: 0 0 10px; color: var(--text-secondary); font-size: 14.5px; }
+      /* History List */
+      .history-list { display: flex; flex-direction: column; gap: 8px; }
+      .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 10px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface-2);
+        font-size: 12px;
+      }
+      .history-item-meta { overflow: hidden; }
+      .history-item-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .history-item-sub { font-size: 10.5px; color: var(--text-muted); }
 
-        @media print {
-            body { background: #fff !important; }
-            header, footer, nav.crumbs, .controls-panel, .studio-info-card, .canvas-panel h2 { display: none !important; }
-            .main-wrapper, .studio-workspace, .canvas-panel, .stage-wrap { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
-        }
+      @media print {
+        .topbar, .controls-col, .stage-header, .stage-footer { display: none !important; }
+        .workspace { display: block; padding: 0; }
+        .panel { border: none; box-shadow: none; }
+        .stage-canvas-wrap { background: none; padding: 0; }
+        canvas#posterCanvas { max-height: none; box-shadow: none; }
+      }
     </style>
 </head>
-<body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
+<body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot">P</div>
+        <div>Poster Design Studio <span class="badge">75+ Templates</span></div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="saveDraftBtn" type="button">Save Draft</button>
+        <button class="btn" id="copyImgBtn" type="button">Copy PNG</button>
+        <button class="btn" id="downloadJpgBtn" type="button">JPG</button>
+        <button class="btn btn-primary" id="downloadPngBtn" type="button">Download PNG</button>
+        <button class="btn" id="themeToggle" type="button" aria-label="Toggle Theme">Dark</button>
+      </div>
     </header>
 
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Poster Design Studio</nav>
+    <main class="workspace">
+      <!-- Left Controls -->
+      <aside class="panel controls-col">
+        <nav class="ctrl-tabs" role="tablist">
+          <button class="ctrl-tab active" data-tab="templates">Templates</button>
+          <button class="ctrl-tab" data-tab="content">Content</button>
+          <button class="ctrl-tab" data-tab="style">Style &amp; Media</button>
+          <button class="ctrl-tab" data-tab="history">History</button>
+        </nav>
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Poster Design Studio</h1>
-                    <span class="studio-badge">Studio #03 • Free</span>
-                </div>
+        <div class="ctrl-body">
+          <!-- TAB 1: TEMPLATES (75 Total: 25 Vote, 25 Hand-Text, 25 Waz/Islamic) -->
+          <section class="tab-pane active" id="tab-templates">
+            <div class="cat-pills">
+              <button class="cat-pill active" data-cat="vote">Vote (25)</button>
+              <button class="cat-pill" data-cat="hand">Calligraphy (25)</button>
+              <button class="cat-pill" data-cat="waz">Islamic / Waz (25)</button>
+            </div>
+            <input type="text" class="search-box" id="tplSearch" placeholder="Search 75 templates...">
+            <div class="tpl-grid" id="tplGrid"></div>
+          </section>
 
-                <div class="sec-label">1. Starter Templates</div>
-                <div class="tpl-grid" id="tplGrid">
-                    <button type="button" class="tpl-btn active" data-tpl="tech"><i class="fa-solid fa-microchip"></i> Tech Summit</button>
-                    <button type="button" class="tpl-btn" data-tpl="sale"><i class="fa-solid fa-bolt"></i> Mega Promo</button>
-                    <button type="button" class="tpl-btn" data-tpl="campus"><i class="fa-solid fa-graduation-cap"></i> Campus Fest</button>
-                    <button type="button" class="tpl-btn" data-tpl="creative"><i class="fa-solid fa-palette"></i> Creative Night</button>
-                </div>
+          <!-- TAB 2: CONTENT -->
+          <section class="tab-pane" id="tab-content">
+            <div class="section-title">Text Content (Supports English &amp; বাংলা)</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fBadge">Top Badge / Label</label>
+                <input type="text" id="fBadge" value="VOTE FOR PROGRESS">
+              </div>
+              <div class="field">
+                <label for="fCta">Action Pill / Symbol</label>
+                <input type="text" id="fCta" value="VOTE NOW">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fTitle">Main Headline</label>
+              <textarea id="fTitle">Build a Stronger Community Together</textarea>
+            </div>
+            <div class="field">
+              <label for="fSub">Subtitle / Manifesto / Verse</label>
+              <textarea id="fSub">Honest leadership, modern infrastructure, and equal opportunities for every family.</textarea>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fPerson">Candidate / Speaker / Author</label>
+                <input type="text" id="fPerson" value="Tariq Rahman">
+              </div>
+              <div class="field">
+                <label for="fRole">Title / Designation</label>
+                <input type="text" id="fRole" value="Independent Candidate • Ward 05">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fDate">Date &amp; Time</label>
+                <input type="text" id="fDate" value="Election Day • Dec 29, 2026">
+              </div>
+              <div class="field">
+                <label for="fVenue">Location / Venue</label>
+                <input type="text" id="fVenue" value="Central Town Hall &amp; Online">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fFooter">Footer Note / Organizer</label>
+              <input type="text" id="fFooter" value="Authorized by Citizens Welfare Committee">
+            </div>
+          </section>
 
-                <div class="sec-label">2. Poster Text &amp; Details</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="pTag">Top Badge / Tag</label>
-                        <input type="text" id="pTag" value="LIVE WORKSHOP">
-                    </div>
-                    <div class="field">
-                        <label for="pCta">Action / Highlight Pill</label>
-                        <input type="text" id="pCta" value="FREE ENTRY">
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label for="pTitle">Main Headline</label>
-                    <input type="text" id="pTitle" value="Build Smart Web Apps Faster">
-                </div>
-
-                <div class="field">
-                    <label for="pSub">Subtitle / Description</label>
-                    <textarea id="pSub">Hands-on session for students, builders, and creators covering modern UI layouts, speed optimization, and real workflows.</textarea>
-                </div>
-
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="pDate">Date &amp; Time</label>
-                        <input type="text" id="pDate" value="Dec 24, 2026 • 4:00 PM">
-                    </div>
-                    <div class="field">
-                        <label for="pVenue">Venue / Platform</label>
-                        <input type="text" id="pVenue" value="OmniKitHub Auditorium">
-                    </div>
-                </div>
-
-                <div class="sec-label">3. Colors, Fonts &amp; Size</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="pRatio">Aspect Ratio</label>
-                        <select id="pRatio">
-                            <option value="4:5" selected>Poster (4:5)</option>
-                            <option value="9:16">Story / Flyer (9:16)</option>
-                            <option value="1:1">Square (1:1)</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="pFont">Font Style</label>
-                        <select id="pFont">
-                            <option value="'Montserrat', sans-serif" selected>Montserrat Bold</option>
-                            <option value="'Playfair Display', serif">Playfair Editorial</option>
-                            <option value="'Hind Siliguri', sans-serif">Hind Siliguri (BN/EN)</option>
-                            <option value="Arial, sans-serif">Classic Sans</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="pTitleSize">Title Size (<span id="titleSizeVal">32</span>px)</label>
-                        <input type="range" id="pTitleSize" min="22" max="46" value="32">
-                    </div>
-                </div>
-
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="pColor1">Gradient Start</label>
-                        <input type="color" id="pColor1" value="#0f172a">
-                    </div>
-                    <div class="field">
-                        <label for="pColor2">Gradient Mid</label>
-                        <input type="color" id="pColor2" value="#2563eb">
-                    </div>
-                    <div class="field">
-                        <label for="pColor3">Gradient End</label>
-                        <input type="color" id="pColor3" value="#7c3aed">
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label>Optional Background Photo</label>
-                    <div class="file-mini">
-                        <input type="file" id="pBgFile" accept="image/*">
-                        <button type="button" id="clearBgBtn" class="btn" style="padding:6px 10px;font-size:11.5px;">Remove Photo</button>
-                    </div>
-                </div>
-
-                <div class="action-row">
-                    <button type="button" id="exportPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export High-Res PNG</button>
-                    <button type="button" id="printPosterBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
-                    <button type="button" id="resetPosterBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+          <!-- TAB 3: STYLE & MEDIA -->
+          <section class="tab-pane" id="tab-style">
+            <div class="section-title">Canvas Size (Tiny Sticker to Large Banner)</div>
+            <div class="field">
+              <label for="fSize">Output Resolution Preset</label>
+              <select id="fSize">
+                <option value="512x512">Tiny Square / Sticker (512 × 512)</option>
+                <option value="800x800">Profile / Badge (800 × 800)</option>
+                <option value="1080x1080">Instagram Square (1080 × 1080)</option>
+                <option value="1080x1350" selected>Poster / Portrait 4:5 (1080 × 1350)</option>
+                <option value="1080x1920">Story / Reel / Flyer 9:16 (1080 × 1920)</option>
+                <option value="1200x630">Facebook / Link Share (1200 × 630)</option>
+                <option value="1280x720">YouTube Thumbnail (1280 × 720)</option>
+                <option value="1600x900">Presentation Slide 16:9 (1600 × 900)</option>
+                <option value="1414x2000">A4 Flyer Standard (1414 × 2000)</option>
+                <option value="2000x2828">Large Poster Print (2000 × 2828)</option>
+                <option value="2400x1000">Wide Event Banner (2400 × 1000)</option>
+                <option value="2480x3508">A4 High-DPI Print (2480 × 3508)</option>
+              </select>
             </div>
 
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Poster Canvas
-                </h2>
-                <div class="stage-wrap">
-                    <div class="poster-preview" id="posterPreview">
-                        <img id="posterBgImg" class="poster-bg-photo" alt="" style="display:none;">
-                        <div class="poster-content">
-                            <div>
-                                <div class="poster-tag" id="outTag">LIVE WORKSHOP</div>
-                                <h3 class="poster-title" id="outTitle">Build Smart Web Apps Faster</h3>
-                                <p class="poster-sub" id="outSub"></p>
-                            </div>
-                            <div class="poster-footer-box">
-                                <div class="poster-meta-txt">
-                                    <div><i class="fa-regular fa-calendar"></i> <span id="outDate"></span></div>
-                                    <div><i class="fa-solid fa-location-dot"></i> <span id="outVenue"></span></div>
-                                </div>
-                                <div class="poster-cta-pill" id="outCta">FREE ENTRY</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="section-title">Typography &amp; Alignment</div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="fFont">Font Family</label>
+                <select id="fFont">
+                  <option value="'Montserrat', sans-serif">Montserrat (Bold Sans)</option>
+                  <option value="'Playfair Display', serif">Playfair Display (Editorial)</option>
+                  <option value="'Cinzel', serif">Cinzel (Classic Royal)</option>
+                  <option value="'Poppins', sans-serif">Poppins (Modern SaaS)</option>
+                  <option value="'Hind Siliguri', sans-serif">Hind Siliguri (বাংলা / EN)</option>
+                  <option value="'Noto Serif Bengali', serif">Noto Serif Bengali (বাংলা)</option>
+                  <option value="'Tiro Bangla', serif">Tiro Bangla (Calligraphy)</option>
+                  <option value="'Galada', cursive">Galada (Handwritten বাংলা)</option>
+                  <option value="'Mina', sans-serif">Mina (Clean বাংলা)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fAlign">Text Alignment</label>
+                <select id="fAlign">
+                  <option value="center">Center</option>
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </div>
             </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Headline Scale <span id="vTitleScale">100%</span></label>
+                <input type="range" id="fTitleScale" min="60" max="150" value="100">
+              </div>
+              <div class="field">
+                <label>Pattern Overlay</label>
+                <select id="fPattern">
+                  <option value="none">None (Clean)</option>
+                  <option value="dots">Minimal Dots</option>
+                  <option value="grid">SaaS Grid</option>
+                  <option value="islamic">Islamic Geometric</option>
+                  <option value="rays">Radial Glow</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="section-title">Colors &amp; Gradient Backdrop</div>
+            <div class="grid-3">
+              <div class="field"><label for="fC1">Start</label><input type="color" id="fC1" value="#0f172a"></div>
+              <div class="field"><label for="fC2">Middle</label><input type="color" id="fC2" value="#1d4ed8"></div>
+              <div class="field"><label for="fC3">End</label><input type="color" id="fC3" value="#0f766e"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label for="fTextColor">Text Color</label><input type="color" id="fTextColor" value="#ffffff"></div>
+              <div class="field"><label for="fAccentColor">Accent / Pill</label><input type="color" id="fAccentColor" value="#f59e0b"></div>
+            </div>
+
+            <div class="section-title">Uploads (100% Local &amp; Private)</div>
+            <div class="field upload-box">
+              <strong>1. Background Photo</strong>
+              <input type="file" id="upBg" accept="image/*">
+              <div class="grid-2">
+                <label>Opacity <span id="vBgOp">30%</span><input type="range" id="fBgOp" min="5" max="90" value="30"></label>
+                <button class="btn btn-sm" type="button" id="clrBg">Remove BG</button>
+              </div>
+            </div>
+
+            <div class="field upload-box">
+              <strong>2. Candidate / Speaker Portrait</strong>
+              <input type="file" id="upPortrait" accept="image/*">
+              <div class="grid-2">
+                <select id="fPortraitShape">
+                  <option value="circle">Circle Frame</option>
+                  <option value="rounded">Rounded Card</option>
+                </select>
+                <button class="btn btn-sm" type="button" id="clrPortrait">Remove Portrait</button>
+              </div>
+            </div>
+
+            <div class="field upload-box">
+              <strong>3. Organization / Party Logo</strong>
+              <input type="file" id="upLogo" accept="image/*">
+              <div class="grid-2">
+                <select id="fLogoPos">
+                  <option value="top-left">Top Left</option>
+                  <option value="top-right" selected>Top Right</option>
+                  <option value="top-center">Top Center</option>
+                </select>
+                <button class="btn btn-sm" type="button" id="clrLogo">Remove Logo</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: HISTORY -->
+          <section class="tab-pane" id="tab-history">
+            <div class="section-title">Saved Local Drafts (Max 12)</div>
+            <p style="font-size:11.5px;color:var(--text-muted);margin-top:0;">Drafts are stored privately in your browser's LocalStorage. Click Load to restore text, colors, font, and size.</p>
+            <div class="history-list" id="historyList"></div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-sm" id="clearHistoryBtn" type="button">Clear All History</button>
+            </div>
+          </section>
         </div>
+      </aside>
 
-        <article class="studio-info-card">
-            <h2>About Poster Design Studio</h2>
-            <p>Create event posters, promotional flyers, campus announcements, and social graphics with live editing, multi-stop gradients, optional background photos, and crisp high-resolution PNG export.</p>
-        </article>
+      <!-- Right Live Canvas Preview -->
+      <section class="panel stage-panel">
+        <div class="stage-header">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="font-size:13.5px;">Live High-Res Canvas</strong>
+            <span class="dim-badge" id="dimBadge">1080 × 1350 px</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm" id="printBtn" type="button">Print</button>
+            <button class="btn btn-sm" id="resetBtn" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="stage-canvas-wrap">
+          <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+        </div>
+        <div class="stage-footer">
+          <span class="status-text" id="statusText">Ready • All processing runs locally in your browser.</span>
+          <span style="font-size:11.5px;color:var(--text-muted);">No watermarks • Instant export</span>
+        </div>
+      </section>
     </main>
 
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="../script.js"></script>
     <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const pTag = $('pTag'), pCta = $('pCta'), pTitle = $('pTitle'), pSub = $('pSub');
-        const pDate = $('pDate'), pVenue = $('pVenue'), pRatio = $('pRatio'), pFont = $('pFont');
-        const pTitleSize = $('pTitleSize'), pColor1 = $('pColor1'), pColor2 = $('pColor2'), pColor3 = $('pColor3');
-        const pBgFile = $('pBgFile'), posterBgImg = $('posterBgImg'), posterPreview = $('posterPreview');
-        const statusMsg = $('statusMsg');
+    (() => {
+      const $ = id => document.getElementById(id);
+      const canvas = $('posterCanvas');
+      const ctx = canvas.getContext('2d');
 
-        let bgDataUrl = '';
+      // Generate 75 Real, Working Templates (25 per category)
+      const votePresets = [
+        ['Civic Blue Rally', '#0f172a', '#1d4ed8', '#0284c7', '#f59e0b', 'VOTE FOR PROGRESS', 'Build a Stronger Community Together', 'Honest leadership, modern infrastructure, and equal opportunities for all.', 'VOTE NOW', 'grid'],
+        ['Green Welfare Campaign', '#052e16', '#15803d', '#0d9488', '#fbbf24', 'ELECTORAL CAMPAIGN', 'Green Growth & Clean City', 'Dedicated to healthcare, education, and youth employment.', 'SUPPORT US', 'dots'],
+        ['Crimson Leadership', '#450a0a', '#b91c1c', '#9a3412', '#fde047', 'OFFICIAL CANDIDATE', 'Strong Voice for Ward 05', 'Accountability, safety, and transparent governance from day one.', 'VOTE DEC 29', 'rays'],
+        ['Royal Gold Manifesto', '#1e1b4b', '#312e81', '#0f172a', '#facc15', 'CANDIDATE PROFILE', 'Experience You Can Trust', '15 years of community service, now ready to lead forward.', 'LEADERSHIP', 'none'],
+        ['Sunrise Unity Poster', '#431407', '#ea580c', '#dc2626', '#fef08a', 'UNITY 2026', 'Together We Rise Higher', 'Bridging neighborhoods with action, fairness, and respect.', 'JOIN RALLY', 'rays'],
+        ['নির্বাচনী পোস্টার (বাংলা ১)', '#064e3b', '#047857', '#0f172a', '#fbbf24', 'আসন্ন নির্বাচন ২০২৬', 'উন্নয়ন ও সততার প্রতীক', 'এলাকার সার্বিক উন্নয়ন, শিক্ষা ও নিরাপত্তার লক্ষ্যে আপনার মূল্যবান ভোট দিন।', 'ভোট দিন', 'grid'],
+        ['প্রার্থী পরিচিতি (বাংলা ২)', '#0f172a', '#1e40af', '#312e81', '#38bdf8', 'প্রার্থী পরিচিতি', 'জনগণের পাশে, জনগণের জন্য', 'শিক্ষিত, সৎ ও যোগ্য নেতৃত্ব গড়তে সবাইকে ঐক্যবদ্ধ হওয়ার আহ্বান।', 'সমর্থন দিন', 'dots'],
+        ['ভোটের প্রচারণা (বাংলা ৩)', '#450a0a', '#dc2626', '#7f1d1d', '#fde047', 'ভোট প্রচারণা', 'সমৃদ্ধ সমাজ গড়ার অঙ্গীকার', 'দুর্নীতিমুক্ত প্রশাসন ও আধুনিক নাগরিক সেবা নিশ্চিত করাই আমাদের লক্ষ্য।', 'দোয়া ও ভোট চাই', 'rays'],
+        ['Student Council Slate', '#172554', '#2563eb', '#4f46e5', '#34d399', 'CAMPUS ELECTION', 'Your Voice. Your Campus.', 'Better Wi-Fi, 24/7 library hours, and transparent club funding.', 'VOTE SLATE A', 'grid'],
+        ['Youth Movement Flyer', '#3b0764', '#7e22ce', '#2563eb', '#f472b6', 'YOUTH FIRST', 'Next-Gen Leadership Now', 'Empowering creators, students, and local small businesses.', 'PLEDGE VOTE', 'dots'],
+        ['Women in Leadership', '#4c0519', '#be123c', '#881337', '#fda4af', 'LEADERSHIP 2026', 'Equality. Dignity. Action.', 'Championing safe streets, maternal care, and equal opportunity.', 'STAND WITH US', 'none'],
+        ['Mayor Campaign Banner', '#0f172a', '#334155', '#0284c7', '#fbbf24', 'FOR MAYOR', 'A City That Works For You', 'Lower commute times, cleaner parks, and smart digital services.', 'VOTE MAYOR', 'grid'],
+        ['Town Hall Invite', '#164e63', '#0e7490', '#1e3a8a', '#fde68a', 'PUBLIC MEET', 'Candidate Town Hall Night', 'Ask questions directly and shape our 5-year local action plan.', 'FREE ENTRY', 'dots'],
+        ['Victory Rally Notice', '#022c22', '#059669', '#0f766e', '#fde047', 'GRAND RALLY', 'March for Our Future', 'Join thousands of neighbors this Friday for our final rally.', 'BE THERE', 'rays'],
+        ['Volunteer Drive', '#1e293b', '#475569', '#0f172a', '#38bdf8', 'JOIN THE TEAM', 'Become a Polling Volunteer', 'Help ensure a smooth, fair, and high-turnout election day.', 'SIGN UP', 'grid'],
+        ['Minimalist Slate Ballot', '#18181b', '#27272a', '#09090b', '#e4e4e7', 'INDEPENDENT', 'No Politics. Just Results.', 'Practical solutions for water, roads, and local schools.', 'CAST VOTE', 'none'],
+        ['Healthcare Promise', '#083344', '#0284c7', '#0d9488', '#a7f3d0', 'KEY PLEDGE', 'Accessible Clinics For All', '24-hour emergency support and affordable medicine programs.', 'VOTE HEALTH', 'dots'],
+        ['Digital Future Slate', '#0f172a', '#4f46e5', '#06b6d4', '#facc15', 'SMART WARD', 'Modern Services, Zero Delay', 'Online permits, transparent budgets, and open citizen feedback.', 'UPGRADE NOW', 'grid'],
+        ['Farmer & Worker Support', '#1a2e05', '#4d7c0f', '#15803d', '#fef08a', 'PEOPLE FIRST', 'Fair Wages & Strong Farms', 'Backing local agriculture, markets, and small-business credit.', 'VOTE JUSTICE', 'none'],
+        ['Education Reform', '#172554', '#1d4ed8', '#3730a3', '#fde047', 'EDUCATION PLEDGE', 'Every Child Deserves Better', 'Upgraded classrooms, teacher support, and merit scholarships.', 'SUPPORT', 'dots'],
+        ['Neighborhood Safety', '#0f172a', '#1e293b', '#b91c1c', '#fbbf24', 'SAFE COMMUNITY', 'Brighter Streets, Safer Homes', 'Solar streetlights, rapid response desks, and youth sports.', 'VOTE SAFE', 'grid'],
+        ['Anti-Corruption Pledge', '#111827', '#0f172a', '#065f46', '#34d399', 'CLEAN GOVERNANCE', 'Zero Tolerance. Full Clarity.', 'Every public budget published openly every single month.', 'VOTE CLEAN', 'none'],
+        ['Election Day Reminder', '#451a03', '#b45309', '#d97706', '#ffffff', 'TODAY IS THE DAY', 'Go Out & Cast Your Vote', 'Polls are open from 8:00 AM to 5:00 PM. Bring your ID card.', 'VOTE EARLY', 'rays'],
+        ['Thank You Voters', '#0c4a6e', '#0369a1', '#0f172a', '#fde047', 'THANK YOU', 'Grateful For Your Trust', 'Together we begin a new chapter of service and progress.', 'ONWARD', 'dots'],
+        ['High-Contrast Classic', '#000000', '#18181b', '#000000', '#ef4444', 'ELECTION 2026', 'Integrity. Courage. Service.', 'Standing firm for the values that keep our community strong.', 'VOTE #1', 'grid']
+      ];
 
-        const templates = {
-            tech: {
-                tag: 'LIVE WORKSHOP',
-                title: 'Build Smart Web Apps Faster',
-                sub: 'Hands-on session for students, builders, and creators covering modern UI layouts, speed optimization, and real workflows.',
-                date: 'Dec 24, 2026 • 4:00 PM',
-                venue: 'OmniKitHub Auditorium',
-                cta: 'FREE ENTRY',
-                c1: '#0f172a', c2: '#2563eb', c3: '#7c3aed'
-            },
-            sale: {
-                tag: 'LIMITED OFFER',
-                title: 'Big Season Creator Pass',
-                sub: 'Unlock ready-to-use templates, design kits, and fast digital tools with zero monthly lock-in.',
-                date: 'Valid Till Dec 31, 2026',
-                venue: 'omnikithub.com',
-                cta: 'CLAIM NOW',
-                c1: '#450a0a', c2: '#dc2626', c3: '#f97316'
-            },
-            campus: {
-                tag: 'STUDENT FEST',
-                title: 'Annual Tech & Design Showcase',
-                sub: 'Showcasing student projects, live demos, creative posters, and interactive web builds.',
-                date: 'Jan 10, 2027 • 10:00 AM',
-                venue: 'Central Seminar Hall',
-                cta: 'JOIN EVENT',
-                c1: '#064e3b', c2: '#059669', c3: '#0284c7'
-            },
-            creative: {
-                tag: 'NIGHT EDITION',
-                title: 'Visuals, Fonts & Brand Craft',
-                sub: 'An evening of typography, color systems, and modern studio workflows for digital makers.',
-                date: 'Jan 18, 2027 • 7:30 PM',
-                venue: 'Design Hub Studio',
-                cta: 'RSVP FREE',
-                c1: '#1e1b4b', c2: '#9333ea', c3: '#ec4899'
+      const handPresets = [
+        ['Bengali Calligraphy Dark', '#0f172a', '#1e1b4b', '#09090b', '#fbbf24', 'ক্যালিগ্রাফি', 'ভালোবাসা ও শান্তির বাণী', 'হৃদয়ের গভীর থেকে লেখা সুন্দর বাংলা টাইপোগ্রাফি ও আর্ট পোস্টার।', 'বাংলা আর্ট', 'islamic'],
+        ['হাতে লেখা কবিতা', '#271a14', '#451a03', '#1c1917', '#fde68a', 'বাংলা সাহিত্য', 'মেঘলা বিকেলের চিঠি', 'কিছু কথা না বলাই থাকে, শুধু অনুভবে লেখা হয়।', 'কবিতা', 'none'],
+        ['Emerald Bangla Script', '#022c22', '#065f46', '#0f172a', '#fcd34d', 'টাইপোগ্রাফি', 'স্বপ্ন দেখো, এগিয়ে চলো', 'পরিশ্রম আর বিশ্বাস থাকলে অসম্ভবও সম্ভব হয়ে ওঠে।', 'অনুপ্রেরণা', 'dots'],
+        ['Royal Rose Quote', '#4c0519', '#881337', '#1f2937', '#fda4af', 'HAND LETTERED', 'Silence Speaks Loudest', 'Where words fall short, art and rhythm carry the soul.', 'QUOTE ART', 'rays'],
+        ['Minimalist Ink Paper', '#f8fafc', '#e2e8f0', '#cbd5e1', '#0f172a', 'CALLIGRAPHY', 'Create With Purpose', 'Simple lines, timeless elegance, and thoughtful spacing.', 'ART PRINT', 'none'],
+        ['Golden Hour Script', '#431407', '#9a3412', '#c2410c', '#fef08a', 'SUNSET VERSE', 'Chase Light, Not Shadows', 'Every quiet morning holds a brand new beginning.', 'INSPIRATION', 'rays'],
+        ['Midnight Serif Quote', '#09090b', '#18181b', '#27272a', '#e4e4e7', 'MONOCHROME', 'Less Noise. More Meaning.', 'Crafted typography for creators, writers, and thinkers.', 'DESIGN', 'grid'],
+        ['Ocean Breeze Verse', '#083344', '#0e7490', '#164e63', '#bae6fd', 'HAND TEXT', 'Stay Calm & Keep Building', 'Consistency outlasts sudden bursts of motivation.', 'DAILY NOTE', 'dots'],
+        ['একুশের চেতনা', '#18181b', '#450a0a', '#0f172a', '#ef4444', 'মাতৃভাষা বাংলা', 'আমার ভাইয়ের রক্তে রাঙানো', 'ভাষার মর্যাদা ও বাংলা অক্ষরের সৌন্দর্য চিরন্তন।', 'একুশে', 'none'],
+        ['নববর্ষের শুভেচ্ছা', '#450a0a', '#b91c1c', '#d97706', '#fef08a', 'পহেলা বৈশাখ', 'এসো হে বৈশাখ', 'নতুন বছর বয়ে আনুক আনন্দ, সমৃদ্ধি ও অফুরন্ত শান্তি।', 'শুভ নববর্ষ', 'rays'],
+        ['বসন্তের গান', '#14532d', '#15803d', '#ca8a04', '#fef9c3', 'বসন্ত উৎসব', 'ফাগুনের রঙে রাঙা মন', 'প্রকৃতির নতুন সাজে ভরে উঠুক প্রতিটি দিন।', 'বসন্ত', 'dots'],
+        ['Chalkboard Aesthetic', '#111827', '#1f2937', '#111827', '#a7f3d0', 'CHALK ART', 'Good Coffee & Big Ideas', 'Hand-crafted posters for cafes, studios, and creatives.', 'STUDIO', 'dots'],
+        ['Plum Editorial Serif', '#3b0764', '#581c87', '#1e1b4b', '#f5d0fe', 'EDITORIAL', 'Elegance In Simplicity', 'Fine typography designed for modern digital prints.', 'COLLECTION', 'none'],
+        ['Sage Botanical Quote', '#064e3b', '#047857', '#3f6212', '#fef3c7', 'BOTANICAL', 'Grow At Your Own Pace', 'Patience turns small daily habits into lasting art.', 'WELLNESS', 'dots'],
+        ['Copper Foil Verse', '#1c1917', '#44403c', '#292524', '#fb923c', 'LUXURY INK', 'Art Is What You Feel', 'Timeless lettering rendered directly on your canvas.', 'EDITION', 'rays'],
+        ['Deep Navy Motto', '#020617', '#0f172a', '#1e3a8a', '#38bdf8', 'FOCUS', 'Build Things That Last', 'Precision, clarity, and craft in every detail.', 'MAKER', 'grid'],
+        ['Warm Terracotta Note', '#431407', '#7c2d12', '#9a3412', '#ffedd5', 'HANDWRITTEN', 'Be Kind To Your Mind', 'Slow down, breathe deeply, and enjoy the process.', 'REMINDER', 'none'],
+        ['ছোট গল্পের প্রচ্ছদ', '#1e293b', '#334155', '#0f172a', '#fbbf24', 'বই ও সাহিত্য', 'গোধূলির ওপারে', 'মন ছুঁয়ে যাওয়া কিছু স্মৃতি ও অলিখিত কথার সংকলন।', 'সাহিত্য', 'dots'],
+        ['প্রার্থনার সুর', '#0c4a6e', '#075985', '#0f172a', '#fde68a', 'শান্তির বাণী', 'ধৈর্যই সবচেয়ে বড় শক্তি', 'কঠিন সময়ের পরেই অপেক্ষা করে সুন্দর সকাল।', 'আশা', 'rays'],
+        ['Electric Neon Script', '#09090b', '#312e81', '#701a75', '#22d3ee', 'NIGHT ART', 'Dream In Full Color', 'Bold contrast and modern lettering for social feeds.', 'VIBES', 'grid'],
+        ['Parchment Vintage', '#451a03', '#78350f', '#92400e', '#fef3c7', 'VINTAGE SCRIPT', 'Words Are Timeless', 'Inspired by classic ink pens and archival manuscripts.', 'CLASSIC', 'none'],
+        ['Charcoal Gold Print', '#171717', '#262626', '#0a0a0a', '#eab308', 'SIGNATURE', 'Stay True To Your Craft', 'Minimalist dark canvas with warm metallic accents.', 'STUDIO', 'rays'],
+        ['Teal Gradient Quote', '#042f2e', '#0f766e', '#0284c7', '#99f6e4', 'MOTIVATION', 'Start Before You Are Ready', 'Momentum is built one deliberate step at a time.', 'ACTION', 'dots'],
+        ['Slate Blue Poetry', '#0f172a', '#334155', '#475569', '#e2e8f0', 'POETRY', 'Stars Need The Dark', 'A calm visual canvas for your favorite short lines.', 'VERSE', 'none'],
+        ['বন্ধুত্বের বার্তা', '#1e1b4b', '#4338ca', '#0f172a', '#f472b6', 'বন্ধুত্ব', 'সুন্দর মুহূর্তের স্মৃতি', 'সত্যিকারের বন্ধুত্ব সময়ের সাথে আরও উজ্জ্বল হয়।', 'শুভেচ্ছা', 'dots']
+      ];
+
+      const wazPresets = [
+        ['Royal Emerald Waz', '#022c22', '#065f46', '#0f172a', '#facc15', 'WAZ MAHFIL', 'Annual Islamic Conference 2026', 'Spiritual reminders, Tafsir-ul-Quran, and collective Dua for peace and guidance.', 'FREE ENTRY', 'islamic'],
+        ['ওয়াজ মাহফিল (সবুজ ও সোনালী)', '#064e3b', '#047857', '#022c22', '#fbbf24', 'বার্ষিক ওয়াজ মাহফিল', 'তাফসিরুল কুরআন ও দোয়া মাহফিল', 'প্রধান অতিথি ও বিশিষ্ট ওলামায়ে কেরামগণের মূল্যবান বয়ান শুনতে সবাই আমন্ত্রিত।', 'সবাই আমন্ত্রিত', 'islamic'],
+        ['Midnight Gold Tafsir', '#09090b', '#1e1b4b', '#022c22', '#eab308', 'ISLAMIC EVENT', 'Night of Quran & Reflection', 'Join us for heartfelt recitation, scholarly lectures, and community dinner.', 'ALL WELCOME', 'islamic'],
+        ['ইসলামিক জলসা পোস্টার', '#0f172a', '#1e3a8a', '#064e3b', '#fde047', 'দ্বীনি মাহফিল', 'বিশাল ওয়াজ ও দোয়ার মাহফিল', 'পরিবার ও বন্ধুদের নিয়ে অংশগ্রহণ করুন এবং দ্বীনের আলোয় জীবন গড়ুন।', 'যোগ দিন', 'islamic'],
+        ['Jumuah Mubarak Card', '#042f2e', '#0f766e', '#064e3b', '#fde68a', 'JUMUAH MUBARAK', 'May Peace Fill Your Friday', 'Send blessings upon the Prophet (peace be upon him) and recite Surah Al-Kahf.', 'FRIDAY', 'islamic'],
+        ['Ramadan Kareem Banner', '#1e1b4b', '#312e81', '#0f172a', '#facc15', 'RAMADAN KAREEM', 'Month of Mercy & Blessing', 'Community Iftar gathering, Taraweeh reminders, and nightly Tafsir.', 'IFTAR 6:00 PM', 'islamic'],
+        ['Eid Mubarak Greeting', '#064e3b', '#059669', '#0f766e', '#fef08a', 'EID MUBARAK', 'Taqabbalallahu Minna Wa Minkum', 'Wishing you and your family joy, harmony, and abundant blessings.', 'EID 2026', 'rays'],
+        ['সীরাতুন নবী (সা.) মাহফিল', '#1c1917', '#451a03', '#022c22', '#fcd34d', 'সীরাত সম্মেলন', 'আদর্শ জীবন ও সীরাতুন্নবী (সা.)', 'মহানবী (সা.)-এর জীবনাদর্শ নিয়ে বিশেষ আলোচনা ও প্রশ্নোত্তর পর্ব।', 'উপস্থিত থাকুন', 'islamic'],
+        ['Quran Recitation Night', '#083344', '#0e7490', '#0f172a', '#fbbf24', 'QIRAAT NIGHT', 'Melodies of The Holy Quran', 'Featuring renowned Qaris and inspiring short reminders after Maghrib.', 'OPEN TO ALL', 'islamic'],
+        ['ইফতার মাহফিল আমন্ত্রণ', '#431407', '#7c2d12', '#064e3b', '#fde047', 'রমজান ২০২৬', 'বিশাল ইফতার ও দোয়া মাহফিল', 'সম্মানিত মুসল্লিবৃন্দ ও এলাকাবাসীর জন্য উন্মুক্ত ইফতারের আয়োজন।', 'ইফতার আয়োজন', 'dots'],
+        ['Charity Appeal Poster', '#064e3b', '#15803d', '#0f172a', '#fef08a', 'SADAQAH JARIYAH', 'Support Clean Water & Food', 'Every small contribution brings lasting relief to families in need.', 'DONATE NOW', 'dots'],
+        ['Madrasa Annual Jalsa', '#172554', '#1e40af', '#064e3b', '#facc15', 'ANNUAL JALSA', 'Convocation & Dastarbandi', 'Celebrating young Huffaz and honoring their dedication to the Quran.', 'JOIN US', 'islamic'],
+        ['শবে বরাত / শবে কদর', '#09090b', '#1e293b', '#0f172a', '#fde68a', 'বিশেষ রজনী', 'দোয়া, জিকির ও ইবাদতের রাত', 'ক্ষমা ও কল্যাণ কামনায় বিশেষ নফল ইবাদত ও আলোচনা অনুষ্ঠান।', 'দোয়ার রাত', 'islamic'],
+        ['Teal Mosque Elegance', '#042f2e', '#115e59', '#0f172a', '#5eead4', 'MOSQUE NOTICE', 'Daily Salah & Lecture Times', 'Stay connected to the masjid with weekly Islamic classes for youth.', 'COMMUNITY', 'islamic'],
+        ['Youth Islamic Seminar', '#0f172a', '#1d4ed8', '#047857', '#34d399', 'YOUTH SEMINAR', 'Faith in a Modern World', 'Practical guidance for students on character, career, and spirituality.', 'REGISTER FREE', 'grid'],
+        ['Women Halaqa Invite', '#4c0519', '#831843', '#1e1b4b', '#fbcfe8', 'SISTERS ONLY', 'Weekly Quran Halaqa', 'A welcoming space for reflection, sisterhood, and spiritual growth.', 'SISTERS MEET', 'dots'],
+        ['Burgundy Royal Waz', '#450a0a', '#7f1d1d', '#1c1917', '#fbbf24', 'GRAND MAHFIL', 'Special Scholars Conference', 'Live Q&A, spiritual reminders, and congregational prayer.', 'FREE ENTRY', 'islamic'],
+        ['দোয়া ও মিলাদ মাহফিল', '#052e16', '#166534', '#022c22', '#fde047', 'বিশেষ আয়োজন', 'মিলাদ ও দোয়ার মাহফিল', 'মরহুমদের রুহের মাগফিরাত কামনায় ও বিশ্বশান্তির জন্য বিশেষ মোনাজাত।', 'আমন্ত্রিত', 'islamic'],
+        ['Hajj & Umrah Seminar', '#1c1917', '#292524', '#451a03', '#facc15', 'HAJJ GUIDANCE', 'Umrah Preparation Workshop', 'Step-by-step rituals, practical travel tips, and essential Duas.', 'SEAT FREE', 'islamic'],
+        ['Deep Indigo Reminder', '#1e1b4b', '#312e81', '#09090b', '#c7d2fe', 'DAILY HADITH', 'Kindness Never Goes Wasted', 'Gentle reminders to brighten your day and strengthen your heart.', 'SHARE', 'none'],
+        ['Olive Heritage Flyer', '#1a2e05', '#3f6212', '#14532d', '#fef08a', 'HERITAGE', 'History of Islamic Scholars', 'An educational evening exploring timeless wisdom and science.', 'OPEN LECTURE', 'islamic'],
+        ['Copper Dome Aesthetic', '#271a14', '#78350f', '#451a03', '#fde68a', 'SEMINAR', 'Building Strong Families', 'Insights on mercy, patience, and raising confident children.', 'FAMILY EVENT', 'islamic'],
+        ['Minimalist Arabic-Gold', '#09090b', '#18181b', '#000000', '#d4af37', 'BISMIALLAH', 'Seeking Knowledge Is A Duty', 'Clean, modern Islamic poster layout for conferences and talks.', 'LEARN MORE', 'islamic'],
+        ['মসজিদ নির্মাণ ফান্ড', '#064e3b', '#065f46', '#14532d', '#fef08a', 'সদকায়ে জারিয়া', 'মসজিদ উন্নয়ন ও নির্মাণ কাজ', 'আল্লাহর ঘর নির্মাণে আপনার সামর্থ্য অনুযায়ী সহযোগিতা করুন।', 'সহযোগিতা করুন', 'dots'],
+        ['Peace & Harmony Forum', '#0c4a6e', '#0369a1', '#065f46', '#fde047', 'INTERFAITH', 'Dialogue for Community Peace', 'Sharing hospitality, understanding, and charitable initiatives.', 'ALL WELCOME', 'rays']
+      ];
+
+      const mapPreset = (arr, cat, idx) => ({
+        id: `${cat}-${idx}`,
+        cat,
+        name: arr[0],
+        c1: arr[1],
+        c2: arr[2],
+        c3: arr[3],
+        accent: arr[4],
+        badge: arr[5],
+        title: arr[6],
+        sub: arr[7],
+        cta: arr[8],
+        pattern: arr[9],
+        textColor: arr[0].includes('Ink Paper') ? '#0f172a' : '#ffffff',
+        font: /[\u0980-\u09FF]/.test(arr[6])
+          ? (cat === 'hand' ? "'Galada', cursive" : "'Hind Siliguri', sans-serif")
+          : (cat === 'hand' ? "'Playfair Display', serif" : (cat === 'waz' ? "'Cinzel', serif" : "'Montserrat', sans-serif"))
+      });
+
+      const ALL_TEMPLATES = [
+        ...votePresets.map((p, i) => mapPreset(p, 'vote', i)),
+        ...handPresets.map((p, i) => mapPreset(p, 'hand', i)),
+        ...wazPresets.map((p, i) => mapPreset(p, 'waz', i))
+      ];
+
+      let activeCat = 'vote';
+      let activeTplId = 'vote-0';
+      let bgImg = null, portraitImg = null, logoImg = null;
+      const HISTORY_KEY = 'pds_history_v2';
+
+      function setStatus(msg) { $('statusText').textContent = msg; }
+
+      // Render Template Grid
+      function renderTemplates() {
+        const q = $('tplSearch').value.trim().toLowerCase();
+        const filtered = ALL_TEMPLATES.filter(t => {
+          const matchCat = q ? true : t.cat === activeCat;
+          const matchQ = !q || t.name.toLowerCase().includes(q) || t.title.toLowerCase().includes(q) || t.badge.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        $('tplGrid').innerHTML = filtered.map(t => `
+          <button type="button" class="tpl-card ${t.id === activeTplId ? 'active' : ''}" data-id="${t.id}">
+            <div class="tpl-swatch" style="background:linear-gradient(135deg, ${t.c1}, ${t.c2}, ${t.c3});">${t.badge}</div>
+            <div class="tpl-meta">
+              <div class="tpl-name">${t.name}</div>
+              <div class="tpl-sub">${t.cat === 'vote' ? 'Election' : t.cat === 'hand' ? 'Calligraphy' : 'Islamic / Waz'}</div>
+            </div>
+          </button>
+        `).join('');
+
+        $('tplGrid').querySelectorAll('.tpl-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tpl = ALL_TEMPLATES.find(x => x.id === btn.dataset.id);
+            if (!tpl) return;
+            applyTemplate(tpl);
+          });
+        });
+      }
+
+      function applyTemplate(t) {
+        activeTplId = t.id;
+        $('fBadge').value = t.badge;
+        $('fTitle').value = t.title;
+        $('fSub').value = t.sub;
+        $('fCta').value = t.cta;
+        $('fC1').value = t.c1;
+        $('fC2').value = t.c2;
+        $('fC3').value = t.c3;
+        $('fAccentColor').value = t.accent;
+        $('fTextColor').value = t.textColor;
+        $('fPattern').value = t.pattern;
+        $('fFont').value = t.font;
+        renderTemplates();
+        drawPoster();
+        setStatus(`Applied template: ${t.name}`);
+      }
+
+      // Helpers for Canvas Drawing
+      function roundRect(x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function wrapText(text, maxWidth) {
+        const lines = [];
+        String(text || '').split('\n').forEach(para => {
+          const words = para.split(/\s+/).filter(Boolean);
+          if (!words.length) { lines.push(''); return; }
+          let line = words[0];
+          for (let i = 1; i < words.length; i++) {
+            const test = line + ' ' + words[i];
+            if (ctx.measureText(test).width <= maxWidth) line = test;
+            else { lines.push(line); line = words[i]; }
+          }
+          lines.push(line);
+        });
+        return lines;
+      }
+
+      function drawPattern(w, h, type) {
+        ctx.save();
+        if (type === 'dots') {
+          ctx.fillStyle = 'rgba(255,255,255,0.08)';
+          const step = Math.max(28, Math.round(w / 24));
+          for (let x = step; x < w; x += step) {
+            for (let y = step; y < h; y += step) {
+              ctx.beginPath();
+              ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+              ctx.fill();
             }
-        };
-
-        function setStatus(msg) {
-            if (statusMsg) statusMsg.textContent = msg || '';
-        }
-
-        function renderPoster() {
-            $('titleSizeVal').textContent = pTitleSize.value;
-            $('outTag').textContent = pTag.value || 'POSTER';
-            $('outTitle').textContent = pTitle.value || 'Headline';
-            $('outTitle').style.fontSize = `${pTitleSize.value}px`;
-            $('outSub').textContent = pSub.value || '';
-            $('outDate').textContent = pDate.value || '';
-            $('outVenue').textContent = pVenue.value || '';
-            $('outCta').textContent = pCta.value || 'LEARN MORE';
-
-            posterPreview.style.fontFamily = pFont.value;
-            posterPreview.style.background = `linear-gradient(135deg, ${pColor1.value} 0%, ${pColor2.value} 55%, ${pColor3.value} 100%)`;
-
-            posterPreview.classList.remove('ratio-9-16', 'ratio-1-1');
-            if (pRatio.value === '9:16') posterPreview.classList.add('ratio-9-16');
-            if (pRatio.value === '1:1') posterPreview.classList.add('ratio-1-1');
-
-            if (bgDataUrl) {
-                posterBgImg.src = bgDataUrl;
-                posterBgImg.style.display = 'block';
-            } else {
-                posterBgImg.removeAttribute('src');
-                posterBgImg.style.display = 'none';
+          }
+        } else if (type === 'grid') {
+          ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+          ctx.lineWidth = 1;
+          const step = Math.max(40, Math.round(w / 18));
+          for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        } else if (type === 'islamic') {
+          ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+          ctx.lineWidth = 1.5;
+          const s = Math.max(60, Math.round(w / 10));
+          for (let x = 0; x <= w + s; x += s) {
+            for (let y = 0; y <= h + s; y += s) {
+              ctx.save();
+              ctx.translate(x, y);
+              ctx.strokeRect(-s/3, -s/3, (s/3)*2, (s/3)*2);
+              ctx.rotate(Math.PI / 4);
+              ctx.strokeRect(-s/3, -s/3, (s/3)*2, (s/3)*2);
+              ctx.restore();
             }
+          }
+        } else if (type === 'rays') {
+          const rg = ctx.createRadialGradient(w * 0.5, h * 0.25, 10, w * 0.5, h * 0.25, Math.max(w, h) * 0.8);
+          rg.addColorStop(0, 'rgba(255,255,255,0.18)');
+          rg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.restore();
+      }
+
+      // Main Canvas Render Engine
+      function drawPoster() {
+        const [w, h] = $('fSize').value.split('x').map(Number);
+        canvas.width = w;
+        canvas.height = h;
+        $('dimBadge').textContent = `${w} × ${h} px`;
+
+        const minSide = Math.min(w, h);
+        const pad = Math.round(minSide * 0.07);
+        const innerW = w - pad * 2;
+        const align = $('fAlign').value;
+        const fontFam = $('fFont').value;
+        const textColor = $('fTextColor').value;
+        const accent = $('fAccentColor').value;
+        const titleScale = Number($('fTitleScale').value) / 100;
+        $('vTitleScale').textContent = `${Math.round(titleScale * 100)}%`;
+        $('vBgOp').textContent = `${$('fBgOp').value}%`;
+
+        // 1. Gradient Background
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, $('fC1').value);
+        grad.addColorStop(0.55, $('fC2').value);
+        grad.addColorStop(1, $('fC3').value);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // 2. Uploaded Background Photo (Cover Fit)
+        if (bgImg) {
+          ctx.save();
+          ctx.globalAlpha = Number($('fBgOp').value) / 100;
+          const imgR = bgImg.width / bgImg.height;
+          const canR = w / h;
+          let dw = w, dh = h, dx = 0, dy = 0;
+          if (imgR > canR) { dw = h * imgR; dx = (w - dw) / 2; }
+          else { dh = w / imgR; dy = (h - dh) / 2; }
+          ctx.drawImage(bgImg, dx, dy, dw, dh);
+          ctx.restore();
         }
 
-        function wrapLines(ctx, text, maxWidth) {
-            const paragraphs = String(text || '').split('\n');
-            const lines = [];
-            paragraphs.forEach(para => {
-                const words = para.split(/\s+/).filter(Boolean);
-                if (!words.length) { lines.push(''); return; }
-                let cur = words[0];
-                for (let i = 1; i < words.length; i++) {
-                    const test = `${cur} ${words[i]}`;
-                    if (ctx.measureText(test).width <= maxWidth) {
-                        cur = test;
-                    } else {
-                        lines.push(cur);
-                        cur = words[i];
-                    }
-                }
-                lines.push(cur);
-            });
-            return lines;
+        // 3. Pattern Overlay
+        drawPattern(w, h, $('fPattern').value);
+
+        // 4. Subtle Frame Border
+        ctx.save();
+        ctx.strokeStyle = accent;
+        ctx.globalAlpha = 0.35;
+        ctx.lineWidth = Math.max(2, Math.round(minSide * 0.004));
+        roundRect(pad * 0.45, pad * 0.45, w - pad * 0.9, h - pad * 0.9, minSide * 0.025);
+        ctx.stroke();
+        ctx.restore();
+
+        // 5. Logo Upload
+        if (logoImg) {
+          const lh = Math.round(minSide * 0.09);
+          const lw = (logoImg.width / logoImg.height) * lh;
+          const pos = $('fLogoPos').value;
+          const lx = pos === 'top-left' ? pad : (pos === 'top-center' ? (w - lw) / 2 : w - pad - lw);
+          ctx.drawImage(logoImg, lx, pad, lw, lh);
         }
 
-        function drawRoundBox(ctx, x, y, w, h, r) {
-            const rad = Math.min(r, w / 2, h / 2);
+        // Anchor X
+        const anchorX = align === 'left' ? pad : (align === 'right' ? w - pad : w / 2);
+        ctx.textAlign = align;
+        ctx.textBaseline = 'top';
+
+        let y = pad + (logoImg && $('fLogoPos').value === 'top-center' ? minSide * 0.12 : 0);
+
+        // 6. Badge Pill
+        const badgeText = ($('fBadge').value || '').trim().toUpperCase();
+        if (badgeText) {
+          const bSize = Math.round(minSide * 0.024);
+          ctx.font = `700 ${bSize}px 'Inter', sans-serif`;
+          const bw = ctx.measureText(badgeText).width + bSize * 2.2;
+          const bh = bSize * 2.1;
+          const bx = align === 'left' ? pad : (align === 'right' ? w - pad - bw : (w - bw) / 2);
+          ctx.fillStyle = accent;
+          roundRect(bx, y, bw, bh, bh / 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.fillText(badgeText, bx + bw / 2, y + bSize * 0.55);
+          ctx.textAlign = align;
+          y += bh + minSide * 0.04;
+        }
+
+        // 7. Headline
+        const tSize = Math.round(minSide * 0.082 * titleScale);
+        ctx.font = `800 ${tSize}px ${fontFam}`;
+        ctx.fillStyle = textColor;
+        const tLines = wrapText($('fTitle').value, innerW);
+        tLines.forEach(line => {
+          ctx.fillText(line, anchorX, y);
+          y += tSize * 1.18;
+        });
+
+        // 8. Subtitle
+        y += minSide * 0.015;
+        const sSize = Math.round(minSide * 0.032);
+        ctx.font = `500 ${sSize}px ${fontFam}`;
+        ctx.globalAlpha = 0.9;
+        wrapText($('fSub').value, innerW * (align === 'center' ? 0.92 : 1)).forEach(line => {
+          ctx.fillText(line, anchorX, y);
+          y += sSize * 1.45;
+        });
+        ctx.globalAlpha = 1;
+
+        // 9. Portrait Image (Candidate / Speaker)
+        const footerH = Math.round(minSide * 0.16);
+        const availH = (h - pad - footerH) - y;
+        if (portraitImg && availH > minSide * 0.12) {
+          const pSize = Math.min(availH * 0.85, minSide * 0.34);
+          const px = align === 'left' ? pad : (align === 'right' ? w - pad - pSize : (w - pSize) / 2);
+          const py = y + (availH - pSize) / 2;
+
+          ctx.save();
+          if ($('fPortraitShape').value === 'circle') {
             ctx.beginPath();
-            ctx.moveTo(x + rad, y);
-            ctx.arcTo(x + w, y, x + w, y + h, rad);
-            ctx.arcTo(x + w, y + h, x, y + h, rad);
-            ctx.arcTo(x, y + h, x, y, rad);
-            ctx.arcTo(x, y, x + w, y, rad);
+            ctx.arc(px + pSize / 2, py + pSize / 2, pSize / 2, 0, Math.PI * 2);
             ctx.closePath();
+          } else {
+            roundRect(px, py, pSize, pSize, pSize * 0.12);
+          }
+          ctx.clip();
+          const pr = portraitImg.width / portraitImg.height;
+          let dw = pSize, dh = pSize, dx = px, dy = py;
+          if (pr > 1) { dw = pSize * pr; dx = px - (dw - pSize) / 2; }
+          else { dh = pSize / pr; dy = py - (dh - pSize) / 2; }
+          ctx.drawImage(portraitImg, dx, dy, dw, dh);
+          ctx.restore();
+
+          // Accent ring
+          ctx.save();
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = Math.max(3, minSide * 0.008);
+          if ($('fPortraitShape').value === 'circle') {
+            ctx.beginPath();
+            ctx.arc(px + pSize / 2, py + pSize / 2, pSize / 2, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            roundRect(px, py, pSize, pSize, pSize * 0.12);
+            ctx.stroke();
+          }
+          ctx.restore();
         }
 
-        function exportPosterPng() {
-            let cw = 1080, ch = 1350;
-            if (pRatio.value === '9:16') { cw = 1080; ch = 1920; }
-            if (pRatio.value === '1:1') { cw = 1080; ch = 1080; }
+        // 10. Footer Glass Card (Person, Date, Venue, CTA)
+        const fy = h - pad - footerH;
+        ctx.save();
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
+        roundRect(pad, fy, innerW, footerH, minSide * 0.024);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.restore();
 
-            const canvas = document.createElement('canvas');
-            canvas.width = cw;
-            canvas.height = ch;
-            const ctx = canvas.getContext('2d');
+        const fPad = Math.round(footerH * 0.18);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        const pNameSize = Math.round(footerH * 0.21);
+        ctx.font = `700 ${pNameSize}px ${fontFam}`;
+        ctx.fillText($('fPerson').value || '', pad + fPad, fy + fPad);
 
-            const grad = ctx.createLinearGradient(0, 0, cw, ch);
-            grad.addColorStop(0, pColor1.value);
-            grad.addColorStop(0.55, pColor2.value);
-            grad.addColorStop(1, pColor3.value);
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, cw, ch);
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        const metaSize = Math.round(footerH * 0.145);
+        ctx.font = `500 ${metaSize}px 'Inter', sans-serif`;
+        ctx.fillText($('fRole').value || '', pad + fPad, fy + fPad + pNameSize * 1.25);
+        ctx.fillText(`${$('fDate').value || ''}  •  ${$('fVenue').value || ''}`, pad + fPad, fy + fPad + pNameSize * 1.25 + metaSize * 1.4);
 
-            const drawBody = () => {
-                const pad = 76;
-                const innerW = cw - pad * 2;
-                const fontFam = pFont.value.includes('Playfair') ? 'Georgia, serif' : (pFont.value.includes('Hind') ? '"Hind Siliguri", Arial, sans-serif' : 'Arial, sans-serif');
-
-                ctx.fillStyle = 'rgba(255,255,255,0.2)';
-                drawRoundBox(ctx, pad, pad, 260, 46, 23);
-                ctx.fill();
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `bold 20px ${fontFam}`;
-                ctx.textAlign = 'left';
-                ctx.fillText((pTag.value || 'POSTER').toUpperCase(), pad + 22, pad + 30);
-
-                const scale = cw / 420;
-                const titlePx = Math.round((Number(pTitleSize.value) || 32) * scale);
-                ctx.font = `900 ${titlePx}px ${fontFam}`;
-                const tLines = wrapLines(ctx, pTitle.value || 'Headline', innerW);
-                let yPos = pad + 125;
-                tLines.forEach(line => {
-                    ctx.fillText(line, pad, yPos);
-                    yPos += titlePx * 1.15;
-                });
-
-                const subPx = Math.round(15 * scale);
-                ctx.font = `500 ${subPx}px ${fontFam}`;
-                ctx.fillStyle = 'rgba(255,255,255,0.92)';
-                const sLines = wrapLines(ctx, pSub.value || '', innerW);
-                yPos += 14;
-                sLines.forEach(line => {
-                    ctx.fillText(line, pad, yPos);
-                    yPos += subPx * 1.45;
-                });
-
-                const boxH = 148;
-                const boxY = ch - pad - boxH;
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.5)';
-                drawRoundBox(ctx, pad, boxY, innerW, boxH, 22);
-                ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `bold ${Math.round(14 * scale)}px ${fontFam}`;
-                ctx.fillText(pDate.value || '', pad + 28, boxY + 56);
-                ctx.font = `500 ${Math.round(13 * scale)}px ${fontFam}`;
-                ctx.fillStyle = '#e2e8f0';
-                ctx.fillText(pVenue.value || '', pad + 28, boxY + 96);
-
-                const ctaTxt = (pCta.value || 'FREE ENTRY').toUpperCase();
-                ctx.font = `800 ${Math.round(13 * scale)}px ${fontFam}`;
-                const ctaW = Math.max(150, ctx.measureText(ctaTxt).width + 44);
-                const ctaH = 50;
-                const ctaX = cw - pad - 24 - ctaW;
-                const ctaY = boxY + (boxH - ctaH) / 2;
-                ctx.fillStyle = '#ffffff';
-                drawRoundBox(ctx, ctaX, ctaY, ctaW, ctaH, 25);
-                ctx.fill();
-                ctx.fillStyle = '#0f172a';
-                ctx.fillText(ctaTxt, ctaX + 22, ctaY + 32);
-
-                const link = document.createElement('a');
-                link.download = 'omnikit-poster-studio.png';
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-                setStatus(`Exported poster (${cw} × ${ch} px).`);
-            };
-
-            if (bgDataUrl) {
-                const bg = new Image();
-                bg.onload = () => {
-                    ctx.save();
-                    ctx.globalAlpha = 0.25;
-                    ctx.drawImage(bg, 0, 0, cw, ch);
-                    ctx.restore();
-                    drawBody();
-                };
-                bg.onerror = drawBody;
-                bg.src = bgDataUrl;
-            } else {
-                drawBody();
-            }
+        const ctaTxt = ($('fCta').value || '').trim().toUpperCase();
+        if (ctaTxt) {
+          const cSize = Math.round(footerH * 0.16);
+          ctx.font = `800 ${cSize}px 'Inter', sans-serif`;
+          const cw = ctx.measureText(ctaTxt).width + cSize * 2;
+          const ch = cSize * 2.4;
+          const cx = w - pad - fPad - cw;
+          const cy = fy + (footerH - ch) / 2;
+          ctx.fillStyle = accent;
+          roundRect(cx, cy, cw, ch, ch / 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.fillText(ctaTxt, cx + cw / 2, cy + cSize * 0.65);
         }
 
-        document.querySelectorAll('.tpl-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const key = btn.dataset.tpl;
-                const t = templates[key];
-                if (!t) return;
-                document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                pTag.value = t.tag;
-                pTitle.value = t.title;
-                pSub.value = t.sub;
-                pDate.value = t.date;
-                pVenue.value = t.venue;
-                pCta.value = t.cta;
-                pColor1.value = t.c1;
-                pColor2.value = t.c2;
-                pColor3.value = t.c3;
-                renderPoster();
-                setStatus(`Applied "${btn.textContent.trim()}" template.`);
-            });
-        });
+        // Bottom Micro-line
+        const fNote = ($('fFooter').value || '').trim();
+        if (fNote) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = textColor;
+          ctx.globalAlpha = 0.65;
+          ctx.font = `500 ${Math.round(minSide * 0.018)}px 'Inter', sans-serif`;
+          ctx.fillText(fNote, w / 2, h - pad * 0.58);
+          ctx.globalAlpha = 1;
+        }
+      }
 
-        [pTag, pCta, pTitle, pSub, pDate, pVenue, pRatio, pFont, pTitleSize, pColor1, pColor2, pColor3].forEach(el => {
-            el.addEventListener('input', renderPoster);
-            el.addEventListener('change', renderPoster);
+      // Upload Handler
+      function handleUpload(input, cb, label) {
+        input.addEventListener('change', e => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => { cb(img); drawPoster(); setStatus(`${label} loaded privately.`); };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
         });
+      }
+      handleUpload($('upBg'), img => bgImg = img, 'Background photo');
+      handleUpload($('upPortrait'), img => portraitImg = img, 'Portrait');
+      handleUpload($('upLogo'), img => logoImg = img, 'Logo');
 
-        pBgFile.addEventListener('change', e => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-                bgDataUrl = ev.target.result;
-                renderPoster();
-                setStatus('Background image applied.');
-            };
-            reader.readAsDataURL(f);
+      $('clrBg').addEventListener('click', () => { bgImg = null; $('upBg').value = ''; drawPoster(); setStatus('Background removed.'); });
+      $('clrPortrait').addEventListener('click', () => { portraitImg = null; $('upPortrait').value = ''; drawPoster(); setStatus('Portrait removed.'); });
+      $('clrLogo').addEventListener('click', () => { logoImg = null; $('upLogo').value = ''; drawPoster(); setStatus('Logo removed.'); });
+
+      // LocalStorage History
+      function getHistory() {
+        try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
+      }
+      function renderHistory() {
+        const list = getHistory();
+        if (!list.length) {
+          $('historyList').innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:12px 0;">No saved drafts yet. Click "Save Draft" above.</div>`;
+          return;
+        }
+        $('historyList').innerHTML = list.map((item, i) => `
+          <div class="history-item">
+            <div class="history-item-meta">
+              <div class="history-item-title">${item.title || 'Untitled Poster'}</div>
+              <div class="history-item-sub">${item.size} • ${item.when}</div>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button class="btn btn-sm" data-load="${i}">Load</button>
+              <button class="btn btn-sm" data-del="${i}">×</button>
+            </div>
+          </div>
+        `).join('');
+        $('historyList').querySelectorAll('[data-load]').forEach(b => b.addEventListener('click', () => {
+          const d = getHistory()[b.dataset.load];
+          if (!d) return;
+          Object.keys(d.fields).forEach(k => { if ($(k)) $(k).value = d.fields[k]; });
+          drawPoster();
+          setStatus(`Loaded draft: ${d.title}`);
+        }));
+        $('historyList').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+          const arr = getHistory();
+          arr.splice(b.dataset.del, 1);
+          localStorage.setItem(HISTORY_KEY, JSON.stringify(arr));
+          renderHistory();
+        }));
+      }
+
+      const fieldIds = ['fBadge','fCta','fTitle','fSub','fPerson','fRole','fDate','fVenue','fFooter','fSize','fFont','fAlign','fTitleScale','fPattern','fC1','fC2','fC3','fTextColor','fAccentColor','fBgOp','fPortraitShape','fLogoPos'];
+      $('saveDraftBtn').addEventListener('click', () => {
+        const fields = {};
+        fieldIds.forEach(id => fields[id] = $(id).value);
+        const arr = getHistory();
+        arr.unshift({ title: $('fTitle').value.slice(0, 42), size: $('fSize').value, when: new Date().toLocaleTimeString(), fields });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 12)));
+        renderHistory();
+        setStatus('Draft saved to LocalStorage.');
+      });
+      $('clearHistoryBtn').addEventListener('click', () => { localStorage.removeItem(HISTORY_KEY); renderHistory(); setStatus('History cleared.'); });
+
+      // Export & Copy Actions
+      $('downloadPngBtn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = `poster-${$('fSize').value}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        setStatus('Downloaded high-resolution PNG.');
+      });
+      $('downloadJpgBtn').addEventListener('click', () => {
+        const a = document.createElement('a');
+        a.download = `poster-${$('fSize').value}.jpg`;
+        a.href = canvas.toDataURL('image/jpeg', 0.94);
+        a.click();
+        setStatus('Downloaded JPG.');
+      });
+      $('copyImgBtn').addEventListener('click', async () => {
+        try {
+          const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+          setStatus('Copied poster PNG to clipboard!');
+        } catch {
+          setStatus('Copy blocked by browser—use Download PNG instead.');
+        }
+      });
+      $('printBtn').addEventListener('click', () => window.print());
+      $('resetBtn').addEventListener('click', () => {
+        bgImg = portraitImg = logoImg = null;
+        $('upBg').value = $('upPortrait').value = $('upLogo').value = '';
+        $('fSize').value = '1080x1350';
+        $('fTitleScale').value = '100';
+        $('fAlign').value = 'center';
+        applyTemplate(ALL_TEMPLATES[0]);
+        setStatus('Studio reset to default.');
+      });
+
+      // Theme Toggle
+      $('themeToggle').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', cur);
+        localStorage.setItem('pds_theme', cur);
+        $('themeToggle').textContent = cur === 'dark' ? 'Light' : 'Dark';
+      });
+      $('themeToggle').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+
+      // Tabs & Category Switching
+      document.querySelectorAll('.ctrl-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.ctrl-tab, .tab-pane').forEach(el => el.classList.remove('active'));
+          tab.classList.add('active');
+          $(`tab-${tab.dataset.tab}`).classList.add('active');
         });
-
-        $('clearBgBtn').addEventListener('click', () => {
-            bgDataUrl = '';
-            pBgFile.value = '';
-            renderPoster();
-            setStatus('Background photo removed.');
+      });
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeCat = pill.dataset.cat;
+          $('tplSearch').value = '';
+          renderTemplates();
         });
+      });
+      $('tplSearch').addEventListener('input', renderTemplates);
 
-        $('exportPngBtn').addEventListener('click', exportPosterPng);
-        $('printPosterBtn').addEventListener('click', () => window.print());
-        $('resetPosterBtn').addEventListener('click', () => {
-            bgDataUrl = '';
-            pBgFile.value = '';
-            pRatio.value = '4:5';
-            pFont.value = "'Montserrat', sans-serif";
-            pTitleSize.value = '32';
-            document.querySelector('.tpl-btn[data-tpl="tech"]').click();
-            setStatus('Reset to default Tech Summit poster.');
-        });
+      fieldIds.forEach(id => {
+        $(id).addEventListener('input', drawPoster);
+        $(id).addEventListener('change', drawPoster);
+      });
 
-        renderPoster();
+      // Init
+      renderTemplates();
+      renderHistory();
+      applyTemplate(ALL_TEMPLATES[0]);
     })();
-    </script> 
+    </script>
 </body>
 </html>
