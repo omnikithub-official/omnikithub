@@ -42,6 +42,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#f7f7fb;--card:#fff;--soft:#f1f2f7;--text:#14151a;--muted:#5b5f6e;--line:#e4e5ee;--accent:#4f46e5;--shadow:0 1px 2px rgba(16,18,40,.05),0 12px 32px rgba(16,18,40,.07)}
 [data-theme=dark]{--bg:#0c0d12;--card:#15171f;--soft:#1d202b;--text:#f1f2f6;--muted:#a2a7b8;--line:#2a2e3c;--accent:#818cf8;--shadow:0 12px 32px rgba(0,0,0,.35)}
@@ -50,9 +52,6 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 a{color:var(--accent);text-decoration:none}
 [hidden]{display:none!important}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 80%,transparent);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-.logo{font-weight:800;color:var(--text);font-size:1.1rem}.logo span{color:var(--accent)}
 h1{font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:-.02em;line-height:1.2;margin-top:20px}
 .sub{color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px;margin:16px 0}
@@ -94,7 +93,6 @@ table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
 th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:var(--soft)}
 details.faq{border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-bottom:9px}
 summary{cursor:pointer;font-weight:700}.faq p{margin:8px 0 0}
-footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:.88rem}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 18px;border-radius:99px;font-size:.88rem;z-index:50;max-width:90vw}
 @media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"data" "out" "design"}#out{position:static}}
 @media(max-width:520px){.fields{grid-template-columns:1fr}.card{padding:15px}}
@@ -103,10 +101,17 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:.88rem
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="logo" href="../index.html">OmniKit<span>Hub</span></a>
-  <button id="theme" type="button" aria-label="Toggle dark mode">&#9680; Theme</button>
-</div></header>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
 
 <main class="wrap">
 <h1>Free QR Code Generator with Logo</h1>
@@ -255,10 +260,32 @@ footer{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:.88rem
 </article>
 </main>
 
-<footer><div class="wrap">
-  <a href="../pages/about.html">About</a> · <a href="../pages/contact.html">Contact</a> · <a href="../pages/privacy-policy.html">Privacy Policy</a> · <a href="../pages/terms.html">Terms</a>
-  <p>&copy; 2026 OmniKitHub.com · QR Code is a registered trademark of DENSO WAVE.</p>
-</div></footer>
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+<p style="text-align:center;font-size:.8rem;color:var(--muted);padding:0 16px 16px">QR Code is a registered trademark of DENSO WAVE.</p>
 <div id="toast" role="status" hidden></div>
 
 <script>
@@ -2969,14 +2996,17 @@ document.addEventListener('paste', e => {
 document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); download('image/png', 'png'); }
 });
-$('theme').onclick = () => {
-  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = t; store.set('omnikithub_theme', t);
+const themeBtn = document.getElementById('theme-toggle');
+const syncThemeIcon = () => {
+  themeBtn.innerHTML = document.documentElement.dataset.theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
 };
+syncThemeIcon();
+new MutationObserver(syncThemeIcon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 const last = store.get('okh_qr_type');
 renderSaved();
 showType(TYPES[last] ? last : 'url');
 })();
 </script>
+<script src="../script.js"></script>
 </body>
 </html>
