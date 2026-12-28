@@ -1,615 +1,1155 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Business Card Studio — Free Online Visiting Card Maker | OmniKitHub</title>
-    <meta name="description" content="Design professional visiting and business cards online for free. Customize layouts, colors, fonts, contact details, front/back preview, print, and export PNG.">
-    <meta name="keywords" content="business card studio, online visiting card maker, free business card generator, printable business card, digital visiting card, omnikithub">
-    <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="https://www.omnikithub.com/tools/business-card-studio.html">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.omnikithub.com/tools/business-card-studio.html">
-    <meta property="og:title" content="Business Card Studio — Free Online Visiting Card Maker | OmniKitHub">
-    <meta property="og:description" content="Create modern business and visiting cards in your browser with live preview, custom styling, print support, and PNG export.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Business Card Studio - OmniKitHub",
-      "applicationCategory": "DesignApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "url": "https://www.omnikithub.com/tools/business-card-studio.html"
-    }
-    </script>
+<title>Free Business Card Maker Online | OmniKitHub</title>
+<meta name="description" content="Create professional business cards online for free. Customize layouts, colors, QR codes, contact details and export print-ready cards.">
+<meta name="keywords" content="free business card maker, online business card generator, visiting card maker, digital business card, QR code business card, printable business card, vCard generator">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.omnikithub.com/tools/business-card-studio.html">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Business Card Maker Online | OmniKitHub">
+<meta property="og:description" content="Design professional digital and printable business cards with custom styles, QR codes and contact details.">
+<meta property="og:url" content="https://www.omnikithub.com/tools/business-card-studio.html">
+<meta property="og:site_name" content="OmniKitHub">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Business Card Maker Online">
+<meta name="twitter:description" content="Create and export professional business cards online for free.">
 
-    <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<meta name="theme-color" content="#2563eb">
 
-    <style>
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Business Card Studio",
+  "url":"https://www.omnikithub.com/tools/business-card-studio.html",
+  "applicationCategory":"DesignApplication",
+  "operatingSystem":"Any device with a modern web browser",
+  "browserRequirements":"JavaScript enabled",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"A free online business card maker for designing, previewing, printing and exporting digital business cards."
+}
+</script>
 
-        .main-wrapper { flex: 1; max-width: 1360px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"Is Business Card Studio free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Business Card Studio is a free browser-based tool for designing, previewing and exporting business cards."}},
+  {"@type":"Question","name":"Can I download my business card?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can export the front and back of your card as PNG images and download your contact information as a VCF file."}},
+  {"@type":"Question","name":"Can I add a QR code to my business card?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can generate a QR code from your website or contact details and include it on the back of your card."}},
+  {"@type":"Question","name":"Are my details uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"Your card details are processed in your browser and saved locally on your device. QR code generation uses a browser-side library."}},
+  {"@type":"Question","name":"Can I print my business card?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the print option to print your front and back card designs from your browser."}}
+ ]
+}
+</script>
 
-        .controls-panel, .canvas-panel, .studio-guide-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            box-shadow: var(--card-shadow);
-        }
-        .controls-panel, .canvas-panel { padding: 24px; }
+<script>
+try {
+ if(localStorage.getItem("omnikithub_theme")==="dark"){
+  document.documentElement.setAttribute("data-theme","dark");
+ }
+} catch(e){}
+</script>
 
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-        .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
-        }
-
-        .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-        .tpl-btn {
-            padding: 9px 11px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-size: 12px;
-            font-weight: 700; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 7px;
-        }
-        .tpl-btn.active, .tpl-btn:hover {
-            border-color: var(--accent-color); background: var(--accent-light); color: var(--accent-color);
-        }
-
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
-        input[type="text"], input[type="color"], select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
-        }
-        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-        input:focus, select:focus { border-color: var(--accent-color); }
-
-        .card-stage {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 22px; display: flex; flex-direction: column;
-            gap: 18px; align-items: center;
-        }
-
-        .card-label-tag {
-            align-self: flex-start; font-size: 11px; font-weight: 800;
-            text-transform: uppercase; letter-spacing: .6px; color: var(--text-muted);
-        }
-
-        .b-card-front, .b-card-back {
-            width: 440px; max-width: 100%; aspect-ratio: 1.75 / 1;
-            border-radius: 14px; padding: 24px 26px;
-            box-shadow: 0 16px 36px rgba(15, 23, 42, .18);
-            display: flex; flex-direction: column; justify-content: space-between;
-            position: relative; overflow: hidden; transition: all .2s ease;
-        }
-
-        .b-card-front { background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; }
-        .b-card-back {
-            background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
-            color: #ffffff; align-items: center; justify-content: center; text-align: center;
-        }
-
-        .bc-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-        .bc-name { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
-        .bc-role { margin: 3px 0 0; font-size: 12.5px; font-weight: 600; opacity: .82; }
-        .bc-company-pill {
-            font-size: 11px; font-weight: 800; padding: 5px 10px;
-            border-radius: 999px; background: rgba(37, 99, 235, 0.12); color: var(--bc-accent, #2563eb);
-            white-space: nowrap;
-        }
-
-        .bc-contacts {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px;
-            font-size: 11.5px; line-height: 1.45; border-top: 1px solid rgba(148, 163, 184, 0.25);
-            padding-top: 10px;
-        }
-        .bc-contact-line { display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .bc-contact-line i { color: var(--bc-accent, #2563eb); width: 13px; flex-shrink: 0; }
-
-        .bc-back-brand { font-size: 24px; font-weight: 900; letter-spacing: .5px; }
-        .bc-back-tag { font-size: 12px; opacity: .85; margin-top: 5px; }
-        .bc-back-web { font-size: 11.5px; opacity: .9; margin-top: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.16); }
-
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-        .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
-        }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
-
-        /* Structured AdSense-Friendly Helpful Content Layout */
-        .studio-guide-card { margin-top: 26px; padding: 28px; line-height: 1.8; }
-        .guide-header-box {
-            padding: 18px 20px; border-radius: 14px; margin-bottom: 20px;
-            background: var(--bg-primary); border-left: 4px solid var(--accent-color);
-            border-top: 1px solid var(--card-border); border-right: 1px solid var(--card-border); border-bottom: 1px solid var(--card-border);
-        }
-        .guide-header-box h2 { margin: 0 0 6px; font-size: 1.38rem; color: var(--accent-color); }
-        .guide-header-box p { margin: 0; font-size: 14px; color: var(--text-secondary); }
-
-        .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 22px; }
-        @media (max-width: 820px) { .guide-grid { grid-template-columns: 1fr; } }
-
-        .guide-box {
-            background: var(--bg-primary); border: 1px solid var(--card-border);
-            border-radius: 14px; padding: 16px;
-        }
-        .guide-box h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
-        .guide-box h3 i { color: var(--accent-color); }
-        .guide-box p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
-
-        .studio-guide-card h3.section-sub { margin: 18px 0 8px; font-size: 1.1rem; color: var(--text-primary); }
-        .studio-guide-card p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-        .guide-list { margin: 0 0 14px 20px; color: var(--text-secondary); font-size: 14px; }
-        .guide-list li { margin-bottom: 6px; }
-
-        @media print {
-            body { background: #fff !important; }
-            header, footer, nav.crumbs, .controls-panel, .studio-guide-card, .canvas-panel h2 { display: none !important; }
-            .main-wrapper, .studio-workspace, .canvas-panel, .card-stage { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; }
-        }
-    </style>
+<style>
+:root{
+ --studio-accent:#2563eb;
+ --studio-radius:16px;
+ --studio-border:var(--card-border);
+}
+*{box-sizing:border-box}
+.main-wrapper{max-width:1450px;width:100%;margin:20px auto 45px;padding:0 18px}
+.crumbs{font-size:13px;color:var(--text-muted);margin:12px 0 20px}
+.crumbs a:hover{color:var(--accent-color)}
+.studio-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.studio-heading h1{font-size:clamp(23px,3vw,32px);margin:0;color:var(--text-primary);font-weight:850}
+.studio-heading p{margin:7px 0 0;color:var(--text-secondary);font-size:14px}
+.studio-badge{padding:6px 12px;border-radius:30px;background:var(--badge-bg);color:var(--badge-text);font-size:12px;font-weight:800}
+.studio-layout{display:grid;grid-template-columns:minmax(330px,.95fr) minmax(0,1.15fr);gap:20px;align-items:start}
+.panel{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:18px;box-shadow:var(--card-shadow);min-width:0}
+.editor-panel{padding:20px}
+.preview-panel{padding:20px;position:sticky;top:15px}
+.panel-heading{font-size:16px;font-weight:850;margin:0 0 16px;color:var(--text-primary)}
+.section-title{font-size:12px;letter-spacing:.65px;text-transform:uppercase;font-weight:850;color:var(--accent-color);padding:15px 0 9px;border-bottom:1px solid var(--card-border);margin:8px 0 13px}
+.field{margin-bottom:12px;min-width:0}
+.field label{display:block;font-size:12px;font-weight:750;color:var(--text-primary);margin-bottom:5px}
+.field input,.field select,.field textarea{
+ width:100%;min-width:0;padding:10px 11px;border:1px solid var(--card-border);
+ border-radius:10px;background:var(--bg-primary);color:var(--text-primary);
+ font:inherit;font-size:13px;outline:none;
+}
+.field textarea{min-height:68px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent-color);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.field input[type=color]{height:42px;padding:4px;cursor:pointer}
+.field input[type=file]{padding:8px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.preset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.preset-btn{
+ border:1px solid var(--card-border);border-radius:10px;padding:9px 7px;
+ background:var(--bg-primary);color:var(--text-primary);cursor:pointer;
+ font-size:11px;font-weight:750;text-align:center;min-width:0;
+}
+.preset-btn:hover,.preset-btn.active{border-color:var(--accent-color);color:var(--accent-color);background:var(--accent-light)}
+.preset-swatch{display:block;width:100%;height:19px;border-radius:5px;margin-bottom:6px}
+.option-note{font-size:11px;color:var(--text-muted);margin:5px 0 12px;line-height:1.5}
+.upload-preview{width:48px;height:48px;border-radius:50%;object-fit:cover;display:none;border:2px solid var(--card-border);margin-top:8px}
+.logo-preview{max-width:90px;max-height:45px;object-fit:contain;display:none;margin-top:8px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.studio-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ padding:10px 13px;border:1px solid var(--card-border);border-radius:10px;
+ background:var(--bg-surface);color:var(--text-primary);font-size:12px;
+ font-weight:800;cursor:pointer;transition:.18s;text-decoration:none;
+}
+.studio-btn:hover{border-color:var(--accent-color);color:var(--accent-color)}
+.studio-btn.primary{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
+.studio-btn.primary:hover{filter:brightness(.94);color:#fff}
+.studio-btn.danger{color:#dc2626}
+.status-msg{min-height:19px;margin-top:10px;font-size:12px;font-weight:750;color:var(--accent-color)}
+.preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.preview-toolbar h2{font-size:16px;margin:0;color:var(--text-primary)}
+.preview-switch{display:flex;gap:5px;flex-wrap:wrap}
+.preview-switch button{border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);padding:7px 10px;border-radius:8px;font-size:11px;font-weight:750;cursor:pointer}
+.preview-switch button.active{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
+.card-stage{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;overflow:hidden}
+.card-label{width:100%;font-size:10px;letter-spacing:.8px;text-transform:uppercase;font-weight:850;color:var(--text-muted)}
+.business-card{
+ width:100%;max-width:540px;aspect-ratio:1.75/1;position:relative;overflow:hidden;
+ border-radius:13px;padding:5.5%;display:flex;flex-direction:column;
+ justify-content:space-between;box-shadow:0 15px 38px rgba(0,0,0,.16);
+ font-family:Arial,sans-serif;isolation:isolate;
+}
+.business-card:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.business-card.front{background:#fff;color:#172033}
+.business-card.back{background:#0f172a;color:#fff;align-items:center;text-align:center;justify-content:center}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;min-width:0}
+.card-identity{min-width:0}
+.card-name{font-size:clamp(15px,3vw,24px);font-weight:900;line-height:1.12;margin:0;overflow-wrap:anywhere}
+.card-role{font-size:clamp(9px,1.5vw,13px);margin:5px 0 0;opacity:.78;font-weight:650}
+.card-company{font-size:clamp(9px,1.4vw,12px);font-weight:850;padding:6px 9px;border-radius:30px;max-width:42%;overflow-wrap:anywhere;text-align:center}
+.card-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--studio-accent);flex-shrink:0}
+.card-logo{max-width:65px;max-height:38px;object-fit:contain}
+.card-contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;border-top:1px solid rgba(120,130,150,.3);padding-top:10px}
+.card-contact{display:flex;align-items:center;gap:6px;font-size:clamp(8px,1.35vw,11px);min-width:0;overflow:hidden}
+.card-contact i{color:var(--studio-accent);width:12px;text-align:center;flex-shrink:0}
+.card-contact span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-social{font-size:9px;opacity:.8;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.card-social span{white-space:nowrap}
+.back-brand{font-size:clamp(19px,3.5vw,30px);font-weight:950;overflow-wrap:anywhere}
+.back-tagline{font-size:clamp(9px,1.6vw,13px);margin-top:7px;opacity:.86}
+.back-website{font-size:clamp(9px,1.4vw,12px);margin-top:10px;overflow-wrap:anywhere}
+.qr-preview{width:68px;height:68px;background:white;padding:4px;border-radius:5px;margin:12px auto 0;display:flex;align-items:center;justify-content:center}
+.qr-preview img{max-width:100%;max-height:100%}
+.card-back-footer{font-size:9px;opacity:.75;margin-top:8px}
+.preview-mobile .business-card{max-width:340px;width:82%;aspect-ratio:1.75/1}
+.preview-mobile .card-stage{padding:12px}
+.preview-mobile .card-label{font-size:9px}
+.history-row{display:flex;gap:7px;align-items:center;margin-top:10px}
+.history-row select{flex:1;min-width:0}
+.history-row select,.history-row button{padding:9px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:12px}
+.guide-card{margin-top:25px;padding:clamp(18px,3vw,30px);line-height:1.8}
+.guide-card h2{font-size:23px;margin:0 0 10px;color:var(--text-primary)}
+.guide-card h3{font-size:18px;margin:25px 0 8px;color:var(--text-primary)}
+.guide-card p,.guide-card li{font-size:14px;color:var(--text-secondary)}
+.guide-card table{width:100%;border-collapse:collapse;font-size:13px;margin:15px 0}
+.guide-card th,.guide-card td{padding:10px;border:1px solid var(--card-border);text-align:left}
+.guide-card th{background:var(--bg-primary);color:var(--text-primary)}
+.guide-card code{font-size:12px}
+.social-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.social-fields .field{margin-bottom:4px}
+.qr-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px;border:1px dashed var(--card-border);border-radius:10px}
+#qrCode{background:white;padding:7px;border-radius:7px;min-width:90px;min-height:90px;display:flex;align-items:center;justify-content:center}
+#qrCode img{display:block}
+.small-muted{font-size:11px;color:var(--text-muted);line-height:1.5}
+@media(max-width:980px){
+ .studio-layout{grid-template-columns:1fr}
+ .preview-panel{position:static}
+}
+@media(max-width:560px){
+ .main-wrapper{padding:0 11px}
+ .editor-panel,.preview-panel{padding:14px}
+ .two-col,.three-col,.social-fields{grid-template-columns:1fr 1fr}
+ .preset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card-stage{padding:12px}
+ .business-card{padding:4.5%}
+ .card-avatar{width:38px;height:38px}
+ .card-logo{max-width:48px;max-height:28px}
+ .card-contact-grid{gap:5px}
+}
+@media print{
+ body{background:#fff!important}
+ header,footer,.crumbs,.editor-panel,.studio-heading,.preview-toolbar,.card-label,.guide-card,.no-print{display:none!important}
+ .main-wrapper,.studio-layout,.preview-panel,.card-stage{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important}
+ .card-stage{display:flex!important;gap:12mm!important}
+ .business-card{width:90mm!important;max-width:none!important;aspect-ratio:1.75/1!important;box-shadow:none!important;break-inside:avoid}
+}
+</style>
 </head>
+
 <body class="light-theme">
-    <header class="navbar">
-        <div class="container nav-container">
-            <a href="../index.html" class="logo">
-                <i class="fa-solid fa-toolbox logo-icon"></i>
-                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-            </a>
-            <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
-            </div>
-        </div>
-    </header>
+<header class="navbar">
+ <div class="container nav-container">
+  <a href="../index.html" class="logo">
+   <i class="fa-solid fa-toolbox logo-icon"></i>
+   <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+  </a>
+  <div class="nav-actions">
+   <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+  </div>
+ </div>
+</header>
 
-    <main class="main-wrapper">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Business Card Studio</nav>
+<main class="main-wrapper">
+ <nav class="crumbs" aria-label="Breadcrumb">
+  <a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Business Card Studio
+ </nav>
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
-                <div class="panel-top">
-                    <h1><i class="fa-solid fa-id-card"></i> Business Card Studio</h1>
-                    <span class="studio-badge">Studio #05 • Free</span>
-                </div>
+ <div class="studio-heading">
+  <div>
+   <h1><i class="fa-regular fa-address-card"></i> Business Card Studio</h1>
+   <p>Create, customize and export a professional digital or printable business card.</p>
+  </div>
+  <span class="studio-badge">FREE ONLINE TOOL</span>
+ </div>
 
-                <div class="sec-label">1. Card Style Presets</div>
-                <div class="tpl-grid">
-                    <button type="button" class="tpl-btn active" data-tpl="modern"><i class="fa-solid fa-layer-group"></i> Modern Blue</button>
-                    <button type="button" class="tpl-btn" data-tpl="executive"><i class="fa-solid fa-briefcase"></i> Executive Dark</button>
-                    <button type="button" class="tpl-btn" data-tpl="editorial"><i class="fa-solid fa-feather"></i> Classic Serif</button>
-                    <button type="button" class="tpl-btn" data-tpl="emerald"><i class="fa-solid fa-seedling"></i> Emerald Studio</button>
-                </div>
+ <div class="studio-layout">
+  <section class="panel editor-panel">
+   <h2 class="panel-heading"><i class="fa-solid fa-sliders"></i> Card Editor</h2>
 
-                <div class="sec-label">2. Identity &amp; Role</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bcName">Full Name</label>
-                        <input type="text" id="bcName" value="Alimul Hasan">
-                    </div>
-                    <div class="field">
-                        <label for="bcRole">Job Title / Role</label>
-                        <input type="text" id="bcRole" value="Product Builder &amp; Web Developer">
-                    </div>
-                </div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bcCompany">Company / Brand</label>
-                        <input type="text" id="bcCompany" value="OmniKitHub">
-                    </div>
-                    <div class="field">
-                        <label for="bcTagline">Back Card Tagline</label>
-                        <input type="text" id="bcTagline" value="Fast, Clean &amp; Practical Digital Tools">
-                    </div>
-                </div>
+   <div class="section-title">1. Design Presets — 20 Styles</div>
+   <div class="preset-grid" id="presetGrid"></div>
 
-                <div class="sec-label">3. Contact Details</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bcPhone">Phone Number</label>
-                        <input type="text" id="bcPhone" value="+880 1700 000000">
-                    </div>
-                    <div class="field">
-                        <label for="bcEmail">Email Address</label>
-                        <input type="text" id="bcEmail" value="hello@omnikithub.com">
-                    </div>
-                </div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bcWeb">Website</label>
-                        <input type="text" id="bcWeb" value="https://www.omnikithub.com">
-                    </div>
-                    <div class="field">
-                        <label for="bcLoc">Location / Address</label>
-                        <input type="text" id="bcLoc" value="Dhaka, Bangladesh">
-                    </div>
-                </div>
+   <div class="section-title">2. Profile & Identity</div>
+   <div class="two-col">
+    <div class="field"><label for="bcName">Full Name</label><input id="bcName" value="Alex Morgan" maxlength="48"></div>
+    <div class="field"><label for="bcRole">Job Title / Role</label><input id="bcRole" value="Creative Director" maxlength="55"></div>
+   </div>
+   <div class="two-col">
+    <div class="field"><label for="bcCompany">Company / Brand</label><input id="bcCompany" value="Studio North" maxlength="45"></div>
+    <div class="field"><label for="bcTagline">Tagline</label><input id="bcTagline" value="Ideas into meaningful experiences" maxlength="75"></div>
+   </div>
+   <div class="two-col">
+    <div class="field">
+     <label for="bcPhoto">Profile Photo</label>
+     <input type="file" id="bcPhoto" accept="image/*">
+     <img id="photoThumb" class="upload-preview" alt="Profile preview">
+    </div>
+    <div class="field">
+     <label for="bcLogo">Company Logo</label>
+     <input type="file" id="bcLogo" accept="image/*">
+     <img id="logoThumb" class="logo-preview" alt="Logo preview">
+    </div>
+   </div>
 
-                <div class="sec-label">4. Colors &amp; Typography</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="bcAccent">Accent Color</label>
-                        <input type="color" id="bcAccent" value="#2563eb">
-                    </div>
-                    <div class="field">
-                        <label for="bcFrontBg">Front BG</label>
-                        <input type="color" id="bcFrontBg" value="#ffffff">
-                    </div>
-                    <div class="field">
-                        <label for="bcBackBg">Back BG</label>
-                        <input type="color" id="bcBackBg" value="#0f172a">
-                    </div>
-                </div>
+   <div class="section-title">3. Contact Details</div>
+   <div class="two-col">
+    <div class="field"><label for="bcPhone">Phone</label><input id="bcPhone" type="tel" value="+1 555 010 2020"></div>
+    <div class="field"><label for="bcEmail">Email</label><input id="bcEmail" type="email" value="hello@example.com"></div>
+   </div>
+   <div class="two-col">
+    <div class="field"><label for="bcWeb">Website</label><input id="bcWeb" type="url" value="https://example.com"></div>
+    <div class="field"><label for="bcWhatsApp">WhatsApp</label><input id="bcWhatsApp" type="tel" placeholder="+1 555 010 2020"></div>
+   </div>
 
-                <div class="field">
-                    <label for="bcFont">Font Family</label>
-                    <select id="bcFont">
-                        <option value="'Poppins', sans-serif" selected>Poppins Clean</option>
-                        <option value="'Montserrat', sans-serif">Montserrat Modern</option>
-                        <option value="'Playfair Display', serif">Playfair Editorial</option>
-                    </select>
-                </div>
+   <div class="section-title">4. Address</div>
+   <div class="field"><label for="bcAddress">Street Address</label><input id="bcAddress" placeholder="123 Business Avenue"></div>
+   <div class="two-col">
+    <div class="field"><label for="bcCity">City</label><input id="bcCity" placeholder="New York"></div>
+    <div class="field"><label for="bcCountry">Country</label><input id="bcCountry" placeholder="United States"></div>
+   </div>
 
-                <div class="action-row">
-                    <button type="button" id="dlFrontPngBtn" class="btn btn-primary"><i class="fa-solid fa-download"></i> Export Front PNG</button>
-                    <button type="button" id="dlBackPngBtn" class="btn"><i class="fa-solid fa-download"></i> Export Back PNG</button>
-                    <button type="button" id="printCardBtn" class="btn"><i class="fa-solid fa-print"></i> Print Cards</button>
-                    <button type="button" id="resetCardBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
+   <div class="section-title">5. Social Links</div>
+   <p class="option-note">Add your public profile URLs. Only filled links are included in the preview and contact export.</p>
+   <div class="social-fields">
+    <div class="field"><label for="bcInstagram"><i class="fa-brands fa-instagram"></i> Instagram</label><input id="bcInstagram" placeholder="https://instagram.com/username"></div>
+    <div class="field"><label for="bcFacebook"><i class="fa-brands fa-facebook"></i> Facebook</label><input id="bcFacebook" placeholder="https://facebook.com/username"></div>
+    <div class="field"><label for="bcLinkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</label><input id="bcLinkedin" placeholder="https://linkedin.com/in/username"></div>
+    <div class="field"><label for="bcX"><i class="fa-brands fa-x-twitter"></i> X / Twitter</label><input id="bcX" placeholder="https://x.com/username"></div>
+    <div class="field"><label for="bcYoutube"><i class="fa-brands fa-youtube"></i> YouTube</label><input id="bcYoutube" placeholder="https://youtube.com/@channel"></div>
+    <div class="field"><label for="bcTiktok"><i class="fa-brands fa-tiktok"></i> TikTok</label><input id="bcTiktok" placeholder="https://tiktok.com/@username"></div>
+    <div class="field"><label for="bcPinterest"><i class="fa-brands fa-pinterest"></i> Pinterest</label><input id="bcPinterest" placeholder="https://pinterest.com/username"></div>
+    <div class="field"><label for="bcGithub"><i class="fa-brands fa-github"></i> GitHub</label><input id="bcGithub" placeholder="https://github.com/username"></div>
+   </div>
 
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Front &amp; Back Card Preview
-                </h2>
-                <div class="card-stage">
-                    <span class="card-label-tag">Front Side Preview</span>
-                    <div class="b-card-front" id="cardFront">
-                        <div class="bc-top-row">
-                            <div>
-                                <h3 class="bc-name" id="outBcName">Alimul Hasan</h3>
-                                <p class="bc-role" id="outBcRole">Product Builder &amp; Web Developer</p>
-                            </div>
-                            <span class="bc-company-pill" id="outBcCompany">OmniKitHub</span>
-                        </div>
-                        <div class="bc-contacts">
-                            <div class="bc-contact-line"><i class="fa-solid fa-phone"></i> <span id="outBcPhone"></span></div>
-                            <div class="bc-contact-line"><i class="fa-solid fa-envelope"></i> <span id="outBcEmail"></span></div>
-                            <div class="bc-contact-line"><i class="fa-solid fa-globe"></i> <span id="outBcWeb"></span></div>
-                            <div class="bc-contact-line"><i class="fa-solid fa-location-dot"></i> <span id="outBcLoc"></span></div>
-                        </div>
-                    </div>
+   <div class="section-title">6. Professional Links</div>
+   <div class="two-col">
+    <div class="field"><label for="bcPortfolio">Portfolio</label><input id="bcPortfolio" placeholder="https://portfolio.example.com"></div>
+    <div class="field"><label for="bcBooking">Booking Link</label><input id="bcBooking" placeholder="https://calendly.com/you"></div>
+   </div>
+   <div class="two-col">
+    <div class="field"><label for="bcBehance">Behance</label><input id="bcBehance" placeholder="https://behance.net/username"></div>
+    <div class="field"><label for="bcDribbble">Dribbble</label><input id="bcDribbble" placeholder="https://dribbble.com/username"></div>
+   </div>
 
-                    <span class="card-label-tag">Back Side Preview</span>
-                    <div class="b-card-back" id="cardBack">
-                        <div class="bc-back-brand" id="outBackBrand">OmniKitHub</div>
-                        <div class="bc-back-tag" id="outBackTag">Fast, Clean &amp; Practical Digital Tools</div>
-                        <div class="bc-back-web" id="outBackWeb">https://www.omnikithub.com</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+   <div class="section-title">7. Branding & Design</div>
+   <div class="field">
+    <label for="bcFont">Typography — 20 Font Options</label>
+    <select id="bcFont">
+     <option value="Arial, sans-serif">Arial</option>
+     <option value="Helvetica, sans-serif">Helvetica</option>
+     <option value="Verdana, sans-serif">Verdana</option>
+     <option value="Tahoma, sans-serif">Tahoma</option>
+     <option value="Trebuchet MS, sans-serif">Trebuchet MS</option>
+     <option value="Georgia, serif">Georgia</option>
+     <option value="Times New Roman, serif">Times New Roman</option>
+     <option value="Palatino Linotype, serif">Palatino Linotype</option>
+     <option value="Courier New, monospace">Courier New</option>
+     <option value="monospace">System Monospace</option>
+     <option value="system-ui, sans-serif">System UI</option>
+     <option value="ui-sans-serif, sans-serif">UI Sans</option>
+     <option value="ui-serif, serif">UI Serif</option>
+     <option value="Impact, sans-serif">Impact</option>
+     <option value="Lucida Sans Unicode, sans-serif">Lucida Sans</option>
+     <option value="Garamond, serif">Garamond</option>
+     <option value="Bookman Old Style, serif">Bookman</option>
+     <option value="Arial Black, sans-serif">Arial Black</option>
+     <option value="Franklin Gothic Medium, sans-serif">Franklin Gothic</option>
+     <option value="Comic Sans MS, cursive">Comic Sans</option>
+    </select>
+   </div>
 
-        <!-- Helpful Content Guide (500+ Words, Clean AdSense-Friendly Structure) -->
-        <article class="studio-guide-card">
-            <div class="guide-header-box">
-                <h2>Complete Guide to Designing Effective Business &amp; Visiting Cards</h2>
-                <p>Practical layout tips, typography advice, and step-by-step instructions to create print-ready and digital visiting cards using OmniKitHub Business Card Studio.</p>
-            </div>
+   <div class="field">
+    <label>Color Themes — 20 Palettes</label>
+    <div class="preset-grid" id="paletteGrid"></div>
+   </div>
 
-            <div class="guide-grid">
-                <div class="guide-box">
-                    <h3><i class="fa-solid fa-sliders"></i> 1. Choose a Clear Layout</h3>
-                    <p>Start with a preset that matches your field—modern blue for tech and product work, dark styling for executive or studio branding, or classic serif for formal and editorial roles.</p>
-                </div>
-                <div class="guide-box">
-                    <h3><i class="fa-solid fa-text-height"></i> 2. Keep Text Scannable</h3>
-                    <p>Prioritize your full name, role, and brand name on the front face, followed by essential contact channels such as phone, email, website, and city so recipients can reach you quickly.</p>
-                </div>
-                <div class="guide-box">
-                    <h3><i class="fa-solid fa-file-export"></i> 3. Export &amp; Print Cleanly</h3>
-                    <p>Download high-resolution PNG files for the front and back sides to share digitally or send to a print shop, or use the print option for quick physical copies.</p>
-                </div>
-            </div>
+   <div class="three-col">
+    <div class="field"><label for="bcAccent">Accent</label><input type="color" id="bcAccent" value="#2563eb"></div>
+    <div class="field"><label for="bcFrontBg">Front Background</label><input type="color" id="bcFrontBg" value="#ffffff"></div>
+    <div class="field"><label for="bcBackBg">Back Background</label><input type="color" id="bcBackBg" value="#0f172a"></div>
+   </div>
 
-            <h3 class="section-sub">How to Use Business Card Studio Step by Step</h3>
-            <p>Creating a polished business card in Business Card Studio takes only a few minutes and requires no desktop software installation or account registration. First, select one of the four built-in card presets in the left control panel to establish a balanced starting palette and visual mood. Every change you make updates the live front and back card previews immediately, allowing you to judge spacing, contrast, and readability as you type.</p>
-            <p>Next, fill in your personal and business identity fields: your full name, job title or specialty, company or brand name, and a concise tagline for the reverse side. In the contact section, enter accurate details for your phone number, email address, website URL, and location. Keeping contact lines concise prevents crowding and ensures every detail remains crisp even on standard compact card dimensions.</p>
-            <p>Once your information is in place, fine-tune the accent color, front background, back background, and font family. Your draft is saved automatically in your browser so you can return and refine it later without losing progress.</p>
+   <div class="two-col">
+    <div class="field">
+     <label for="bcLayout">Card Layout</label>
+     <select id="bcLayout">
+      <option value="standard">Standard</option>
+      <option value="minimal">Minimal</option>
+      <option value="centered">Centered</option>
+      <option value="bold">Bold Accent</option>
+      <option value="corporate">Corporate</option>
+     </select>
+    </div>
+    <div class="field">
+     <label for="bcShape">Corner Style</label>
+     <select id="bcShape">
+      <option value="13px">Rounded</option>
+      <option value="3px">Almost Square</option>
+      <option value="22px">Extra Rounded</option>
+     </select>
+    </div>
+   </div>
 
-            <h3 class="section-sub">Best Practices for Print &amp; Digital Sharing</h3>
-            <ul class="guide-list">
-                <li><strong>Maintain strong text contrast:</strong> Pair light text with dark backgrounds and dark text with light backgrounds so contact information stays easy to read in any lighting.</li>
-                <li><strong>Avoid overloading every line:</strong> A business card works best as a quick reference point rather than a full brochure. Highlight only your primary contact channels and core identity.</li>
-                <li><strong>Check spelling and links before exporting:</strong> Verify email addresses, phone numbers, and website URLs before downloading the front and back PNG assets or printing copies.</li>
-                <li><strong>Match your broader brand identity:</strong> Align your accent color and font choice with your website, portfolio, or resume so clients recognize your brand across every touchpoint.</li>
-            </ul>
+   <div class="section-title">8. QR Code</div>
+   <div class="field">
+    <label for="bcQrValue">QR Code Content</label>
+    <input id="bcQrValue" value="https://www.omnikithub.com" placeholder="Enter a website URL or text">
+   </div>
+   <div class="qr-box">
+    <div id="qrCode" aria-label="QR code preview"></div>
+    <div>
+     <button type="button" class="studio-btn" id="generateQrBtn"><i class="fa-solid fa-qrcode"></i> Generate QR</button>
+     <p class="small-muted">The QR code is generated in your browser and shown on the back of your card.</p>
+    </div>
+   </div>
 
-            <h3 class="section-sub">Frequently Asked Questions</h3>
-            <p><strong>Is Business Card Studio free to use?</strong> Yes, you can design, preview, print, and export business cards online for free with no sign-up required.</p>
-            <p><strong>Are my contact details uploaded to an external server?</strong> No. All editing, draft saving, and PNG image generation run directly inside your web browser for privacy and speed.</p>
-        </article>
-    </main>
+   <div class="section-title">9. Export & Share</div>
+   <div class="action-row">
+    <button class="studio-btn primary" id="exportFront"><i class="fa-solid fa-download"></i> Front PNG</button>
+    <button class="studio-btn primary" id="exportBack"><i class="fa-solid fa-download"></i> Back PNG</button>
+    <button class="studio-btn" id="exportBoth"><i class="fa-solid fa-images"></i> Export Both</button>
+    <button class="studio-btn" id="exportVcf"><i class="fa-solid fa-address-book"></i> Contact VCF</button>
+    <button class="studio-btn" id="copyDetails"><i class="fa-regular fa-copy"></i> Copy Details</button>
+    <button class="studio-btn" id="shareCard"><i class="fa-solid fa-share-nodes"></i> Share</button>
+    <button class="studio-btn" id="printCard"><i class="fa-solid fa-print"></i> Print</button>
+    <button class="studio-btn" id="resetCard"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+   </div>
 
-    <footer class="footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <a href="../index.html" class="logo">
-                    <i class="fa-solid fa-toolbox logo-icon"></i>
-                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
-                </a>
-                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
-            </div>
-            <div class="footer-links">
-                <h4>Legal &amp; Pages</h4>
-                <ul>
-                    <li><a href="../pages/about.html">About Us</a></li>
-                    <li><a href="../pages/contact.html">Contact Us</a></li>
-                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="../pages/terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 OmniKitHub.com. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+   <div class="section-title">10. Draft History</div>
+   <div class="history-row">
+    <select id="historySelect"><option value="">Saved drafts appear here</option></select>
+    <button type="button" id="restoreDraft">Restore</button>
+   </div>
+   <div class="action-row">
+    <button class="studio-btn" id="saveDraft"><i class="fa-solid fa-floppy-disk"></i> Save Snapshot</button>
+    <button class="studio-btn danger" id="clearHistory"><i class="fa-regular fa-trash-can"></i> Clear History</button>
+   </div>
+   <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+  </section>
 
-    <script src="../script.js"></script>
-    <script>
-    (function(){
-        const $ = id => document.getElementById(id);
-        const DRAFT_KEY = 'omnikit_business_card_v1';
+  <section class="panel preview-panel" id="previewPanel">
+   <div class="preview-toolbar">
+    <h2><i class="fa-regular fa-eye"></i> Live Preview</h2>
+    <div class="preview-switch no-print">
+     <button type="button" class="active" data-preview="desktop">Desktop</button>
+     <button type="button" data-preview="mobile">Mobile</button>
+     <button type="button" id="previewDark">Dark Preview</button>
+    </div>
+   </div>
 
-        const bcName = $('bcName'), bcRole = $('bcRole'), bcCompany = $('bcCompany'), bcTagline = $('bcTagline');
-        const bcPhone = $('bcPhone'), bcEmail = $('bcEmail'), bcWeb = $('bcWeb'), bcLoc = $('bcLoc');
-        const bcAccent = $('bcAccent'), bcFrontBg = $('bcFrontBg'), bcBackBg = $('bcBackBg'), bcFont = $('bcFont');
-        const statusMsg = $('statusMsg');
+   <div class="card-stage" id="cardStage">
+    <div class="card-label">Front Side</div>
+    <div class="business-card front" id="cardFront">
+     <div class="card-top">
+      <div class="card-identity">
+       <img class="card-avatar" id="outPhoto" alt="Profile" style="display:none">
+       <h3 class="card-name" id="outName">Alex Morgan</h3>
+       <p class="card-role" id="outRole">Creative Director</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:7px">
+       <img class="card-logo" id="outLogo" alt="Company logo" style="display:none">
+       <span class="card-company" id="outCompany">Studio North</span>
+      </div>
+     </div>
+     <div>
+      <div class="card-contact-grid">
+       <div class="card-contact"><i class="fa-solid fa-phone"></i><span id="outPhone"></span></div>
+       <div class="card-contact"><i class="fa-solid fa-envelope"></i><span id="outEmail"></span></div>
+       <div class="card-contact"><i class="fa-solid fa-globe"></i><span id="outWeb"></span></div>
+       <div class="card-contact"><i class="fa-solid fa-location-dot"></i><span id="outLocation"></span></div>
+      </div>
+      <div class="card-social" id="outSocial"></div>
+     </div>
+    </div>
 
-        const presets = {
-            modern: { accent: '#2563eb', frontBg: '#ffffff', backBg: '#0f172a', font: "'Poppins', sans-serif" },
-            executive: { accent: '#f59e0b', frontBg: '#0f172a', backBg: '#1e293b', font: "'Montserrat', sans-serif" },
-            editorial: { accent: '#9f1239', frontBg: '#fffbf5', backBg: '#4c0519', font: "'Playfair Display', serif" },
-            emerald: { accent: '#059669', frontBg: '#ffffff', backBg: '#064e3b', font: "'Poppins', sans-serif" }
-        };
+    <div class="card-label">Back Side</div>
+    <div class="business-card back" id="cardBack">
+     <div class="back-brand" id="outBackCompany">Studio North</div>
+     <div class="back-tagline" id="outTagline">Ideas into meaningful experiences</div>
+     <div class="back-website" id="outBackWeb">https://example.com</div>
+     <div class="qr-preview" id="outQr"></div>
+     <div class="card-back-footer" id="outBackFooter">Connect with us</div>
+    </div>
+   </div>
+   <p class="small-muted" style="margin:12px 2px 0">Tip: For best print results, use concise text and check the card at actual size before printing.</p>
+  </section>
+ </div>
 
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
+ <article class="panel guide-card">
+  <h2>Free Online Business Card Maker: Create a Professional Visiting Card</h2>
+  <p>A business card is a compact introduction to your professional identity. It gives potential customers, clients, colleagues and partners a simple way to remember your name and contact your business. A carefully designed card can communicate your brand personality, establish credibility and make it easier for people to continue a conversation after a meeting. OmniKitHub Business Card Studio is a free online business card maker that helps you create a digital or printable design directly in your browser.</p>
 
-        function isLightHex(hex) {
-            const clean = String(hex || '#ffffff').replace('#', '');
-            if (clean.length !== 6) return true;
-            const r = parseInt(clean.slice(0, 2), 16);
-            const g = parseInt(clean.slice(2, 4), 16);
-            const b = parseInt(clean.slice(4, 6), 16);
-            return (r * 0.299 + g * 0.587 + b * 0.114) > 150;
-        }
+  <h3>What Is Business Card Studio?</h3>
+  <p>Business Card Studio is a browser-based visiting card generator. It combines profile information, contact details, company branding, social media links, professional portfolio links and QR code creation in one editor. You can change the appearance of your card while watching the preview update. The tool is designed for freelancers, business owners, consultants, designers, developers, sales professionals, agencies and people who need a simple professional contact card.</p>
+  <p>You do not need advanced graphic design knowledge to get started. Choose a preset, enter your information, adjust the colors and typography, and review both sides of the card. When your design is ready, export the front and back as PNG images, print the design or save your contact information as a VCF file.</p>
 
-        function saveDraft() {
-            try {
-                localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                    name: bcName.value, role: bcRole.value, company: bcCompany.value, tagline: bcTagline.value,
-                    phone: bcPhone.value, email: bcEmail.value, web: bcWeb.value, loc: bcLoc.value,
-                    accent: bcAccent.value, frontBg: bcFrontBg.value, backBg: bcBackBg.value, font: bcFont.value
-                }));
-            } catch (_) {}
-        }
+  <h3>How to Use the Business Card Maker</h3>
+  <ol>
+   <li><strong>Choose a design:</strong> Start with one of the built-in visual presets. Each preset applies a coordinated accent color, front background and back background.</li>
+   <li><strong>Add your profile:</strong> Enter your name, job title, company and a short tagline. Upload a profile photo or company logo if you want to use one.</li>
+   <li><strong>Enter contact information:</strong> Add a phone number, email address, website and WhatsApp number. Include a business address when it is useful to your audience.</li>
+   <li><strong>Add social and professional links:</strong> Include relevant public profiles such as LinkedIn, Instagram, GitHub, YouTube, Behance or your portfolio website.</li>
+   <li><strong>Customize the design:</strong> Select a font, color palette, card layout and corner style. Use a strong contrast between the background and text.</li>
+   <li><strong>Create a QR code:</strong> Enter a website URL or other short text. Generate the QR code and check that it appears on the reverse side.</li>
+   <li><strong>Preview and export:</strong> Check the desktop and mobile preview. Download each side as a PNG, export your contact as a VCF file or use the print option.</li>
+  </ol>
 
-        function loadDraft() {
-            try {
-                const raw = localStorage.getItem(DRAFT_KEY);
-                if (!raw) return;
-                const d = JSON.parse(raw);
-                if (typeof d.name === 'string') bcName.value = d.name;
-                if (typeof d.role === 'string') bcRole.value = d.role;
-                if (typeof d.company === 'string') bcCompany.value = d.company;
-                if (typeof d.tagline === 'string') bcTagline.value = d.tagline;
-                if (typeof d.phone === 'string') bcPhone.value = d.phone;
-                if (typeof d.email === 'string') bcEmail.value = d.email;
-                if (typeof d.web === 'string') bcWeb.value = d.web;
-                if (typeof d.loc === 'string') bcLoc.value = d.loc;
-                if (d.accent) bcAccent.value = d.accent;
-                if (d.frontBg) bcFrontBg.value = d.frontBg;
-                if (d.backBg) bcBackBg.value = d.backBg;
-                if (d.font) bcFont.value = d.font;
-            } catch (_) {}
-        }
+  <h3>Features of This Online Visiting Card Generator</h3>
+  <p><strong>Multiple design presets:</strong> A collection of ready-made visual styles helps you begin with a consistent design. Presets are useful when you want a modern, minimal, elegant, corporate or creative appearance without manually choosing every color.</p>
+  <p><strong>Profile photo and company logo:</strong> A profile image can make a personal business card easier to recognize. A company logo helps maintain a consistent brand identity. Use clear, appropriately sized images and avoid low-resolution graphics.</p>
+  <p><strong>Contact and address information:</strong> Phone, email, website, WhatsApp and location fields keep important communication details together. You should only publish information that you are comfortable sharing publicly.</p>
+  <p><strong>Social and professional profiles:</strong> Add selected social channels and professional destinations. LinkedIn can be useful for business networking, GitHub for software developers, Behance for designers and a portfolio link for independent professionals.</p>
+  <p><strong>QR code support:</strong> A QR code can direct someone to your website, portfolio, booking page or another useful destination. Keep the destination short and test the code with a phone before printing.</p>
+  <p><strong>PNG and VCF exports:</strong> PNG images are convenient for digital sharing and printing workflows. A VCF contact file can be imported into many address-book applications. A VCF file is a contact format, not a signed Apple Wallet pass.</p>
+  <p><strong>Automatic draft saving:</strong> The editor can save the current design in browser storage. You can also save snapshots to the local draft history and restore a previous version in the same browser.</p>
 
-        function renderCard() {
-            const nameVal = bcName.value || 'Your Name';
-            const roleVal = bcRole.value || 'Your Title';
-            const compVal = bcCompany.value || 'Company';
-            const tagVal = bcTagline.value || '';
-            const phoneVal = bcPhone.value || '';
-            const emailVal = bcEmail.value || '';
-            const webVal = bcWeb.value || '';
-            const locVal = bcLoc.value || '';
-            const accent = bcAccent.value;
-            const frontBg = bcFrontBg.value;
-            const backBg = bcBackBg.value;
+  <h3>Why Design Quality Matters</h3>
+  <p>A business card has limited space, so visual hierarchy is important. Your name should be easy to find, and your role or business name should explain what you do. Contact details should remain readable at the physical size of the card. Too many icons, colors or long social links can make a small design feel crowded. Choose only the information that helps the recipient take the next step.</p>
+  <p>Color is another important part of the design. A restrained palette often looks more professional than many competing colors. Dark cards can look elegant, but they need sufficient contrast. Light cards are familiar and often easy to print. Whichever style you choose, review the preview before downloading it.</p>
 
-            $('outBcName').textContent = nameVal;
-            $('outBcRole').textContent = roleVal;
-            $('outBcCompany').textContent = compVal;
-            $('outBcPhone').textContent = phoneVal;
-            $('outBcEmail').textContent = emailVal;
-            $('outBcWeb').textContent = webVal;
-            $('outBcLoc').textContent = locVal;
+  <h3>Business Card Design Comparison</h3>
+  <table>
+   <thead><tr><th>Design Type</th><th>Best For</th><th>Visual Character</th></tr></thead>
+   <tbody>
+    <tr><td>Minimal</td><td>Consultants and freelancers</td><td>Simple, clean and focused</td></tr>
+    <tr><td>Corporate</td><td>Companies and sales teams</td><td>Structured and professional</td></tr>
+    <tr><td>Creative</td><td>Designers and creators</td><td>Expressive and distinctive</td></tr>
+    <tr><td>Elegant</td><td>Premium services</td><td>Refined typography and color</td></tr>
+    <tr><td>Modern</td><td>Technology and startups</td><td>Contemporary and flexible</td></tr>
+   </tbody>
+  </table>
 
-            $('outBackBrand').textContent = compVal;
-            $('outBackTag').textContent = tagVal;
-            $('outBackWeb').textContent = webVal;
+  <h3>Who Can Use a Digital Business Card?</h3>
+  <p>Freelancers can share their name, specialty, portfolio and preferred contact channel with potential clients. Small business owners can create a consistent card for networking and customer introductions. Consultants can use a QR code to connect people with a booking page. Developers can include GitHub and portfolio links, while creative professionals can highlight visual work through Behance or other portfolio platforms. Sales teams can use a common design system so that every team member presents the same brand identity.</p>
 
-            const frontEl = $('cardFront');
-            const backEl = $('cardBack');
-            frontEl.style.setProperty('--bc-accent', accent);
-            backEl.style.setProperty('--bc-accent', accent);
-            frontEl.style.fontFamily = bcFont.value;
-            backEl.style.fontFamily = bcFont.value;
+  <h3>Privacy and Local Processing</h3>
+  <p>Your card details are entered into the page and processed by browser JavaScript. The tool uses local browser storage for draft settings and history. This means saved drafts are normally available only in the same browser profile and device. Clearing browser data can remove them. Uploaded photos and logos are used for the current browser session and are not automatically uploaded by this editor. The QR code library runs in the browser. As with any online tool, review third-party scripts and your browser environment if you have strict privacy requirements. Do not place confidential or sensitive information on a public business card.</p>
 
-            frontEl.style.background = frontBg;
-            frontEl.style.color = isLightHex(frontBg) ? '#0f172a' : '#f8fafc';
+  <h3>Frequently Asked Questions</h3>
+  <p><strong>Is this business card maker free?</strong><br>Yes. You can use the editor, presets, QR code feature, preview and available exports without paying for the tool.</p>
+  <p><strong>Can I create both sides of a business card?</strong><br>Yes. The editor provides a front design and a separate reverse design with your brand name, tagline, website and QR code.</p>
+  <p><strong>Can I use my own logo?</strong><br>Yes. Upload an image file using the Company Logo field. The logo is displayed in the front preview.</p>
+  <p><strong>Can I save my design?</strong><br>The current design is saved in your browser's local storage. You can also save a named snapshot in the draft history. Browser storage is not a cloud backup.</p>
+  <p><strong>What is a VCF file?</strong><br>VCF, also called vCard, is a widely supported format for exchanging contact information between address-book applications.</p>
+  <p><strong>Does this create an Apple Wallet pass?</strong><br>No. A valid Apple Wallet pass requires issuer signing credentials and a properly configured pass. This tool exports contact information as VCF instead.</p>
+  <p><strong>Can I print my design?</strong><br>Yes. Use Print Cards to open your browser's print dialog. Check paper size, scaling and printer settings before printing a large batch.</p>
 
-            backEl.style.background = `linear-gradient(135deg, ${backBg} 0%, ${accent} 180%)`;
-            backEl.style.color = isLightHex(backBg) ? '#0f172a' : '#ffffff';
+  <h3>Final Thoughts</h3>
+  <p>A useful business card is clear, accurate and easy to act on. Focus on your name, role, company and preferred contact methods. Use social links and QR codes only when they provide a real benefit to the recipient. With OmniKitHub Business Card Studio, you can create a professional starting design, review it on different screen sizes and export files for sharing or printing. Always test your contact information and QR destination before distributing the finished card.</p>
+ </article>
+</main>
 
-            $('outBcCompany').style.background = `${accent}22`;
-            $('outBcCompany').style.color = isLightHex(frontBg) ? accent : '#ffffff';
+<footer class="footer">
+ <div class="container footer-container">
+  <div class="footer-brand">
+   <a href="../index.html" class="logo">
+    <i class="fa-solid fa-toolbox logo-icon"></i>
+    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+   </a>
+   <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+  </div>
+  <div class="footer-links">
+   <h4>Legal &amp; Pages</h4>
+   <ul>
+    <li><a href="../pages/about.html">About Us</a></li>
+    <li><a href="../pages/contact.html">Contact Us</a></li>
+    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+    <li><a href="../pages/terms.html">Terms of Service</a></li>
+   </ul>
+  </div>
+ </div>
+ <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
+</footer>
 
-            saveDraft();
-        }
+<script src="../script.js"></script>
+<script>
+(function(){
+"use strict";
 
-        function exportSidePng(side) {
-            const w = 1050, h = 600;
-            const c = document.createElement('canvas');
-            c.width = w;
-            c.height = h;
-            const ctx = c.getContext('2d');
-            const fam = bcFont.value.includes('Playfair') ? 'Georgia, serif' : 'Arial, sans-serif';
-            const accent = bcAccent.value;
+const $ = id => document.getElementById(id);
+const DRAFT_KEY = "omnikithub_business_card_v3";
+const HISTORY_KEY = "omnikithub_business_card_history_v3";
 
-            if (side === 'front') {
-                const fBg = bcFrontBg.value;
-                const light = isLightHex(fBg);
-                const fg = light ? '#0f172a' : '#f8fafc';
-                const subFg = light ? '#475569' : '#cbd5e1';
+const fieldIds = [
+ "bcName","bcRole","bcCompany","bcTagline","bcPhone","bcEmail","bcWeb",
+ "bcWhatsApp","bcAddress","bcCity","bcCountry","bcInstagram","bcFacebook",
+ "bcLinkedin","bcX","bcYoutube","bcTiktok","bcPinterest","bcGithub",
+ "bcPortfolio","bcBooking","bcBehance","bcDribbble","bcFont","bcAccent",
+ "bcFrontBg","bcBackBg","bcLayout","bcShape","bcQrValue"
+];
 
-                ctx.fillStyle = fBg;
-                ctx.fillRect(0, 0, w, h);
+const defaults = {
+ bcName:"Alex Morgan",bcRole:"Creative Director",bcCompany:"Studio North",
+ bcTagline:"Ideas into meaningful experiences",bcPhone:"+1 555 010 2020",
+ bcEmail:"hello@example.com",bcWeb:"https://example.com",bcWhatsApp:"",
+ bcAddress:"",bcCity:"",bcCountry:"",bcInstagram:"",bcFacebook:"",
+ bcLinkedin:"",bcX:"",bcYoutube:"",bcTiktok:"",bcPinterest:"",bcGithub:"",
+ bcPortfolio:"",bcBooking:"",bcBehance:"",bcDribbble:"",
+ bcFont:"Arial, sans-serif",bcAccent:"#2563eb",bcFrontBg:"#ffffff",
+ bcBackBg:"#0f172a",bcLayout:"standard",bcShape:"13px",
+ bcQrValue:"https://www.omnikithub.com"
+};
 
-                ctx.fillStyle = accent;
-                ctx.fillRect(0, 0, 18, h);
+const presets = [
+ ["Modern Blue","#2563eb","#ffffff","#0f172a"],
+ ["Executive Dark","#f59e0b","#111827","#020617"],
+ ["Classic Ivory","#9f1239","#fffaf0","#4c0519"],
+ ["Emerald Studio","#059669","#f0fdf4","#064e3b"],
+ ["Royal Purple","#8b5cf6","#faf5ff","#2e1065"],
+ ["Ocean Teal","#0d9488","#f0fdfa","#134e4a"],
+ ["Sunset Orange","#ea580c","#fff7ed","#431407"],
+ ["Rose Gold","#be7185","#fff1f2","#3f1727"],
+ ["Minimal Black","#64748b","#ffffff","#111827"],
+ ["Corporate Navy","#3b82f6","#eff6ff","#172554"],
+ ["Luxury Gold","#d4af37","#171717","#292524"],
+ ["Fresh Lime","#65a30d","#f7fee7","#1a2e05"],
+ ["Skyline","#0284c7","#f0f9ff","#082f49"],
+ ["Burgundy","#be123c","#fff1f2","#500724"],
+ ["Graphite","#a3a3a3","#e5e5e5","#171717"],
+ ["Ocean Blue","#06b6d4","#ecfeff","#164e63"],
+ ["Forest Green","#4d7c0f","#f7fee7","#14532d"],
+ ["Lavender","#a78bfa","#f5f3ff","#312e81"],
+ ["Copper","#c2410c","#fff7ed","#431407"],
+ ["Monochrome","#525252","#fafafa","#262626"]
+];
 
-                ctx.fillStyle = fg;
-                ctx.font = `bold 44px ${fam}`;
-                ctx.textAlign = 'left';
-                ctx.fillText(bcName.value || 'Your Name', 64, 130);
+const palettes = [
+ ["Blue","#2563eb","#ffffff","#0f172a"],
+ ["Navy","#60a5fa","#eff6ff","#172554"],
+ ["Emerald","#059669","#ecfdf5","#064e3b"],
+ ["Purple","#8b5cf6","#faf5ff","#2e1065"],
+ ["Rose","#e11d48","#fff1f2","#4c0519"],
+ ["Orange","#ea580c","#fff7ed","#431407"],
+ ["Teal","#0d9488","#f0fdfa","#134e4a"],
+ ["Gold","#d4af37","#171717","#292524"],
+ ["Slate","#64748b","#f8fafc","#1e293b"],
+ ["Cyan","#0891b2","#ecfeff","#164e63"],
+ ["Red","#dc2626","#fef2f2","#450a0a"],
+ ["Indigo","#4f46e5","#eef2ff","#1e1b4b"],
+ ["Lime","#65a30d","#f7fee7","#1a2e05"],
+ ["Pink","#db2777","#fdf2f8","#500724"],
+ ["Brown","#a16207","#fffbeb","#422006"],
+ ["Gray","#737373","#fafafa","#262626"],
+ ["Aqua","#0f766e","#f0fdfa","#042f2e"],
+ ["Violet","#7c3aed","#f5f3ff","#2e1065"],
+ ["Coral","#f97316","#fff7ed","#7c2d12"],
+ ["Steel","#475569","#f1f5f9","#0f172a"]
+];
 
-                ctx.fillStyle = accent;
-                ctx.font = `bold 24px ${fam}`;
-                ctx.fillText(bcRole.value || 'Role', 64, 174);
+let photoData = "";
+let logoData = "";
+let qrReady = false;
+let currentPreset = 0;
+let previewMode = "desktop";
+let previewDark = false;
 
-                ctx.fillStyle = subFg;
-                ctx.font = `bold 20px ${fam}`;
-                ctx.textAlign = 'right';
-                ctx.fillText(bcCompany.value || 'Company', w - 56, 130);
+function status(message){
+ $("statusMsg").textContent = message || "";
+}
 
-                ctx.strokeStyle = light ? '#e2e8f0' : 'rgba(255,255,255,0.2)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(64, 340);
-                ctx.lineTo(w - 56, 340);
-                ctx.stroke();
+function getData(){
+ const data = {};
+ fieldIds.forEach(id => data[id] = $(id).value);
+ data.photoData = photoData;
+ data.logoData = logoData;
+ data.currentPreset = currentPreset;
+ return data;
+}
 
-                ctx.textAlign = 'left';
-                ctx.fillStyle = fg;
-                ctx.font = `600 22px ${fam}`;
-                ctx.fillText(`Phone: ${bcPhone.value || '-'}`, 64, 405);
-                ctx.fillText(`Email: ${bcEmail.value || '-'}`, 540, 405);
-                ctx.fillText(`Web: ${bcWeb.value || '-'}`, 64, 465);
-                ctx.fillText(`Location: ${bcLoc.value || '-'}`, 540, 465);
-            } else {
-                const bBg = bcBackBg.value;
-                const grad = ctx.createLinearGradient(0, 0, w, h);
-                grad.addColorStop(0, bBg);
-                grad.addColorStop(1, accent);
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, w, h);
+function applyData(data){
+ if(!data || typeof data !== "object") return;
+ fieldIds.forEach(id => {
+  if(typeof data[id] === "string" && $(id)) $(id).value = data[id];
+ });
+ photoData = typeof data.photoData === "string" ? data.photoData : "";
+ logoData = typeof data.logoData === "string" ? data.logoData : "";
+ currentPreset = Number.isInteger(data.currentPreset) ? data.currentPreset : 0;
+ updateImagePreviews();
+ render();
+ updateActivePreset();
+}
 
-                const fg = isLightHex(bBg) ? '#0f172a' : '#ffffff';
-                ctx.fillStyle = fg;
-                ctx.textAlign = 'center';
-                ctx.font = `bold 52px ${fam}`;
-                ctx.fillText(bcCompany.value || 'Company', w / 2, 250);
+function safeSave(){
+ try{
+  localStorage.setItem(DRAFT_KEY,JSON.stringify(getData()));
+ }catch(e){
+  status("Browser storage is full. Remove large images or clear old drafts.");
+ }
+}
 
-                ctx.font = `500 24px ${fam}`;
-                ctx.fillText(bcTagline.value || '', w / 2, 310);
+function loadDraft(){
+ try{
+  const raw = localStorage.getItem(DRAFT_KEY);
+  if(raw) applyData(JSON.parse(raw));
+ }catch(e){}
+}
 
-                ctx.font = `bold 20px ${fam}`;
-                ctx.fillText(bcWeb.value || '', w / 2, 380);
-            }
+function updateImagePreviews(){
+ const photo = $("photoThumb");
+ const logo = $("logoThumb");
+ const outPhoto = $("outPhoto");
+ const outLogo = $("outLogo");
 
-            const link = document.createElement('a');
-            link.download = `business-card-${side}.png`;
-            link.href = c.toDataURL('image/png');
-            link.click();
-            setStatus(`Exported ${side.toUpperCase()} card PNG (1050 × 600 px).`);
-        }
+ photo.src = photoData || "";
+ photo.style.display = photoData ? "block" : "none";
+ logo.src = logoData || "";
+ logo.style.display = logoData ? "block" : "none";
 
-        document.querySelectorAll('.tpl-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const p = presets[btn.dataset.tpl];
-                if (!p) return;
-                document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                bcAccent.value = p.accent;
-                bcFrontBg.value = p.frontBg;
-                bcBackBg.value = p.backBg;
-                bcFont.value = p.font;
-                renderCard();
-                setStatus(`Applied "${btn.textContent.trim()}" card style.`);
-            });
-        });
+ outPhoto.src = photoData || "";
+ outPhoto.style.display = photoData ? "block" : "none";
+ outLogo.src = logoData || "";
+ outLogo.style.display = logoData ? "block" : "none";
+}
 
-        [
-            bcName, bcRole, bcCompany, bcTagline, bcPhone, bcEmail,
-            bcWeb, bcLoc, bcAccent, bcFrontBg, bcBackBg, bcFont
-        ].forEach(el => {
-            el.addEventListener('input', renderCard);
-            el.addEventListener('change', renderCard);
-        });
+function makePresetButtons(){
+ const grid = $("presetGrid");
+ presets.forEach((p,index)=>{
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "preset-btn";
+  button.dataset.index = index;
+  button.innerHTML =
+   '<span class="preset-swatch" style="background:linear-gradient(90deg,'+
+   p[2]+' 0 50%,'+p[3]+' 50% 100%);border:2px solid '+p[1]+'"></span>'+
+   p[0];
+  button.addEventListener("click",()=>applyPreset(index));
+  grid.appendChild(button);
+ });
+}
 
-        $('dlFrontPngBtn').addEventListener('click', () => exportSidePng('front'));
-        $('dlBackPngBtn').addEventListener('click', () => exportSidePng('back'));
-        $('printCardBtn').addEventListener('click', () => window.print());
-        $('resetCardBtn').addEventListener('click', () => {
-            localStorage.removeItem(DRAFT_KEY);
-            bcName.value = 'Alimul Hasan';
-            bcRole.value = 'Product Builder & Web Developer';
-            bcCompany.value = 'OmniKitHub';
-            bcTagline.value = 'Fast, Clean & Practical Digital Tools';
-            bcPhone.value = '+880 1700 000000';
-            bcEmail.value = 'hello@omnikithub.com';
-            bcWeb.value = 'https://www.omnikithub.com';
-            bcLoc.value = 'Dhaka, Bangladesh';
-            document.querySelector('.tpl-btn[data-tpl="modern"]').click();
-            setStatus('Reset to default card details.');
-        });
+function makePaletteButtons(){
+ const grid = $("paletteGrid");
+ palettes.forEach((p,index)=>{
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "preset-btn";
+  button.innerHTML =
+   '<span class="preset-swatch" style="background:linear-gradient(90deg,'+
+   p[2]+' 0 50%,'+p[3]+' 50% 100%);border:2px solid '+p[1]+'"></span>'+
+   p[0];
+  button.addEventListener("click",()=>{
+   $("bcAccent").value=p[1];
+   $("bcFrontBg").value=p[2];
+   $("bcBackBg").value=p[3];
+   render();
+   status("Applied "+p[0]+" color palette.");
+  });
+  grid.appendChild(button);
+ });
+}
 
-        loadDraft();
-        renderCard();
-    })();
-    </script>  
+function updateActivePreset(){
+ document.querySelectorAll("#presetGrid .preset-btn").forEach((button,index)=>{
+  button.classList.toggle("active",index===currentPreset);
+ });
+}
+
+function applyPreset(index){
+ const p = presets[index];
+ if(!p) return;
+ currentPreset = index;
+ $("bcAccent").value = p[1];
+ $("bcFrontBg").value = p[2];
+ $("bcBackBg").value = p[3];
+ updateActivePreset();
+ render();
+ status("Applied "+p[0]+" design.");
+}
+
+function cleanText(value){
+ return String(value || "").trim();
+}
+
+function getLocation(){
+ return [cleanText($("bcAddress").value),cleanText($("bcCity").value),cleanText($("bcCountry").value)]
+  .filter(Boolean).join(", ");
+}
+
+function safeUrl(value){
+ const v=cleanText(value);
+ if(!v) return "";
+ try{
+  const u=new URL(v);
+  return ["http:","https:"].includes(u.protocol) ? u.href : "";
+ }catch(e){return "";}
+}
+
+function renderSocial(){
+ const social = [
+  ["Instagram","bcInstagram","fa-instagram"],
+  ["Facebook","bcFacebook","fa-facebook"],
+  ["LinkedIn","bcLinkedin","fa-linkedin"],
+  ["X","bcX","fa-x-twitter"],
+  ["YouTube","bcYoutube","fa-youtube"],
+  ["TikTok","bcTiktok","fa-tiktok"],
+  ["Pinterest","bcPinterest","fa-pinterest"],
+  ["GitHub","bcGithub","fa-github"]
+ ];
+ const target=$("outSocial");
+ target.replaceChildren();
+ social.forEach(([name,id,icon])=>{
+  const url=safeUrl($(id).value);
+  if(!url) return;
+  const item=document.createElement("span");
+  const i=document.createElement("i");
+  i.className="fa-brands "+icon;
+  item.append(i,document.createTextNode(" "+name));
+  target.appendChild(item);
+ });
+}
+
+function render(){
+ const name=cleanText($("bcName").value)||"Your Name";
+ const role=cleanText($("bcRole").value)||"Your Role";
+ const company=cleanText($("bcCompany").value)||"Your Company";
+ const tagline=cleanText($("bcTagline").value);
+ const phone=cleanText($("bcPhone").value);
+ const email=cleanText($("bcEmail").value);
+ const web=cleanText($("bcWeb").value);
+ const location=getLocation();
+ const accent=$("bcAccent").value;
+ const frontBg=$("bcFrontBg").value;
+ const backBg=$("bcBackBg").value;
+ const font=$("bcFont").value;
+ const layout=$("bcLayout").value;
+
+ $("outName").textContent=name;
+ $("outRole").textContent=role;
+ $("outCompany").textContent=company;
+ $("outPhone").textContent=phone;
+ $("outEmail").textContent=email;
+ $("outWeb").textContent=web;
+ $("outLocation").textContent=location;
+ $("outBackCompany").textContent=company;
+ $("outTagline").textContent=tagline;
+ $("outBackWeb").textContent=web;
+ $("outBackFooter").textContent=phone || email || "Connect with us";
+
+ const front=$("cardFront");
+ const back=$("cardBack");
+ front.style.background=frontBg;
+ front.style.color=isLight(frontBg)?"#172033":"#ffffff";
+ front.style.fontFamily=font;
+ front.style.borderRadius=$("bcShape").value;
+ front.style.setProperty("--studio-accent",accent);
+ back.style.background="linear-gradient(135deg,"+backBg+", "+accent+")";
+ back.style.fontFamily=font;
+ back.style.borderRadius=$("bcShape").value;
+ back.style.setProperty("--studio-accent",accent);
+ $("outCompany").style.background=accent+"22";
+ $("outCompany").style.color=isLight(frontBg)?accent:"#ffffff";
+
+ front.style.textAlign=layout==="centered"?"center":"left";
+ if(layout==="centered"){
+  front.querySelector(".card-top").style.justifyContent="center";
+  front.querySelector(".card-top").style.textAlign="center";
+ }else{
+  front.querySelector(".card-top").style.justifyContent="space-between";
+  front.querySelector(".card-top").style.textAlign="left";
+ }
+
+ if(layout==="minimal"){
+  front.style.boxShadow="none";
+  front.style.border="1px solid rgba(120,130,150,.35)";
+ }else{
+  front.style.boxShadow="0 15px 38px rgba(0,0,0,.16)";
+  front.style.border="none";
+ }
+ if(layout==="bold"){
+  front.style.borderLeft="8px solid "+accent;
+ }else{
+  front.style.borderLeft="none";
+ }
+
+ renderSocial();
+ updateImagePreviews();
+ renderQrPreview();
+ safeSave();
+}
+
+function isLight(hex){
+ const h=String(hex).replace("#","");
+ if(h.length!==6) return true;
+ const r=parseInt(h.slice(0,2),16);
+ const g=parseInt(h.slice(2,4),16);
+ const b=parseInt(h.slice(4,6),16);
+ return (r*299+g*587+b*114)/1000>150;
+}
+
+function generateQr(){
+ const value=cleanText($("bcQrValue").value);
+ if(!value){
+  status("Enter text or a URL for the QR code.");
+  return;
+ }
+ if(!window.QRCode){
+  status("QR library did not load. Check your internet connection and reload.");
+  return;
+ }
+ const target=$("qrCode");
+ target.replaceChildren();
+ try{
+  new QRCode(target,{
+   text:value,
+   width:110,
+   height:110,
+   colorDark:"#111827",
+   colorLight:"#ffffff",
+   correctLevel:QRCode.CorrectLevel.M
+  });
+  qrReady=true;
+  renderQrPreview();
+  safeSave();
+  status("QR code generated.");
+ }catch(e){
+  status("Could not generate this QR code. Try shorter text.");
+ }
+}
+
+function renderQrPreview(){
+ const target=$("outQr");
+ target.replaceChildren();
+ const source=$("qrCode").querySelector("img");
+ const canvas=$("qrCode").querySelector("canvas");
+ if(source && source.src){
+  const img=document.createElement("img");
+  img.src=source.src;
+  img.alt="Business card QR code";
+  target.appendChild(img);
+ }else if(canvas){
+  const img=document.createElement("img");
+  img.src=canvas.toDataURL("image/png");
+  img.alt="Business card QR code";
+  target.appendChild(img);
+ }
+}
+
+function fileToData(file,callback){
+ if(!file) return;
+ if(!file.type.startsWith("image/")){
+  status("Please choose an image file.");
+  return;
+ }
+ if(file.size>3*1024*1024){
+  status("Please choose an image smaller than 3 MB.");
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  callback(String(reader.result||""));
+  updateImagePreviews();
+  render();
+  status("Image added to your card.");
+ };
+ reader.onerror=()=>status("Could not read that image.");
+ reader.readAsDataURL(file);
+}
+
+function exportPng(side){
+ if(!window.html2canvas){
+  status("Image export library did not load. Check your internet connection.");
+  return Promise.resolve(false);
+ }
+ const element=$(side==="front"?"cardFront":"cardBack");
+ status("Preparing "+side+" PNG...");
+ return html2canvas(element,{
+  scale:3,
+  backgroundColor:null,
+  useCORS:true,
+  logging:false
+ }).then(canvas=>{
+  const link=document.createElement("a");
+  link.download="business-card-"+side+".png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+  status(side.toUpperCase()+" PNG exported successfully.");
+  return true;
+ }).catch(()=>{
+  status("Export failed. Please try again.");
+  return false;
+ });
+}
+
+function saveHistory(){
+ try{
+  const history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+  const entry={
+   id:Date.now(),
+   name:cleanText($("bcName").value)||"Untitled Card",
+   date:new Date().toLocaleString(),
+   data:getData()
+  };
+  history.unshift(entry);
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(history.slice(0,10)));
+  renderHistory();
+  status("Draft snapshot saved in this browser.");
+ }catch(e){
+  status("Could not save history. Browser storage may be full.");
+ }
+}
+
+function renderHistory(){
+ const select=$("historySelect");
+ let history=[];
+ try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");}catch(e){}
+ select.replaceChildren();
+ const first=document.createElement("option");
+ first.value="";
+ first.textContent=history.length?"Choose a saved draft":"No saved drafts";
+ select.appendChild(first);
+ history.forEach(item=>{
+  const option=document.createElement("option");
+  option.value=String(item.id);
+  option.textContent=item.name+" — "+item.date;
+  select.appendChild(option);
+ });
+}
+
+function restoreHistory(){
+ const id=$("historySelect").value;
+ if(!id) return status("Choose a saved draft first.");
+ try{
+  const history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+  const item=history.find(entry=>String(entry.id)===id);
+  if(!item) return status("That draft could not be found.");
+  applyData(item.data);
+  safeSave();
+  status("Draft restored.");
+ }catch(e){status("Could not restore that draft.");}
+}
+
+function escapeVcf(value){
+ return String(value||"").replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+}
+
+function exportVcf(){
+ const name=cleanText($("bcName").value);
+ const parts=name.split(/\s+/);
+ const first=parts.shift()||"";
+ const last=parts.join(" ");
+ const lines=[
+  "BEGIN:VCARD",
+  "VERSION:3.0",
+  "N:"+escapeVcf(last)+";"+escapeVcf(first)+";;;",
+  "FN:"+escapeVcf(name),
+  "ORG:"+escapeVcf($("bcCompany").value),
+  "TITLE:"+escapeVcf($("bcRole").value)
+ ];
+ const phone=cleanText($("bcPhone").value);
+ const email=cleanText($("bcEmail").value);
+ const web=safeUrl($("bcWeb").value);
+ if(phone) lines.push("TEL;TYPE=WORK,VOICE:"+escapeVcf(phone));
+ if(email) lines.push("EMAIL;TYPE=INTERNET,WORK:"+escapeVcf(email));
+ if(web) lines.push("URL:"+web);
+ const address=getLocation();
+ if(address) lines.push("ADR;TYPE=WORK:;;"+escapeVcf($("bcAddress").value)+";"+escapeVcf($("bcCity").value)+";;;"+escapeVcf($("bcCountry").value));
+ const note=cleanText($("bcTagline").value);
+ if(note) lines.push("NOTE:"+escapeVcf(note));
+ lines.push("END:VCARD");
+ downloadBlob(lines.join("\r\n"),"business-contact.vcf","text/vcard;charset=utf-8");
+ status("Contact VCF file downloaded.");
+}
+
+function downloadBlob(content,filename,type){
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function getPlainDetails(){
+ return [
+  cleanText($("bcName").value),
+  cleanText($("bcRole").value),
+  cleanText($("bcCompany").value),
+  cleanText($("bcPhone").value),
+  cleanText($("bcEmail").value),
+  cleanText($("bcWeb").value),
+  getLocation()
+ ].filter(Boolean).join("\n");
+}
+
+async function copyDetails(){
+ try{
+  await navigator.clipboard.writeText(getPlainDetails());
+  status("Card details copied.");
+ }catch(e){
+  status("Clipboard access is unavailable in this browser.");
+ }
+}
+
+async function shareCard(){
+ const text=getPlainDetails();
+ if(navigator.share){
+  try{
+   await navigator.share({title:"My Business Card",text});
+   status("Share panel opened.");
+  }catch(e){
+   if(e.name!=="AbortError") status("Sharing was not completed.");
+  }
+ }else{
+  copyDetails();
+  status("Sharing is unavailable here. Card details copied instead.");
+ }
+}
+
+function resetAll(){
+ if(!confirm("Reset all card details and design settings?")) return;
+ localStorage.removeItem(DRAFT_KEY);
+ fieldIds.forEach(id=>{
+  if(defaults[id]!==undefined) $(id).value=defaults[id];
+  else $(id).value="";
+ });
+ photoData="";
+ logoData="";
+ currentPreset=0;
+ $("bcPhoto").value="";
+ $("bcLogo").value="";
+ applyPreset(0);
+ updateImagePreviews();
+ generateQr();
+ render();
+ status("Card editor has been reset.");
+}
+
+function setPreview(mode){
+ previewMode=mode;
+ $("previewPanel").classList.toggle("preview-mobile",mode==="mobile");
+ document.querySelectorAll("[data-preview]").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.preview===mode);
+ });
+}
+
+function setPreviewDark(){
+ previewDark=!previewDark;
+ const stage=$("cardStage");
+ stage.style.background=previewDark?"#111827":"";
+ stage.style.borderColor=previewDark?"#334155":"";
+ $("previewDark").classList.toggle("active",previewDark);
+ $("previewDark").textContent=previewDark?"Light Preview":"Dark Preview";
+}
+
+function bindEvents(){
+ fieldIds.forEach(id=>{
+  $(id).addEventListener("input",render);
+  $(id).addEventListener("change",render);
+ });
+
+ $("bcPhoto").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];
+  fileToData(file,data=>photoData=data);
+ });
+ $("bcLogo").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];
+  fileToData(file,data=>logoData=data);
+ });
+
+ $("generateQrBtn").addEventListener("click",generateQr);
+ $("exportFront").addEventListener("click",()=>exportPng("front"));
+ $("exportBack").addEventListener("click",()=>exportPng("back"));
+ $("exportBoth").addEventListener("click",async()=>{
+  const first=await exportPng("front");
+  if(first) await exportPng("back");
+ });
+ $("exportVcf").addEventListener("click",exportVcf);
+ $("copyDetails").addEventListener("click",copyDetails);
+ $("shareCard").addEventListener("click",shareCard);
+ $("printCard").addEventListener("click",()=>window.print());
+ $("resetCard").addEventListener("click",resetAll);
+ $("saveDraft").addEventListener("click",saveHistory);
+ $("restoreDraft").addEventListener("click",restoreHistory);
+ $("clearHistory").addEventListener("click",()=>{
+  if(!confirm("Delete all saved draft snapshots?")) return;
+  localStorage.removeItem(HISTORY_KEY);
+  renderHistory();
+  status("Draft history cleared.");
+ });
+
+ document.querySelectorAll("[data-preview]").forEach(btn=>{
+  btn.addEventListener("click",()=>setPreview(btn.dataset.preview));
+ });
+ $("previewDark").addEventListener("click",setPreviewDark);
+}
+
+makePresetButtons();
+makePaletteButtons();
+bindEvents();
+loadDraft();
+renderHistory();
+if(!$("qrCode").children.length) generateQr();
+render();
+updateActivePreset();
+
+})();
+</script>
 </body>
 </html>
