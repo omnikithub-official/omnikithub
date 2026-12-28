@@ -1,121 +1,367 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ECG ভিউয়ার ও A4 রিপোর্ট কার্ড | OmniKitHub</title>
-<meta name="description" content="ডেমো ECG গ্রিড দেখুন, নিজের ECG রিপোর্টের ছবি যুক্ত করুন এবং A4 প্রিন্ট করুন।">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG Viewer &amp; Finger Pulse Checker | OmniKitHub</title>
+<meta name="description" content="Check your pulse with a fingertip on your phone camera, measure heart rate and QT on an ECG image, and explore sample rhythms. Free and private.">
+<meta name="keywords" content="ecg viewer, finger pulse checker, camera heart rate monitor, ecg heart rate calculator, qtc calculator, ecg rhythm examples">
+<meta name="author" content="OmniKitHub">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4f46e5">
 <link rel="canonical" href="https://www.omnikithub.com/tools/ecg-viewer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OmniKitHub">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.omnikithub.com/tools/ecg-viewer.html">
+<meta property="og:title" content="ECG Viewer &amp; Finger Pulse Checker | OmniKitHub">
+<meta property="og:description" content="Check your pulse with a fingertip on your phone camera, measure heart rate and QT on an ECG image, and explore sample rhythms. Free and private.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ECG Viewer &amp; Finger Pulse Checker | OmniKitHub">
+<meta name="twitter:description" content="Check your pulse with a fingertip on your phone camera, measure heart rate and QT on an ECG image, and explore sample rhythms. Free and private.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "ECG Viewer and Finger Pulse Checker", "url": "https://www.omnikithub.com/tools/ecg-viewer.html", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can my phone take an ECG with a finger?", "acceptedAnswer": {"@type": "Answer", "text": "Not with its camera. The camera can estimate pulse rate, while an ECG needs electrodes."}}, {"@type": "Question", "name": "Can an eye scan check my heart?", "acceptedAnswer": {"@type": "Answer", "text": "This tool cannot do that. A photo of the eye is not a valid replacement for a pulse or ECG measurement."}}, {"@type": "Question", "name": "Why did the scan give no result?", "acceptedAnswer": {"@type": "Answer", "text": "Movement, pressure, cold fingers, poor light or an irregular pulse can prevent a reliable count. Seek care if you feel unwell."}}, {"@type": "Question", "name": "Can the tool interpret my uploaded ECG?", "acceptedAnswer": {"@type": "Answer", "text": "No. It measures the points you choose. A qualified professional must interpret the tracing."}}, {"@type": "Question", "name": "Is my ECG image stored?", "acceptedAnswer": {"@type": "Answer", "text": "No. It remains in the open page and is cleared by reset or closing the page."}}]}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-<link rel="stylesheet" href="../style.css?v=3">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
 <style>
-.h-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px}
-.h-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
-.h-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);font-weight:800;margin:10px 0 6px}
-.h-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
-.h-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.h-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
-.h-f input,.h-f select{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary)}
-canvas{width:100%;height:130px;background:#052e16;border-radius:12px;display:block;margin-bottom:14px}
-.h-btn{border:none;padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:#0f766e;color:#fff}
-#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
-.r-head{display:flex;justify-content:space-between;border-bottom:2px solid #0f766e;padding-bottom:10px;margin-bottom:12px}
-.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
-#rImg{max-width:100%;max-height:280px;display:none;border-radius:10px;border:1px solid #cbd5e1;margin:10px 0}
-.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
-@page{size:A4;margin:14mm}
-@media print{.no-print,header,footer{display:none!important}body{background:#fff!important}#report{border:none;padding:0}}
+.nav-container,.footer-container,.footer-bottom .container{max-width:1120px;margin:auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.logo{text-decoration:none;font-weight:800;font-size:18px}.footer{border-top:1px solid #8884}
+[hidden]{display:none!important}
+input,textarea{font:inherit;font-size:14px;width:100%;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+video,#shot{max-width:100%;max-height:360px;width:100%;object-fit:contain}dl{grid-template-columns:repeat(2,1fr)}
+.big{font-size:2.4rem;font-weight:800;color:var(--accent);margin:0}main button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.tabs{margin:0 0 14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+textarea{min-height:140px}input[type=checkbox]{width:auto;margin-right:6px}
+#code{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;height:320px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;margin:12px 0}#code.wrap{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-width:100%}
+#checks{padding:0;list-style:none}#checks li{border-bottom:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}.serp{overflow-wrap:anywhere}
+#tap{display:block;width:210px;height:210px;border-radius:50%;margin:16px auto;font-size:1.4rem;touch-action:manipulation;user-select:none}
+.emerg{border:1px solid #dc2626;border-radius:10px;padding:10px 14px}#report{display:none}main .tabs button{flex:1}
+@media print{body>*:not(main),main>*:not(#report){display:none!important}#report{display:block!important;color:#000}main.wrap{padding:0}}
+body{--c:#94a3b8}
+.wrap h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin-top:28px}
+.panel{border-radius:22px;padding:24px;box-shadow:0 18px 40px -28px rgba(15,23,42,.35)}
+.studio{gap:20px}
+.gauge{--p:0;width:min(240px,100%);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81% 99%,var(--card)),conic-gradient(var(--c) calc(var(--p)*1%),var(--a) 0)}
+.gauge b{font-size:3.6rem;letter-spacing:-.05em;line-height:1;text-align:center}.gauge small{display:block;font-size:.85rem;letter-spacing:0;color:var(--mute);font-weight:600}
+#advice{border-left:5px solid var(--c);background:var(--bg);border-radius:12px;padding:14px;margin:18px 0 0;white-space:pre-line}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#chips button{border-radius:999px;padding:4px 11px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}summary{cursor:pointer;font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 12px}.checks label{font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair input{font-size:1.5rem;font-weight:700}
+#trend{width:100%;height:90px}main button{border-radius:999px}
+canvas{display:block;width:100%;height:auto;border-radius:12px}
+#wave{background:#052e16}#paper{min-width:760px;background:#fff}#cal{cursor:crosshair;touch-action:manipulation}#vid{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#000}
+#report img{max-width:100%}.tabs button[aria-pressed=true]{background:var(--accent);color:#fff}#panes>section{margin-bottom:20px}
+</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body{--bg:var(--bg-primary,#f5f6f8);--card:var(--bg-surface,#fff);--text:var(--text-primary,#16181d);--mute:var(--text-secondary,#5d6472);--line:var(--card-border,#dfe2e8);--accent:var(--accent-color,#4f46e5);--on:#fff;--a:var(--accent-light,#eef0ff)}
+body.dark-theme{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+article a{color:var(--accent)}
+article p,article ul{margin:0 0 14px}article ul{padding-left:22px}article h3{margin:18px 0 6px}section h3{margin-top:18px}.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin:14px 0 2px;line-height:1.2}
+.lead{color:var(--mute);margin:0 0 18px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-weight:600;font-size:13px;margin-top:12px}
+select,main button{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+select{width:100%;margin-top:4px}main button{cursor:pointer}main button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#drop{display:block;width:100%;padding:22px;border:1.5px dashed var(--accent);text-align:center}
+#drop.drag{background:var(--a)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#stage{display:grid;place-items:center;min-height:340px;border-radius:10px;padding:12px;background:repeating-conic-gradient(var(--a) 0 25%,var(--card) 0 50%) 0/22px 22px}
+#preview{max-width:100%;max-height:440px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}dt{color:var(--mute);font-size:12px}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#status{min-height:24px;color:var(--accent);margin:10px 0 0;overflow-wrap:anywhere}
+#history{list-style:none;padding:0}#history button{width:100%;text-align:left;margin-bottom:6px;overflow-wrap:anywhere}
+article{max-width:760px;margin:44px auto}h2{letter-spacing:-.02em;margin-top:32px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+[hidden]{display:none!important}
+input,textarea{font:inherit;font-size:14px;width:100%;margin-top:4px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+video,#shot{max-width:100%;max-height:360px;width:100%;object-fit:contain}dl{grid-template-columns:repeat(2,1fr)}
+.big{font-size:2.4rem;font-weight:800;color:var(--accent);margin:0}main button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.tabs{margin:0 0 14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+textarea{min-height:140px}input[type=checkbox]{width:auto;margin-right:6px}
+#code{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;height:320px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;margin:12px 0}#code.wrap{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-width:100%}
+#checks{padding:0;list-style:none}#checks li{border-bottom:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}.serp{overflow-wrap:anywhere}
+#tap{display:block;width:210px;height:210px;border-radius:50%;margin:16px auto;font-size:1.4rem;touch-action:manipulation;user-select:none}
+.emerg{border:1px solid #dc2626;border-radius:10px;padding:10px 14px}#report{display:none}main .tabs button{flex:1}
+@media print{body>*:not(main),main>*:not(#report){display:none!important}#report{display:block!important;color:#000}main.wrap{padding:0}}
+body{--c:#94a3b8}
+.wrap h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin-top:28px}
+.panel{border-radius:22px;padding:24px;box-shadow:0 18px 40px -28px rgba(15,23,42,.35)}
+.studio{gap:20px}
+.gauge{--p:0;width:min(240px,100%);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 81% 99%,var(--card)),conic-gradient(var(--c) calc(var(--p)*1%),var(--a) 0)}
+.gauge b{font-size:3.6rem;letter-spacing:-.05em;line-height:1;text-align:center}.gauge small{display:block;font-size:.85rem;letter-spacing:0;color:var(--mute);font-weight:600}
+#advice{border-left:5px solid var(--c);background:var(--bg);border-radius:12px;padding:14px;margin:18px 0 0;white-space:pre-line}
+#chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}#chips button{border-radius:999px;padding:4px 11px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:12px}summary{cursor:pointer;font-weight:600}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px 12px}.checks label{font-weight:400}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair input{font-size:1.5rem;font-weight:700}
+#trend{width:100%;height:90px}main button{border-radius:999px}
+canvas{display:block;width:100%;height:auto;border-radius:12px}
+#wave{background:#052e16}#paper{min-width:760px;background:#fff}#cal{cursor:crosshair;touch-action:manipulation}#vid{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#000}
+#report img{max-width:100%}.tabs button[aria-pressed=true]{background:var(--accent);color:#fff}#panes>section{margin-bottom:20px}
 </style>
 </head>
 <body class="light-theme">
-<header class="navbar no-print"><div class="container nav-container">
-  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
-</div></header>
-
-<main class="h-wrap">
-  <nav class="h-crumbs no-print"><a href="../index.html">Home</a> / ECG Viewer</nav>
-  <section class="h-hero no-print">
-    <h1>📈 ECG ওয়েভফর্ম ভিউয়ার ও A4 রিপোর্ট</h1>
-    <p>ডেমো ECG গ্রিড দেখুন, নিজের ECG রিপোর্টের ছবি সংযুক্ত করুন এবং প্রিন্ট করুন।</p>
-  </section>
-
-  <section class="h-card no-print">
-    <canvas id="ecg" width="640" height="130"></canvas>
-    <div class="h-grid">
-      <div class="h-f"><label>পূর্ণ নাম</label><input id="pName" type="text"></div>
-      <div class="h-f"><label>বয়স</label><input id="pAge" type="number" value="27"></div>
-      <div class="h-f"><label>লিঙ্গ</label><select id="pGen"><option>পুরুষ</option><option>নারী</option></select></div>
-      <div class="h-f"><label>BPM</label><input id="bpm" type="number" min="40" max="180" value="72"></div>
-      <div class="h-f"><label>ECG ছবি আপলোড</label><input id="file" type="file" accept="image/*"></div>
-      <div class="h-f"><label>নোট</label><input id="pNote" type="text" placeholder="যেমন: হাসপাতালের ECG সংযুক্ত"></div>
-    </div>
-    <div style="margin-top:12px"><button class="h-btn" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button></div>
-  </section>
-
-  <section id="report">
-    <div class="r-head">
-      <div><h3 style="color:#0f766e">OmniKitHub Health Report</h3><div style="font-size:.88rem;color:#64748b">ECG ডকুমেন্টেশন শিট</div></div>
-      <div style="font-size:.85rem;color:#64748b" id="rDate"></div>
-    </div>
-    <div class="r-meta">
-      <div><b>নাম:</b> <span id="rName">—</span></div>
-      <div><b>বয়স ও লিঙ্গ:</b> <span id="rAge">—</span></div>
-      <div><b>নথিভুক্ত রেট:</b> <span id="rBpm">—</span></div>
-      <div><b>মোড:</b> ডেমো গ্রিড + আপলোড</div>
-    </div>
-    <img id="rImg" alt="ECG Report">
-    <div style="font-size:.92rem"><b>নোট:</b> <span id="rNote">—</span></div>
-    <div class="r-disc"><b>সতর্কবার্তা:</b> লাইভ ওয়েভটি শুধুমাত্র ডেমো। আসল ECG অবশ্যই কার্ডিওলজিস্টকে দেখান।</div>
-  </section>
+<script>try{if(localStorage.getItem('omnikithub_theme')==='dark'){document.body.className='dark-theme';document.body.dataset.theme='dark'}}catch(e){}</script>
+<header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+<main class="wrap">
+<h1>ECG Viewer and Pulse Checker</h1>
+<p class="lead">Scan your fingertip, measure an ECG picture or explore sample rhythms.</p>
+<p class="emerg"><b>Emergency:</b> chest pain, fainting or severe breathlessness need urgent help. Call your local emergency number (999 in Bangladesh, 911 in the US, 112 in the EU).</p>
+<div class="row tabs"><button type="button" data-tab="scan">Finger pulse scan</button><button type="button" data-tab="cal">Measure ECG image</button><button type="button" data-tab="lib">Sample rhythms</button></div>
+<div id="panes" style="margin-top:16px">
+<section class="panel" id="p-scan"><p>Cover the rear camera and flash gently with a fingertip. This reads your pulse, not an ECG.</p><video id="vid" playsinline muted></video><canvas id="wave" width="600" height="140"></canvas><div class="row"><button type="button" id="start" class="primary">Start scan</button><button type="button" id="stop">Stop</button></div><p id="scanmsg" aria-live="polite"></p></section>
+<section class="panel" id="p-cal"><label>ECG photo or scan<input id="img" type="file" accept="image/*"></label><label>Paper speed<select id="speed"><option value="25">25 mm/s</option><option value="50">50 mm/s</option></select></label><p id="step" aria-live="polite">Upload an image to begin.</p><canvas id="cal" width="600" height="1"></canvas><div class="row"><button type="button" id="undo">Undo point</button></div></section>
+<section class="panel" id="p-lib"><label>Rhythm<select id="rhythm"></select></label><p><b>Simplified teaching illustration, not your heart and not for diagnosis.</b></p><div class="scroll"><canvas id="paper" width="1000" height="200"></canvas></div><div class="row"><button type="button" id="png">Download PNG</button></div></section></div>
+<div class="studio"><section class="panel">
+<label>Pulse BPM (scan, image or your own count)<input id="bpm" type="number" min="20" max="300"></label><label>Situation<select id="context"></select></label><details><summary>Symptoms</summary><div class="checks" id="symptoms"></div></details>
+<details><summary>Report details (not saved)</summary><label>Name<input id="pname" maxlength="80"></label><label>Age<input id="age" type="number" min="0" max="120"></label><label>Note<input id="note" maxlength="150"></label></details></section>
+<section class="panel"><h3>Result</h3><p id="advice" aria-live="polite"></p><div class="row"><button type="button" id="keep" class="primary">Save</button><button type="button" id="copy">Copy</button><button type="button" id="dl">Download</button><button type="button" id="print">Print</button><button type="button" id="reset">Reset</button></div><p id="status" role="status"></p></section></div>
+<h3>History</h3><ul id="history"></ul><div class="row"><button type="button" id="csv">Export CSV</button><button type="button" id="clear">Clear history</button></div>
+<section id="report"><h2>Heart record</h2><pre id="rtext"></pre><img id="rimg" alt="Measured ECG" hidden><p>Self-recorded information. This is not a diagnosis.</p></section>
+<article>
+<h2>ECG viewer, finger pulse checker and caliper tool</h2>
+<p>This page brings three heart rhythm helpers together. The finger pulse checker uses your phone camera to estimate pulse rate. The caliper tool measures intervals on a picture of an ECG you already have. The rhythm library shows simplified drawings for learning. None of them diagnoses a condition, and your phone camera does not record an ECG.</p>
+<h2>ECG and camera pulse are different</h2>
+<p>An electrocardiogram records the electrical activity of the heart through electrodes on the skin. A camera measurement, called photoplethysmography or PPG, watches tiny colour changes in a fingertip as blood pulses through it. PPG can count a regular pulse, but it cannot show P waves, QRS complexes or ST segments.</p>
+<div class="scroll"><table>
+<tr><th>Feature</th><th>Camera pulse check</th><th>Clinical ECG</th></tr>
+<tr><td>What it detects</td><td>Blood volume changes</td><td>Electrical signals</td></tr>
+<tr><td>Equipment</td><td>Phone camera and light</td><td>Electrodes and ECG machine</td></tr>
+<tr><td>Result here</td><td>Estimated pulse rate</td><td>Full tracing for professional review</td></tr>
+<tr><td>Can find a heart attack</td><td>No</td><td>Helps, with symptoms and other tests</td></tr>
+</table></div>
+<h2>How to use the finger pulse checker</h2>
+<h3>Get ready</h3>
+<p>Sit quietly for a few minutes. Open the page on a phone over HTTPS and allow camera access. Cover the rear camera, and the flash if it is close enough, with your index fingertip. Use gentle pressure; pressing hard can squeeze out the pulse.</p>
+<h3>Measure</h3>
+<p>Select Start scan and hold still for 30 seconds. The wave shows the live signal. If the finger moves away, the count restarts. Some phones and browsers cannot switch on the flash from a web page, so use bright, steady light. If the signal is too irregular or weak, the tool shows no number instead of guessing. An irregular heartbeat can also cause this, so speak to a doctor if it keeps happening.</p>
+<h2>How to measure an ECG image</h2>
+<p>Upload a straight, flat photo or scan. Choose the paper speed printed on the tracing. First tap both ends of five large squares, which is 25 millimetres. Then tap the tops of two neighbouring R waves to get the heart rate. For QT, also tap the start of a QRS complex and the end of its T wave.</p>
+<p>The tool reports QT and two common corrections for heart rate, Bazett and Fridericia. Small tapping errors, tilted photos, unclear T waves and irregular rhythms can change the result noticeably. It intentionally does not label an interval as normal or abnormal. A clinician should interpret the whole tracing.</p>
+<h2>Sample rhythm library</h2>
+<p>Choose from twenty-three drawings, including sinus rhythms, atrial fibrillation and flutter, heart blocks, premature beats and ventricular rhythms. The grid uses 25 millimetres per second and 10 millimetres per millivolt as its drawing scale. These shapes are computer-generated teaching illustrations, simplified for comparison. Real tracings vary between people and between leads. Never compare your own result with a drawing to decide whether you are safe.</p>
+<h2>Features</h2>
+<ul>
+<li><b>Fingertip pulse scan</b> with a live wave and a signal quality gate.</li>
+<li><b>ECG image calipers</b> for heart rate, RR, QT and corrected QT.</li>
+<li><b>Twenty-three sample rhythms</b>, twenty-two recording situations and twenty-two symptom checks.</li>
+<li><b>History, copy, download, CSV and printable report</b> with light and dark themes.</li>
+</ul>
+<h2>Use cases</h2>
+<h3>Personal pulse notes</h3>
+<p>Save a reading with the situation and symptoms, then show the history to a doctor. Compare readings taken under similar conditions.</p>
+<h3>Students and educators</h3>
+<p>Use sample rhythms to discuss rate and regularity, and practise interval measurement on suitable, de-identified training images.</p>
+<h3>Organising a hospital printout</h3>
+<p>Add your measured image and a note to a printable sheet. Keep the original recording, because the sheet does not replace the clinical report.</p>
+<h2>When to get urgent help</h2>
+<p>Call your local emergency number for chest pain or pressure, severe breathlessness, fainting, new confusion or a sudden racing heartbeat with feeling very unwell. Do not wait to run a scan or upload an image. A normal pulse rate cannot rule out a heart attack or a dangerous rhythm.</p>
+<h2>Tips for a dependable record</h2>
+<p>Measure in the same position each time and rest beforehand when recording a resting pulse. If two scans disagree, rest and count your pulse by hand for a full minute, or use a validated monitor. Write down symptoms and when they started. For ECG photos, fill the frame, avoid shadows and remove names or identification numbers before sharing a copy.</p>
+<h2>Understanding your numbers</h2>
+<p>Pulse rate is simply the number of beats in a minute. For most resting adults it falls between 60 and 100, although fitness, medicines, caffeine, stress and illness can move it. A number inside that range does not show whether the rhythm is regular or the heart muscle is healthy. Likewise, one unusual scan may be a measuring error. Repeat it calmly and compare with a manual count, but never delay help when you have warning signs. QT values from a photograph are especially sensitive to where each point is placed, so record them as estimates and leave decisions to a clinician who can review every lead.</p>
+<h2>Privacy</h2>
+<p>Camera frames and uploaded images are processed in your browser and are not uploaded by this tool. Video is not saved, and the camera stops after a scan. History stores the date, pulse, method, situation and symptoms on this device. Images and report names are not stored in history. The page uses Google Analytics to measure visits.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can my phone take an ECG with a finger?</h3><p>Not with its camera. The camera can estimate pulse rate, while an ECG needs electrodes.</p>
+<h3>Can an eye scan check my heart?</h3><p>This tool cannot do that. A photo of the eye is not a valid replacement for a pulse or ECG measurement.</p>
+<h3>Why did the scan give no result?</h3><p>Movement, pressure, cold fingers, poor light or an irregular pulse can prevent a reliable count. Seek care if you feel unwell.</p>
+<h3>Can the tool interpret my uploaded ECG?</h3><p>No. It measures the points you choose. A qualified professional must interpret the tracing.</p>
+<h3>Is my ECG image stored?</h3><p>No. It remains in the open page and is cleared by reset or closing the page.</p>
+</article>
 </main>
-
-<footer class="footer no-print">
-  <div class="container footer-container">
-    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a><p>Your ultimate free online toolkit.</p></div>
-    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul><li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li><li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
-</footer>
-
+<footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+        </div>
+    </footer>
 <script src="../script.js"></script>
 <script>
-(function(){
-  const $=id=>document.getElementById(id), c=$('ecg'), ctx=c.getContext('2d');
-  let x=0, px=0, py=65;
-  function grid(){
-    ctx.fillStyle='#052e16'; ctx.fillRect(0,0,c.width,c.height);
-    ctx.strokeStyle='rgba(74,222,128,.15)';
-    for(let i=0;i<c.width;i+=20){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,c.height);ctx.stroke();}
-    for(let j=0;j<c.height;j+=20){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(c.width,j);ctx.stroke();}
+(()=>{
+const $=id=>document.getElementById(id),say=m=>$('status').textContent=m;
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function analyze(s){
+  if(s.length<100)return null;const F=30,x=[];let j=0;
+  for(let t=s[0].t;t<=s.at(-1).t;t+=1000/F){while(j<s.length-2&&s[j+1].t<t)j++;const a=s[j],b=s[j+1];x.push(a.v+(b.v-a.v)*(t-a.t)/(b.t-a.t||1))}
+  const avg=(a,i,h)=>{const p=a.slice(Math.max(0,i-h),i+h+1);return p.reduce((m,v)=>m+v,0)/p.length};
+  const d=x.map((v,i)=>avg(x,i,15)-v),y=d.map((_,i)=>avg(d,i,2)),sd=Math.sqrt(y.reduce((m,v)=>m+v*v,0)/y.length);
+  if(!(sd>0))return null;
+  const cor=[];for(let l=8;l<=47;l++){let n=0,a=0,b=0;for(let i=l;i<y.length;i++){n+=y[i]*y[i-l];a+=y[i]**2;b+=y[i-l]**2}cor[l]=n/Math.sqrt(a*b||1)}
+  const tops=[];for(let l=9;l<=45;l++)if(cor[l]>=cor[l-1]&&cor[l]>=cor[l+1])tops.push(l);
+  const best=Math.max(...tops.map(l=>cor[l]));if(!(best>=.45))return null;
+  const lag=tops.find(l=>cor[l]>=.8*best),peaks=[];
+  for(let i=1;i<y.length-1;i++)if(y[i]>.3*sd&&y[i]>=y[i-1]&&y[i]>y[i+1]){const q=peaks.at(-1);if(q===undefined||i-q>=.65*lag)peaks.push(i);else if(y[i]>y[q])peaks[peaks.length-1]=i}
+  const iv=peaks.slice(1).map((p,i)=>p-peaks[i]);if(iv.length<8)return null;
+  const med=[...iv].sort((a,b)=>a-b)[iv.length>>1],good=iv.filter(v=>Math.abs(v-med)<=.2*med);
+  if(good.length/iv.length<.75||Math.abs(med-lag)>.15*lag)return null;
+  return{bpm:Math.round(60*F*good.length/good.reduce((a,b)=>a+b,0)),quality:Math.round(100*good.length/iv.length)};
+}
+const CTX=['Seated after rest','On waking','Lying down','Before sleep','During a sleep check','Standing','Routine daily check','After walking','After climbing stairs','During exercise','After exercise','After coughing','After a meal','After using an inhaler','On prescribed oxygen','Without prescribed oxygen','During a fever','During a cold or flu','Recovering from illness','After surgery','At high altitude','During air travel'];
+const URGENT=['Severe breathlessness','Cannot speak full sentences','Blue or grey lips or face','New confusion','Fainting or collapse','Chest pain or pressure','Coughing up blood','Very drowsy or hard to wake'];
+const SYM=[...URGENT,'Mild breathlessness','Breathless on activity','Cough','Wheeze','Fever','Sore throat','Tiredness','Headache','Dizziness','Palpitations','Muscle aches','Poor appetite','Ankle swelling','Disturbed sleep'];
+CTX.forEach(n=>$('context').add(new Option(n,n)));
+SYM.forEach(n=>{const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=n;l.append(i,n);$('symptoms').append(l)});
+let history=load('ecg_history'),method='Own count';
+// rhythm library
+const g=(t,c,a,w)=>a*Math.exp(-(((t-c)/w)**2));
+const every=(rr,from=.4)=>Array.from({length:Math.ceil(11/rr)},(_,i)=>from+i*rr);
+const sinus=(hr,pr=.16,o={})=>{const q=every(60/hr);return{p:q.map(t=>t-pr),q:q.map(t=>({t,...o}))}};
+const beats=a=>a.map(t=>({t})),irregular=[.3,.85,1.7,2.2,2.95,4,4.45,5.4,5.95,6.6,7.65,8.2,9,9.5];
+const early=(n,wide)=>{const r={p:[],q:[]};every(.8).forEach((t,i)=>{const e=i%n===n-1,at=e?t-.25:t;if(!e||!wide)r.p.push(at-.16);r.q.push({t:at,wide:e&&wide})});return r};
+const wave=f=>({p:[],q:[],f}),flutter=t=>-.22*((t*5)%1)+.11;
+const R=[['Normal sinus rhythm',sinus(75)],['Sinus bradycardia',sinus(45)],['Sinus tachycardia',sinus(125)],
+['Sinus arrhythmia',(()=>{let t=.4;const q=[];while(t<10){q.push(t);t+=.85+.18*Math.sin(t*1.5)}return{p:q.map(v=>v-.16),q:beats(q)}})()],
+['Premature atrial beats',early(4,false)],['Atrial fibrillation',{p:[],q:beats(irregular),f:t=>.04*Math.sin(t*41)+.03*Math.sin(t*67+1)}],
+['Atrial flutter 4:1',{p:[],q:beats(every(.8)),f:flutter}],['Atrial flutter 2:1',{p:[],q:beats(every(.4)),f:flutter}],
+['Supraventricular tachycardia',{p:[],q:beats(every(60/180))}],['Junctional rhythm',{p:[],q:beats(every(1.2))}],
+['First-degree AV block',sinus(70,.3)],
+['Second-degree AV block, Mobitz I',{p:every(.8),q:beats(every(.8).flatMap((t,i)=>i%4===3?[]:[t+[.16,.26,.32][i%4]]))}],
+['Second-degree AV block, Mobitz II',{p:every(.8),q:beats(every(.8).filter((_,i)=>i%4!==3).map(t=>t+.18))}],
+['Complete heart block',{p:every(.75,.2),q:every(1.55,.6).map(t=>({t,wide:true}))}],
+['Premature ventricular beats',early(5,true)],['Ventricular bigeminy',early(2,true)],
+['Ventricular tachycardia',{p:[],q:every(.35).map(t=>({t,wide:true}))}],
+['Ventricular fibrillation',wave(t=>.35*Math.sin(t*31+Math.sin(t*3)*3)+.2*Math.sin(t*47)+.12*Math.sin(t*19))],
+['Torsades de pointes',wave(t=>.9*Math.sin(t*25)*Math.sin(t*2.2))],['Asystole',wave(t=>.02*Math.sin(t*2))],
+['Ventricular paced rhythm',{p:[],q:every(.86).map(t=>({t,wide:true,spike:true}))}],
+['ST elevation pattern',sinus(80,.16,{st:.3})],['ST depression pattern',sinus(80,.16,{st:-.25})]];
+R.forEach((r,i)=>$('rhythm').add(new Option(r[0],i)));
+function value(r,t){
+  let v=r.f?r.f(t):0;r.p.forEach(c=>v+=g(t,c,.15,.03));
+  r.q.forEach(b=>{const u=t-b.t;if(u<-.2||u>.6)return;
+    v+=b.wide?g(u,0,.9,.045)+g(u,.08,-.6,.045)+g(u,.27,-.3,.06):g(u,-.03,-.1,.012)+g(u,0,1.1,.014)+g(u,.033,-.25,.014)+g(u,.26,.3,.055);
+    if(b.st)v+=b.st/(1+Math.exp(-(u-.05)*150))/(1+Math.exp((u-.24)*60));
+    if(b.spike)v+=g(u,-.07,1,.004)});
+  return v;
+}
+function paper(){
+  const c=$('paper'),x=c.getContext('2d'),r=R[$('rhythm').value][1];x.fillStyle='#fff';x.fillRect(0,0,1000,200);
+  for(let i=0;i<=1000;i+=4){x.fillStyle=i%20?'#fde2e2':'#f4a6a6';x.fillRect(i,0,1,200);if(i<=200)x.fillRect(0,i,1000,1)}
+  x.strokeStyle='#111';x.lineWidth=1.5;x.beginPath();for(let i=0;i<=1000;i++)x.lineTo(i,120-value(r,i/100)*40);x.stroke();
+  x.fillStyle='#111';x.font='13px sans-serif';x.fillText(R[$('rhythm').value][0]+' (illustration) 25 mm/s, 10 mm/mV',8,16);
+}
+// calipers
+const cal=$('cal'),cx=cal.getContext('2d');let pic=null,pts=[],result='';
+const STEPS=['Tap the start of five large squares.','Tap the end of the same five large squares.','Tap the top of an R wave.','Tap the top of the next R wave.','Optional for QT: tap the start of a QRS.','Optional for QT: tap the end of its T wave.'];
+function measure(){
+  result='';if(!pic){cal.height=1;$('step').textContent='Upload an image to begin.';return}
+  cx.drawImage(pic,0,0,cal.width,cal.height);const k=cal.width/600;
+  pts.forEach((p,i)=>{cx.fillStyle=['#2563eb','#dc2626','#16a34a'][i>>1];cx.fillRect(p.x-k,p.y-12*k,2*k,24*k);cx.font=`${14*k}px sans-serif`;cx.fillText(i+1,p.x+3*k,p.y-6*k)});
+  const dx=i=>Math.abs(pts[i+1].x-pts[i].x),sp=+$('speed').value,sec=i=>dx(i)/dx(0)*25/sp;
+  if(pts.length>=4){
+    if(dx(0)<10||dx(2)<10){$('step').textContent='Points are too close. Use Undo and tap again.';return}
+    const rr=sec(2),hr=Math.round(60/rr);result=`ECG image: heart rate ${hr} BPM, RR ${Math.round(rr*1000)} ms`;
+    if(pts.length===6){const qt=sec(4);result+=`, QT ${Math.round(qt*1000)} ms, QTc Bazett ${Math.round(qt/Math.sqrt(rr)*1000)} ms, QTc Fridericia ${Math.round(qt/Math.cbrt(rr)*1000)} ms`}
+    if(hr>=20&&hr<=300){$('bpm').value=hr;method='ECG image';update()}
   }
-  grid();
-  setInterval(()=>{
-    const bpm=Math.max(40,Math.min(180,parseInt($('bpm').value,10)||72));
-    const p=(x%100)/100;
-    let y=65;
-    if(p>.12&&p<.18)y=48; else if(p>=.24&&p<.28)y=78; else if(p>=.28&&p<.33)y=14; else if(p>=.33&&p<.38)y=102; else if(p>=.6&&p<.72)y=46;
-    if(x===0)grid();
-    ctx.strokeStyle='#4ade80'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(x,y); ctx.stroke();
-    px=x; py=y; x+=Math.max(1.5,bpm/42); if(x>=c.width){x=0;px=0;py=65;}
-  },35);
-  $('file').addEventListener('change',e=>{
-    const f=e.target.files[0]; if(!f)return;
-    const r=new FileReader(); r.onload=()=>{const img=$('rImg'); img.src=r.result; img.style.display='block';}; r.readAsDataURL(f);
-  });
-  function render(){
-    $('rName').textContent=$('pName').value.trim()||'—';
-    $('rAge').textContent=($('pAge').value||'—')+' বছর, '+$('pGen').value;
-    $('rBpm').textContent=($('bpm').value||'—')+' BPM';
-    $('rNote').textContent=$('pNote').value.trim()||'—';
-    $('rDate').textContent=new Date().toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'});
-  }
-  ['pName','pAge','pGen','bpm','pNote'].forEach(id=>$(id).addEventListener('input',render));
-  $('printBtn').addEventListener('click',()=>{render();window.print();});
-  render();
+  $('step').textContent=[result,STEPS[pts.length]].filter(Boolean).join('. ');
+}
+cal.onclick=e=>{if(!pic||pts.length>=6)return;const b=cal.getBoundingClientRect();pts.push({x:(e.clientX-b.left)*cal.width/b.width,y:(e.clientY-b.top)*cal.height/b.height});measure()};
+$('img').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);pic=im;pts=[];cal.width=Math.min(2000,im.width);cal.height=Math.max(1,Math.round(im.height*cal.width/im.width));measure()};
+  im.onerror=()=>{URL.revokeObjectURL(u);$('step').textContent='That image could not be opened.'};im.src=u};
+$('undo').onclick=()=>{pts.pop();measure()};$('speed').onchange=measure;
+// camera pulse
+let stream=null,raf=0,samples=[],session=0;
+const small=document.createElement('canvas');small.width=small.height=40;const sx=small.getContext('2d',{willReadFrequently:true});
+function stop(msg){session++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('start').disabled=false;if(msg!==undefined)$('scanmsg').textContent=msg}
+$('start').onclick=async()=>{
+  if(!navigator.mediaDevices?.getUserMedia)return $('scanmsg').textContent='Camera needs a supported browser and an HTTPS page.';
+  stop('Starting camera…');const id=session;$('start').disabled=true;
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:320}}});
+    if(id!==session)return s.getTracks().forEach(t=>t.stop());
+    stream=s;const v=$('vid');v.srcObject=s;await v.play();
+    try{await s.getVideoTracks()[0].applyConstraints({advanced:[{torch:true}]})}catch(e){}
+    samples=[];let last=-1,channel=0;const began=performance.now();
+    const loop=()=>{
+      if(id!==session)return;const now=performance.now();
+      if(now-began>90000)return stop('Timed out without a steady signal. Try again.');
+      if(v.currentTime!==last&&v.videoWidth){last=v.currentTime;sx.drawImage(v,0,0,40,40);const d=sx.getImageData(0,0,40,40).data,m=[0,0,0];
+        for(let i=0;i<d.length;i+=4){m[0]+=d[i];m[1]+=d[i+1];m[2]+=d[i+2]}m.forEach((n,i)=>m[i]=n/1600);
+        if(m[0]<60||m[0]<m[1]*1.6||m[0]<m[2]*1.6){samples=[];$('scanmsg').textContent='Cover the camera fully with your fingertip.'}
+        else{if(!samples.length)channel=m[0]>248?1:0;samples.push({t:now,v:m[channel]});const sec=(now-samples[0].t)/1000;
+          $('scanmsg').textContent=`Hold still: ${Math.max(0,Math.ceil(30-sec))} s`;draw();
+          if(sec>=30){const r=analyze(samples);if(!r)return stop('No reliable pulse found. Rest your hand, press gently and retry. If this keeps happening or you feel unwell, see a doctor.');
+            $('bpm').value=r.bpm;method='Camera pulse';update();return stop(`Pulse about ${r.bpm} BPM. Signal consistency ${r.quality}%.`)}}}
+      raf=requestAnimationFrame(loop)};loop();
+  }catch(e){if(id===session)stop('Camera could not start. Allow camera access, or type your pulse below.')}
+};
+function draw(){const c=$('wave'),x=c.getContext('2d'),a=samples.slice(-150),v=a.map(s=>s.v),lo=Math.min(...v),hi=Math.max(...v);x.clearRect(0,0,600,140);x.strokeStyle='#4ade80';x.lineWidth=2;x.beginPath();a.forEach((s,i)=>x.lineTo(i*4,15+(s.v-lo)/(hi-lo||1)*110));x.stroke()}
+$('stop').onclick=()=>stop('Scan stopped.');
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stop('Scan stopped.')});
+// result, history, export
+const bpm=()=>{const v=+$('bpm').value;return $('bpm').value!==''&&v>=20&&v<=300?Math.round(v):null};
+const picked=()=>[...$('symptoms').querySelectorAll(':checked')].map(i=>i.value);
+function advice(){
+  const v=bpm(),s=picked(),age=$('age').value===''?null:+$('age').value,o=[];
+  if(s.some(n=>URGENT.includes(n)))o.push('Warning symptoms: call emergency services now, whatever the number.');
+  else if(s.length)o.push('You ticked symptoms. See a doctor if they are new or getting worse.');
+  if(v===null)o.push('Scan, measure or enter a pulse.');
+  else if(age!==null&&age<18)o.push('Adult pulse ranges do not apply under 18. Ask a clinician.');
+  else if(/walking|stairs|exercise/i.test($('context').value))o.push('Activity raises pulse. Recheck after resting.');
+  else o.push(v<60?'Below the usual adult resting range of 60–100. Fit people can be lower; seek care if faint or unwell.':v>100?'Above the usual adult resting range of 60–100. Rest and recheck; seek care if it persists or you feel unwell.':'Within the usual adult resting range of 60–100. This does not rule out a heart problem.');
+  return o.join(' ');
+}
+function update(){$('advice').textContent=(bpm()===null?'':bpm()+' BPM ('+method+'). ')+advice()}
+const summary=()=>`Date: ${new Date().toLocaleString('en')}\nPulse: ${bpm()??'-'} BPM (${method})\nSituation: ${$('context').value}\nSymptoms: ${picked().join(', ')||'none ticked'}\n${result}\n${advice()}`;
+function list(){const u=$('history');u.textContent=history.length?'':'No saved readings.';history.forEach((h,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=`${h.date}: ${h.bpm} BPM, ${h.method}, ${h.context}. Select to delete`;b.onclick=()=>{history.splice(i,1);save('ecg_history',history);list()};li.append(b);u.append(li)})}
+const need=()=>bpm()===null&&!result?(say('Take or enter a reading first.'),true):false;
+function file(href,name){const a=document.createElement('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove();say('Download started.')}
+const blob=(t,type,n)=>{const u=URL.createObjectURL(new Blob([t],{type}));file(u,n);setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('keep').onclick=()=>{if(bpm()===null)return say('Take or enter a pulse first.');history=[{date:new Date().toLocaleString('en'),bpm:bpm(),method,context:$('context').value,symptoms:picked().join('; ')},...history].slice(0,100);save('ecg_history',history);list();say('Saved.')};
+$('copy').onclick=async()=>{if(need())return;try{await navigator.clipboard.writeText(summary());say('Copied.')}catch(e){say('Copy is blocked here. Use Download.')}};
+$('dl').onclick=()=>{if(!need())blob(summary(),'text/plain','heart-record.txt')};
+function report(){$('rtext').textContent=`Name: ${$('pname').value||'-'}\nAge: ${$('age').value||'-'}\n${summary()}\nNote: ${$('note').value||'-'}`;$('rimg').hidden=!pic;if(pic)$('rimg').src=cal.toDataURL('image/png')}
+addEventListener('beforeprint',report);
+$('print').onclick=()=>{report();const go=()=>window.print();pic?$('rimg').decode().then(go,go):go()};
+$('png').onclick=()=>file($('paper').toDataURL('image/png'),'sample-rhythm.png');
+$('csv').onclick=()=>{if(!history.length)return say('No saved readings.');const q=v=>`"${String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`;blob(['Date,BPM,Method,Situation,Symptoms',...history.map(h=>[h.date,h.bpm,h.method,h.context,h.symptoms].map(q).join(','))].join('\r\n'),'text/csv','heart-history.csv')};
+$('clear').onclick=()=>{history=[];save('ecg_history',history);list();say('History cleared.')};
+function tab(t){t=['scan','cal','lib'].includes(t)?t:'scan';stop();['scan','cal','lib'].forEach(n=>$('p-'+n).hidden=n!==t);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));save('ecg_tab',[t])}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+const prefs=()=>save('ecg_prefs',[$('context').value,$('rhythm').value,$('speed').value]);
+$('rhythm').onchange=()=>{paper();prefs()};$('context').addEventListener('change',prefs);$('speed').addEventListener('change',prefs);
+$('bpm').oninput=()=>{method='Own count';update()};['context','age','symptoms'].forEach(i=>$(i).addEventListener('input',update));
+$('reset').onclick=()=>{stop('');document.querySelectorAll('main input').forEach(i=>{if(i.type==='checkbox')i.checked=false;else i.value=''});['context','rhythm','speed'].forEach(i=>$(i).selectedIndex=0);pic=null;pts=[];samples=[];method='Own count';$('wave').getContext('2d').clearRect(0,0,600,140);measure();paper();update();prefs();say('Reset. History was kept.')};
+const P=load('ecg_prefs');['context','rhythm','speed'].forEach((i,n)=>{$(i).value=P[n];if($(i).selectedIndex<0)$(i).selectedIndex=0});
+tab(load('ecg_tab')[0]);paper();update();list();
 })();
 </script>
 </body>
