@@ -3,12 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice Studio — Free Online Invoice &amp; Billing Maker | OmniKitHub</title>
-    <meta name="description" content="Create professional invoices and bills online with live preview, custom accent colors, line items, tax & discount calculation, print, and instant PDF download.">
-    <meta name="keywords" content="invoice studio, free invoice generator, online bill maker, printable invoice pdf, business invoice template, omnikithub">
+    <title>Free Online Invoice Generator &amp; PDF Maker | OmniKitHub</title>
+    <meta name="description" content="Create professional invoices online for free with 24 templates, 24 currencies, live tax & discount math, and instant A4 PDF export. No signup required.">
+    <meta name="keywords" content="free online invoice generator, invoice studio, pdf invoice maker, printable bill generator, freelance invoice template, business billing tool, omnikithub">
     <meta name="author" content="OmniKitHub">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://www.omnikithub.com/tools/invoice-studio.html">
+
+    <!-- Open Graph & Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OmniKitHub">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/invoice-studio.html">
+    <meta property="og:title" content="Free Online Invoice Generator & PDF Maker | OmniKitHub">
+    <meta property="og:description" content="Build clean, itemized invoices with 24 templates, 24 currencies, automatic tax/discount calculations, and instant A4 PDF download.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online Invoice Generator & PDF Maker | OmniKitHub">
+    <meta name="twitter:description" content="Build clean, itemized invoices with 24 templates, 24 currencies, automatic tax/discount calculations, and instant A4 PDF download.">
+
+    <!-- JSON-LD Schema: WebApplication & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "OmniKitHub Invoice Studio",
+          "url": "https://www.omnikithub.com/tools/invoice-studio.html",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based invoice generator featuring 24 business templates, 24 global currencies, 20 color palettes, automatic tax/discount calculations, and instant A4 PDF export."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is OmniKitHub Invoice Studio completely free to use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All 24 templates, 24 currencies, LocalStorage history, and unlimited A4 PDF downloads are 100% free with no watermarks or account signup."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my client details and invoices uploaded to a server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Everything is processed locally in your browser. Drafts and saved invoice history remain strictly in your device's LocalStorage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I calculate VAT, tax, and discounts automatically?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Enter any tax percentage or flat discount amount and Invoice Studio instantly recalculates your subtotal, tax, discount, and grand total due."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
@@ -17,7 +79,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 
@@ -25,117 +87,170 @@
         :root {
             --inv-accent: #0284c7;
             --inv-bg: #ffffff;
-            --inv-font: Arial, sans-serif;
+            --inv-font: 'Inter', Arial, sans-serif;
+            --s-surface: var(--bg-surface, #ffffff);
+            --s-surface-2: var(--bg-primary, #f1f5f9);
+            --s-border: var(--card-border, #e2e8f0);
+            --s-text: var(--text-primary, #0f172a);
+            --s-muted: var(--text-secondary, #64748b);
+            --s-accent: var(--accent-color, #2563eb);
+            --s-accent-hover: var(--accent-hover, #1d4ed8);
+            --s-accent-soft: var(--accent-light, rgba(37, 99, 235, .1));
         }
 
-        .crumbs { font-size: .85rem; color: var(--text-muted); padding: 18px 0 0; }
-        .crumbs a:hover { color: var(--accent-color); }
+        .crumbs { font-size: .85rem; color: var(--s-muted); padding: 18px 0 0; }
+        .crumbs a:hover { color: var(--s-accent); }
 
-        .main-wrapper { flex: 1; max-width: 1320px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
-        .studio-workspace { display: grid; grid-template-columns: 1fr 1.12fr; gap: 24px; align-items: start; }
-        @media (max-width: 980px) { .studio-workspace { grid-template-columns: 1fr; } }
+        .main-wrapper { flex: 1; max-width: 1380px; width: 100%; margin: 16px auto 36px; padding: 0 20px; }
+        .studio-workspace { display: grid; grid-template-columns: 440px 1fr; gap: 22px; align-items: start; }
+        @media (max-width: 1024px) { .studio-workspace { grid-template-columns: 1fr; } }
 
         .controls-panel, .canvas-panel, .studio-info-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--card-border);
+            background: var(--s-surface);
+            border: 1px solid var(--s-border);
             border-radius: 18px;
-            box-shadow: var(--card-shadow);
+            box-shadow: var(--card-shadow, 0 8px 24px rgba(15, 23, 42, .05));
         }
-        .controls-panel, .canvas-panel { padding: 24px; }
+        .controls-panel { padding: 20px; max-height: calc(100vh - 104px); overflow-y: auto; }
+        .canvas-panel { padding: 22px; position: sticky; top: 88px; }
+        @media (max-width: 1024px) { .controls-panel { max-height: none; } .canvas-panel { position: static; } }
 
-        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-        .panel-top h1 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.7rem); color: var(--accent-color); font-weight: 800; }
-        .studio-badge { font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-text); }
+        .panel-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+        .panel-top h1 { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.55rem); color: var(--s-accent); font-weight: 800; }
+        .studio-badge { font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 999px; background: var(--badge-bg, var(--s-accent-soft)); color: var(--badge-text, var(--s-accent)); }
+
+        .tabs {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+            background: var(--s-surface-2); padding: 4px; border-radius: 10px; margin-bottom: 14px;
+        }
+        .tab-btn {
+            border: none; background: transparent; color: var(--s-muted);
+            font-size: 11.5px; font-weight: 700; padding: 7px 5px; border-radius: 7px; cursor: pointer;
+        }
+        .tab-btn.active { background: var(--s-surface); color: var(--s-text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
 
         .sec-label {
-            font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
-            color: var(--accent-color); border-bottom: 1px solid var(--card-border);
-            padding-bottom: 5px; margin: 18px 0 11px;
+            font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em;
+            color: var(--s-muted); border-bottom: 1px solid var(--s-border);
+            padding-bottom: 5px; margin: 14px 0 9px; display: flex; justify-content: space-between; align-items: center;
         }
+        .sec-label:first-child { margin-top: 0; }
 
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-        @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-        .field { margin-bottom: 11px; }
-        .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; color: var(--text-primary); }
+        .field { margin-bottom: 10px; }
+        .field label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; color: var(--s-text); }
         input[type="text"], input[type="number"], input[type="date"], input[type="color"], textarea, select {
-            width: 100%; padding: 9px 11px; border: 1px solid var(--card-border);
-            border-radius: 9px; font-size: 13px; background: var(--bg-primary);
-            color: var(--text-primary); outline: none;
+            width: 100%; padding: 8px 10px; border: 1px solid var(--s-border);
+            border-radius: 9px; font-size: 12.5px; background: var(--s-surface-2);
+            color: var(--s-text); outline: none; font-family: inherit;
         }
-        input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-        input:focus, textarea:focus, select:focus { border-color: var(--accent-color); }
-        textarea { height: 70px; resize: vertical; }
+        input[type="color"] { height: 36px; padding: 2px; cursor: pointer; }
+        input:focus, textarea:focus, select:focus { border-color: var(--s-accent); }
+        textarea { height: 74px; resize: vertical; }
+
+        .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; max-height: 360px; overflow-y: auto; }
+        .preset-btn {
+            display: flex; align-items: center; gap: 7px; padding: 8px 9px;
+            border: 1px solid var(--s-border); border-radius: 9px;
+            background: var(--s-surface-2); color: var(--s-text); font-size: 11.5px;
+            font-weight: 600; cursor: pointer; text-align: left;
+        }
+        .preset-btn:hover, .preset-btn.active { border-color: var(--s-accent); background: var(--s-accent-soft); color: var(--s-accent); }
+        .preset-dot { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .pal-btn {
+            height: 26px; border-radius: 6px; border: 1px solid var(--s-border); cursor: pointer;
+        }
+        .pal-btn:hover { transform: scale(1.06); border-color: var(--s-text); }
 
         .item-row-editor {
-            display: grid; grid-template-columns: 2.2fr 0.8fr 1fr auto; gap: 8px;
-            align-items: center; margin-bottom: 8px;
+            display: grid; grid-template-columns: 2fr 0.7fr 0.9fr auto; gap: 6px;
+            align-items: center; margin-bottom: 7px;
         }
-        @media (max-width: 560px) { .item-row-editor { grid-template-columns: 1fr 1fr; } }
-
         .mini-btn {
-            padding: 8px 11px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: var(--bg-primary); color: var(--text-primary); font-weight: 700;
-            font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+            padding: 7px 10px; border-radius: 8px; border: 1px solid var(--s-border);
+            background: var(--s-surface-2); color: var(--s-text); font-weight: 700;
+            font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
         }
-        .mini-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .mini-btn:hover { border-color: var(--s-accent); color: var(--s-accent); }
         .mini-btn.danger:hover { border-color: #dc2626; color: #dc2626; }
 
+        .history-list { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+        .hist-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 7px 9px; border-radius: 8px; border: 1px solid var(--s-border);
+            background: var(--s-surface-2); font-size: 11.5px;
+        }
+        .hist-load { cursor: pointer; flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .hist-del { background: none; border: none; color: var(--s-muted); cursor: pointer; font-size: 14px; }
+        .hist-del:hover { color: #dc2626; }
+
+        /* Invoice Preview Sheet */
         .invoice-sheet {
-            background: var(--inv-bg); color: #0f172a; padding: 30px;
-            border-radius: 12px; border: 1px solid var(--card-border);
-            box-shadow: var(--card-shadow); font-family: var(--inv-font);
-            min-height: 660px;
+            background: var(--inv-bg); color: #0f172a; padding: 32px;
+            border-radius: 12px; border: 1px solid var(--s-border);
+            font-family: var(--inv-font); min-height: 680px;
         }
         .inv-head {
             display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-            padding-bottom: 16px; border-bottom: 3px solid var(--inv-accent); margin-bottom: 18px;
+            padding-bottom: 16px; border-bottom: 3px solid var(--inv-accent); margin-bottom: 20px;
         }
-        .inv-brand { font-size: 22px; font-weight: 800; color: var(--inv-accent); }
-        .inv-meta-box { text-align: right; font-size: 12.5px; color: #334155; line-height: 1.6; }
-        .inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; font-size: 12.5px; }
+        .inv-brand { font-size: 22px; font-weight: 800; color: var(--inv-accent); letter-spacing: -.02em; }
+        .inv-meta-box { text-align: right; font-size: 12.5px; color: #334155; line-height: 1.65; }
+        .inv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; font-size: 12.5px; }
         .inv-party-card { background: rgba(15, 23, 42, 0.03); padding: 12px 14px; border-radius: 8px; border-left: 3px solid var(--inv-accent); }
-        .inv-party-title { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--inv-accent); margin-bottom: 4px; }
+        .inv-party-title { font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: var(--inv-accent); margin-bottom: 4px; letter-spacing: .04em; }
 
-        .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12.5px; }
+        .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12.5px; }
         .inv-table th { background: var(--inv-accent); color: #ffffff; padding: 9px 10px; text-align: left; font-weight: 700; }
         .inv-table th.num, .inv-table td.num { text-align: right; }
         .inv-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
 
-        .inv-summary-wrap { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+        .inv-summary-wrap { display: flex; justify-content: flex-end; margin-bottom: 20px; }
         .inv-summary-box { width: 270px; font-size: 13px; }
         .inv-sum-row { display: flex; justify-content: space-between; padding: 5px 0; color: #334155; }
         .inv-sum-total {
-            display: flex; justify-content: space-between; padding: 9px 10px; margin-top: 6px;
-            background: var(--inv-accent); color: #ffffff; font-weight: 800; font-size: 14.5px; border-radius: 6px;
+            display: flex; justify-content: space-between; padding: 9px 12px; margin-top: 6px;
+            background: var(--inv-accent); color: #ffffff; font-weight: 800; font-size: 14.5px; border-radius: 7px;
         }
-
-        .inv-notes { font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 12px; white-space: pre-line; }
+        .inv-notes { font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 12px; white-space: pre-line; line-height: 1.6; }
 
         .sheet-modern .inv-head { background: var(--inv-accent); color: #ffffff; padding: 20px; border-radius: 10px; border-bottom: 0; }
-        .sheet-modern .inv-brand, .sheet-modern .inv-meta-box { color: #ffffff; }
+        .sheet-modern .inv-brand, .sheet-modern .inv-meta-box, .sheet-modern .inv-head div { color: #ffffff !important; }
+        .sheet-minimal .inv-head { border-bottom: 1px solid #cbd5e1; }
+        .sheet-minimal .inv-table th { background: transparent; color: #0f172a; border-bottom: 2px solid var(--inv-accent); }
 
-        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+        .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
         .btn {
-            padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-            background: var(--bg-surface); color: var(--text-primary); font-weight: 700;
-            cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 7px;
+            padding: 9px 13px; border-radius: 10px; border: 1px solid var(--s-border);
+            background: var(--s-surface); color: var(--s-text); font-weight: 700;
+            cursor: pointer; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;
         }
-        .btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
-        .btn-primary { background: var(--accent-color); color: #fff; border: none; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+        .btn:hover { border-color: var(--s-accent); color: var(--s-accent); }
+        .btn-primary { background: var(--s-accent); color: #fff; border-color: var(--s-accent); }
+        .btn-primary:hover { background: var(--s-accent-hover); color: #fff; }
+        .status-msg { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--s-accent); min-height: 18px; }
 
-        .status-msg { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-color); min-height: 18px; }
-
-        .studio-info-card { margin-top: 22px; padding: 24px; line-height: 1.75; }
-        .studio-info-card h2 { margin: 0 0 10px; font-size: 1.3rem; color: var(--accent-color); }
-        .studio-info-card p { margin: 0 0 10px; color: var(--text-secondary); font-size: 14.5px; }
+        .studio-info-card { margin-top: 24px; padding: 30px; line-height: 1.8; }
+        .studio-info-card h2 { margin: 22px 0 10px; font-size: 1.35rem; color: var(--s-accent); }
+        .studio-info-card h2:first-child { margin-top: 0; }
+        .studio-info-card h3 { margin: 16px 0 6px; font-size: 1.05rem; color: var(--s-text); }
+        .studio-info-card p, .studio-info-card li { color: var(--s-muted); font-size: 14.5px; margin-bottom: 10px; }
+        .studio-info-card ul { padding-left: 20px; margin-bottom: 14px; }
+        .studio-info-card table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 13.5px; }
+        .studio-info-card th, .studio-info-card td { border: 1px solid var(--s-border); padding: 10px 12px; text-align: left; }
+        .studio-info-card th { background: var(--s-surface-2); color: var(--s-text); font-weight: 700; }
 
         @page { size: A4 portrait; margin: 10mm; }
         @media print {
             body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
-            header, footer, nav.crumbs, .controls-panel, .studio-info-card, .canvas-panel h2 { display: none !important; }
+            header, footer, nav.crumbs, .controls-panel, .studio-info-card, .canvas-panel .panel-top, .action-row { display: none !important; }
             .main-wrapper, .studio-workspace, .canvas-panel { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background: transparent !important; width: 100% !important; max-width: 100% !important; }
             .invoice-sheet { box-shadow: none !important; border: none !important; padding: 0 !important; }
         }
@@ -149,7 +264,8 @@
                 <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
             </a>
             <div class="nav-actions">
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+                <button id="saveHistoryBtn" class="btn" type="button"><i class="fa-solid fa-bookmark"></i> Save Invoice</button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
             </div>
         </div>
     </header>
@@ -157,119 +273,104 @@
     <main class="main-wrapper">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Invoice Studio</nav>
 
-        <div class="studio-workspace">
-            <div class="controls-panel">
+        <div class="studio-workspace" style="margin-top:12px;">
+            <aside class="controls-panel">
+                <div class="tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="presets" type="button">Presets (24)</button>
+                    <button class="tab-btn" data-tab="details" type="button">Details</button>
+                    <button class="tab-btn" data-tab="items" type="button">Items</button>
+                    <button class="tab-btn" data-tab="style" type="button">Style (20)</button>
+                </div>
+
+                <!-- TAB 1: 24 Business Presets -->
+                <div class="tab-pane active" id="tab-presets">
+                    <div class="sec-label">24 Industry Invoice Templates</div>
+                    <div class="preset-grid" id="presetGrid"></div>
+                </div>
+
+                <!-- TAB 2: Details -->
+                <div class="tab-pane" id="tab-details">
+                    <div class="sec-label">Business &amp; Invoice Meta</div>
+                    <div class="grid-2">
+                        <div class="field"><label for="bizName">From (Business)</label><input type="text" id="bizName" value="OmniKitHub Studio"></div>
+                        <div class="field"><label for="invNumber">Invoice #</label><input type="text" id="invNumber" value="INV-2026-001"></div>
+                    </div>
+                    <div class="field"><label for="bizDetails">Sender Address &amp; Contact</label><input type="text" id="bizDetails" value="Dhaka, Bangladesh | contact@omnikithub.com"></div>
+                    <div class="grid-2">
+                        <div class="field"><label for="invDate">Issue Date</label><input type="date" id="invDate"></div>
+                        <div class="field"><label for="invDueDate">Due Date</label><input type="date" id="invDueDate"></div>
+                    </div>
+                    <div class="sec-label">Client Info</div>
+                    <div class="field"><label for="clientName">Bill To (Client)</label><input type="text" id="clientName" value="Creative Client Ltd."></div>
+                    <div class="field"><label for="clientDetails">Client Address / Phone</label><input type="text" id="clientDetails" value="Gulshan, Dhaka | +880 1700 000000"></div>
+                </div>
+
+                <!-- TAB 3: Items & Tax -->
+                <div class="tab-pane" id="tab-items">
+                    <div class="sec-label">Line Items</div>
+                    <div id="itemsEditor"></div>
+                    <button type="button" id="addItemBtn" class="mini-btn"><i class="fa-solid fa-plus"></i> Add Line Item</button>
+
+                    <div class="sec-label">Tax, Discount &amp; Terms (20 Presets)</div>
+                    <div class="grid-2">
+                        <div class="field"><label for="taxRate">Tax / VAT (%)</label><input type="number" id="taxRate" value="0" min="0" max="100" step="0.5"></div>
+                        <div class="field"><label for="discountAmt">Discount Amount</label><input type="number" id="discountAmt" value="0" min="0" step="1"></div>
+                    </div>
+                    <div class="field">
+                        <label for="termsPreset">Quick Payment Terms Preset</label>
+                        <select id="termsPreset"></select>
+                    </div>
+                    <div class="field"><label for="invNotes">Payment Terms &amp; Notes</label><textarea id="invNotes"></textarea></div>
+                </div>
+
+                <!-- TAB 4: Style & History -->
+                <div class="tab-pane" id="tab-style">
+                    <div class="sec-label">Layout, Font &amp; Currency (24)</div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="invStyle">Header Style</label>
+                            <select id="invStyle">
+                                <option value="classic">Classic Accent</option>
+                                <option value="modern">Modern Banner</option>
+                                <option value="minimal">Minimalist Line</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="invCurrency">Currency (24)</label>
+                            <select id="invCurrency"></select>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="invFont">Font Family</label>
+                            <select id="invFont">
+                                <option value="'Inter', Arial, sans-serif">Inter Clean</option>
+                                <option value="Georgia, serif">Georgia Serif</option>
+                                <option value="'Hind Siliguri', Arial, sans-serif">Hind Siliguri (BN/EN)</option>
+                                <option value="'Courier New', monospace">Courier Mono</option>
+                            </select>
+                        </div>
+                        <div class="field"><label for="invStatus">Status Label</label><input type="text" id="invStatus" value="UNPAID"></div>
+                    </div>
+
+                    <div class="sec-label">20 Accent Color Palettes</div>
+                    <div class="palette-grid" id="paletteGrid"></div>
+                    <div class="grid-2" style="margin-top:8px;">
+                        <div class="field"><label for="invAccent">Custom Accent</label><input type="color" id="invAccent" value="#0284c7"></div>
+                        <div class="field"><label for="invBg">Sheet Background</label><input type="color" id="invBg" value="#ffffff"></div>
+                    </div>
+
+                    <div class="sec-label">Saved History (LocalStorage) <button type="button" id="clearHistoryBtn" class="mini-btn" style="padding:2px 7px;font-size:10px;">Clear</button></div>
+                    <div class="history-list" id="historyList"></div>
+                </div>
+            </aside>
+
+            <section class="canvas-panel">
                 <div class="panel-top">
                     <h1><i class="fa-solid fa-file-invoice-dollar"></i> Invoice Studio</h1>
-                    <span class="studio-badge">Studio #01 • Free</span>
+                    <span class="studio-badge">Studio #01 &bull; Free A4 PDF</span>
                 </div>
 
-                <div class="sec-label">1. Style &amp; Layout</div>
-                <div class="grid-3">
-                    <div class="field">
-                        <label for="invStyle">Header Style</label>
-                        <select id="invStyle">
-                            <option value="classic" selected>Classic Accent</option>
-                            <option value="modern">Modern Banner</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="invFont">Font Family</label>
-                        <select id="invFont">
-                            <option value="Arial, sans-serif" selected>Arial</option>
-                            <option value="Georgia, serif">Georgia</option>
-                            <option value="'Hind Siliguri', Arial, sans-serif">Hind Siliguri (BN/EN)</option>
-                            <option value="'Courier New', monospace">Courier New</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="invCurrency">Currency</label>
-                        <select id="invCurrency">
-                            <option value="$" selected>USD ($)</option>
-                            <option value="৳">BDT (৳)</option>
-                            <option value="€">EUR (€)</option>
-                            <option value="£">GBP (£)</option>
-                            <option value="₹">INR (₹)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="invAccent">Accent Color</label>
-                        <input type="color" id="invAccent" value="#0284c7">
-                    </div>
-                    <div class="field">
-                        <label for="invBg">Sheet Background</label>
-                        <input type="color" id="invBg" value="#ffffff">
-                    </div>
-                </div>
-
-                <div class="sec-label">2. Business &amp; Client Info</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bizName">From (Business / Name)</label>
-                        <input type="text" id="bizName" value="OmniKitHub Studio">
-                    </div>
-                    <div class="field">
-                        <label for="invNumber">Invoice #</label>
-                        <input type="text" id="invNumber" value="INV-2026-001">
-                    </div>
-                </div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="bizDetails">Sender Address &amp; Contact</label>
-                        <input type="text" id="bizDetails" value="Dhaka, Bangladesh | contact@omnikithub.com">
-                    </div>
-                    <div class="field">
-                        <label for="invDate">Invoice Date</label>
-                        <input type="date" id="invDate">
-                    </div>
-                </div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="clientName">Bill To (Client Name)</label>
-                        <input type="text" id="clientName" value="Creative Client Ltd.">
-                    </div>
-                    <div class="field">
-                        <label for="clientDetails">Client Address / Phone</label>
-                        <input type="text" id="clientDetails" value="Gulshan, Dhaka | +880 1700 000000">
-                    </div>
-                </div>
-
-                <div class="sec-label">3. Line Items</div>
-                <div id="itemsEditor"></div>
-                <button type="button" id="addItemBtn" class="mini-btn"><i class="fa-solid fa-plus"></i> Add Item</button>
-
-                <div class="sec-label">4. Tax, Discount &amp; Notes</div>
-                <div class="grid-2">
-                    <div class="field">
-                        <label for="taxRate">Tax / VAT (%)</label>
-                        <input type="number" id="taxRate" value="0" min="0" max="100" step="0.5">
-                    </div>
-                    <div class="field">
-                        <label for="discountAmt">Discount Amount</label>
-                        <input type="number" id="discountAmt" value="0" min="0" step="1">
-                    </div>
-                </div>
-                <div class="field">
-                    <label for="invNotes">Payment Terms &amp; Notes</label>
-                    <textarea id="invNotes">Thank you for your business. Please settle payment within 7 days of invoice issue.</textarea>
-                </div>
-
-                <div class="action-row">
-                    <button type="button" id="pdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
-                    <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print Invoice</button>
-                    <button type="button" id="copyTextBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
-                    <button type="button" id="resetBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset Sample</button>
-                </div>
-                <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
-            </div>
-
-            <div class="canvas-panel">
-                <h2 style="margin:0 0 12px;font-size:16px;font-weight:800;color:var(--accent-color);">
-                    <i class="fa-solid fa-eye"></i> Live Invoice Canvas
-                </h2>
                 <div class="invoice-sheet" id="invoiceSheet">
                     <div class="inv-head">
                         <div>
@@ -277,9 +378,10 @@
                             <div style="font-size:12.5px;color:#475569;margin-top:4px;" id="outBizDetails"></div>
                         </div>
                         <div class="inv-meta-box">
-                            <div><strong>INVOICE</strong></div>
+                            <div><strong>INVOICE</strong> &middot; <span id="outStatus">UNPAID</span></div>
                             <div>No: <span id="outInvNumber">INV-2026-001</span></div>
-                            <div>Date: <span id="outInvDate"></span></div>
+                            <div>Issued: <span id="outInvDate"></span></div>
+                            <div>Due: <span id="outDueDate"></span></div>
                         </div>
                     </div>
 
@@ -290,9 +392,9 @@
                             <div style="color:#475569;margin-top:3px;" id="outClientDetails"></div>
                         </div>
                         <div class="inv-party-card">
-                            <div class="inv-party-title">Summary Status</div>
-                            <div>Currency: <strong id="outCurrLabel">$</strong></div>
-                            <div>Items Count: <strong id="outItemCount">0</strong></div>
+                            <div class="inv-party-title">Summary</div>
+                            <div>Currency: <strong id="outCurrLabel">USD ($)</strong></div>
+                            <div>Line Items: <strong id="outItemCount">0</strong></div>
                         </div>
                     </div>
 
@@ -319,12 +421,90 @@
 
                     <div class="inv-notes" id="outNotes"></div>
                 </div>
-            </div>
+
+                <div class="action-row">
+                    <button type="button" id="pdfBtn" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+                    <button type="button" id="printBtn" class="btn"><i class="fa-solid fa-print"></i> Print</button>
+                    <button type="button" id="copyTextBtn" class="btn"><i class="fa-solid fa-copy"></i> Copy Text</button>
+                    <button type="button" id="jsonBtn" class="btn"><i class="fa-solid fa-code"></i> Export JSON</button>
+                    <button type="button" id="resetBtn" class="btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    <span id="statusMsg" class="status-msg" role="status" aria-live="polite"></span>
+                </div>
+            </section>
         </div>
 
         <article class="studio-info-card">
-            <h2>About Invoice Studio</h2>
-            <p>Create itemized invoices, estimates, and receipts directly in your browser with automatic subtotal, tax, and discount calculations. Customize accent colors, sheet background, font family, and currency, then print or export as A4 PDF.</p>
+            <h2>Free Online Invoice Generator: Create &amp; Download A4 PDF Bills Instantly</h2>
+            <p>Getting paid on time starts with a clear, professional invoice. OmniKitHub Invoice Studio lets freelancers, agencies, consultants, and small businesses build itemized invoices right inside their browser—with 24 industry templates, 24 global currencies, automatic tax and discount calculations, and instant A4 PDF export. There are no signups, no watermarks, and no cloud uploads.</p>
+
+            <h2>How to Use Invoice Studio</h2>
+            <ul>
+                <li><strong>Step 1: Choose an Industry Preset.</strong> Open the <em>Presets (24)</em> tab to load realistic line items, colors, and layouts for web design, SaaS, consulting, photography, logistics, or retail.</li>
+                <li><strong>Step 2: Add Business &amp; Client Details.</strong> Enter your company name, invoice number, issue/due dates, and client billing details.</li>
+                <li><strong>Step 3: Edit Line Items &amp; Taxes.</strong> Add or remove rows, adjust quantities and unit rates, apply VAT/tax percentages or flat discounts, and pick from 20 payment term presets.</li>
+                <li><strong>Step 4: Customize Style &amp; Currency.</strong> Switch between Classic, Modern Banner, or Minimalist layouts, choose from 24 currencies, and apply any of the 20 accent palettes.</li>
+                <li><strong>Step 5: Export or Save.</strong> Download a crisp A4 PDF, print directly, copy a plain-text summary, export structured JSON, or click <em>Save Invoice</em> to keep snapshots in LocalStorage.</li>
+            </ul>
+
+            <h2>Key Features</h2>
+            <h3>Real-Time Tax &amp; Discount Engine</h3>
+            <p>Every change to quantity, unit rate, tax percentage, or discount recalculates your subtotal and grand total instantly with proper currency formatting.</p>
+            <h3>Multi-Currency &amp; Bilingual Font Support</h3>
+            <p>Bill international clients across 24 currencies (USD, EUR, GBP, BDT, INR, CAD, AUD, JPY, AED, SGD, and more) with clean typography including Hind Siliguri for English/Bangla support.</p>
+
+            <h2>Feature Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>OmniKitHub Invoice Studio</th>
+                        <th>Typical Online Generators</th>
+                        <th>Paid Accounting Suites</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Industry Templates</td>
+                        <td>24 built-in</td>
+                        <td>1–3 basic</td>
+                        <td>Multiple</td>
+                    </tr>
+                    <tr>
+                        <td>Global Currencies</td>
+                        <td>24 currencies</td>
+                        <td>Limited</td>
+                        <td>Included</td>
+                    </tr>
+                    <tr>
+                        <td>A4 PDF Export</td>
+                        <td>Free, no watermark</td>
+                        <td>Often watermarked</td>
+                        <td>Subscription required</td>
+                    </tr>
+                    <tr>
+                        <td>Privacy</td>
+                        <td>100% client-side</td>
+                        <td>Cloud storage</td>
+                        <td>Cloud storage</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Use Cases</h2>
+            <ul>
+                <li><strong>Freelancers &amp; Contractors:</strong> Bill hourly or fixed-scope projects in seconds.</li>
+                <li><strong>Digital Agencies &amp; SaaS Teams:</strong> Send branded retainer and milestone invoices.</li>
+                <li><strong>Local Businesses &amp; Property Managers:</strong> Generate rent receipts, service bills, and itemized estimates.</li>
+            </ul>
+
+            <h2>Privacy &amp; Security</h2>
+            <p>All financial figures, client addresses, and invoice drafts remain strictly inside your browser. LocalStorage stores your auto-saved draft and up to 10 saved invoice snapshots solely on your device, and you can clear them anytime.</p>
+
+            <h2>Frequently Asked Questions</h2>
+            <h3>Can I save multiple invoices and edit them later?</h3>
+            <p>Yes. Click <strong>Save Invoice</strong> in the header to store a snapshot in your LocalStorage history under the <em>Style</em> tab, then click any saved item to reload it.</p>
+            <h3>Does printing hide the sidebar controls?</h3>
+            <p>Yes. Built-in <code>@media print</code> styles automatically strip the header, footer, and controls so only the clean A4 invoice sheet prints.</p>
         </article>
     </main>
 
@@ -358,120 +538,130 @@
     <script>
     (function(){
         const $ = id => document.getElementById(id);
-        const DRAFT_KEY = 'omnikit_invoice_studio_v1';
+        const DRAFT_KEY = 'omnikit_invoice_studio_v2';
+        const HIST_KEY = 'omnikit_invoice_hist_v2';
 
-        const invStyle = $('invStyle');
-        const invFont = $('invFont');
-        const invCurrency = $('invCurrency');
-        const invAccent = $('invAccent');
-        const invBg = $('invBg');
-        const bizName = $('bizName');
-        const invNumber = $('invNumber');
-        const bizDetails = $('bizDetails');
-        const invDate = $('invDate');
-        const clientName = $('clientName');
-        const clientDetails = $('clientDetails');
-        const taxRate = $('taxRate');
-        const discountAmt = $('discountAmt');
-        const invNotes = $('invNotes');
-        const itemsEditor = $('itemsEditor');
-        const invoiceSheet = $('invoiceSheet');
-        const statusMsg = $('statusMsg');
-
-        let items = [
-            { desc: 'Web Design & Studio Setup', qty: 1, rate: 120 },
-            { desc: 'SEO & Performance Optimization', qty: 1, rate: 60 }
+        const CURRENCIES = [
+            ['USD ($)', '$'], ['BDT (৳)', '৳'], ['EUR (€)', '€'], ['GBP (£)', '£'], ['INR (₹)', '₹'], ['CAD (C$)', 'C$'],
+            ['AUD (A$)', 'A$'], ['SGD (S$)', 'S$'], ['AED (د.إ)', 'AED '], ['SAR (﷼)', 'SAR '], ['JPY (¥)', '¥'], ['CNY (¥)', '¥'],
+            ['CHF (Fr)', 'CHF '], ['SEK (kr)', 'kr'], ['NOK (kr)', 'kr'], ['NZD (NZ$)', 'NZ$'], ['MYR (RM)', 'RM'], ['IDR (Rp)', 'Rp'],
+            ['THB (฿)', '฿'], ['PHP (₱)', '₱'], ['KRW (₩)', '₩'], ['ZAR (R)', 'R'], ['BRL (R$)', 'R$'], ['MXN ($)', '$']
         ];
 
-        function setTodayIfEmpty() {
-            if (!invDate.value) {
-                const now = new Date();
-                invDate.value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-            }
-        }
+        const PALETTES = [
+            '#0284c7','#2563eb','#4f46e5','#7c3aed','#9333ea','#db2777','#e11d48','#dc2626','#ea580c','#d97706',
+            '#ca8a04','#65a30d','#16a34a','#059669','#0d9488','#0891b2','#334155','#1e293b','#0f172a','#111827'
+        ];
 
-        function setStatus(m) {
-            if (statusMsg) statusMsg.textContent = m || '';
-        }
+        const TERMS = [
+            ['Net 7 Days', 'Please settle payment within 7 days of invoice issue. Thank you for your business!'],
+            ['Net 14 Days', 'Payment is due within 14 days via bank transfer or approved digital payment method.'],
+            ['Net 30 Days', 'Standard Net 30 terms apply. Please reference the invoice number with your payment.'],
+            ['Due on Receipt', 'Payment is due immediately upon receipt of this invoice.'],
+            ['50% Deposit', '50% deposit required to initiate work; remaining 50% due upon final delivery.'],
+            ['Milestone Billing', 'Payment covers Milestone 1 deliverables as outlined in our agreement.'],
+            ['Monthly Retainer', 'Recurring monthly retainer fee payable on the 1st of each month.'],
+            ['Late Fee 1.5%', 'Overdue balances are subject to a 1.5% monthly late fee after the due date.'],
+            ['Bank Transfer (ACH)', 'Please remit payment via ACH/Wire transfer. Account details provided separately.'],
+            ['PayPal / Card', 'Payments accepted via PayPal, Wise, or major credit/debit cards.'],
+            ['Mobile Banking', 'Payments accepted via bKash/Nagad/Rocket or direct bank deposit.'],
+            ['Tax Exempt', 'This invoice is tax-exempt under applicable local regulations.'],
+            ['VAT Included', 'All applicable VAT/taxes are calculated and itemized above.'],
+            ['Pro-Rata Billing', 'Charges reflect pro-rated usage for the current billing cycle.'],
+            ['Final Settlement', 'This invoice represents the final balance due upon project completion.'],
+            ['Non-Refundable', 'All completed consulting and digital deliverables are non-refundable.'],
+            ['Early Discount', '2% discount available if settled within 5 business days of issue.'],
+            ['Purchase Order', 'Please quote the associated Purchase Order number on your remittance.'],
+            ['International Wire', 'Sender is responsible for any intermediary international wire transfer fees.'],
+            ['Thank You Note', 'We appreciate your partnership and look forward to working together again.']
+        ];
 
-        function fmtMoney(val, curr) {
-            const num = Number.isFinite(val) ? val : 0;
-            return `${curr}${num.toFixed(2)}`;
+        const PRESETS = [
+            { name: 'Web Design Agency', accent: '#2563eb', style: 'modern', tax: 0, items: [{desc:'UI/UX Design & Prototyping',qty:1,rate:600},{desc:'Frontend Development',qty:1,rate:900}] },
+            { name: 'SaaS Subscription', accent: '#7c3aed', style: 'minimal', tax: 5, items: [{desc:'Pro Plan (Monthly)',qty:1,rate:49},{desc:'Additional Team Seats',qty:3,rate:12}] },
+            { name: 'SEO Consulting', accent: '#059669', style: 'classic', tax: 0, items: [{desc:'Technical SEO Audit',qty:1,rate:350},{desc:'On-Page Optimization',qty:5,rate:60}] },
+            { name: 'Freelance Dev', accent: '#0f172a', style: 'minimal', tax: 0, items: [{desc:'API Integration (Hours)',qty:12,rate:45},{desc:'Bug Fixes & QA',qty:4,rate:45}] },
+            { name: 'Graphic Design', accent: '#e11d48', style: 'modern', tax: 0, items: [{desc:'Brand Logo Package',qty:1,rate:250},{desc:'Social Media Kit',qty:1,rate:120}] },
+            { name: 'Copywriting', accent: '#d97706', style: 'classic', tax: 0, items: [{desc:'SEO Blog Articles (1500w)',qty:4,rate:75},{desc:'Landing Page Copy',qty:1,rate:180}] },
+            { name: 'Photography', accent: '#111827', style: 'minimal', tax: 8, items: [{desc:'Half-Day Studio Shoot',qty:1,rate:400},{desc:'Retouched High-Res Photos',qty:25,rate:10}] },
+            { name: 'Video Editing', accent: '#9333ea', style: 'modern', tax: 0, items: [{desc:'YouTube Video Edit (10m)',qty:2,rate:140},{desc:'Short-Form Reels',qty:4,rate:35}] },
+            { name: 'IT Support', accent: '#0284c7', style: 'classic', tax: 5, items: [{desc:'Server Setup & Security',qty:1,rate:300},{desc:'Monthly Maintenance',qty:1,rate:100}] },
+            { name: 'Digital Marketing', accent: '#ea580c', style: 'modern', tax: 0, items: [{desc:'Ad Campaign Management',qty:1,rate:500},{desc:'Creative Ad Banners',qty:6,rate:30}] },
+            { name: 'Property Rent', accent: '#0d9488', style: 'classic', tax: 0, items: [{desc:'Monthly Office/Unit Rent',qty:1,rate:850},{desc:'Service & Utility Charge',qty:1,rate:90}] },
+            { name: 'Tutoring / Coaching', accent: '#4f46e5', style: 'minimal', tax: 0, items: [{desc:'1-on-1 Coaching Sessions',qty:4,rate:65}] },
+            { name: 'Architecture', accent: '#334155', style: 'minimal', tax: 10, items: [{desc:'Floor Plan Drafting',qty:1,rate:1200},{desc:'3D Exterior Render',qty:2,rate:350}] },
+            { name: 'Legal Advisory', accent: '#1e293b', style: 'classic', tax: 0, items: [{desc:'Contract Review (Hours)',qty:3,rate:150}] },
+            { name: 'Accounting / Tax', accent: '#16a34a', style: 'classic', tax: 0, items: [{desc:'Monthly Bookkeeping',qty:1,rate:280},{desc:'Tax Filing Prep',qty:1,rate:150}] },
+            { name: 'E-Commerce Order', accent: '#db2777', style: 'modern', tax: 7.5, items: [{desc:'Product SKU-101',qty:2,rate:45},{desc:'Express Shipping',qty:1,rate:12}] },
+            { name: 'Catering Service', accent: '#ca8a04', style: 'classic', tax: 5, items: [{desc:'Buffet Package (Guests)',qty:30,rate:22},{desc:'Event Setup Fee',qty:1,rate:150}] },
+            { name: 'Cleaning Service', accent: '#0891b2', style: 'minimal', tax: 0, items: [{desc:'Deep Office Cleaning',qty:1,rate:180}] },
+            { name: 'Translation', accent: '#65a30d', style: 'classic', tax: 0, items: [{desc:'Document Translation (Words)',qty:2000,rate:0.08}] },
+            { name: 'Logistics / Freight', accent: '#1d4ed8', style: 'modern', tax: 0, items: [{desc:'Domestic Freight Delivery',qty:1,rate:240},{desc:'Packaging & Handling',qty:1,rate:35}] },
+            { name: 'Electrical / Repair', accent: '#dc2626', style: 'classic', tax: 0, items: [{desc:'On-Site Service Call',qty:1,rate:75},{desc:'Replacement Parts',qty:1,rate:45}] },
+            { name: 'Fitness Training', accent: '#059669', style: 'modern', tax: 0, items: [{desc:'Personal Training Pack (8)',qty:1,rate:320}] },
+            { name: 'Music / Audio', accent: '#7c3aed', style: 'minimal', tax: 0, items: [{desc:'Mixing & Mastering Track',qty:2,rate:110}] },
+            { name: 'Event Planning', accent: '#e11d48', style: 'modern', tax: 10, items: [{desc:'Venue Coordination',qty:1,rate:700},{desc:'AV & Lighting Rental',qty:1,rate:350}] }
+        ];
+
+        const invStyle = $('invStyle'), invFont = $('invFont'), invCurrency = $('invCurrency');
+        const invAccent = $('invAccent'), invBg = $('invBg'), bizName = $('bizName'), invNumber = $('invNumber');
+        const bizDetails = $('bizDetails'), invDate = $('invDate'), invDueDate = $('invDueDate');
+        const clientName = $('clientName'), clientDetails = $('clientDetails'), invStatus = $('invStatus');
+        const taxRate = $('taxRate'), discountAmt = $('discountAmt'), invNotes = $('invNotes');
+        const itemsEditor = $('itemsEditor'), invoiceSheet = $('invoiceSheet'), statusMsg = $('statusMsg');
+
+        let items = [{ desc: 'Web Design & Studio Setup', qty: 1, rate: 120 }, { desc: 'SEO & Performance Optimization', qty: 1, rate: 60 }];
+
+        const setStatus = m => { statusMsg.textContent = m || ''; setTimeout(() => { if (statusMsg.textContent === m) statusMsg.textContent = ''; }, 2800); };
+        const fmtMoney = (val, curr) => `${curr}${(Number.isFinite(val) ? val : 0).toFixed(2)}`;
+
+        function setDefaultDates() {
+            const now = new Date();
+            const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+            if (!invDate.value) invDate.value = fmt(now);
+            if (!invDueDate.value) { const due = new Date(now.getTime() + 7 * 86400000); invDueDate.value = fmt(due); }
         }
 
         function renderItemInputs() {
-            itemsEditor.innerHTML = '';
-            items.forEach((it, idx) => {
-                const row = document.createElement('div');
-                row.className = 'item-row-editor';
-                row.innerHTML = `
-                    <input type="text" placeholder="Item description" value="${it.desc.replace(/"/g, '&quot;')}" data-idx="${idx}" data-field="desc">
-                    <input type="number" min="1" step="1" placeholder="Qty" value="${it.qty}" data-idx="${idx}" data-field="qty">
-                    <input type="number" min="0" step="0.01" placeholder="Rate" value="${it.rate}" data-idx="${idx}" data-field="rate">
-                    <button type="button" class="mini-btn danger" data-del="${idx}" title="Remove item"><i class="fa-solid fa-trash"></i></button>
-                `;
-                itemsEditor.appendChild(row);
-            });
-
-            itemsEditor.querySelectorAll('input').forEach(inp => {
-                inp.addEventListener('input', e => {
-                    const i = Number(e.target.dataset.idx);
-                    const f = e.target.dataset.field;
-                    if (!items[i]) return;
-                    if (f === 'desc') items[i].desc = e.target.value;
-                    if (f === 'qty') items[i].qty = Math.max(0, Number(e.target.value) || 0);
-                    if (f === 'rate') items[i].rate = Math.max(0, Number(e.target.value) || 0);
-                    renderInvoice();
-                });
-            });
-
-            itemsEditor.querySelectorAll('button[data-del]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const i = Number(btn.dataset.del);
-                    if (items.length <= 1) {
-                        setStatus('At least one line item is required.');
-                        return;
-                    }
-                    items.splice(i, 1);
-                    renderItemInputs();
-                    renderInvoice();
-                });
-            });
+            itemsEditor.innerHTML = items.map((it, i) => `
+                <div class="item-row-editor">
+                    <input type="text" placeholder="Description" value="${String(it.desc).replace(/"/g,'&quot;')}" data-idx="${i}" data-field="desc">
+                    <input type="number" min="0" step="1" value="${it.qty}" data-idx="${i}" data-field="qty">
+                    <input type="number" min="0" step="0.01" value="${it.rate}" data-idx="${i}" data-field="rate">
+                    <button type="button" class="mini-btn danger" data-del="${i}"><i class="fa-solid fa-trash"></i></button>
+                </div>`).join('');
+            itemsEditor.querySelectorAll('input').forEach(inp => inp.addEventListener('input', e => {
+                const i = Number(e.target.dataset.idx), f = e.target.dataset.field;
+                items[i][f] = f === 'desc' ? e.target.value : Math.max(0, Number(e.target.value) || 0);
+                renderInvoice();
+            }));
+            itemsEditor.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+                if (items.length <= 1) return setStatus('At least 1 line item required.');
+                items.splice(Number(btn.dataset.del), 1); renderItemInputs(); renderInvoice();
+            }));
         }
 
-        function saveDraft() {
-            try {
-                localStorage.setItem(DRAFT_KEY, JSON.stringify({
-                    style: invStyle.value, font: invFont.value, curr: invCurrency.value,
-                    accent: invAccent.value, bg: invBg.value, bizName: bizName.value,
-                    invNumber: invNumber.value, bizDetails: bizDetails.value, invDate: invDate.value,
-                    clientName: clientName.value, clientDetails: clientDetails.value,
-                    tax: taxRate.value, disc: discountAmt.value, notes: invNotes.value, items
-                }));
-            } catch (_) {}
+        function getSnapshot() {
+            return {
+                style: invStyle.value, font: invFont.value, curr: invCurrency.value, accent: invAccent.value, bg: invBg.value,
+                bizName: bizName.value, invNumber: invNumber.value, bizDetails: bizDetails.value, invDate: invDate.value,
+                invDueDate: invDueDate.value, clientName: clientName.value, clientDetails: clientDetails.value,
+                status: invStatus.value, tax: taxRate.value, disc: discountAmt.value, notes: invNotes.value, items
+            };
         }
 
-        function loadDraft() {
-            try {
-                const raw = localStorage.getItem(DRAFT_KEY);
-                if (!raw) return;
-                const d = JSON.parse(raw);
-                if (d.style) invStyle.value = d.style;
-                if (d.font) invFont.value = d.font;
-                if (d.curr) invCurrency.value = d.curr;
-                if (d.accent) invAccent.value = d.accent;
-                if (d.bg) invBg.value = d.bg;
-                if (typeof d.bizName === 'string') bizName.value = d.bizName;
-                if (typeof d.invNumber === 'string') invNumber.value = d.invNumber;
-                if (typeof d.bizDetails === 'string') bizDetails.value = d.bizDetails;
-                if (typeof d.invDate === 'string') invDate.value = d.invDate;
-                if (typeof d.clientName === 'string') clientName.value = d.clientName;
-                if (typeof d.clientDetails === 'string') clientDetails.value = d.clientDetails;
-                if (d.tax !== undefined) taxRate.value = d.tax;
-                if (d.disc !== undefined) discountAmt.value = d.disc;
-                if (typeof d.notes === 'string') invNotes.value = d.notes;
-                if (Array.isArray(d.items) && d.items.length) items = d.items;
-            } catch (_) {}
+        function applySnapshot(d) {
+            if (!d) return;
+            if (d.style) invStyle.value = d.style; if (d.font) invFont.value = d.font; if (d.curr) invCurrency.value = d.curr;
+            if (d.accent) invAccent.value = d.accent; if (d.bg) invBg.value = d.bg;
+            if (d.bizName !== undefined) bizName.value = d.bizName; if (d.invNumber !== undefined) invNumber.value = d.invNumber;
+            if (d.bizDetails !== undefined) bizDetails.value = d.bizDetails; if (d.invDate) invDate.value = d.invDate;
+            if (d.invDueDate) invDueDate.value = d.invDueDate; if (d.clientName !== undefined) clientName.value = d.clientName;
+            if (d.clientDetails !== undefined) clientDetails.value = d.clientDetails; if (d.status !== undefined) invStatus.value = d.status;
+            if (d.tax !== undefined) taxRate.value = d.tax; if (d.disc !== undefined) discountAmt.value = d.disc;
+            if (d.notes !== undefined) invNotes.value = d.notes;
+            if (Array.isArray(d.items) && d.items.length) items = d.items;
+            renderItemInputs(); renderInvoice();
         }
 
         function renderInvoice() {
@@ -480,33 +670,27 @@
             document.documentElement.style.setProperty('--inv-bg', invBg.value);
             document.documentElement.style.setProperty('--inv-font', invFont.value);
 
-            invoiceSheet.classList.toggle('sheet-modern', invStyle.value === 'modern');
+            invoiceSheet.className = 'invoice-sheet';
+            if (invStyle.value === 'modern') invoiceSheet.classList.add('sheet-modern');
+            if (invStyle.value === 'minimal') invoiceSheet.classList.add('sheet-minimal');
 
             $('outBizName').textContent = (bizName.value || 'BUSINESS NAME').toUpperCase();
             $('outBizDetails').textContent = bizDetails.value || '';
             $('outInvNumber').textContent = invNumber.value || 'INV-001';
             $('outInvDate').textContent = invDate.value || '';
+            $('outDueDate').textContent = invDueDate.value || '';
+            $('outStatus').textContent = (invStatus.value || 'UNPAID').toUpperCase();
             $('outClientName').textContent = clientName.value || 'Client Name';
             $('outClientDetails').textContent = clientDetails.value || '';
-            $('outCurrLabel').textContent = curr;
+            $('outCurrLabel').textContent = invCurrency.options[invCurrency.selectedIndex]?.text || curr;
             $('outItemCount').textContent = String(items.length);
 
-            const tbody = $('outItemsBody');
-            tbody.innerHTML = '';
             let subtotal = 0;
-
-            items.forEach(it => {
-                const lineTotal = (Number(it.qty) || 0) * (Number(it.rate) || 0);
-                subtotal += lineTotal;
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td>${it.desc || 'Item'}</td>
-                    <td class="num">${Number(it.qty) || 0}</td>
-                    <td class="num">${fmtMoney(Number(it.rate) || 0, curr)}</td>
-                    <td class="num"><strong>${fmtMoney(lineTotal, curr)}</strong></td>
-                `;
-                tbody.appendChild(tr);
-            });
+            $('outItemsBody').innerHTML = items.map(it => {
+                const lt = (Number(it.qty) || 0) * (Number(it.rate) || 0);
+                subtotal += lt;
+                return `<tr><td>${String(it.desc || 'Item').replace(/</g,'&lt;')}</td><td class="num">${it.qty}</td><td class="num">${fmtMoney(it.rate, curr)}</td><td class="num"><strong>${fmtMoney(lt, curr)}</strong></td></tr>`;
+            }).join('');
 
             const pct = Math.max(0, Number(taxRate.value) || 0);
             const taxVal = subtotal * (pct / 100);
@@ -520,77 +704,93 @@
             $('outGrandTotal').textContent = fmtMoney(grand, curr);
             $('outNotes').textContent = invNotes.value || '';
 
-            saveDraft();
+            try { localStorage.setItem(DRAFT_KEY, JSON.stringify(getSnapshot())); } catch (e) {}
         }
 
-        $('addItemBtn').addEventListener('click', () => {
-            items.push({ desc: 'Additional Service', qty: 1, rate: 25 });
-            renderItemInputs();
-            renderInvoice();
+        function renderHistory() {
+            let hist = [];
+            try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+            const wrap = $('historyList');
+            if (!hist.length) { wrap.innerHTML = '<div style="font-size:11.5px;color:var(--s-muted);">No saved invoices yet.</div>'; return; }
+            wrap.innerHTML = hist.map((h, i) => `
+                <div class="hist-item">
+                    <span class="hist-load" data-i="${i}">${String(h.invNumber || 'INV').replace(/</g,'&lt;')} &middot; ${String(h.clientName || 'Client').replace(/</g,'&lt;')}</span>
+                    <button class="hist-del" data-d="${i}" type="button">&times;</button>
+                </div>`).join('');
+            wrap.querySelectorAll('.hist-load').forEach(el => el.addEventListener('click', () => {
+                applySnapshot(hist[Number(el.dataset.i)]); setStatus('Loaded saved invoice.');
+            }));
+            wrap.querySelectorAll('.hist-del').forEach(el => el.addEventListener('click', () => {
+                hist.splice(Number(el.dataset.d), 1); localStorage.setItem(HIST_KEY, JSON.stringify(hist)); renderHistory();
+            }));
+        }
+
+        // Populate dynamic grids & selects
+        invCurrency.innerHTML = CURRENCIES.map(([label, val]) => `<option value="${val}">${label}</option>`).join('');
+        $('termsPreset').innerHTML = TERMS.map((t, i) => `<option value="${i}">${t[0]}</option>`).join('');
+        invNotes.value = TERMS[0][1];
+        $('paletteGrid').innerHTML = PALETTES.map(c => `<button type="button" class="pal-btn" style="background:${c}" data-col="${c}" title="${c}"></button>`).join('');
+        $('presetGrid').innerHTML = PRESETS.map((p, i) => `<button type="button" class="preset-btn" data-p="${i}"><span class="preset-dot" style="background:${p.accent}"></span>${p.name}</button>`).join('');
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(x => x.classList.remove('active'));
+            b.classList.add('active'); $('tab-' + b.dataset.tab).classList.add('active');
+        }));
+
+        // Preset clicks
+        document.querySelectorAll('#presetGrid .preset-btn').forEach(btn => btn.addEventListener('click', () => {
+            const p = PRESETS[Number(btn.dataset.p)];
+            document.querySelectorAll('#presetGrid .preset-btn').forEach(x => x.classList.remove('active'));
+            btn.classList.add('active');
+            invAccent.value = p.accent; invStyle.value = p.style; taxRate.value = p.tax;
+            items = p.items.map(it => ({ ...it }));
+            renderItemInputs(); renderInvoice(); setStatus(`Applied ${p.name} preset.`);
+        }));
+
+        // Palette clicks
+        document.querySelectorAll('.pal-btn').forEach(btn => btn.addEventListener('click', () => {
+            invAccent.value = btn.dataset.col; renderInvoice(); setStatus('Accent color updated.');
+        }));
+
+        $('termsPreset').addEventListener('change', e => {
+            invNotes.value = TERMS[Number(e.target.value)][1]; renderInvoice();
         });
 
-        [
-            invStyle, invFont, invCurrency, invAccent, invBg, bizName, invNumber,
-            bizDetails, invDate, clientName, clientDetails, taxRate, discountAmt, invNotes
-        ].forEach(el => {
-            el.addEventListener('input', renderInvoice);
-            el.addEventListener('change', renderInvoice);
-        });
+        $('addItemBtn').addEventListener('click', () => { items.push({ desc: 'Additional Service', qty: 1, rate: 50 }); renderItemInputs(); renderInvoice(); });
 
-        $('printBtn').addEventListener('click', () => {
-            setStatus('Opening print preview...');
-            setTimeout(() => window.print(), 100);
-        });
+        [invStyle,invFont,invCurrency,invAccent,invBg,bizName,invNumber,bizDetails,invDate,invDueDate,clientName,clientDetails,invStatus,taxRate,discountAmt,invNotes]
+            .forEach(el => { el.addEventListener('input', renderInvoice); el.addEventListener('change', renderInvoice); });
 
         $('pdfBtn').addEventListener('click', () => {
-            if (!window.html2pdf) { setStatus('PDF library unavailable. Use Print Invoice.'); return; }
-            setStatus('Generating Invoice PDF...');
-            const fname = `${(invNumber.value || 'Invoice').replace(/\s+/g, '_')}.pdf`;
-            html2pdf().set({
-                margin: 8,
-                filename: fname,
-                image: { type: 'jpeg', quality: 0.96 },
-                html2canvas: { scale: 2, useCORS: true, backgroundColor: invBg.value },
-                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            }).from(invoiceSheet).save().then(() => setStatus('Invoice PDF downloaded.'));
+            if (!window.html2pdf) return setStatus('PDF library unavailable. Use Print.');
+            setStatus('Generating PDF...');
+            html2pdf().set({ margin: 8, filename: `${(invNumber.value || 'Invoice').replace(/\s+/g,'_')}.pdf`, image: { type: 'jpeg', quality: 0.96 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: invBg.value }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } })
+                .from(invoiceSheet).save().then(() => setStatus('PDF downloaded.'));
         });
-
-        $('copyTextBtn').addEventListener('click', () => {
-            const txt = invoiceSheet.innerText.trim();
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).then(() => setStatus('Invoice summary copied!'));
-            }
+        $('printBtn').addEventListener('click', () => window.print());
+        $('copyTextBtn').addEventListener('click', () => navigator.clipboard?.writeText(invoiceSheet.innerText.trim()).then(() => setStatus('Copied invoice text.')));
+        $('jsonBtn').addEventListener('click', () => {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([JSON.stringify(getSnapshot(), null, 2)], { type: 'application/json' }));
+            a.download = `${(invNumber.value || 'invoice').replace(/\s+/g,'_')}.json`;
+            a.click(); URL.revokeObjectURL(a.href); setStatus('Exported JSON.');
         });
-
+        $('saveHistoryBtn').addEventListener('click', () => {
+            let hist = []; try { hist = JSON.parse(localStorage.getItem(HIST_KEY)) || []; } catch (e) {}
+            hist.unshift(getSnapshot()); localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 10)));
+            renderHistory(); setStatus('Invoice saved to history.');
+        });
+        $('clearHistoryBtn').addEventListener('click', () => { localStorage.removeItem(HIST_KEY); renderHistory(); setStatus('History cleared.'); });
         $('resetBtn').addEventListener('click', () => {
-            invStyle.value = 'classic';
-            invFont.value = 'Arial, sans-serif';
-            invCurrency.value = '$';
-            invAccent.value = '#0284c7';
-            invBg.value = '#ffffff';
-            bizName.value = 'OmniKitHub Studio';
-            invNumber.value = 'INV-2026-001';
-            bizDetails.value = 'Dhaka, Bangladesh | contact@omnikithub.com';
-            clientName.value = 'Creative Client Ltd.';
-            clientDetails.value = 'Gulshan, Dhaka | +880 1700 000000';
-            taxRate.value = '0';
-            discountAmt.value = '0';
-            invNotes.value = 'Thank you for your business. Please settle payment within 7 days of invoice issue.';
-            items = [
-                { desc: 'Web Design & Studio Setup', qty: 1, rate: 120 },
-                { desc: 'SEO & Performance Optimization', qty: 1, rate: 60 }
-            ];
-            setTodayIfEmpty();
-            renderItemInputs();
-            renderInvoice();
-            setStatus('Sample invoice restored.');
+            localStorage.removeItem(DRAFT_KEY); location.reload();
         });
 
-        setTodayIfEmpty();
-        loadDraft();
-        renderItemInputs();
-        renderInvoice();
+        setDefaultDates();
+        try { const saved = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (saved) applySnapshot(saved); } catch (e) {}
+        renderItemInputs(); renderInvoice(); renderHistory();
     })();
-    </script> 
+    </script>
 </body>
 </html>
