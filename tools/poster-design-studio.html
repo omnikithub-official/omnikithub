@@ -3,19 +3,104 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Poster Design Studio — Free Online Poster &amp; Banner Maker</title>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Poster Design Studio — Free Online Poster &amp; Banner Maker | OmniKitHub</title>
+    <meta name="title" content="Poster Design Studio — Free Online Poster & Banner Maker | OmniKitHub">
     <meta name="description" content="Create stunning election posters, calligraphy typography, and Islamic event flyers online with 75+ ready templates, custom photos, logos & instant PNG export.">
-    <meta name="keywords" content="online poster maker, free poster design studio, election poster template, calligraphy poster maker, islamic event flyer generator, banner maker online">
+    <meta name="keywords" content="online poster maker, free poster design studio, election poster template, calligraphy poster maker, islamic event flyer generator, banner maker online, custom typography poster tool, omnikithub">
+    <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://www.omnikithub.com/tools/poster-design-studio.html">
 
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.omnikithub.com/tools/poster-design-studio.html">
+    <meta property="og:title" content="Poster Design Studio — Free Online Poster & Banner Maker">
+    <meta property="og:description" content="Design professional campaign posters, hand-lettered calligraphy, and Islamic event flyers in seconds with 75+ templates, custom uploads, and instant PNG/JPG export.">
+    <meta property="og:image" content="https://www.omnikithub.com/assets/og-poster-studio.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.omnikithub.com/tools/poster-design-studio.html">
+    <meta name="twitter:title" content="Poster Design Studio — Free Online Poster & Banner Maker">
+    <meta name="twitter:description" content="75+ editable poster templates, custom fonts, logo overlays, and high-res canvas export from tiny social avatars to large print banners.">
+    <meta name="twitter:image" content="https://www.omnikithub.com/assets/og-poster-studio.jpg">
+
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
+
+    <!-- Icons & Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Galada&family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Mina:wght@400;700&family=Montserrat:wght@600;700;800;900&family=Noto+Serif+Bengali:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@500;700;800&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
 
+    <!-- JSON-LD Schema: WebApplication & FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Poster Design Studio",
+          "url": "https://www.omnikithub.com/tools/poster-design-studio.html",
+          "applicationCategory": "DesignApplication",
+          "operatingSystem": "All",
+          "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Free browser-based poster and flyer design studio with 75+ editable templates for Vote Campaigns, Hand-Text Calligraphy, and Islamic/Waz Mahfil events, supporting custom photos, logos, gradients, and multi-size high-res exports."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Poster Design Studio completely free with no watermarks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every template, font style, upload feature, and high-resolution PNG or JPG export is 100% free with zero watermarks or account registration required."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I upload my own candidate photo, speaker portrait, or organization logo?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can upload background photos, circular or rounded portrait cutouts for candidates and speakers, and a transparent PNG logo—all processed locally in your browser."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are my images and designs uploaded to any server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Poster Design Studio runs 100% client-side using HTML5 Canvas. Your photos, logos, text, and saved history remain strictly on your own device via LocalStorage."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What poster sizes are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can choose from 12+ presets ranging from tiny square stickers (512×512) and YouTube thumbnails to Instagram posts, A4/A3 print flyers, Stories (9:16), and wide banners/billboards."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Instant Theme Restore -->
     <script>
       try {
-        const saved = localStorage.getItem('pds_theme');
+        const saved = localStorage.getItem('omnikithub_theme') || localStorage.getItem('pds_theme');
         if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
@@ -55,6 +140,9 @@
       * { box-sizing: border-box; }
       body {
         margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         background: var(--bg);
         color: var(--text);
@@ -62,49 +150,76 @@
         -webkit-font-smoothing: antialiased;
       }
 
-      /* Top Navigation */
-      .topbar {
+      a { color: inherit; text-decoration: none; }
+
+      /* Header / Navbar (Standalone + OmniKitHub Compatible) */
+      .site-header {
         position: sticky;
         top: 0;
-        z-index: 40;
+        z-index: 50;
+        background: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header-inner {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 12px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 12px 24px;
-        background: color-mix(in srgb, var(--surface) 88%, transparent);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border);
+        gap: 12px;
+        flex-wrap: wrap;
       }
-      .brand {
-        display: flex;
+      .logo {
+        display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
         font-weight: 800;
-        font-size: 16px;
+        font-size: 18px;
         letter-spacing: -0.02em;
+        color: var(--text);
       }
-      .brand-dot {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
         background: linear-gradient(135deg, #2563eb, #7c3aed);
-        color: #fff;
+        color: #ffffff;
         display: grid;
         place-items: center;
-        font-size: 14px;
-        font-weight: 800;
+        font-size: 15px;
       }
-      .brand span.badge {
+      .logo .highlight { color: var(--accent); }
+      .logo-badge {
         font-size: 10px;
         font-weight: 700;
         text-transform: uppercase;
-        padding: 2px 7px;
+        padding: 2px 8px;
         border-radius: 99px;
         background: var(--accent-soft);
         color: var(--accent);
         letter-spacing: 0.04em;
+        margin-left: 4px;
       }
-      .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* Breadcrumbs */
+      .crumbs {
+        max-width: 1480px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 14px 20px 0;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+      .crumbs a:hover { color: var(--accent); }
 
       /* Buttons */
       .btn {
@@ -129,14 +244,18 @@
         border-color: var(--accent);
         color: #fff;
       }
-      .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+      .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
       .btn-sm { padding: 5px 10px; font-size: 11.5px; }
 
       /* Main Workspace Layout */
-      .workspace {
+      .main-container {
+        flex: 1;
         max-width: 1480px;
+        width: 100%;
         margin: 0 auto;
-        padding: 18px 20px 40px;
+        padding: 14px 20px 36px;
+      }
+      .workspace {
         display: grid;
         grid-template-columns: 440px 1fr;
         gap: 20px;
@@ -183,7 +302,7 @@
 
       .ctrl-body {
         padding: 16px;
-        max-height: calc(100vh - 150px);
+        max-height: calc(100vh - 160px);
         overflow-y: auto;
       }
       @media (max-width: 1024px) { .ctrl-body { max-height: none; } }
@@ -326,7 +445,7 @@
         display: flex;
         flex-direction: column;
         position: sticky;
-        top: 72px;
+        top: 76px;
       }
       .stage-header {
         display: flex;
@@ -392,9 +511,93 @@
       .history-item-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .history-item-sub { font-size: 10.5px; color: var(--text-muted); }
 
+      /* SEO Article Card */
+      .seo-article {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: var(--shadow);
+        line-height: 1.75;
+      }
+      @media (max-width: 640px) { .seo-article { padding: 20px; } }
+      .seo-article h1 { font-size: 1.7rem; margin: 0 0 12px; color: var(--text); line-height: 1.3; }
+      .seo-article h2 { font-size: 1.3rem; margin: 26px 0 10px; color: var(--accent); }
+      .seo-article h3 { font-size: 1.05rem; margin: 18px 0 6px; color: var(--text); }
+      .seo-article p, .seo-article li { font-size: 14.5px; color: var(--text-muted); }
+      .seo-article ul, .seo-article ol { padding-left: 20px; margin: 8px 0 14px; }
+      .seo-table-wrap { overflow-x: auto; margin: 14px 0; }
+      .seo-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+      .seo-table th, .seo-table td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .seo-table th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+      .seo-table td { color: var(--text-muted); }
+
+      /* Site Footer (Always Visible & Clean) */
+      .site-footer {
+        margin-top: auto;
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+      .footer-inner {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 32px 20px 24px;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 24px;
+      }
+      @media (max-width: 768px) {
+        .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+      }
+      .footer-brand p {
+        font-size: 13px;
+        margin: 10px 0 0;
+        max-width: 360px;
+        line-height: 1.6;
+      }
+      .footer-col h4 {
+        margin: 0 0 10px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .footer-col a {
+        font-size: 13px;
+        color: var(--text-muted);
+        transition: color 0.15s ease;
+      }
+      .footer-col a:hover { color: var(--accent); }
+      .footer-bottom {
+        border-top: 1px solid var(--border);
+        padding: 14px 20px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
       @media print {
-        .topbar, .controls-col, .stage-header, .stage-footer { display: none !important; }
-        .workspace { display: block; padding: 0; }
+        .site-header, .crumbs, .controls-col, .stage-header, .stage-footer, .seo-article, .site-footer { display: none !important; }
+        .main-container, .workspace { display: block; padding: 0; margin: 0; }
         .panel { border: none; box-shadow: none; }
         .stage-canvas-wrap { background: none; padding: 0; }
         canvas#posterCanvas { max-height: none; box-shadow: none; }
@@ -402,232 +605,357 @@
     </style>
 </head>
 <body>
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-dot">P</div>
-        <div>Poster Design Studio <span class="badge">75+ Templates</span></div>
-      </div>
-      <div class="top-actions">
-        <button class="btn" id="saveDraftBtn" type="button">Save Draft</button>
-        <button class="btn" id="copyImgBtn" type="button">Copy PNG</button>
-        <button class="btn" id="downloadJpgBtn" type="button">JPG</button>
-        <button class="btn btn-primary" id="downloadPngBtn" type="button">Download PNG</button>
-        <button class="btn" id="themeToggle" type="button" aria-label="Toggle Theme">Dark</button>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="../index.html" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-toolbox"></i></span>
+          <span>OmniKit<span class="highlight">Hub</span></span>
+          <span class="logo-badge">Poster Studio • 75+</span>
+        </a>
+        <div class="header-actions">
+          <button class="btn" id="saveDraftBtn" type="button"><i class="fa-regular fa-floppy-disk"></i> Save Draft</button>
+          <button class="btn" id="copyImgBtn" type="button"><i class="fa-regular fa-copy"></i> Copy PNG</button>
+          <button class="btn" id="downloadJpgBtn" type="button">JPG</button>
+          <button class="btn btn-primary" id="downloadPngBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button>
+          <button class="btn" id="themeToggle" type="button" aria-label="Toggle Dark/Light Theme"><i class="fa-solid fa-moon"></i></button>
+        </div>
       </div>
     </header>
 
-    <main class="workspace">
-      <!-- Left Controls -->
-      <aside class="panel controls-col">
-        <nav class="ctrl-tabs" role="tablist">
-          <button class="ctrl-tab active" data-tab="templates">Templates</button>
-          <button class="ctrl-tab" data-tab="content">Content</button>
-          <button class="ctrl-tab" data-tab="style">Style &amp; Media</button>
-          <button class="ctrl-tab" data-tab="history">History</button>
-        </nav>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Poster Design Studio
+    </nav>
 
-        <div class="ctrl-body">
-          <!-- TAB 1: TEMPLATES (75 Total: 25 Vote, 25 Hand-Text, 25 Waz/Islamic) -->
-          <section class="tab-pane active" id="tab-templates">
-            <div class="cat-pills">
-              <button class="cat-pill active" data-cat="vote">Vote (25)</button>
-              <button class="cat-pill" data-cat="hand">Calligraphy (25)</button>
-              <button class="cat-pill" data-cat="waz">Islamic / Waz (25)</button>
-            </div>
-            <input type="text" class="search-box" id="tplSearch" placeholder="Search 75 templates...">
-            <div class="tpl-grid" id="tplGrid"></div>
-          </section>
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+      <div class="workspace">
+        <!-- Left Controls -->
+        <aside class="panel controls-col">
+          <nav class="ctrl-tabs" role="tablist">
+            <button class="ctrl-tab active" data-tab="templates">Templates</button>
+            <button class="ctrl-tab" data-tab="content">Content</button>
+            <button class="ctrl-tab" data-tab="style">Style &amp; Media</button>
+            <button class="ctrl-tab" data-tab="history">History</button>
+          </nav>
 
-          <!-- TAB 2: CONTENT -->
-          <section class="tab-pane" id="tab-content">
-            <div class="section-title">Text Content (Supports English &amp; বাংলা)</div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="fBadge">Top Badge / Label</label>
-                <input type="text" id="fBadge" value="VOTE FOR PROGRESS">
+          <div class="ctrl-body">
+            <!-- TAB 1: TEMPLATES (75 Total) -->
+            <section class="tab-pane active" id="tab-templates">
+              <div class="cat-pills">
+                <button class="cat-pill active" data-cat="vote">Vote (25)</button>
+                <button class="cat-pill" data-cat="hand">Calligraphy (25)</button>
+                <button class="cat-pill" data-cat="waz">Islamic / Waz (25)</button>
               </div>
-              <div class="field">
-                <label for="fCta">Action Pill / Symbol</label>
-                <input type="text" id="fCta" value="VOTE NOW">
-              </div>
-            </div>
-            <div class="field">
-              <label for="fTitle">Main Headline</label>
-              <textarea id="fTitle">Build a Stronger Community Together</textarea>
-            </div>
-            <div class="field">
-              <label for="fSub">Subtitle / Manifesto / Verse</label>
-              <textarea id="fSub">Honest leadership, modern infrastructure, and equal opportunities for every family.</textarea>
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="fPerson">Candidate / Speaker / Author</label>
-                <input type="text" id="fPerson" value="Tariq Rahman">
-              </div>
-              <div class="field">
-                <label for="fRole">Title / Designation</label>
-                <input type="text" id="fRole" value="Independent Candidate • Ward 05">
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="fDate">Date &amp; Time</label>
-                <input type="text" id="fDate" value="Election Day • Dec 29, 2026">
-              </div>
-              <div class="field">
-                <label for="fVenue">Location / Venue</label>
-                <input type="text" id="fVenue" value="Central Town Hall &amp; Online">
-              </div>
-            </div>
-            <div class="field">
-              <label for="fFooter">Footer Note / Organizer</label>
-              <input type="text" id="fFooter" value="Authorized by Citizens Welfare Committee">
-            </div>
-          </section>
+              <input type="text" class="search-box" id="tplSearch" placeholder="Search 75 templates...">
+              <div class="tpl-grid" id="tplGrid"></div>
+            </section>
 
-          <!-- TAB 3: STYLE & MEDIA -->
-          <section class="tab-pane" id="tab-style">
-            <div class="section-title">Canvas Size (Tiny Sticker to Large Banner)</div>
-            <div class="field">
-              <label for="fSize">Output Resolution Preset</label>
-              <select id="fSize">
-                <option value="512x512">Tiny Square / Sticker (512 × 512)</option>
-                <option value="800x800">Profile / Badge (800 × 800)</option>
-                <option value="1080x1080">Instagram Square (1080 × 1080)</option>
-                <option value="1080x1350" selected>Poster / Portrait 4:5 (1080 × 1350)</option>
-                <option value="1080x1920">Story / Reel / Flyer 9:16 (1080 × 1920)</option>
-                <option value="1200x630">Facebook / Link Share (1200 × 630)</option>
-                <option value="1280x720">YouTube Thumbnail (1280 × 720)</option>
-                <option value="1600x900">Presentation Slide 16:9 (1600 × 900)</option>
-                <option value="1414x2000">A4 Flyer Standard (1414 × 2000)</option>
-                <option value="2000x2828">Large Poster Print (2000 × 2828)</option>
-                <option value="2400x1000">Wide Event Banner (2400 × 1000)</option>
-                <option value="2480x3508">A4 High-DPI Print (2480 × 3508)</option>
-              </select>
-            </div>
-
-            <div class="section-title">Typography &amp; Alignment</div>
-            <div class="grid-2">
-              <div class="field">
-                <label for="fFont">Font Family</label>
-                <select id="fFont">
-                  <option value="'Montserrat', sans-serif">Montserrat (Bold Sans)</option>
-                  <option value="'Playfair Display', serif">Playfair Display (Editorial)</option>
-                  <option value="'Cinzel', serif">Cinzel (Classic Royal)</option>
-                  <option value="'Poppins', sans-serif">Poppins (Modern SaaS)</option>
-                  <option value="'Hind Siliguri', sans-serif">Hind Siliguri (বাংলা / EN)</option>
-                  <option value="'Noto Serif Bengali', serif">Noto Serif Bengali (বাংলা)</option>
-                  <option value="'Tiro Bangla', serif">Tiro Bangla (Calligraphy)</option>
-                  <option value="'Galada', cursive">Galada (Handwritten বাংলা)</option>
-                  <option value="'Mina', sans-serif">Mina (Clean বাংলা)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fAlign">Text Alignment</label>
-                <select id="fAlign">
-                  <option value="center">Center</option>
-                  <option value="left">Left</option>
-                  <option value="right">Right</option>
-                </select>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="field">
-                <label>Headline Scale <span id="vTitleScale">100%</span></label>
-                <input type="range" id="fTitleScale" min="60" max="150" value="100">
-              </div>
-              <div class="field">
-                <label>Pattern Overlay</label>
-                <select id="fPattern">
-                  <option value="none">None (Clean)</option>
-                  <option value="dots">Minimal Dots</option>
-                  <option value="grid">SaaS Grid</option>
-                  <option value="islamic">Islamic Geometric</option>
-                  <option value="rays">Radial Glow</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="section-title">Colors &amp; Gradient Backdrop</div>
-            <div class="grid-3">
-              <div class="field"><label for="fC1">Start</label><input type="color" id="fC1" value="#0f172a"></div>
-              <div class="field"><label for="fC2">Middle</label><input type="color" id="fC2" value="#1d4ed8"></div>
-              <div class="field"><label for="fC3">End</label><input type="color" id="fC3" value="#0f766e"></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label for="fTextColor">Text Color</label><input type="color" id="fTextColor" value="#ffffff"></div>
-              <div class="field"><label for="fAccentColor">Accent / Pill</label><input type="color" id="fAccentColor" value="#f59e0b"></div>
-            </div>
-
-            <div class="section-title">Uploads (100% Local &amp; Private)</div>
-            <div class="field upload-box">
-              <strong>1. Background Photo</strong>
-              <input type="file" id="upBg" accept="image/*">
+            <!-- TAB 2: CONTENT -->
+            <section class="tab-pane" id="tab-content">
+              <div class="section-title">Text Content (Supports English &amp; বাংলা)</div>
               <div class="grid-2">
-                <label>Opacity <span id="vBgOp">30%</span><input type="range" id="fBgOp" min="5" max="90" value="30"></label>
-                <button class="btn btn-sm" type="button" id="clrBg">Remove BG</button>
+                <div class="field">
+                  <label for="fBadge">Top Badge / Label</label>
+                  <input type="text" id="fBadge" value="VOTE FOR PROGRESS">
+                </div>
+                <div class="field">
+                  <label for="fCta">Action Pill / Symbol</label>
+                  <input type="text" id="fCta" value="VOTE NOW">
+                </div>
               </div>
-            </div>
-
-            <div class="field upload-box">
-              <strong>2. Candidate / Speaker Portrait</strong>
-              <input type="file" id="upPortrait" accept="image/*">
+              <div class="field">
+                <label for="fTitle">Main Headline</label>
+                <textarea id="fTitle">Build a Stronger Community Together</textarea>
+              </div>
+              <div class="field">
+                <label for="fSub">Subtitle / Manifesto / Verse</label>
+                <textarea id="fSub">Honest leadership, modern infrastructure, and equal opportunities for every family.</textarea>
+              </div>
               <div class="grid-2">
-                <select id="fPortraitShape">
-                  <option value="circle">Circle Frame</option>
-                  <option value="rounded">Rounded Card</option>
-                </select>
-                <button class="btn btn-sm" type="button" id="clrPortrait">Remove Portrait</button>
+                <div class="field">
+                  <label for="fPerson">Candidate / Speaker / Author</label>
+                  <input type="text" id="fPerson" value="Tariq Rahman">
+                </div>
+                <div class="field">
+                  <label for="fRole">Title / Designation</label>
+                  <input type="text" id="fRole" value="Independent Candidate • Ward 05">
+                </div>
               </div>
-            </div>
-
-            <div class="field upload-box">
-              <strong>3. Organization / Party Logo</strong>
-              <input type="file" id="upLogo" accept="image/*">
               <div class="grid-2">
-                <select id="fLogoPos">
-                  <option value="top-left">Top Left</option>
-                  <option value="top-right" selected>Top Right</option>
-                  <option value="top-center">Top Center</option>
-                </select>
-                <button class="btn btn-sm" type="button" id="clrLogo">Remove Logo</button>
+                <div class="field">
+                  <label for="fDate">Date &amp; Time</label>
+                  <input type="text" id="fDate" value="Election Day • Dec 29, 2026">
+                </div>
+                <div class="field">
+                  <label for="fVenue">Location / Venue</label>
+                  <input type="text" id="fVenue" value="Central Town Hall &amp; Online">
+                </div>
               </div>
-            </div>
-          </section>
+              <div class="field">
+                <label for="fFooter">Footer Note / Organizer</label>
+                <input type="text" id="fFooter" value="Authorized by Citizens Welfare Committee">
+              </div>
+            </section>
 
-          <!-- TAB 4: HISTORY -->
-          <section class="tab-pane" id="tab-history">
-            <div class="section-title">Saved Local Drafts (Max 12)</div>
-            <p style="font-size:11.5px;color:var(--text-muted);margin-top:0;">Drafts are stored privately in your browser's LocalStorage. Click Load to restore text, colors, font, and size.</p>
-            <div class="history-list" id="historyList"></div>
-            <div style="margin-top:12px;">
-              <button class="btn btn-sm" id="clearHistoryBtn" type="button">Clear All History</button>
-            </div>
-          </section>
-        </div>
-      </aside>
+            <!-- TAB 3: STYLE & MEDIA -->
+            <section class="tab-pane" id="tab-style">
+              <div class="section-title">Canvas Size (Tiny Sticker to Large Banner)</div>
+              <div class="field">
+                <label for="fSize">Output Resolution Preset</label>
+                <select id="fSize">
+                  <option value="512x512">Tiny Square / Sticker (512 × 512)</option>
+                  <option value="800x800">Profile / Badge (800 × 800)</option>
+                  <option value="1080x1080">Instagram Square (1080 × 1080)</option>
+                  <option value="1080x1350" selected>Poster / Portrait 4:5 (1080 × 1350)</option>
+                  <option value="1080x1920">Story / Reel / Flyer 9:16 (1080 × 1920)</option>
+                  <option value="1200x630">Facebook / Link Share (1200 × 630)</option>
+                  <option value="1280x720">YouTube Thumbnail (1280 × 720)</option>
+                  <option value="1600x900">Presentation Slide 16:9 (1600 × 900)</option>
+                  <option value="1414x2000">A4 Flyer Standard (1414 × 2000)</option>
+                  <option value="2000x2828">Large Poster Print (2000 × 2828)</option>
+                  <option value="2400x1000">Wide Event Banner (2400 × 1000)</option>
+                  <option value="2480x3508">A4 High-DPI Print (2480 × 3508)</option>
+                </select>
+              </div>
 
-      <!-- Right Live Canvas Preview -->
-      <section class="panel stage-panel">
-        <div class="stage-header">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong style="font-size:13.5px;">Live High-Res Canvas</strong>
-            <span class="dim-badge" id="dimBadge">1080 × 1350 px</span>
+              <div class="section-title">Typography &amp; Alignment</div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="fFont">Font Family</label>
+                  <select id="fFont">
+                    <option value="'Montserrat', sans-serif">Montserrat (Bold Sans)</option>
+                    <option value="'Playfair Display', serif">Playfair Display (Editorial)</option>
+                    <option value="'Cinzel', serif">Cinzel (Classic Royal)</option>
+                    <option value="'Poppins', sans-serif">Poppins (Modern SaaS)</option>
+                    <option value="'Hind Siliguri', sans-serif">Hind Siliguri (বাংলা / EN)</option>
+                    <option value="'Noto Serif Bengali', serif">Noto Serif Bengali (বাংলা)</option>
+                    <option value="'Tiro Bangla', serif">Tiro Bangla (Calligraphy)</option>
+                    <option value="'Galada', cursive">Galada (Handwritten বাংলা)</option>
+                    <option value="'Mina', sans-serif">Mina (Clean বাংলা)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fAlign">Text Alignment</label>
+                  <select id="fAlign">
+                    <option value="center">Center</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Headline Scale <span id="vTitleScale">100%</span></label>
+                  <input type="range" id="fTitleScale" min="60" max="150" value="100">
+                </div>
+                <div class="field">
+                  <label>Pattern Overlay</label>
+                  <select id="fPattern">
+                    <option value="none">None (Clean)</option>
+                    <option value="dots">Minimal Dots</option>
+                    <option value="grid">SaaS Grid</option>
+                    <option value="islamic">Islamic Geometric</option>
+                    <option value="rays">Radial Glow</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-title">Colors &amp; Gradient Backdrop</div>
+              <div class="grid-3">
+                <div class="field"><label for="fC1">Start</label><input type="color" id="fC1" value="#0f172a"></div>
+                <div class="field"><label for="fC2">Middle</label><input type="color" id="fC2" value="#1d4ed8"></div>
+                <div class="field"><label for="fC3">End</label><input type="color" id="fC3" value="#0f766e"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label for="fTextColor">Text Color</label><input type="color" id="fTextColor" value="#ffffff"></div>
+                <div class="field"><label for="fAccentColor">Accent / Pill</label><input type="color" id="fAccentColor" value="#f59e0b"></div>
+              </div>
+
+              <div class="section-title">Uploads (100% Local &amp; Private)</div>
+              <div class="field upload-box">
+                <strong>1. Background Photo</strong>
+                <input type="file" id="upBg" accept="image/*">
+                <div class="grid-2">
+                  <label>Opacity <span id="vBgOp">30%</span><input type="range" id="fBgOp" min="5" max="90" value="30"></label>
+                  <button class="btn btn-sm" type="button" id="clrBg">Remove BG</button>
+                </div>
+              </div>
+
+              <div class="field upload-box">
+                <strong>2. Candidate / Speaker Portrait</strong>
+                <input type="file" id="upPortrait" accept="image/*">
+                <div class="grid-2">
+                  <select id="fPortraitShape">
+                    <option value="circle">Circle Frame</option>
+                    <option value="rounded">Rounded Card</option>
+                  </select>
+                  <button class="btn btn-sm" type="button" id="clrPortrait">Remove Portrait</button>
+                </div>
+              </div>
+
+              <div class="field upload-box">
+                <strong>3. Organization / Party Logo</strong>
+                <input type="file" id="upLogo" accept="image/*">
+                <div class="grid-2">
+                  <select id="fLogoPos">
+                    <option value="top-left">Top Left</option>
+                    <option value="top-right" selected>Top Right</option>
+                    <option value="top-center">Top Center</option>
+                  </select>
+                  <button class="btn btn-sm" type="button" id="clrLogo">Remove Logo</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 4: HISTORY -->
+            <section class="tab-pane" id="tab-history">
+              <div class="section-title">Saved Local Drafts (Max 12)</div>
+              <p style="font-size:11.5px;color:var(--text-muted);margin-top:0;">Drafts are stored privately in your browser's LocalStorage. Click Load to restore text, colors, font, and size.</p>
+              <div class="history-list" id="historyList"></div>
+              <div style="margin-top:12px;">
+                <button class="btn btn-sm" id="clearHistoryBtn" type="button">Clear All History</button>
+              </div>
+            </section>
           </div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-sm" id="printBtn" type="button">Print</button>
-            <button class="btn btn-sm" id="resetBtn" type="button">Reset</button>
+        </aside>
+
+        <!-- Right Live Canvas Preview -->
+        <section class="panel stage-panel">
+          <div class="stage-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-size:13.5px;"><i class="fa-regular fa-eye"></i> Live High-Res Canvas</strong>
+              <span class="dim-badge" id="dimBadge">1080 × 1350 px</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm" id="printBtn" type="button"><i class="fa-solid fa-print"></i> Print</button>
+              <button class="btn btn-sm" id="resetBtn" type="button"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
           </div>
+          <div class="stage-canvas-wrap">
+            <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+          </div>
+          <div class="stage-footer">
+            <span class="status-text" id="statusText">Ready • All processing runs locally in your browser.</span>
+            <span style="font-size:11.5px;color:var(--text-muted);">No watermarks • Instant export</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- SEO ARTICLE SECTION -->
+      <article class="seo-article">
+        <h1>Poster Design Studio: The Complete Free Online Poster, Calligraphy &amp; Event Flyer Maker</h1>
+        <p>Creating sharp, high-converting posters should never require expensive desktop software, bloated mobile apps, or steep learning curves. Whether you are launching a local election campaign, crafting expressive handwritten calligraphy for social media, or designing an ornate Islamic conference flyer, speed and visual clarity matter. <strong>Poster Design Studio</strong> is a lightweight, browser-based design suite engineered to deliver studio-grade graphics in seconds—completely free and without watermarks.</p>
+
+        <h2>Why Modern Creators Need a Fast Browser-Based Poster Maker</h2>
+        <p>Traditional graphic design software forces users to juggle dozens of panels, wait for cloud syncs, or pay recurring monthly subscriptions just to adjust a headline or swap a background color. Poster Design Studio removes every barrier by running directly on the native HTML5 Canvas engine. Everything from a tiny 512×512 sticker badge to a print-ready 2480×3508 A4 flyer exports instantly at full pixel resolution.</p>
+
+        <h2>Core Features &amp; Capabilities</h2>
+        <h3>1. 75+ Ready-to-Use Editable Templates</h3>
+        <ul>
+          <li><strong>Vote &amp; Election Campaign Posters (25 Presets):</strong> Ready-made layouts for candidate profiles, manifesto announcements, rally invitations, student council slates, and voting-day reminders.</li>
+          <li><strong>Hand-Text &amp; Calligraphy Typography (25 Presets):</strong> Aesthetic canvas setups tailored for English and Bengali hand-lettering, poetry cards, minimalist monochrome quotes, vintage parchment notes, and creative studio prints.</li>
+          <li><strong>Islamic &amp; Waz Mahfil Event Flyers (25 Presets):</strong> Dignified emerald, gold, midnight blue, and burgundy designs built for annual conferences, Tafsir nights, Jumuah greetings, Ramadan banners, charity appeals, and madrasa convocations.</li>
+        </ul>
+
+        <h3>2. Custom Image &amp; Brand Logo Uploads</h3>
+        <p>You can upload three separate image layers right inside the studio: a <strong>Background Photo</strong> with adjustable opacity, a <strong>Candidate or Speaker Portrait</strong> framed in a circular or rounded card with an accent ring, and a transparent <strong>Organization or Party Logo</strong> placed cleanly in the top corner.</p>
+
+        <h3>3. Multi-Language Typography &amp; Twelve Canvas Sizes</h3>
+        <p>Seamlessly supports both English and Bengali script via curated Google Fonts—including <em>Montserrat</em>, <em>Playfair Display</em>, <em>Cinzel</em>, <em>Poppins</em>, <em>Hind Siliguri</em>, <em>Noto Serif Bengali</em>, <em>Tiro Bangla</em>, <em>Galada</em>, and <em>Mina</em>. Switch between 12 sizes ranging from tiny 512×512 stickers up to 2480×3508 print-grade A4 sheets and 2400×1000 wide stage banners.</p>
+
+        <h2>How to Use Poster Design Studio</h2>
+        <ol>
+          <li><strong>Pick a Starter Template:</strong> Open the <em>Templates</em> tab, filter by Vote, Calligraphy, or Islamic/Waz, and click any preset card to load its layout.</li>
+          <li><strong>Edit Your Text:</strong> Switch to the <em>Content</em> tab to enter your top badge, headline, subtitle, candidate or speaker name, date, venue, and call-to-action pill.</li>
+          <li><strong>Customize Size, Fonts &amp; Media:</strong> Open <em>Style &amp; Media</em> to pick your output dimensions, switch font families, fine-tune gradient colors, and upload your background photo, portrait, or logo.</li>
+          <li><strong>Save or Export:</strong> Click <strong>Save Draft</strong> to store your layout in LocalStorage, <strong>Copy PNG</strong> to paste straight into chats, or <strong>Download PNG / JPG</strong> for immediate printing.</li>
+        </ol>
+
+        <h2>Feature Comparison Table</h2>
+        <div class="seo-table-wrap">
+          <table class="seo-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Poster Design Studio</th>
+                <th>Typical Free Sites</th>
+                <th>Desktop Software</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Zero Watermarks</strong></td>
+                <td>Yes (100% Free)</td>
+                <td>Often Watermarked</td>
+                <td>Yes (Paid License)</td>
+              </tr>
+              <tr>
+                <td><strong>Account Required</strong></td>
+                <td>No</td>
+                <td>Almost Always</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <td><strong>Client-Side Privacy</strong></td>
+                <td>Yes (Local Only)</td>
+                <td>Cloud Upload</td>
+                <td>Local</td>
+              </tr>
+              <tr>
+                <td><strong>75+ Niche Templates</strong></td>
+                <td>Built-in</td>
+                <td>Rare</td>
+                <td>Paid Assets</td>
+              </tr>
+              <tr>
+                <td><strong>One-Click Copy PNG</strong></td>
+                <td>Yes</td>
+                <td>Rarely Available</td>
+                <td>Manual</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="stage-canvas-wrap">
-          <canvas id="posterCanvas" width="1080" height="1350"></canvas>
-        </div>
-        <div class="stage-footer">
-          <span class="status-text" id="statusText">Ready • All processing runs locally in your browser.</span>
-          <span style="font-size:11.5px;color:var(--text-muted);">No watermarks • Instant export</span>
-        </div>
-      </section>
+
+        <h2>Privacy &amp; Frequently Asked Questions</h2>
+        <p><strong>Are my uploaded photos safe?</strong> Yes. All rendering runs 100% locally in your browser using HTML5 Canvas. No images, logos, or text are ever sent to any external server, and saved drafts stay strictly in your device's LocalStorage.</p>
+        <p><strong>Is it free for commercial and community use?</strong> Yes. You can create, download, print, and share unlimited posters at zero cost.</p>
+      </article>
     </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="../index.html" class="logo">
+            <span class="logo-icon"><i class="fa-solid fa-toolbox"></i></span>
+            <span>OmniKit<span class="highlight">Hub</span></span>
+          </a>
+          <p>Your ultimate free online toolkit for daily developer, text, media, PDF, design, and web tasks—built for speed and privacy.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#omni-studio-suite">All Design Studios</a></li>
+            <li><a href="../pages/about.html">About Us</a></li>
+            <li><a href="../pages/contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Support</h4>
+          <ul>
+            <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="../pages/terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 OmniKitHub.com. All rights reserved.
+      </div>
+    </footer>
 
     <script>
     (() => {
@@ -635,7 +963,6 @@
       const canvas = $('posterCanvas');
       const ctx = canvas.getContext('2d');
 
-      // Generate 75 Real, Working Templates (25 per category)
       const votePresets = [
         ['Civic Blue Rally', '#0f172a', '#1d4ed8', '#0284c7', '#f59e0b', 'VOTE FOR PROGRESS', 'Build a Stronger Community Together', 'Honest leadership, modern infrastructure, and equal opportunities for all.', 'VOTE NOW', 'grid'],
         ['Green Welfare Campaign', '#052e16', '#15803d', '#0d9488', '#fbbf24', 'ELECTORAL CAMPAIGN', 'Green Growth & Clean City', 'Dedicated to healthcare, education, and youth employment.', 'SUPPORT US', 'dots'],
@@ -715,7 +1042,7 @@
         ['Deep Indigo Reminder', '#1e1b4b', '#312e81', '#09090b', '#c7d2fe', 'DAILY HADITH', 'Kindness Never Goes Wasted', 'Gentle reminders to brighten your day and strengthen your heart.', 'SHARE', 'none'],
         ['Olive Heritage Flyer', '#1a2e05', '#3f6212', '#14532d', '#fef08a', 'HERITAGE', 'History of Islamic Scholars', 'An educational evening exploring timeless wisdom and science.', 'OPEN LECTURE', 'islamic'],
         ['Copper Dome Aesthetic', '#271a14', '#78350f', '#451a03', '#fde68a', 'SEMINAR', 'Building Strong Families', 'Insights on mercy, patience, and raising confident children.', 'FAMILY EVENT', 'islamic'],
-        ['Minimalist Arabic-Gold', '#09090b', '#18181b', '#000000', '#d4af37', 'BISMIALLAH', 'Seeking Knowledge Is A Duty', 'Clean, modern Islamic poster layout for conferences and talks.', 'LEARN MORE', 'islamic'],
+        ['Minimalist Arabic-Gold', '#09090b', '#18181b', '#000000', '#d4af37', 'BISMILLAH', 'Seeking Knowledge Is A Duty', 'Clean, modern Islamic poster layout for conferences and talks.', 'LEARN MORE', 'islamic'],
         ['মসজিদ নির্মাণ ফান্ড', '#064e3b', '#065f46', '#14532d', '#fef08a', 'সদকায়ে জারিয়া', 'মসজিদ উন্নয়ন ও নির্মাণ কাজ', 'আল্লাহর ঘর নির্মাণে আপনার সামর্থ্য অনুযায়ী সহযোগিতা করুন।', 'সহযোগিতা করুন', 'dots'],
         ['Peace & Harmony Forum', '#0c4a6e', '#0369a1', '#065f46', '#fde047', 'INTERFAITH', 'Dialogue for Community Peace', 'Sharing hospitality, understanding, and charitable initiatives.', 'ALL WELCOME', 'rays']
       ];
@@ -724,9 +1051,7 @@
         id: `${cat}-${idx}`,
         cat,
         name: arr[0],
-        c1: arr[1],
-        c2: arr[2],
-        c3: arr[3],
+        c1: arr[1], c2: arr[2], c3: arr[3],
         accent: arr[4],
         badge: arr[5],
         title: arr[6],
@@ -752,7 +1077,6 @@
 
       function setStatus(msg) { $('statusText').textContent = msg; }
 
-      // Render Template Grid
       function renderTemplates() {
         const q = $('tplSearch').value.trim().toLowerCase();
         const filtered = ALL_TEMPLATES.filter(t => {
@@ -774,8 +1098,7 @@
         $('tplGrid').querySelectorAll('.tpl-card').forEach(btn => {
           btn.addEventListener('click', () => {
             const tpl = ALL_TEMPLATES.find(x => x.id === btn.dataset.id);
-            if (!tpl) return;
-            applyTemplate(tpl);
+            if (tpl) applyTemplate(tpl);
           });
         });
       }
@@ -798,7 +1121,6 @@
         setStatus(`Applied template: ${t.name}`);
       }
 
-      // Helpers for Canvas Drawing
       function roundRect(x, y, w, h, r) {
         const rad = Math.min(r, w / 2, h / 2);
         ctx.beginPath();
@@ -868,7 +1190,6 @@
         ctx.restore();
       }
 
-      // Main Canvas Render Engine
       function drawPoster() {
         const [w, h] = $('fSize').value.split('x').map(Number);
         canvas.width = w;
@@ -886,7 +1207,6 @@
         $('vTitleScale').textContent = `${Math.round(titleScale * 100)}%`;
         $('vBgOp').textContent = `${$('fBgOp').value}%`;
 
-        // 1. Gradient Background
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, $('fC1').value);
         grad.addColorStop(0.55, $('fC2').value);
@@ -894,7 +1214,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // 2. Uploaded Background Photo (Cover Fit)
         if (bgImg) {
           ctx.save();
           ctx.globalAlpha = Number($('fBgOp').value) / 100;
@@ -907,10 +1226,8 @@
           ctx.restore();
         }
 
-        // 3. Pattern Overlay
         drawPattern(w, h, $('fPattern').value);
 
-        // 4. Subtle Frame Border
         ctx.save();
         ctx.strokeStyle = accent;
         ctx.globalAlpha = 0.35;
@@ -919,7 +1236,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // 5. Logo Upload
         if (logoImg) {
           const lh = Math.round(minSide * 0.09);
           const lw = (logoImg.width / logoImg.height) * lh;
@@ -928,14 +1244,12 @@
           ctx.drawImage(logoImg, lx, pad, lw, lh);
         }
 
-        // Anchor X
         const anchorX = align === 'left' ? pad : (align === 'right' ? w - pad : w / 2);
         ctx.textAlign = align;
         ctx.textBaseline = 'top';
 
         let y = pad + (logoImg && $('fLogoPos').value === 'top-center' ? minSide * 0.12 : 0);
 
-        // 6. Badge Pill
         const badgeText = ($('fBadge').value || '').trim().toUpperCase();
         if (badgeText) {
           const bSize = Math.round(minSide * 0.024);
@@ -953,17 +1267,14 @@
           y += bh + minSide * 0.04;
         }
 
-        // 7. Headline
         const tSize = Math.round(minSide * 0.082 * titleScale);
         ctx.font = `800 ${tSize}px ${fontFam}`;
         ctx.fillStyle = textColor;
-        const tLines = wrapText($('fTitle').value, innerW);
-        tLines.forEach(line => {
+        wrapText($('fTitle').value, innerW).forEach(line => {
           ctx.fillText(line, anchorX, y);
           y += tSize * 1.18;
         });
 
-        // 8. Subtitle
         y += minSide * 0.015;
         const sSize = Math.round(minSide * 0.032);
         ctx.font = `500 ${sSize}px ${fontFam}`;
@@ -974,7 +1285,6 @@
         });
         ctx.globalAlpha = 1;
 
-        // 9. Portrait Image (Candidate / Speaker)
         const footerH = Math.round(minSide * 0.16);
         const availH = (h - pad - footerH) - y;
         if (portraitImg && availH > minSide * 0.12) {
@@ -998,7 +1308,6 @@
           ctx.drawImage(portraitImg, dx, dy, dw, dh);
           ctx.restore();
 
-          // Accent ring
           ctx.save();
           ctx.strokeStyle = accent;
           ctx.lineWidth = Math.max(3, minSide * 0.008);
@@ -1013,7 +1322,6 @@
           ctx.restore();
         }
 
-        // 10. Footer Glass Card (Person, Date, Venue, CTA)
         const fy = h - pad - footerH;
         ctx.save();
         ctx.fillStyle = 'rgba(0, 0, 0, 0.38)';
@@ -1053,7 +1361,6 @@
           ctx.fillText(ctaTxt, cx + cw / 2, cy + cSize * 0.65);
         }
 
-        // Bottom Micro-line
         const fNote = ($('fFooter').value || '').trim();
         if (fNote) {
           ctx.textAlign = 'center';
@@ -1065,7 +1372,6 @@
         }
       }
 
-      // Upload Handler
       function handleUpload(input, cb, label) {
         input.addEventListener('change', e => {
           const file = e.target.files?.[0];
@@ -1087,7 +1393,6 @@
       $('clrPortrait').addEventListener('click', () => { portraitImg = null; $('upPortrait').value = ''; drawPoster(); setStatus('Portrait removed.'); });
       $('clrLogo').addEventListener('click', () => { logoImg = null; $('upLogo').value = ''; drawPoster(); setStatus('Logo removed.'); });
 
-      // LocalStorage History
       function getHistory() {
         try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
       }
@@ -1136,7 +1441,6 @@
       });
       $('clearHistoryBtn').addEventListener('click', () => { localStorage.removeItem(HISTORY_KEY); renderHistory(); setStatus('History cleared.'); });
 
-      // Export & Copy Actions
       $('downloadPngBtn').addEventListener('click', () => {
         const a = document.createElement('a');
         a.download = `poster-${$('fSize').value}.png`;
@@ -1171,16 +1475,19 @@
         setStatus('Studio reset to default.');
       });
 
-      // Theme Toggle
+      const updateThemeIcon = () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        $('themeToggle').innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+      };
       $('themeToggle').addEventListener('click', () => {
         const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', cur);
+        localStorage.setItem('omnikithub_theme', cur);
         localStorage.setItem('pds_theme', cur);
-        $('themeToggle').textContent = cur === 'dark' ? 'Light' : 'Dark';
+        updateThemeIcon();
       });
-      $('themeToggle').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+      updateThemeIcon();
 
-      // Tabs & Category Switching
       document.querySelectorAll('.ctrl-tab').forEach(tab => {
         tab.addEventListener('click', () => {
           document.querySelectorAll('.ctrl-tab, .tab-pane').forEach(el => el.classList.remove('active'));
@@ -1204,7 +1511,6 @@
         $(id).addEventListener('change', drawPoster);
       });
 
-      // Init
       renderTemplates();
       renderHistory();
       applyTemplate(ALL_TEMPLATES[0]);
