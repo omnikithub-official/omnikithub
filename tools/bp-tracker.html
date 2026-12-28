@@ -1,425 +1,297 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>রক্তচাপ ট্র্যাকার ও BP ক্যালকুলেটর | Blood Pressure Tracker – OmniKitHub</title>
-<meta name="description" content="Log your blood pressure, see a trend graph and category (AHA), and print an A4 report. রক্তচাপ মেপে লিখে রাখুন, গ্রাফ দেখুন এবং A4 রিপোর্ট প্রিন্ট করুন।">
-<meta name="keywords" content="blood pressure tracker, bp calculator, bp log, blood pressure chart, রক্তচাপ ক্যালকুলেটর, বিপি মাপার নিয়ম, উচ্চ রক্তচাপ, নিম্ন রক্তচাপ">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Blood Pressure Tracker — Log, Chart & PDF Report</title>
+<meta name="description" content="Free blood pressure tracker: log readings, see AHA/ACC categories, trend charts and averages, export CSV or print a PDF. No sign-up needed.">
+<meta name="keywords" content="blood pressure tracker, blood pressure log, bp tracker online, blood pressure chart, home blood pressure monitoring, bp diary, MAP calculator, pulse pressure">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.omnikithub.com/tools/bp-tracker.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OmniKitHub">
+<meta property="og:title" content="Free Blood Pressure Tracker — Log, Chart & PDF Report">
+<meta property="og:description" content="Log readings, see trends and print a report for your doctor.">
 <meta property="og:url" content="https://www.omnikithub.com/tools/bp-tracker.html">
-<meta property="og:title" content="রক্তচাপ ট্র্যাকার | Blood Pressure Tracker – OmniKitHub">
-<meta property="og:description" content="Log readings, see your trend and print a report. Free and private.">
-
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Blood Pressure Tracker">
+<meta name="twitter:description" content="Log readings, see trends and print a report.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');</script>
-
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
-
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Blood Pressure Tracker | রক্তচাপ ট্র্যাকার","url":"https://www.omnikithub.com/tools/bp-tracker.html","applicationCategory":"HealthApplication","operatingSystem":"Any (Web Browser)","inLanguage":["bn","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.omnikithub.com/"},{"@type":"ListItem","position":2,"name":"Blood Pressure Tracker","item":"https://www.omnikithub.com/tools/bp-tracker.html"}]},
+{"@type":"WebApplication","name":"Blood Pressure Tracker","url":"https://www.omnikithub.com/tools/bp-tracker.html","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"সঠিকভাবে বিপি মাপার নিয়ম কী?","acceptedAnswer":{"@type":"Answer","text":"৫ মিনিট চেয়ারে হেলান দিয়ে বসে বিশ্রাম নিন, পা মাটিতে রাখুন, হাত হৃদয়ের সমান উচ্চতায় টেবিলে রাখুন, মাপার আগে ৩০ মিনিট চা-কফি, ধূমপান ও ব্যায়াম এড়ান। ১ মিনিট পর আবার মেপে দুটি রিডিং লিখে রাখুন।"}},
-{"@type":"Question","name":"What is a normal blood pressure?","acceptedAnswer":{"@type":"Answer","text":"Under the American Heart Association categories, normal is below 120 over 80 mmHg. Other guidelines, such as those used by WHO and ESC, define high blood pressure as 140 over 90 or above. Your doctor decides what is right for you."}},
-{"@type":"Question","name":"আমার রিডিং কি কোথাও জমা হয়?","acceptedAnswer":{"@type":"Answer","text":"না। রিডিংগুলো শুধু আপনার নিজের ফোন বা কম্পিউটারের ব্রাউজারে থাকে। আমরা সার্ভারে পাঠাই না। ব্রাউজারের ডেটা মুছলে রিডিংও মুছে যাবে, তাই CSV ডাউনলোড করে রাখুন।"}},
-{"@type":"Question","name":"When should I see a doctor?","acceptedAnswer":{"@type":"Answer","text":"See a doctor if your readings are often high or very low, or if you feel dizzy or unwell. If a reading is above 180 over 120 with chest pain, shortness of breath, weakness, vision change or trouble speaking, call 999 or go to a hospital at once."}}
+{"@type":"Question","name":"What is a normal blood pressure?","acceptedAnswer":{"@type":"Answer","text":"For adults, the AHA/ACC guideline defines normal as below 120 mmHg systolic and below 80 mmHg diastolic. Some other guidelines use different cut-offs."}},
+{"@type":"Question","name":"How often should I measure my blood pressure?","acceptedAnswer":{"@type":"Answer","text":"Follow your doctor's schedule. A common routine is two readings, one minute apart, in the morning and evening for several days before a visit."}},
+{"@type":"Question","name":"Where are my readings stored?","acceptedAnswer":{"@type":"Answer","text":"In your own browser using local storage. The tool does not upload them. Clearing browser data deletes them, so keep a CSV copy."}},
+{"@type":"Question","name":"Can this tracker diagnose hypertension?","acceptedAnswer":{"@type":"Answer","text":"No. It organises the numbers you enter. Only a qualified health professional can diagnose high blood pressure."}},
+{"@type":"Question","name":"When is a reading an emergency?","acceptedAnswer":{"@type":"Answer","text":"If it is above 180 systolic or 120 diastolic with chest pain, shortness of breath, back pain, numbness, weakness, vision change or trouble speaking, call your local emergency number."}}
 ]}]}
 </script>
-
 <style>
-.p-wrap{flex:1;max-width:1100px;width:100%;margin:16px auto 36px;padding:0 20px;overflow-wrap:break-word}
-.p-crumbs{font-size:.85rem;color:var(--text-muted);padding:18px 0 0}
-.p-crumbs a:hover{color:var(--accent-color)}
-.p-hero{margin:12px 0 16px}
-.p-hero h1{font-size:clamp(1.45rem,4vw,2.1rem);line-height:1.3;font-weight:800}
-.p-hero p{color:var(--text-secondary);max-width:780px;margin-top:8px}
-.p-emerg{margin-bottom:16px;padding:12px 16px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;font-size:.92rem}
-.p-card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:16px;padding:22px;box-shadow:var(--card-shadow);margin-bottom:16px}
-.p-card h2{font-size:1.1rem;color:var(--accent-color);margin-bottom:12px}
-.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.p-f label{display:block;font-size:.85rem;font-weight:700;margin-bottom:4px}
-.p-f input,.p-f select,.p-f textarea{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:10px;font-size:.95rem;background:var(--bg-primary);color:var(--text-primary);outline:none}
-.p-f input:focus,.p-f select:focus,.p-f textarea:focus{border-color:var(--accent-color)}
-.p-btn{border:1px solid var(--card-border);padding:10px 16px;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;background:var(--bg-primary);color:var(--text-primary);display:inline-flex;align-items:center;gap:6px}
-.p-btn:hover{border-color:var(--accent-color)}
-.p-btn.pri{background:#7c3aed;color:#fff;border:none}
-.p-btn.dng{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
-.p-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.p-msg{margin-top:10px;font-weight:700;font-size:.9rem;min-height:20px;color:var(--accent-color)}
-.p-msg.bad{color:#dc2626}
-.p-result{text-align:center;padding:16px;border-radius:14px;background:var(--bg-primary);border:1px solid var(--card-border);margin-top:14px}
-.p-big{font-size:2.3rem;font-weight:800;color:var(--accent-color);line-height:1.2}
-.p-badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.88rem;margin-top:6px}
-.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.danger{background:#fee2e2;color:#b91c1c}.low{background:#dbeafe;color:#1e40af}
-.p-small{font-size:.85rem;color:var(--text-secondary);margin-top:8px}
-.p-crisis{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fee2e2;color:#7f1d1d;font-weight:700;border:1px solid #fecaca;display:none}
-.p-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
-.p-stat{background:var(--bg-primary);border:1px solid var(--card-border);border-radius:12px;padding:12px;text-align:center}
-.p-stat b{display:block;font-size:1.3rem;color:var(--accent-color)}
-.p-stat span{font-size:.8rem;color:var(--text-secondary)}
-#chart{width:100%;height:auto;color:var(--text-secondary);display:none}
-.p-leg{display:flex;gap:16px;font-size:.82rem;margin-top:6px;color:var(--text-secondary)}
-.p-leg i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
-.p-tw{overflow-x:auto}
-table.p-t{width:100%;border-collapse:collapse;font-size:.9rem}
-.p-t th,.p-t td{padding:8px 10px;border-bottom:1px solid var(--card-border);text-align:left;white-space:nowrap}
-.p-t td.n{white-space:normal;min-width:120px}
-.p-t th{background:var(--bg-primary);font-size:.8rem}
-.p-x{border:none;background:none;color:#b91c1c;cursor:pointer;font-weight:800}
-.p-warn{display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:.88rem}
-.p-art{padding:26px;line-height:1.8}
-.p-art h2{font-size:1.35rem;color:var(--accent-color);margin:22px 0 10px}
-.p-art h2:first-child{margin-top:0}
-.p-art h3{font-size:1.06rem;margin:14px 0 6px}
-.p-art p,.p-art li{font-size:15px;color:var(--text-secondary);margin-bottom:8px}
-.p-art ul,.p-art ol{padding-left:22px}
-.p-art details{border:1px solid var(--card-border);border-radius:10px;padding:11px 14px;margin-bottom:9px;background:var(--bg-primary)}
-.p-art summary{cursor:pointer;font-weight:700;color:var(--text-primary)}
-.p-art details p{margin:8px 0 0}
-.p-rel a{display:inline-block;margin:4px 6px 4px 0;padding:6px 14px;border-radius:20px;border:1px solid var(--card-border);color:var(--accent-color);font-size:.9rem;font-weight:600}
-.p-rel a:hover{background:var(--accent-color);color:#fff}
-#report{border:1px solid var(--card-border);border-radius:16px;padding:24px;background:#fff;color:#0f172a}
-#report h3{color:#7c3aed;font-size:1.3rem}
-.r-head{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #7c3aed;padding-bottom:10px;margin-bottom:12px}
-.r-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.92rem;background:#f8fafc;padding:12px;border-radius:10px;margin-bottom:12px}
-#report .p-t th,#report .p-t td{border-bottom:1px solid #e2e8f0}
-.r-disc{font-size:.8rem;color:#64748b;border-top:1px dashed #cbd5e1;padding-top:10px;margin-top:14px}
-@media(max-width:650px){.p-wrap{padding:0 12px}.p-card,.p-art{padding:16px}.r-meta{grid-template-columns:1fr}}
-@page{size:A4;margin:14mm}
-@media print{
-  .no-print,header,footer{display:none!important}
-  body{background:#fff!important;display:block!important}
-  .p-wrap{max-width:100%;margin:0;padding:0}
-  #report{border:none;padding:0}
-  .p-t th,.p-t td{white-space:normal}
-}
+.bp{max-width:1000px;width:100%;margin:0 auto;padding:24px 16px 40px;overflow-wrap:break-word}
+.bp h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:6px}
+.sub{color:var(--text-secondary);margin-bottom:16px}
+.card{background:var(--bg-surface);border:1px solid var(--card-border);border-radius:14px;padding:20px;margin-bottom:14px}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+.bp label{display:block;font-size:.85rem;font-weight:600}
+.bp input,.bp select{width:100%;margin-top:4px;padding:10px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-size:1rem}
+.bp button{padding:9px 14px;border-radius:9px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-weight:600;cursor:pointer}
+.bp button.pri{background:var(--accent-color);border-color:var(--accent-color);color:#fff}
+.bp button[aria-pressed=true]{border-color:var(--accent-color);background:var(--accent-light)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips button{font-size:.82rem;padding:6px 10px;border-radius:99px}
+.note{font-size:.85rem;color:var(--text-secondary);margin-top:8px}
+.alert{border-left:4px solid #dc2626}
+.big{font-size:2rem;font-weight:800}
+#msg{min-height:22px;margin-top:8px;font-weight:600}
+#chart{width:100%;height:auto;color:var(--text-secondary)}
+.tw{overflow-x:auto}
+.bp table{width:100%;border-collapse:collapse;font-size:.9rem}
+.bp th,.bp td{padding:8px;border-bottom:1px solid var(--card-border);text-align:left}
+.art{line-height:1.75}.art h2{margin:24px 0 8px;font-size:1.3rem}.art h3{margin:14px 0 4px;font-size:1.05rem}
+.art p,.art ul,.art ol{margin-bottom:10px}.art ul,.art ol{padding-left:22px}.art a{color:var(--accent-color);text-decoration:underline}
+.art details{margin-bottom:8px}.art summary{cursor:pointer;font-weight:600}
+#printHead{display:none}
+@media print{.np,.navbar,.footer,#omnikit-related-tools{display:none!important}#printHead{display:block}body{background:#fff!important;color:#000!important;--text-primary:#000;--text-secondary:#333;--bg-surface:#fff;--card-border:#bbb}.card{border:0;padding:0}}
 </style>
 </head>
 <body class="light-theme">
-
-<header class="navbar no-print"><div class="container nav-container">
-  <a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-  <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
+<script>try{if(localStorage.getItem('omnikithub_theme')==='dark')document.body.className='dark-theme'}catch(e){}</script>
+<header class="navbar"><div class="container nav-container">
+<a href="/" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span>OmniKit<span class="highlight">Hub</span></span></a>
+<div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button></div>
 </div></header>
+<main class="bp">
+<div class="np">
+<h1>Free Blood Pressure Tracker — Log, Chart and Report</h1>
+<p class="sub">Save home readings, see your averages and take a clear report to your doctor.</p>
+<div class="card alert"><b>Emergency:</b> above 180/120 with chest pain, shortness of breath, back pain, numbness, weakness, vision change or trouble speaking? Call your local emergency number now.</div>
 
-<main class="p-wrap">
-  <nav class="p-crumbs no-print" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Blood Pressure Tracker</nav>
+<section class="card">
+<h2>Add a reading</h2>
+<div class="grid">
+<label>Systolic (top)<input type="number" id="sys" inputmode="numeric" placeholder="mmHg"></label>
+<label>Diastolic (bottom)<input type="number" id="dia" inputmode="numeric" placeholder="mmHg"></label>
+<label>Pulse (optional)<input type="number" id="pul" inputmode="numeric" placeholder="BPM"></label>
+<label>Date and time<input type="datetime-local" id="when"></label>
+</div>
+<label style="margin-top:10px">Note<input id="note" maxlength="120"></label>
+<div class="row chips" id="tags" aria-label="Quick note tags"></div>
+<div class="row"><button class="pri" id="add">Save reading</button><button id="reset">Reset form</button></div>
+<div id="msg" role="status"></div>
+<div id="last"></div>
+</section>
 
-  <section class="p-hero no-print">
-    <h1>🩺 রক্তচাপ ট্র্যাকার <span style="font-weight:600">| Blood Pressure Tracker</span></h1>
-    <p>প্রতিদিনের বিপি রিডিং লিখে রাখুন, ক্যাটাগরি ও গ্রাফ দেখুন এবং ডাক্তারকে দেখানোর জন্য A4 রিপোর্ট প্রিন্ট করুন। Log your readings and see your trend.</p>
-  </section>
+<section class="card">
+<h2>Category explorer</h2>
+<p class="note">Tap an example to see how it is classified. Examples are never saved to your log.</p>
+<div class="row chips" id="ex"></div>
+<p id="exOut" class="note" role="status"></p>
+</section>
+</div>
 
-  <div class="p-emerg no-print"><strong>🚨 জরুরি:</strong> রক্তচাপ ১৮০/১২০-এর বেশি হয়ে বুকে ব্যথা, শ্বাসকষ্ট, দুর্বলতা, চোখে ঝাপসা বা কথা জড়িয়ে গেলে দেরি না করে <strong>৯৯৯</strong>-এ কল করুন বা হাসপাতালে যান।</div>
+<section class="card">
+<div id="printHead"><h2>Blood Pressure Report — OmniKitHub.com</h2><p id="who"></p></div>
+<h2 class="np">History and trend</h2>
+<label class="np">Show<select id="filter"></select></label>
+<p id="stats" style="margin:12px 0;font-weight:600"></p>
+<svg id="chart" viewBox="0 0 600 200" role="img" aria-label="Systolic red, diastolic blue trend"></svg>
+<p class="note">Red: systolic. Blue: diastolic. Chart shows up to 60 readings.</p>
+<div class="tw"><table><thead><tr><th>Date</th><th>BP</th><th>Pulse</th><th>Category</th><th>Note</th><th class="np"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row np"><button id="copy">Copy</button><button id="csv">Download CSV</button><button id="clear">Delete all</button></div>
+<p class="note">A log of self-entered readings, not a diagnosis.</p>
+</section>
 
-  <section class="p-card no-print" aria-label="নতুন রিডিং">
-    <h2>১. নতুন রিডিং যোগ করুন</h2>
-    <div class="p-grid">
-      <div class="p-f"><label for="sys">Systolic (উপরের) mmHg</label><input type="number" id="sys" inputmode="numeric" min="50" max="300" placeholder="120"></div>
-      <div class="p-f"><label for="dia">Diastolic (নিচের) mmHg</label><input type="number" id="dia" inputmode="numeric" min="30" max="200" placeholder="80"></div>
-      <div class="p-f"><label for="pul">পালস BPM (ঐচ্ছিক)</label><input type="number" id="pul" inputmode="numeric" min="30" max="220" placeholder="72"></div>
-      <div class="p-f"><label for="when">তারিখ ও সময়</label><input type="datetime-local" id="when"></div>
-    </div>
-    <div class="p-f" style="margin-top:12px"><label for="note">নোট (ঐচ্ছিক, যেমন: সকালে, ওষুধের পর)</label><input type="text" id="note" maxlength="120"></div>
-    <div class="p-row"><button class="p-btn pri" id="addBtn">➕ রিডিং সংরক্ষণ করুন</button></div>
-    <div class="p-msg" id="msg" role="status" aria-live="polite"></div>
-    <div class="p-result" id="result" style="display:none">
-      <div class="p-small">সর্বশেষ রিডিং</div>
-      <div class="p-big" id="rBp">—</div>
-      <span class="p-badge" id="rCat"></span>
-      <div class="p-small" id="rExtra"></div>
-    </div>
-    <div class="p-crisis" id="crisis">⚠️ এই রিডিং খুব বেশি। ৫ মিনিট বসে বিশ্রাম নিয়ে আবার মাপুন। রিডিং একই থাকলে, বিশেষ করে উপসর্গ থাকলে, এখনই ৯৯৯-এ কল করুন বা হাসপাতালে যান।</div>
-  </section>
+<section class="card np">
+<h2>Print report</h2>
+<div class="grid"><label>Name (optional)<input id="pName" maxlength="80"></label><label>Age (optional)<input type="number" id="pAge"></label></div>
+<p class="note">The report uses the “Show” filter above.</p>
+<div class="row"><button class="pri" id="print">Print or save as PDF</button></div>
+</section>
 
-  <section class="p-card no-print" aria-label="গ্রাফ ও গড়">
-    <h2>২. গড় ও গ্রাফ</h2>
-    <div class="p-stats">
-      <div class="p-stat"><b id="sCount">0</b><span>মোট রিডিং</span></div>
-      <div class="p-stat"><b id="sAvg">—</b><span>সব রিডিংয়ের গড়</span></div>
-      <div class="p-stat"><b id="sAvg7">—</b><span>শেষ ৭টির গড়</span></div>
-      <div class="p-stat"><b id="sMax">—</b><span>সর্বোচ্চ রিডিং</span></div>
-    </div>
-    <div class="p-msg" id="chartMsg" style="color:var(--text-muted)"></div>
-    <svg id="chart" viewBox="0 0 600 230" role="img" aria-label="রক্তচাপের গ্রাফ"></svg>
-    <div class="p-leg"><span><i style="background:#ef4444"></i>Systolic</span><span><i style="background:#3b82f6"></i>Diastolic</span></div>
-  </section>
+<article class="card art np">
+<h2>Why use an online blood pressure tracker?</h2>
+<p>A single blood pressure number is a snapshot. It can rise after climbing stairs, drinking coffee, arguing on the phone or simply sitting in a clinic. A blood pressure log collects many snapshots, so you and your doctor can see the pattern behind them. This free tracker stores each reading with its time, pulse and note, sorts it into a category, calculates averages and draws a trend line. There is no account to create and nothing to install.</p>
+<p>Home monitoring is useful for people who have been asked to watch their pressure, have recently started or changed medicine, or want to check whether clinic readings match everyday life. It works best with a validated upper-arm monitor and a cuff that fits your arm.</p>
 
-  <section class="p-card no-print" aria-label="রিডিংয়ের তালিকা">
-    <h2>৩. আপনার রিডিংয়ের তালিকা</h2>
-    <div class="p-warn" id="storeWarn">আপনার ব্রাউজার ডেটা সংরক্ষণ করতে দিচ্ছে না। পাতা বন্ধ করলে রিডিং হারিয়ে যাবে। CSV ডাউনলোড করে রাখুন।</div>
-    <div class="p-tw"><table class="p-t"><thead><tr><th>তারিখ</th><th>BP</th><th>পালস</th><th>ক্যাটাগরি</th><th>নোট</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
-    <div class="p-small" id="emptyMsg">এখনো কোনো রিডিং নেই।</div>
-    <div class="p-row">
-      <button class="p-btn" id="csvBtn">⬇️ CSV ডাউনলোড</button>
-      <button class="p-btn dng" id="clearBtn">🗑️ সব মুছুন</button>
-    </div>
-    <div class="p-small">রিডিংগুলো শুধু আপনার এই ডিভাইসের ব্রাউজারে থাকে, আমাদের সার্ভারে যায় না।</div>
-  </section>
+<h2>How to measure blood pressure correctly</h2>
+<ol>
+<li>Avoid caffeine, smoking and exercise for 30 minutes before measuring.</li>
+<li>Empty your bladder, then sit quietly for at least five minutes.</li>
+<li>Keep your back supported, feet flat on the floor and legs uncrossed.</li>
+<li>Rest your arm on a table with the cuff on bare skin at heart level.</li>
+<li>Stay still and do not talk while the monitor works.</li>
+<li>Take two readings one minute apart and record both.</li>
+</ol>
+<p>Measure at similar times each day. Morning and evening readings taken in the same way are far easier to compare than random checks.</p>
 
-  <section class="p-card no-print" aria-label="রিপোর্টের তথ্য">
-    <h2>৪. A4 রিপোর্টের জন্য তথ্য</h2>
-    <div class="p-grid">
-      <div class="p-f"><label for="pName">পূর্ণ নাম</label><input type="text" id="pName" maxlength="80"></div>
-      <div class="p-f"><label for="pAge">বয়স</label><input type="number" id="pAge" min="1" max="120"></div>
-      <div class="p-f"><label for="pGen">লিঙ্গ</label><select id="pGen"><option value="">—</option><option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option></select></div>
-    </div>
-    <div class="p-row"><button class="p-btn pri" id="printBtn">🖨️ A4 প্রিন্ট / PDF</button></div>
-  </section>
+<h2>How to use this tracker</h2>
+<h3>Save a reading</h3>
+<p>Enter systolic and diastolic values, add pulse if your monitor shows it, and keep or change the date. Tap a note tag such as “Morning” or “After walk”, then press Save reading. You can backdate entries from a paper diary.</p>
+<h3>Review your history</h3>
+<p>Use the Show menu to view a time period, a time of day or one category. Averages, the highest and lowest readings, the chart and the table all update together. The menu choice is remembered for your next visit.</p>
+<h3>Share it</h3>
+<p>Copy places the filtered readings on your clipboard. Download CSV opens in Excel or Google Sheets. Print or save as PDF creates a report you can hand to a clinician.</p>
 
-  <section id="report" aria-label="A4 রিপোর্ট">
-    <div class="r-head">
-      <div><h3>OmniKitHub Health Report</h3><div style="font-size:.88rem;color:#64748b">রক্তচাপ (Blood Pressure) লগ</div></div>
-      <div style="text-align:right;font-size:.85rem;color:#64748b" id="rDate"></div>
-    </div>
-    <div class="r-meta">
-      <div><b>নাম:</b> <span id="rName">—</span></div>
-      <div><b>বয়স ও লিঙ্গ:</b> <span id="rAge">—</span></div>
-      <div><b>মোট রিডিং:</b> <span id="rCount">0</span></div>
-      <div><b>গড় BP:</b> <span id="rAvg">—</span></div>
-      <div><b>সর্বোচ্চ:</b> <span id="rMax">—</span></div>
-      <div><b>সর্বনিম্ন:</b> <span id="rMin">—</span></div>
-    </div>
-    <table class="p-t"><thead><tr><th>তারিখ</th><th>BP (mmHg)</th><th>পালস</th><th>ক্যাটাগরি</th><th>নোট</th></tr></thead><tbody id="rBody"></tbody></table>
-    <div class="r-disc"><b>সতর্কবার্তা:</b> এটি ব্যবহারকারীর নিজের লেখা রিডিংয়ের তালিকা, রোগ নির্ণয় নয়। ক্যাটাগরিগুলো AHA (২০১৭) সংজ্ঞা অনুযায়ী এবং বিভিন্ন গাইডলাইনে ভিন্ন হতে পারে। চিকিৎসা সংক্রান্ত সিদ্ধান্তের জন্য রেজিস্টার্ড চিকিৎসকের পরামর্শ নিন।</div>
-  </section>
+<h2>Blood pressure categories for adults</h2>
+<p>This tool follows the 2025 AHA/ACC categories. When the two numbers fall in different groups, the higher group applies.</p>
+<div class="tw"><table><tr><th>Category</th><th>Systolic</th><th>Diastolic</th></tr>
+<tr><td>Normal</td><td>Below 120</td><td>and below 80</td></tr>
+<tr><td>Elevated</td><td>120–129</td><td>and below 80</td></tr>
+<tr><td>Stage 1 hypertension</td><td>130–139</td><td>or 80–89</td></tr>
+<tr><td>Stage 2 hypertension</td><td>140 or higher</td><td>or 90 or higher</td></tr>
+<tr><td>Severe hypertension</td><td>Above 180</td><td>and/or above 120</td></tr></table></div>
+<p>The tool also marks readings below 90 or 60 as low. European and other guidelines often use 140/90 as the threshold for hypertension. A diagnosis normally rests on averages from more than one occasion, not one reading. Pregnancy and childhood use different limits, so ask your clinician which apply to you. In pregnancy, 140/90 or higher needs medical advice, and 160/110 or higher needs immediate contact with your care team.</p>
+<p>If a reading is above 180/120 and you have no symptoms, rest for a few minutes, measure again, and contact a health professional promptly if it stays high.</p>
 
-  <article class="p-card p-art no-print">
-    <h2>রক্তচাপ ট্র্যাকার সম্পর্কে</h2>
-    <p>এই ফ্রি টুলে আপনি ঘরে মাপা রক্তচাপের রিডিং তারিখসহ লিখে রাখতে পারেন। টুলটি প্রতিটি রিডিংয়ের ক্যাটাগরি দেখায়, গড় বের করে এবং সময়ের সঙ্গে রক্তচাপ কেমন ওঠানামা করছে তা গ্রাফে দেখায়। ডাক্তারের কাছে যাওয়ার আগে কয়েক সপ্তাহের রিডিং ছাপিয়ে নিয়ে গেলে ডাক্তারের বুঝতে সুবিধা হয়, কারণ চেম্বারে একবারের রিডিংয়ের চেয়ে ঘরের নিয়মিত রিডিং অনেক সময় বেশি তথ্য দেয়। This free tool lets you keep a log of your home blood pressure readings, with category, averages and a trend chart.</p>
+<h2>Features</h2>
+<ul>
+<li>Twenty-two quick note tags to record what was happening.</li>
+<li>Twenty-three history filters by period, time of day, category and more.</li>
+<li>Twenty-two examples that explain how categories work.</li>
+<li>Average, highest and lowest readings, plus pulse pressure and mean arterial pressure (MAP) for your latest entry.</li>
+<li>Trend chart, CSV export, one-tap copy and printable report.</li>
+<li>Light and dark mode with a layout that fits phones and desktops.</li>
+</ul>
+<p>Pulse pressure is systolic minus diastolic. MAP is estimated as diastolic plus one third of pulse pressure. Treat both as background information.</p>
 
-    <h2>সঠিকভাবে বিপি মাপার নিয়ম</h2>
-    <ol>
-      <li><strong>বিশ্রাম:</strong> মাপার আগে অন্তত ৫ মিনিট চেয়ারে হেলান দিয়ে চুপচাপ বসুন।</li>
-      <li><strong>এড়িয়ে চলুন:</strong> মাপার ৩০ মিনিট আগে চা, কফি, ধূমপান ও ব্যায়াম নয়। প্রস্রাবের চাপ থাকলে আগে সেরে নিন।</li>
-      <li><strong>বসার ধরন:</strong> পিঠ সোজা, পা মাটিতে, পা ক্রস না করে বসুন।</li>
-      <li><strong>হাত:</strong> হাত টেবিলে রাখুন যাতে কাফ হৃদয়ের উচ্চতায় থাকে। কাফ খালি চামড়ার ওপর বাঁধুন, জামার হাতার ওপর নয়।</li>
-      <li><strong>কথা নয়:</strong> মাপার সময় কথা বলবেন না বা নড়বেন না।</li>
-      <li><strong>দুবার মাপুন:</strong> ১ মিনিটের ব্যবধানে দুটি রিডিং নিন এবং দুটিই লিখে রাখুন।</li>
-      <li><strong>নিয়মিত সময়:</strong> প্রতিদিন একই সময়ে, যেমন সকালে ও রাতে, মাপলে তুলনা সহজ হয়।</li>
-    </ol>
-    <p>কাফের মাপ হাতের ঘেরের সঙ্গে মানানসই না হলে রিডিং ভুল আসতে পারে। কবজিতে পরার যন্ত্রের চেয়ে বাহুতে বাঁধার যন্ত্র সাধারণত বেশি নির্ভরযোগ্য ধরা হয়।</p>
+<h2>Comparison: tracker, paper diary and monitor memory</h2>
+<div class="tw"><table><tr><th>Feature</th><th>This tracker</th><th>Paper diary</th><th>Monitor memory</th></tr>
+<tr><td>Automatic averages</td><td>Yes</td><td>No</td><td>Some models</td></tr>
+<tr><td>Notes on each reading</td><td>Yes</td><td>Yes</td><td>Usually no</td></tr>
+<tr><td>Trend chart</td><td>Yes</td><td>Hand drawn</td><td>Rarely</td></tr>
+<tr><td>Spreadsheet export</td><td>CSV</td><td>Manual typing</td><td>Some models</td></tr>
+<tr><td>Risk of losing data</td><td>If browser data is cleared</td><td>If misplaced</td><td>When memory fills</td></tr></table></div>
 
-    <h2>রক্তচাপের ক্যাটাগরি (AHA ২০১৭)</h2>
-    <div class="p-tw"><table class="p-t"><thead><tr><th>ক্যাটাগরি</th><th>Systolic</th><th></th><th>Diastolic</th></tr></thead><tbody>
-      <tr><td>স্বাভাবিক (Normal)</td><td>১২০-এর কম</td><td>এবং</td><td>৮০-এর কম</td></tr>
-      <tr><td>Elevated (সামান্য বেশি)</td><td>১২০–১২৯</td><td>এবং</td><td>৮০-এর কম</td></tr>
-      <tr><td>Stage 1 উচ্চ রক্তচাপ</td><td>১৩০–১৩৯</td><td>অথবা</td><td>৮০–৮৯</td></tr>
-      <tr><td>Stage 2 উচ্চ রক্তচাপ</td><td>১৪০ বা বেশি</td><td>অথবা</td><td>৯০ বা বেশি</td></tr>
-      <tr><td>জরুরি অবস্থা (Crisis)</td><td>১৮০-এর বেশি</td><td>এবং/অথবা</td><td>১২০-এর বেশি</td></tr>
-    </tbody></table></div>
-    <p>এই টুল ১৮০/১২০-এর কম একটি রিডিং দেখালে নিম্ন রক্তচাপ হিসেবে (Low) দেখায় যদি Systolic ৯০-এর নিচে বা Diastolic ৬০-এর নিচে থাকে। নিম্ন রক্তচাপের সঙ্গে মাথা ঘোরা, অজ্ঞান হওয়ার ভাব বা দুর্বলতা থাকলে ডাক্তার দেখান। মনে রাখবেন, সব গাইডলাইন একরকম নয়। WHO ও ইউরোপীয় গাইডলাইনে সাধারণত ১৪০/৯০ বা তার বেশিকে উচ্চ রক্তচাপ ধরা হয়। আপনার ক্ষেত্রে কোনটি প্রযোজ্য তা ডাক্তার ঠিক করবেন।</p>
+<h2>Common use cases</h2>
+<h3>Before a doctor visit</h3>
+<p>Record a week of morning and evening readings and print the last seven days.</p>
+<h3>After a medicine change</h3>
+<p>Tag entries “After medicine” or “Missed dose” so your prescriber sees the context. Never change a dose on your own.</p>
+<h3>Caring for a family member</h3>
+<p>Keep their log in a separate browser profile so readings do not mix.</p>
+<h3>Lifestyle changes</h3>
+<p>Compare 90-day and 30-day views while working on activity, salt intake, sleep or weight. Related tools include the <a href="bmi-calorie-calculator.html">BMI and calorie calculator</a>, <a href="heart-rate.html">heart rate monitor</a>, <a href="health-bmi.html">health and BMI checker</a> and <a href="age-calculator.html">age calculator</a>.</p>
 
-    <h2>Pulse Pressure ও MAP কী?</h2>
-    <p><strong>Pulse Pressure</strong> হলো Systolic ও Diastolic-এর পার্থক্য (যেমন ১২০/৮০ হলে ৪০)। <strong>MAP (Mean Arterial Pressure)</strong> হলো একটি হিসাব করা গড় চাপ, সূত্র: (Systolic + ২ × Diastolic) ÷ ৩। এই দুটি সংখ্যা সাধারণ তথ্য হিসেবে দেখানো হয়, এর ওপর ভিত্তি করে নিজে কোনো সিদ্ধান্ত নেবেন না।</p>
+<h2>Tips for a useful log</h2>
+<p>Write down every reading, including the ones you dislike; deleting high values hides the pattern your doctor needs. Add a short note when something unusual happens, such as pain, poor sleep or a missed tablet. Use the same arm and monitor. Bring the monitor to an appointment occasionally so it can be checked against the clinic device.</p>
 
-    <h2>কখন ডাক্তারের কাছে যাবেন</h2>
-    <ul>
-      <li>বারবার রিডিং ১৩০/৮০ বা তার বেশি আসছে, অথবা খুব কম আসছে।</li>
-      <li>মাথাব্যথা, মাথা ঘোরা, ঝাপসা দেখা, বুক ধড়ফড় বা অস্বাভাবিক ক্লান্তি আছে।</li>
-      <li>আপনি আগে থেকে ওষুধ খান এবং রিডিং আগের চেয়ে বদলে গেছে। নিজে ওষুধ বন্ধ বা কমানোর সিদ্ধান্ত নেবেন না।</li>
-      <li>রিডিং ১৮০/১২০-এর বেশি এবং বুকে ব্যথা, শ্বাসকষ্ট, দুর্বলতা বা কথা জড়িয়ে যাচ্ছে: সঙ্গে সঙ্গে ৯৯৯।</li>
-    </ul>
+<h2>Privacy</h2>
+<p>Readings, name and age are saved in your browser’s local storage and are not uploaded by this tool. The page uses Google Analytics to measure visits. Anyone who uses the same browser profile can see your log, so avoid shared computers or delete the data afterwards. Clearing site data removes the log permanently; export a CSV as a backup. Read our <a href="../pages/privacy-policy.html">privacy policy</a> for site-wide details.</p>
 
-    <h2>সচরাচর জিজ্ঞাসা</h2>
-    <details><summary>সঠিকভাবে বিপি মাপার নিয়ম কী?</summary><p>৫ মিনিট চেয়ারে হেলান দিয়ে বসে বিশ্রাম নিন, পা মাটিতে রাখুন, হাত হৃদয়ের সমান উচ্চতায় টেবিলে রাখুন, মাপার আগে ৩০ মিনিট চা-কফি, ধূমপান ও ব্যায়াম এড়ান। ১ মিনিট পর আবার মেপে দুটি রিডিং লিখে রাখুন।</p></details>
-    <details><summary>What is a normal blood pressure?</summary><p>Under the American Heart Association categories, normal is below 120 over 80 mmHg. Other guidelines, such as those used by WHO and ESC, define high blood pressure as 140 over 90 or above. Your doctor decides what is right for you.</p></details>
-    <details><summary>আমার রিডিং কি কোথাও জমা হয়?</summary><p>না। রিডিংগুলো শুধু আপনার নিজের ফোন বা কম্পিউটারের ব্রাউজারে থাকে। আমরা সার্ভারে পাঠাই না। ব্রাউজারের ডেটা মুছলে রিডিংও মুছে যাবে, তাই CSV ডাউনলোড করে রাখুন।</p></details>
-    <details><summary>When should I see a doctor?</summary><p>See a doctor if your readings are often high or very low, or if you feel dizzy or unwell. If a reading is above 180 over 120 with chest pain, shortness of breath, weakness, vision change or trouble speaking, call 999 or go to a hospital at once.</p></details>
-
-    <p><strong>সতর্কতা:</strong> এই টুল চিকিৎসা যন্ত্র নয় এবং রোগ নির্ণয় বা চিকিৎসার বিকল্প নয়। এটি শুধু সাধারণ তথ্যের জন্য।</p>
-
-    <h3>Related Tools</h3>
-    <div class="p-rel"><a href="heart-rate.html">Heart Rate</a><a href="health-bmi.html">Health &amp; BMI</a><a href="bmi-calorie-calculator.html">BMI &amp; Calorie</a><a href="seba-directory.html">Health Directory</a><a href="age-calculator.html">Age Calculator</a></div>
-  </article>
+<h2>Frequently asked questions</h2>
+<details><summary>What is a normal blood pressure?</summary><p>For adults, the AHA/ACC guideline defines normal as below 120 mmHg systolic and below 80 mmHg diastolic. Some other guidelines use different cut-offs.</p></details>
+<details><summary>How often should I measure my blood pressure?</summary><p>Follow your doctor's schedule. A common routine is two readings, one minute apart, in the morning and evening for several days before a visit.</p></details>
+<details><summary>Where are my readings stored?</summary><p>In your own browser using local storage. The tool does not upload them. Clearing browser data deletes them, so keep a CSV copy.</p></details>
+<details><summary>Can this tracker diagnose hypertension?</summary><p>No. It organises the numbers you enter. Only a qualified health professional can diagnose high blood pressure.</p></details>
+<details><summary>When is a reading an emergency?</summary><p>If it is above 180 systolic or 120 diastolic with chest pain, shortness of breath, back pain, numbness, weakness, vision change or trouble speaking, call your local emergency number.</p></details>
+<p><b>Medical disclaimer:</b> this free tool is not a medical device and does not replace professional advice.</p>
+</article>
 </main>
-
-<footer class="footer no-print">
-  <div class="container footer-container">
-    <div class="footer-brand"><a href="../index.html" class="logo"><i class="fa-solid fa-toolbox logo-icon"></i><span class="logo-text">OmniKit<span class="highlight">Hub</span></span></a>
-    <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p></div>
-    <div class="footer-links"><h4>Legal &amp; Pages</h4><ul>
-      <li><a href="../pages/about.html">About Us</a></li><li><a href="../pages/contact.html">Contact Us</a></li>
-      <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li><li><a href="../pages/terms.html">Terms of Service</a></li></ul></div>
-  </div>
-  <div class="footer-bottom"><div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div></div>
-</footer>
-
+<footer class="footer"><div class="footer-bottom"><p><a href="/">Home</a> | <a href="../pages/about.html">About</a> | <a href="../pages/contact.html">Contact</a> | <a href="../pages/privacy-policy.html">Privacy</a> | <a href="../pages/terms.html">Terms</a></p><p>&copy; 2026 OmniKitHub.com</p></div></footer>
 <script src="../script.js"></script>
 <script>
 (function(){
-  const $ = id => document.getElementById(id);
-  const KEY = 'omnikit_bp_log_v1', INFO = 'omnikit_bp_info_v1', MAXN = 500;
-  let log = [];
+const $=id=>document.getElementById(id),KEY='omnikit_bp_log_v1',INFO='omnikit_bp_info_v1',F='omnikit_bp_filter';
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+let log=[];
+try{const a=JSON.parse(get(KEY)||'[]');if(Array.isArray(a))log=a.filter(r=>r&&isFinite(r.s)&&isFinite(r.d)&&isFinite(r.t))}catch(e){}
+const cat=(s,d)=>s>180||d>120?'Severe':s>=140||d>=90?'Stage 2':s>=130||d>=80?'Stage 1':s>=120?'Elevated':s<90||d<60?'Low':'Normal';
+const say=t=>$('msg').textContent=t;
+const date=t=>new Date(t).toLocaleString('en',{dateStyle:'medium',timeStyle:'short'});
+const now=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+function btn(box,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>fn(b);$(box).appendChild(b);return b}
 
-  function lsGet(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(log)); $('storeWarn').style.display = 'none'; }catch(_){ $('storeWarn').style.display = 'block'; } }
-  function load(){
-    try{
-      const a = JSON.parse(lsGet(KEY) || '[]');
-      if (Array.isArray(a)) log = a.filter(r => r && isFinite(r.s) && isFinite(r.d) && isFinite(r.t) && r.id);
-    }catch(_){ log = []; }
-    log.sort((a, b) => a.t - b.t);
-  }
+'Morning,Afternoon,Evening,Night,Before breakfast,After meal,Before medicine,After medicine,Missed dose,After walk,After exercise,Resting,Stressed,Poor sleep,Headache,Dizzy,After coffee,Salty meal,Left arm,Right arm,At clinic,At home'.split(',').forEach(tag=>btn('tags',tag,()=>{
+ const n=$('note'),list=n.value.split(', ').filter(Boolean);
+ if(!list.includes(tag))list.push(tag);
+ n.value=list.join(', ').slice(0,120)}));
 
-  function cat(s, d){
-    if (s > 180 || d > 120) return { bn: 'জরুরি (Crisis)', cls: 'danger', crisis: true };
-    if (s >= 140 || d >= 90) return { bn: 'উচ্চ – Stage 2', cls: 'danger' };
-    if (s >= 130 || d >= 80) return { bn: 'উচ্চ – Stage 1', cls: 'warn' };
-    if (s >= 120) return { bn: 'Elevated (সামান্য বেশি)', cls: 'warn' };
-    if (s < 90 || d < 60) return { bn: 'নিম্ন (Low)', cls: 'low' };
-    return { bn: 'স্বাভাবিক (Normal)', cls: 'ok' };
-  }
-  function fmtDate(t){
-    const d = new Date(t);
-    try{ return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' }); }catch(_){ return d.toLocaleString(); }
-  }
-  function nowLocal(){ return new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16); }
-  const avg = a => a.length ? [Math.round(a.reduce((x, r) => x + r.s, 0) / a.length), Math.round(a.reduce((x, r) => x + r.d, 0) / a.length)] : null;
-  function say(m, bad){ const e = $('msg'); e.textContent = m || ''; e.className = 'p-msg' + (bad ? ' bad' : ''); }
+'85/55,88/58,95/65,105/70,110/72,115/75,119/79,120/78,124/76,129/79,130/78,118/82,135/85,139/89,140/85,132/90,150/95,160/100,170/105,180/120,182/100,160/122'.split(',').forEach(v=>btn('ex',v,()=>{
+ const [s,d]=v.split('/').map(Number);
+ $('exOut').textContent=v+' mmHg: '+cat(s,d)+'. Pulse pressure '+(s-d)+', MAP about '+Math.round(d+(s-d)/3)+'.'}));
 
-  function mkBadge(c){ const s = document.createElement('span'); s.className = 'p-badge ' + c.cls; s.style.marginTop = '0'; s.textContent = c.bn; return s; }
-  function cell(tr, text, cls){ const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text; tr.appendChild(td); return td; }
+const days=n=>r=>r.t>=Date.now()-n*864e5,hours=(a,b)=>r=>{const h=new Date(r.t).getHours();return a<b?h>=a&&h<b:h>=a||h<b},is=c=>r=>cat(r.s,r.d)===c;
+const filters=[['All readings',()=>true]]
+.concat([1,7,14,30,60,90,180,365].map(n=>['Last '+(n===1?'24 hours':n+' days'),days(n)]))
+.concat([5,10,20].map(n=>['Latest '+n+' readings',(r,i,a)=>i>=a.length-n]))
+.concat([['Morning (05–12)',hours(5,12)],['Afternoon (12–17)',hours(12,17)],['Evening (17–21)',hours(17,21)],['Night (21–05)',hours(21,5)]])
+.concat(['Low','Normal','Elevated','Stage 1','Stage 2','Severe'].map(c=>[c+' only',is(c)]))
+.concat([['With a note',r=>!!r.n]]);
+filters.forEach((f,i)=>$('filter').add(new Option(f[0],i)));
+$('filter').value=filters[get(F)]?get(F):0;
+const view=()=>log.filter(filters[$('filter').value][1]);
 
-  function renderResult(){
-    const last = log[log.length - 1];
-    if (!last){ $('result').style.display = 'none'; $('crisis').style.display = 'none'; return; }
-    const c = cat(last.s, last.d);
-    $('result').style.display = 'block';
-    $('rBp').textContent = last.s + ' / ' + last.d + ' mmHg';
-    $('rCat').className = 'p-badge ' + c.cls; $('rCat').textContent = c.bn;
-    $('rExtra').textContent = 'Pulse Pressure: ' + (last.s - last.d) + ' mmHg • MAP: ' + Math.round((last.s + 2 * last.d) / 3) + ' mmHg' + (last.p ? ' • পালস: ' + last.p + ' BPM' : '');
-    $('crisis').style.display = c.crisis ? 'block' : 'none';
-  }
+function chart(data){
+ const svg=$('chart');
+ if(!data.length){svg.innerHTML='';return}
+ const a=data.slice(-60),all=a.flatMap(r=>[r.s,r.d]),lo=Math.min(...all)-10,hi=Math.max(...all)+10;
+ const x=i=>a.length<2?300:35+i*550/(a.length-1),y=v=>190-(v-lo)/(hi-lo)*180;
+ let out='';
+ [lo,(lo+hi)/2,hi].forEach(v=>out+=`<text x="2" y="${y(v)+4}" font-size="11" fill="currentColor">${Math.round(v)}</text>`);
+ [['s','#dc2626'],['d','#2563eb']].forEach(([k,c])=>{
+  out+=`<polyline fill="none" stroke="${c}" stroke-width="2" points="${a.map((r,i)=>x(i)+','+y(r[k])).join(' ')}"/>`;
+  a.forEach((r,i)=>out+=`<circle cx="${x(i)}" cy="${y(r[k])}" r="3" fill="${c}"/>`)});
+ svg.innerHTML=out;
+}
+function render(){
+ log.sort((a,b)=>a.t-b.t);
+ const v=view(),mean=k=>Math.round(v.reduce((n,r)=>n+r[k],0)/v.length);
+ const by=v.slice().sort((a,b)=>a.s-b.s||a.d-b.d),bp=r=>r.s+'/'+r.d;
+ $('stats').textContent=v.length?`${v.length} readings. Average ${mean('s')}/${mean('d')}. Highest ${bp(by[by.length-1])}. Lowest ${bp(by[0])}.`:'No readings in this view yet.';
+ chart(v);
+ $('rows').textContent='';
+ v.slice().reverse().forEach(r=>{
+  const tr=$('rows').insertRow();
+  [date(r.t),bp(r),r.p||'—',cat(r.s,r.d),r.n||'—'].forEach(t=>tr.insertCell().textContent=t);
+  const td=tr.insertCell();td.className='np';
+  const b=document.createElement('button');b.textContent='✕';b.setAttribute('aria-label','Delete reading');
+  b.onclick=()=>{log=log.filter(z=>z!==r);save();render()};td.appendChild(b)});
+ const l=log[log.length-1];
+ $('last').innerHTML='';
+ if(l){const c=cat(l.s,l.d);
+  $('last').innerHTML=`<p class="note">Latest reading</p><p class="big">${+l.s}/${+l.d}</p><p>${c}. Pulse pressure ${l.s-l.d}, MAP about ${Math.round(+l.d+(l.s-l.d)/3)}.</p>`+(c==='Severe'?'<p class="card alert">Very high. With symptoms, call emergency services now. Without symptoms, rest, measure again and contact a health professional promptly.</p>':'')}
+}
+function save(){if(!put(KEY,JSON.stringify(log)))say('Your browser blocked saving. Download a CSV before closing.')}
+function reset(){['sys','dia','pul','note'].forEach(i=>$(i).value='');$('when').value=now()}
+$('reset').onclick=()=>{reset();say('Form reset.')};
+$('add').onclick=()=>{
+ const s=Number($('sys').value),d=Number($('dia').value),p=Number($('pul').value)||null,t=new Date($('when').value).getTime();
+ if(!(s>=50&&s<=300&&d>=30&&d<=200&&s>d))return say('Check the numbers: systolic 50–300, diastolic 30–200, and systolic must be higher.');
+ if(p&&(p<30||p>220))return say('Pulse must be between 30 and 220.');
+ if(!(t<=Date.now()+36e5))return say('Choose a valid date that is not in the future.');
+ log.push({id:t+'-'+Math.random().toString(36).slice(2,7),t,s,d,p,n:$('note').value.trim()});
+ say('Reading saved.');save();reset();render()};
+$('filter').onchange=()=>{put(F,$('filter').value);render()};
 
-  function renderStats(){
-    $('sCount').textContent = log.length;
-    const all = avg(log), l7 = avg(log.slice(-7));
-    $('sAvg').textContent = all ? all[0] + '/' + all[1] : '—';
-    $('sAvg7').textContent = l7 ? l7[0] + '/' + l7[1] : '—';
-    if (log.length){ const m = log.reduce((a, r) => r.s > a.s ? r : a, log[0]); $('sMax').textContent = m.s + '/' + m.d; } else $('sMax').textContent = '—';
-  }
+const rowsOut=()=>view().map(r=>[date(r.t),r.s,r.d,r.p||'',cat(r.s,r.d),r.n||'']);
+const head=['Date','Systolic','Diastolic','Pulse','Category','Note'];
+$('copy').onclick=async()=>{
+ if(!view().length)return say('Nothing to copy.'),alertBtn('copy','Nothing to copy');
+ try{await navigator.clipboard.writeText([head].concat(rowsOut()).map(r=>r.join('\t')).join('\n'));alertBtn('copy','Copied')}catch(e){alertBtn('copy','Copy blocked')}};
+function alertBtn(id,text){const b=$(id),old=b.dataset.label||(b.dataset.label=b.textContent);b.textContent=text;setTimeout(()=>b.textContent=old,2500)}
+$('csv').onclick=()=>{
+ if(!view().length)return alertBtn('csv','Nothing to download');
+ const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+[head].concat(rowsOut()).map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));
+ a.download='blood-pressure-log.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+let armed=false;
+$('clear').onclick=()=>{
+ if(!armed){armed=true;$('clear').textContent='Tap again to delete all';setTimeout(()=>{armed=false;$('clear').textContent='Delete all'},4000);return}
+ armed=false;log=[];save();render();$('clear').textContent='Delete all'};
 
-  function renderChart(){
-    const svg = $('chart'); svg.textContent = '';
-    const data = log.slice(-30);
-    if (data.length < 2){ $('chartMsg').textContent = 'গ্রাফ দেখতে কমপক্ষে ২টি রিডিং যোগ করুন।'; svg.style.display = 'none'; return; }
-    $('chartMsg').textContent = ''; svg.style.display = 'block';
-    const W = 600, H = 230, L = 38, R = 12, T = 12, B = 26;
-    const ys = data.flatMap(r => [r.s, r.d]);
-    const lo = Math.min(40, Math.min(...ys) - 5), hi = Math.max(160, Math.max(...ys) + 5);
-    const X = i => L + (W - L - R) * (i / (data.length - 1));
-    const Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
-    const ns = 'http://www.w3.org/2000/svg';
-    const mk = (n, a, t) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; svg.appendChild(e); return e; };
-    for (let v = Math.ceil(lo / 20) * 20; v <= hi; v += 20){
-      mk('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'currentColor', 'stroke-opacity': .12 });
-      mk('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: 'currentColor', 'fill-opacity': .7 }, v);
-    }
-    [140, 90].forEach(v => { if (v > lo && v < hi) mk('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: '#f59e0b', 'stroke-dasharray': '5 4', 'stroke-opacity': .7 }); });
-    const line = (key, color) => {
-      mk('polyline', { points: data.map((r, i) => X(i).toFixed(1) + ',' + Y(r[key]).toFixed(1)).join(' '), fill: 'none', stroke: color, 'stroke-width': 2.2 });
-      data.forEach((r, i) => { const c = mk('circle', { cx: X(i), cy: Y(r[key]), r: 3.2, fill: color }); const t = document.createElementNS(ns, 'title'); t.textContent = fmtDate(r.t) + ': ' + r.s + '/' + r.d; c.appendChild(t); });
-    };
-    line('s', '#ef4444'); line('d', '#3b82f6');
-    const short = t => { const d = new Date(t); return d.getDate() + '/' + (d.getMonth() + 1); };
-    mk('text', { x: L, y: H - 6, 'font-size': 10, fill: 'currentColor', 'fill-opacity': .7 }, short(data[0].t));
-    mk('text', { x: W - R, y: H - 6, 'text-anchor': 'end', 'font-size': 10, fill: 'currentColor', 'fill-opacity': .7 }, short(data[data.length - 1].t));
-  }
-
-  function renderTable(){
-    const tb = $('tbody'); tb.textContent = '';
-    $('emptyMsg').style.display = log.length ? 'none' : 'block';
-    log.slice().reverse().forEach(r => {
-      const tr = document.createElement('tr');
-      cell(tr, fmtDate(r.t));
-      cell(tr, r.s + '/' + r.d);
-      cell(tr, r.p ? String(r.p) : '—');
-      const td = document.createElement('td'); td.appendChild(mkBadge(cat(r.s, r.d))); tr.appendChild(td);
-      cell(tr, r.n || '—', 'n');
-      const x = document.createElement('td'); const b = document.createElement('button');
-      b.type = 'button'; b.className = 'p-x'; b.textContent = '✕'; b.title = 'মুছুন'; b.setAttribute('aria-label', 'এই রিডিং মুছুন');
-      b.addEventListener('click', () => { log = log.filter(z => z.id !== r.id); save(); renderAll(); });
-      x.appendChild(b); tr.appendChild(x); tb.appendChild(tr);
-    });
-  }
-
-  function renderReport(){
-    const age = $('pAge').value, gen = $('pGen').value;
-    $('rName').textContent = $('pName').value.trim() || '—';
-    $('rAge').textContent = (age ? age + ' বছর' : '—') + (gen ? ', ' + gen : '');
-    $('rDate').textContent = fmtDate(Date.now());
-    $('rCount').textContent = log.length;
-    const a = avg(log);
-    $('rAvg').textContent = a ? a[0] + '/' + a[1] + ' mmHg' : '—';
-    if (log.length){
-      const mx = log.reduce((x, r) => r.s > x.s ? r : x, log[0]), mn = log.reduce((x, r) => r.s < x.s ? r : x, log[0]);
-      $('rMax').textContent = mx.s + '/' + mx.d; $('rMin').textContent = mn.s + '/' + mn.d;
-    } else { $('rMax').textContent = '—'; $('rMin').textContent = '—'; }
-    const tb = $('rBody'); tb.textContent = '';
-    log.slice().reverse().forEach(r => {
-      const tr = document.createElement('tr');
-      cell(tr, fmtDate(r.t)); cell(tr, r.s + '/' + r.d); cell(tr, r.p ? String(r.p) : '—'); cell(tr, cat(r.s, r.d).bn); cell(tr, r.n || '—', 'n');
-      tb.appendChild(tr);
-    });
-  }
-
-  function renderAll(){ renderResult(); renderStats(); renderChart(); renderTable(); renderReport(); }
-
-  $('addBtn').addEventListener('click', () => {
-    const s = parseInt($('sys').value, 10), d = parseInt($('dia').value, 10);
-    const pRaw = $('pul').value.trim(), p = pRaw ? parseInt(pRaw, 10) : null;
-    const t = new Date($('when').value).getTime();
-    if (!isFinite(s) || !isFinite(d)){ say('Systolic ও Diastolic দুটোই লিখুন।', true); return; }
-    if (s < 50 || s > 300 || d < 30 || d > 200){ say('সংখ্যাগুলো সঠিক মনে হচ্ছে না। আবার দেখুন।', true); return; }
-    if (s <= d){ say('Systolic (উপরের) সংখ্যা Diastolic (নিচের) থেকে বড় হতে হবে।', true); return; }
-    if (p != null && (!isFinite(p) || p < 30 || p > 220)){ say('পালস ৩০–২২০ এর মধ্যে লিখুন।', true); return; }
-    if (!isFinite(t)){ say('তারিখ ও সময় দিন।', true); return; }
-    if (t > Date.now() + 36e5){ say('ভবিষ্যতের তারিখ দেওয়া যাবে না।', true); return; }
-    log.push({ id: t + '-' + Math.random().toString(36).slice(2, 7), t, s, d, p, n: $('note').value.trim().slice(0, 120) });
-    log.sort((a, b) => a.t - b.t);
-    if (log.length > MAXN) log = log.slice(-MAXN);
-    save(); renderAll();
-    $('sys').value = ''; $('dia').value = ''; $('pul').value = ''; $('note').value = ''; $('when').value = nowLocal();
-    say('✓ রিডিং সংরক্ষণ হয়েছে।');
-  });
-
-  $('clearBtn').addEventListener('click', () => {
-    if (!log.length) return;
-    if (!window.confirm('সব রিডিং মুছে ফেলবেন? এটি ফেরানো যাবে না।')) return;
-    log = []; save(); renderAll(); say('সব রিডিং মুছে ফেলা হয়েছে।');
-  });
-
-  $('csvBtn').addEventListener('click', () => {
-    if (!log.length){ say('ডাউনলোড করার মতো রিডিং নেই।', true); return; }
-    const q = v => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-    const rows = ['Date,Systolic,Diastolic,Pulse,Category,Note'].concat(log.map(r => [new Date(r.t).toISOString(), r.s, r.d, r.p || '', cat(r.s, r.d).bn, r.n].map(q).join(',')));
-    const blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob), a = document.createElement('a');
-    a.href = url; a.download = 'bp-log.csv'; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  });
-
-  $('printBtn').addEventListener('click', () => { renderReport(); window.print(); });
-
-  try{
-    const i = JSON.parse(lsGet(INFO) || '{}');
-    if (i.n) $('pName').value = i.n; if (i.a) $('pAge').value = i.a; if (i.g) $('pGen').value = i.g;
-  }catch(_){}
-  ['pName', 'pAge', 'pGen'].forEach(id => $(id).addEventListener('input', () => {
-    try{ localStorage.setItem(INFO, JSON.stringify({ n: $('pName').value, a: $('pAge').value, g: $('pGen').value })); }catch(_){}
-    renderReport();
-  }));
-
-  $('when').value = nowLocal();
-  load(); renderAll();
+let info={};try{info=JSON.parse(get(INFO)||'{}')}catch(e){}
+$('pName').value=info.n||'';$('pAge').value=info.a||'';
+['pName','pAge'].forEach(i=>$(i).oninput=()=>put(INFO,JSON.stringify({n:$('pName').value,a:$('pAge').value})));
+$('print').onclick=()=>{$('who').textContent=`Name: ${$('pName').value||'—'} | Age: ${$('pAge').value||'—'} | View: ${filters[$('filter').value][0]} | Printed: ${date(Date.now())}`;window.print()};
+reset();render();
 })();
 </script>
 </body>
