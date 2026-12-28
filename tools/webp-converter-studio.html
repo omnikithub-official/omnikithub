@@ -31,21 +31,26 @@
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PFMPNZTRL0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PFMPNZTRL0');
-try{var t=localStorage.getItem('omnikithub_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+try{var t=localStorage.getItem('omnikithub_theme')||'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.nav-container,.footer-container,.footer-bottom .container{max-width:1120px;margin:auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+.logo{text-decoration:none;font-weight:800;font-size:18px}.footer{border-top:1px solid #8884}
+</style>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg:#f5f6f8;--card:#fff;--text:#16181d;--mute:#5d6472;--line:#dfe2e8;--accent:#0b63ce;--on:#fff;--a:#e6e9ee;color-scheme:light}
 [data-theme=dark]{--bg:#0f1115;--card:#171a21;--text:#eceef2;--mute:#9aa2b1;--line:#2a2f3a;--accent:#6aaeff;--on:#07101d;--a:#232833;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-a{color:var(--accent)}.wrap{max-width:1120px;margin:auto;padding:0 16px}
-header{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:6px}
+main a{color:var(--accent)}.wrap{max-width:1120px;margin:auto;padding:0 16px}
 h1{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.03em;margin:14px 0 2px;line-height:1.2}
 .lead{color:var(--mute);margin:0 0 18px}
 .studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:start}
 @media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 label{display:block;font-weight:600;font-size:13px;margin-top:12px}
-select,button{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
-select{width:100%;margin-top:4px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+select,main button{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+select{width:100%;margin-top:4px}main button{cursor:pointer}main button:disabled{opacity:.45;cursor:default}
 .primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #drop{display:block;width:100%;padding:22px;border:1.5px dashed var(--accent);text-align:center}
@@ -58,11 +63,20 @@ dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}dt{c
 #history{list-style:none;padding:0}#history button{width:100%;text-align:left;margin-bottom:6px;overflow-wrap:anywhere}
 article{max-width:760px;margin:44px auto}h2{letter-spacing:-.02em;margin-top:32px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--mute)}
 </style>
 </head>
 <body>
-<header class="wrap"><a href="../index.html"><b>OmniKitHub</b></a><button id="theme" type="button">Toggle theme</button></header>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <i class="fa-solid fa-toolbox logo-icon"></i>
+                <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+            </a>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
 <main class="wrap">
 <h1>WEBP Converter Studio</h1>
 <p class="lead">Convert, resize and compress images without uploading them.</p>
@@ -142,8 +156,31 @@ footer{border-top:1px solid var(--line);padding:20px 0;color:var(--mute)}
 <h3>Can I convert animated GIF or WEBP files?</h3><p>Only a single still frame is converted. Animation is not kept.</p>
 </article>
 </main>
-<footer><div class="wrap">© 2026 OmniKitHub. <a href="../pages/about.html">About</a> <a href="../pages/contact.html">Contact</a> <a href="../pages/privacy-policy.html">Privacy</a> <a href="../pages/terms.html">Terms</a></div></footer>
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-toolbox logo-icon"></i>
+                    <span class="logo-text">OmniKit<span class="highlight">Hub</span></span>
+                </a>
+                <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Legal &amp; Pages</h4>
+                <ul>
+                    <li><a href="../pages/about.html">About Us</a></li>
+                    <li><a href="../pages/contact.html">Contact Us</a></li>
+                    <li><a href="../pages/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="../pages/terms.html">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"><p>&copy; 2026 OmniKitHub.com. All rights reserved.</p></div>
+        </div>
+    </footer>
 
+<script src="../script.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id), F=$('format'), S=$('size'), Q=$('quality'), P=$('preset');
@@ -240,7 +277,6 @@ $('copy').onclick=async()=>{
 };
 $('reset').onclick=()=>{apply({f:'webp',s:'o',q:'85'});P.value='';sample();say('Settings reset.')};
 $('clear').onclick=()=>{history=[];save('webp_history',history);list()};
-$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('omnikithub_theme',t)}catch(e){}};
 apply(load('webp_settings',{})||{});list();sample();
 })();
 </script>
