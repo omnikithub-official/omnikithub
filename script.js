@@ -793,31 +793,6 @@ function initRelatedTools() {
         head.appendChild(meta);
     }
 })();
-
-/* --------------------------------------------------------------------------
-9. Monetag Vignette Banner (All Pages) - loads after the page is ready so tools open faster
-   -------------------------------------------------------------------------- */
-// (function () {
-//     if (!OMNIKIT_CONFIG.monetagEnabled) return;
-
-//     function loadMonetag() {
-//         if (document.querySelector("script[data-omnikit-monetag]")) return;
-//         const s = document.createElement("script");
-//         s.dataset.zone = OMNIKIT_CONFIG.monetagZone;
-//         s.dataset.omnikitMonetag = "1";
-//         s.src = OMNIKIT_CONFIG.monetagSrc;
-//         s.async = true;
-//         (document.body || document.documentElement).appendChild(s);
-//     }
-
-//     function schedule() { setTimeout(loadMonetag, OMNIKIT_CONFIG.monetagDelayMs); }
-//     if (document.readyState === "complete") schedule();
-//     else window.addEventListener("load", schedule, { once: true });
-// })();
-
-/* --------------------------------------------------------------------------
-10. Start everything (kept at the very end, after every function and list above is defined)
-   -------------------------------------------------------------------------- */
 omniReady(() => {
     initTheme();
     initSearchAndCategory();
