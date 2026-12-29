@@ -2,17 +2,13 @@
    OmniKitHub.com - Main Global JavaScript  |  v3.0
    Features: Dark/Light Mode, Instant Live Search, Category Filter,
              Clean Print & Print Text Only Fallback, Smart Related Tools (all 48 tools),
-             Site-wide Favicon & Theme Color, Deferred Ad Loading
+             Site-wide Favicon & Theme Color
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
 0. Settings (change here, nothing else needs editing)
    -------------------------------------------------------------------------- */
 const OMNIKIT_CONFIG = {
-    monetagEnabled: true,          // set to false to switch the Monetag vignette ad off on every page
-    monetagZone: "12505240",
-    monetagSrc: "https://n6wxm.com/vignette.min.js",
-    monetagDelayMs: 2500,          // ad loads after the page is ready, so it does not slow the page down
     themeColor: "#4f46e5"
 };
 
