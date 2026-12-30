@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photo &amp; Signature Resizer to Exact KB – Free, No Signup</title>
+<title>Free Photo &amp; Signature Resizer — Exact Pixels and KB</title>
 <meta name="description" content="Resize and crop a photo or signature to exact pixels and KB. Set DPI, remove the signature background and make print sheets. Free and private.">
 <meta name="keywords" content="photo and signature resizer, resize photo to 100kb, signature resizer online, passport photo size maker, transparent signature maker, resize image in pixels and kb">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -101,6 +101,15 @@ input:focus,select:focus{border-color:var(--accent-color)}
 input[type=color]{width:100%;height:40px}
 .table-wrap{overflow-x:auto}.article table{width:100%;border-collapse:collapse}.article td,.article th{border:1px solid var(--card-border);padding:8px;text-align:left}
 @media(min-width:941px){.preview-card{position:sticky;top:16px;align-self:start}}
+
+/* premium layer */
+.t-hero{text-align:center;padding:30px 0 10px}.t-hero h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em}
+.badges{justify-content:center}.badge{font-size:.82rem;padding:6px 14px}
+.editor-card,.preview-card{border-radius:24px}
+@media(min-width:941px){.preview-card{position:sticky;top:90px;align-self:start}}
+.dropzone{padding:34px 16px;border-radius:18px}.preset-chip{min-height:44px}
+.extra-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.extra-row input{flex:1 1 90px;min-width:0;padding:9px 10px;border:1px solid var(--card-border);border-radius:9px;background:var(--bg-primary);color:var(--text-primary)}
+button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px solid var(--accent-color);outline-offset:2px}
 </style>
 </head>
 <body class="light-theme">
@@ -113,7 +122,8 @@ input[type=color]{width:100%;height:40px}
 <main class="main-wrapper">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / Photo &amp; Signature Resizer</nav>
   <section class="t-hero">
-    <h1>Photo and Signature Resizer: Exact Pixels and KB</h1>
+    <h1>Free Photo and Signature Resizer</h1>
+    <p>Exact pixels and file size for admission, job, visa and office forms.</p>
     <p>Crop, resize and compress a photo or signature to the exact pixels and KB your form asks for.</p>
     <div class="badges">
       <span class="badge"><i class="fa-solid fa-crop-simple"></i> Drag &amp; Zoom</span>
@@ -134,6 +144,11 @@ input[type=color]{width:100%;height:40px}
         <input type="file" id="imageInput" accept="image/*" hidden>
       </div>
 
+      <div class="extra-row">
+        <button type="button" class="btn" id="camBtn">📷 Take a photo</button>
+        <button type="button" class="btn" id="bmBtn">⭐ Bookmark this tool</button>
+        <input type="file" id="camInput" accept="image/*" capture="user" hidden>
+      </div>
       <div class="section-title">2. Quick Presets</div>
       <div class="preset-grid">
         <button type="button" class="preset-chip" data-w="300" data-h="300" data-fit="cover" data-kb="100">Photo 300×300 · ≤100 KB</button>
@@ -143,7 +158,20 @@ input[type=color]{width:100%;height:40px}
         <button type="button" class="preset-chip" data-w="236" data-h="295" data-fit="cover" data-kb="">Stamp 20×25 mm</button>
         <button type="button" class="preset-chip" data-w="600" data-h="600" data-fit="cover" data-kb="240">US Visa Digital 600×600 · ≤240 KB</button>
         <button type="button" class="preset-chip" data-w="591" data-h="827" data-fit="cover" data-kb="">Photo 50×70 mm</button>
+        <button type="button" class="preset-chip" data-w="390" data-h="567" data-fit="cover" data-kb="">Photo 33×48 mm</button>
+        <button type="button" class="preset-chip" data-w="300" data-h="300" data-fit="cover" data-kb="">ID photo 1×1 inch</button>
+        <button type="button" class="preset-chip" data-w="400" data-h="400" data-fit="cover" data-kb="">Profile picture 400×400</button>
       </div>
+      <div class="extra-row">
+        <input type="number" id="mmW" min="1" placeholder="Width mm" aria-label="Width in millimetres">
+        <input type="number" id="mmH" min="1" placeholder="Height mm" aria-label="Height in millimetres">
+        <button type="button" class="btn" id="mmBtn">Use mm size</button>
+      </div>
+      <div class="extra-row">
+        <button type="button" class="btn" id="savePreset">💾 Save my size</button>
+        <button type="button" class="btn" id="clearPresets">Delete my sizes</button>
+      </div>
+      <div class="extra-row" id="myPresets"></div>
       <p class="hint">Presets are common sizes only. Always follow the exact size and KB written in your circular or form.</p>
 
       <div class="section-title">3. Size &amp; Orientation</div>
@@ -178,6 +206,10 @@ input[type=color]{width:100%;height:40px}
         <div class="form-group"><label for="bgColor">Fill color (Fit Inside)</label><input type="color" id="bgColor" value="#ffffff"></div>
         <label><input type="checkbox" id="transparent"> Transparent signature background</label>
         <label><input type="checkbox" id="gray"> Black and white</label>
+      </div>
+      <div class="extra-row">
+        <input type="text" id="stampName" maxlength="40" placeholder="Name below photo (optional)" aria-label="Name below photo">
+        <input type="text" id="stampDate" maxlength="20" placeholder="Date (optional)" aria-label="Date below photo">
       </div>
       <div class="action-bar">
         <button type="button" id="centerBtn" class="btn"><i class="fa-solid fa-arrows-to-dot"></i> Center</button>
@@ -376,6 +408,13 @@ input[type=color]{width:100%;height:40px}
       }
       ctx.putImageData(img,0,0);
     }
+    const lines=[$('stampName').value.trim(),$('stampDate').value.trim()].filter(Boolean);
+    if(lines.length){
+      const fs=Math.max(8,Math.round(outH*0.07)), bar=Math.round(fs*1.3*lines.length+fs*0.4);
+      ctx.fillStyle='#fff'; ctx.fillRect(0,outH-bar,outW,bar);
+      ctx.fillStyle='#000'; ctx.font='bold '+fs+'px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      lines.forEach((l,i)=>ctx.fillText(l,outW/2,outH-bar+fs*0.2+fs*1.3*(i+0.5),outW*0.95));
+    }
     return out;
   }
 
@@ -458,6 +497,36 @@ input[type=color]{width:100%;height:40px}
   function stopDrag(){ if(!dragging) return; dragging=false; scheduleUpdate(); }
   stageCanvas.addEventListener('pointerup',stopDrag); stageCanvas.addEventListener('pointercancel',stopDrag);
 
+  $('camBtn').addEventListener('click',()=>$('camInput').click());
+  $('camInput').addEventListener('change',e=>{ if(e.target.files[0]) loadFile(e.target.files[0]); e.target.value=''; });
+  window.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&!downloadBtn.disabled){ e.preventDefault(); downloadBtn.click(); } });
+  $('bmBtn').addEventListener('click',()=>{
+    const ua=navigator.userAgent;
+    statusNote.textContent=/Android|iPhone|iPad/i.test(ua)?'Open your browser menu and choose Bookmark or Add to Home screen.':'Press '+(/Mac/i.test(ua)?'Cmd':'Ctrl')+' + D to bookmark this tool.';
+  });
+  ['stampName','stampDate'].forEach(id=>$(id).addEventListener('input',scheduleUpdate));
+  $('mmBtn').addEventListener('click',()=>{
+    const w=+$('mmW').value, h=+$('mmH').value, dpi=+$('dpi').value;
+    if(!(w>0&&h>0)){ statusNote.textContent='Enter width and height in millimetres.'; return; }
+    widthInput.value=clampDim(Math.round(w/25.4*dpi)); heightInput.value=clampDim(Math.round(h/25.4*dpi)); panX=0; panY=0; updatePreview();
+  });
+  function myList(){ try{ const a=JSON.parse(lsGet('omnikit_psr_presets')); return Array.isArray(a)?a:[]; }catch(_){ return []; } }
+  function showPresets(){
+    $('myPresets').replaceChildren(...myList().map(p=>{
+      const b=document.createElement('button'); b.type='button'; b.className='preset-chip';
+      b.textContent='★ '+p.w+'×'+p.h+(p.kb?' · ≤'+p.kb+' KB':'');
+      b.addEventListener('click',()=>{ widthInput.value=p.w; heightInput.value=p.h; fitModeSelect.value=p.fit; maxKbInput.value=p.kb; outputFormatSelect.value=p.format; panX=0; panY=0; updatePreview(); });
+      return b;
+    }));
+  }
+  $('savePreset').addEventListener('click',()=>{
+    const p={w:clampDim(widthInput.value),h:clampDim(heightInput.value),fit:fitModeSelect.value,kb:maxKbInput.value,format:outputFormatSelect.value};
+    lsSet('omnikit_psr_presets',JSON.stringify([p,...myList().filter(x=>JSON.stringify(x)!==JSON.stringify(p))].slice(0,8)));
+    showPresets(); statusNote.textContent='Size saved on this device.';
+  });
+  $('clearPresets').addEventListener('click',()=>{ lsSet('omnikit_psr_presets','[]'); showPresets(); });
+  showPresets();
+
   dropzone.addEventListener('click',()=>imageInput.click());
   dropzone.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); imageInput.click(); } });
   imageInput.addEventListener('change',e=>{ if(e.target.files[0]){ loadFile(e.target.files[0]); imageInput.value=''; } });
@@ -479,6 +548,7 @@ input[type=color]{width:100%;height:40px}
 
   $('clearBtn').addEventListener('click',()=>{
     sourceImg=null; rotationDeg=0; flipH=false; panX=0; panY=0; renderSeq++;
+    $('stampName').value=''; $('stampDate').value='';
     widthInput.value=300; heightInput.value=300; fitModeSelect.value='cover'; outputFormatSelect.value='image/jpeg';
     zoomRange.value=100; brightRange.value=102; contrastRange.value=110; qualityRange.value=88; maxKbInput.value='';
     lastBlob=null; if(lastBlobUrl){ URL.revokeObjectURL(lastBlobUrl); lastBlobUrl=null; }
