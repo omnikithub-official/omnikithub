@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Online Logo Maker &amp; SVG Logo Studio | OmniKitHub</title>
+    <title>Free Logo Maker — Social Icons, SVG &amp; PNG | OmniKitHub</title>
     <meta name="description" content="Create minimalist brand logos, monograms, and vector icons online for free. Customize fonts, layouts, and colors with instant PNG & SVG export. No signup.">
     <meta name="keywords" content="free online logo maker, logo design studio, svg logo generator, brand mark creator, custom monogram maker, minimalist logo builder, vector logo export">
     <meta name="author" content="OmniKitHub">
@@ -259,7 +259,7 @@
                 <div class="tabs" role="tablist">
                     <button class="tab-btn active" data-tab="presets" type="button">Presets (24)</button>
                     <button class="tab-btn" data-tab="brand" type="button">Brand</button>
-                    <button class="tab-btn" data-tab="icon" type="button">Icon (24)</button>
+                    <button class="tab-btn" data-tab="icon" type="button">Icon (54)</button>
                     <button class="tab-btn" data-tab="color" type="button">Colors (20)</button>
                 </div>
 
@@ -321,8 +321,10 @@
                 </div>
 
                 <div class="tab-pane" id="tab-icon">
-                    <div class="sec-title">Vector Symbol Library (24 Icons)</div>
+                    <div class="sec-title">Vector Symbol Library (Classic)</div>
                     <div class="icon-grid" id="iconGrid"></div>
+                    <div class="sec-title">30 Social Icons (New)</div>
+                    <div class="icon-grid" id="socialGrid"></div>
 
                     <div class="sec-title">Badge Geometry</div>
                     <div class="grid-2">
@@ -388,7 +390,24 @@
                     <span class="studio-badge">Studio #04 &bull; Free SVG &amp; PNG</span>
                 </div>
 
+                <div class="export-bar" style="margin:0 0 12px">
+                    <button class="btn btn-primary" id="dailyBtn" type="button"><i class="fa-solid fa-calendar-day"></i> Today's Design</button>
+                    <button class="btn" id="randomBtn" type="button"><i class="fa-solid fa-shuffle"></i> Surprise Me</button>
+                    <button class="btn" id="undoBtn" type="button"><i class="fa-solid fa-arrow-left"></i> Undo Surprise</button>
+                    <span class="status" id="streak"></span>
+                </div>
+
                 <div class="stage" id="stageContainer"></div>
+
+                <div class="export-bar">
+                    <select id="sizeSel" aria-label="Social media size" style="width:auto">
+                        <option value="1080x1080">Profile picture 1080x1080</option>
+                        <option value="1080x1350">Portrait post 1080x1350</option>
+                        <option value="1080x1920">Story 1080x1920</option>
+                        <option value="1500x500">Cover banner 1500x500</option>
+                    </select>
+                    <button class="btn" id="socialBtn" type="button"><i class="fa-solid fa-image"></i> Download Social Size</button>
+                </div>
 
                 <div class="export-bar">
                     <button class="btn btn-primary" id="dlPngBtn" type="button"><i class="fa-solid fa-download"></i> Download PNG</button>
@@ -408,9 +427,19 @@
             <ul>
                 <li><strong>Step 1: Pick a Preset.</strong> Start from 24 curated brand presets across SaaS, fintech, AI, editorial studios, wellness, and developer tools.</li>
                 <li><strong>Step 2: Customize Brand Copy.</strong> Enter your brand name and optional tagline, then switch between Stacked, Horizontal, Icon-Only, or Wordmark layouts.</li>
-                <li><strong>Step 3: Choose a Vector Icon.</strong> Pick from 24 built-in geometric vector icons and adjust container shapes (Rounded Square, Circle, Sharp Square, Outline Ring, or Icon Only).</li>
+                <li><strong>Step 3: Choose a Vector Icon.</strong> Pick from 54 built-in vector icons, including 30 social media icons, and adjust container shapes (Rounded Square, Circle, Sharp Square, Outline Ring, or Icon Only).</li>
                 <li><strong>Step 4: Fine-Tune Typography &amp; Colors.</strong> Select Google Fonts, adjust letter-spacing, apply one of 20 designer palettes, or set custom hex colors.</li>
                 <li><strong>Step 5: Export Instantly.</strong> Download a scalable SVG, export a 1600&times;1000px PNG, or copy raw SVG markup directly into your codebase.</li>
+            </ul>
+
+            <h2>Social Media Icons and Daily Ideas</h2>
+            <p>The Icon tab includes 30 original social icons for chat, video, live streaming, creators, communities and gaming. Press Today's Design for a fresh combination that stays the same all day, or Surprise Me for endless variations. Undo Surprise brings back your previous design. Choose a profile, post, story or cover size and download a ready PNG for your page. Your visit streak is stored only on your device.</p>
+
+            <h2>More Free Tools</h2>
+            <ul>
+                <li><a href="fancy-text-generator.html">Fancy Text Generator</a></li>
+                <li><a href="magic-tool-studio.html">Magic Tool Studio</a></li>
+                <li><a href="invoice-studio.html">Invoice Studio</a></li>
             </ul>
 
             <h2>Feature Comparison</h2>
@@ -478,6 +507,14 @@
                 <p>Your ultimate free online toolkit for daily developer, text, media, PDF, and web tasks.</p>
             </div>
             <div class="footer-links">
+                <h4>Popular Tools</h4>
+                <ul>
+                    <li><a href="fancy-text-generator.html">Fancy Text Generator</a></li>
+                    <li><a href="magic-tool-studio.html">Magic Tool Studio</a></li>
+                    <li><a href="invoice-studio.html">Invoice Studio</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
                 <h4>Legal &amp; Pages</h4>
                 <ul>
                     <li><a href="../pages/about.html">About Us</a></li>
@@ -527,6 +564,40 @@
             coffee: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="6" y1="1" x2="6" y2="4" stroke="currentColor" stroke-width="2"/><line x1="10" y1="1" x2="10" y2="4" stroke="currentColor" stroke-width="2"/>',
             music: '<path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2"/>'
         };
+
+        const SOCIAL = {
+            'chat-smile': 'M21 11.5a8.5 8 0 0 1-12 7.3L3 21l2-5a8 8 0 1 1 16-4.500zM9 13q3 3 6 0M9 9h.01M15 9h.01',
+            'chat-duo': 'M15 4H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2v3l4-3h7a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM20 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v3l-4-3h-5',
+            'chat-heart': 'M3 4h18v13H10l-5 4v-4H3zM12 14l-3.5-3.5a2.2 2.2 0 0 1 3.5-2.600a2.200 2.200 0 0 1 3.500 2.600z',
+            'play-orbit': 'M10 8l6 4-6 4zM4 8a9 9 0 0 1 16 0M20 16a9 9 0 0 1-16 0M20 4v4h-4M4 20v-4h4',
+            'play-bubble': 'M12 3a9 8.500 0 1 1-5 15.500L3 21l1.500-4.500A8.500 8.500 0 0 1 12 3zM10 8l6 3.500-6 3.500z',
+            'snap-frame': 'M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M12 8a4 4 0 1 0 .01 0',
+            'live-signal': 'M12 10a2 2 0 1 0 .01 0M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14',
+            'mic-wave': 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM6 11a6 6 0 0 0 12 0M12 17v4M8 21h8M3 8v4M21 8v4',
+            'hash-pop': 'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16',
+            'at-loop': 'M16 12a4 4 0 1 1-8 0a4 4 0 0 1 8 0v1.500a2.500 2.500 0 0 0 5 0V12a9 9 0 1 0-4 7.500',
+            'follow-plus': 'M9 4a4 4 0 1 0 .01 0M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6',
+            'crew': 'M12 4a3 3 0 1 0 .01 0M6 20a6 6 0 0 1 12 0M5 8a2 2 0 1 0 .01 0M19 8a2 2 0 1 0 .01 0M1 17a4 4 0 0 1 5-4M23 17a4 4 0 0 0-5-4',
+            'linked-hearts': 'M9 19l-6-6a4 4 0 0 1 6-5a4 4 0 0 1 6 5zM15 8a4 4 0 0 1 6 5l-6 6-2-2',
+            'like-burst': 'M12 20l-6-6a4 4 0 0 1 6-5a4 4 0 0 1 6 5zM12 2v3M4 4l2 2M20 4l-2 2',
+            'share-nodes': 'M18 3a3 3 0 1 0 .01 0M6 9a3 3 0 1 0 .01 0M18 15a3 3 0 1 0 .01 0M8.600 10.500l6.800-3M8.600 13.500l6.800 3',
+            'send-swoosh': 'M22 3L2 10l8 3 3 8zM10 13l5-5M2 18q3 0 5-2M4 22q4 0 6-3',
+            'bell-dot': 'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4M19 3h.01',
+            'story-ring': 'M12 2a10 10 0 0 1 10 10M22 14a10 10 0 0 1-8 8M10 22a10 10 0 0 1-8-8M2 10a10 10 0 0 1 8-8M12 7a5 5 0 1 0 .01 0',
+            'reel-spark': 'M4 3h16v18H4zM4 8h16M9 3l3 5M14 3l3 5M12 11l1 3 3 1-3 1-1 3-1-3-3-1 3-1z',
+            'pin-heart': 'M12 22s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13zM12 13l-3-3a2 2 0 0 1 3-2a2 2 0 0 1 3 2z',
+            'idea-chat': 'M4 3h16v14h-6l-4 4v-4H4zM9 10a3 3 0 1 1 4.500 2.600V14M10.500 14h3',
+            'trend-up': 'M3 17l6-6 4 4 8-9M15 6h6v6M3 21h18',
+            'verified-spark': 'M12 2l3 3h4v4l3 3-3 3v4h-4l-3 3-3-3H5v-4l-3-3 3-3V5h4zM12 8l1.500 2.500L16 12l-2.500 1.500L12 16l-1.500-2.500L8 12l2.500-1.500z',
+            'headset': 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v6H4zM17 14h3v6h-3zM17 21h-5',
+            'game-chat': 'M3 4h18v13h-7l-5 4v-4H3zM8 8v5M5.500 10.500h5M15 9h.01M18 12h.01',
+            'photo-stack': 'M7 7h14v14H7zM3 17V3h14M7 18l4-5 3 3 3-4 4 5M11 11h.01',
+            'globe-chat': 'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3q-8 9 0 18M12 3q8 9 0 18',
+            'emoji-star': 'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1zM10 11h.01M14 11h.01M10 14q2 2 4 0',
+            'infinity-link': 'M12 12C9 7 3 7 3 12s6 5 9 0s9-5 9 0s-6 5-9 0',
+            'megaphone': 'M3 10v4h4l10 6V4L7 10zM7 14l2 7h3l-2-6M20 9q2 3 0 6'
+        };
+        Object.entries(SOCIAL).forEach(([k, d]) => { ICONS[k] = `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`; });
 
         const PRESETS = [
             { id: 'linearis', label: 'Linearis SaaS', name: 'Linearis', tag: 'DESIGN SYSTEMS', icon: 'layers', shape: 'rounded', layout: 'stacked', font: 'Inter, sans-serif', accent: '#2563eb', text: '#0f172a', bg: '#ffffff' },
@@ -811,6 +882,72 @@
                 localStorage.setItem(THEME_KEY, 'dark');
                 localStorage.setItem('omnikithub_theme', 'dark');
             }
+        });
+
+        $('socialGrid').innerHTML = Object.keys(SOCIAL).map(k =>
+            `<button class="icon-btn" type="button" data-icon="${k}" title="${k}" aria-label="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></button>`
+        ).join('');
+        $('socialGrid').querySelectorAll('.icon-btn').forEach(b => b.addEventListener('click', () => {
+            state.icon = b.dataset.icon;
+            if (state.layout === 'wordmark') state.layout = 'stacked';
+            syncInputs(); render();
+        }));
+
+        let previous = null;
+        function remix(rand, message) {
+            previous = { ...state };
+            const pick = a => a[Math.floor(rand() * a.length)];
+            const [accent, text, bg] = pick(PALETTES);
+            state = { ...state, accent, text, bg, bgStyle: 'solid', icon: pick(Object.keys(SOCIAL)),
+                shape: pick(['rounded', 'circle', 'square', 'outline', 'none']),
+                layout: pick(['stacked', 'horizontal']),
+                font: pick([...$('lFont').options].map(o => o.value)) };
+            syncInputs(); render(); setStatus(message);
+        }
+        const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+        $('randomBtn').addEventListener('click', () => remix(Math.random, 'New design created.'));
+        $('dailyBtn').addEventListener('click', () => {
+            let n = [...dayKey(new Date())].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+            remix(() => (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296, "Today's design applied. A new one comes tomorrow.");
+        });
+        $('undoBtn').addEventListener('click', () => {
+            if (!previous) return setStatus('Nothing to undo yet.');
+            state = previous; previous = null;
+            syncInputs(); render(); setStatus('Previous design restored.');
+        });
+
+        try {
+            const today = dayKey(new Date()), y = new Date();
+            y.setDate(y.getDate() - 1);
+            let v = JSON.parse(localStorage.getItem('omni_logo_streak')) || { last: '', count: 0 };
+            if (v.last !== today) v = { last: today, count: v.last === dayKey(y) ? v.count + 1 : 1 };
+            localStorage.setItem('omni_logo_streak', JSON.stringify(v));
+            $('streak').textContent = `Visit streak: ${v.count} day${v.count === 1 ? '' : 's'}`;
+        } catch (e) {}
+
+        $('socialBtn').addEventListener('click', () => {
+            const [w, h] = $('sizeSel').value.split('x').map(Number);
+            const style = state.bgStyle;
+            state.bgStyle = 'transparent';
+            const svg = buildSVG();
+            state.bgStyle = style;
+            const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+            const img = new Image();
+            img.onload = () => {
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const x = c.getContext('2d');
+                if (style !== 'transparent') { x.fillStyle = state.bg; x.fillRect(0, 0, w, h); }
+                const k = Math.min(w / 800, h / 500);
+                x.drawImage(img, (w - 800 * k) / 2, (h - 500 * k) / 2, 800 * k, 500 * k);
+                URL.revokeObjectURL(url);
+                const a = document.createElement('a');
+                a.download = `logo-${w}x${h}.png`;
+                a.href = c.toDataURL('image/png');
+                a.click();
+                setStatus(`Downloaded ${w}x${h} PNG.`);
+            };
+            img.src = url;
         });
 
         syncInputs();
