@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Image to PDF Converter: Free, No Signup, No Watermark</title>
+<title>Free Image to PDF Converter — For Study and Office</title>
 <meta name="description" content="Convert JPG, PNG and WebP to one PDF. Drag to reorder, compress to a target size and preview before download. Free, private, no watermark.">
 <meta name="keywords" content="image to pdf, jpg to pdf no watermark, png to pdf, photo to pdf, combine images into pdf, compress jpg to pdf under 500kb">
 <meta name="author" content="OmniKitHub">
@@ -108,6 +108,19 @@
 .seo-content-card{max-width:820px;margin-inline:auto}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--card-border);padding:8px;text-align:left}
 #pv{width:100%;height:520px;border:1px solid var(--card-border);border-radius:12px;margin-top:12px}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* premium layer */
+.main-wrapper{max-width:1080px}.app-container{border-radius:24px;padding:clamp(16px,4vw,36px)}
+.tool-header{justify-content:center;text-align:center}.tool-header h1{font-size:clamp(2rem,5.5vw,3.1rem);letter-spacing:-.03em;color:var(--text-primary)}
+.description{text-align:center;font-size:1.05rem}
+.chips,.quick{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:16px}
+.chips span{padding:6px 14px;border-radius:999px;border:1px solid var(--card-border);background:var(--bg-primary);font-size:.82rem;font-weight:700}
+.dropzone{padding:52px 20px;border-radius:20px;margin-bottom:12px}.dropzone strong{font-size:1.2rem}
+.quick .btn{flex:1 1 170px;min-height:46px;justify-content:center}
+.action-bar{position:sticky;bottom:0;background:var(--bg-surface);padding:12px 0;z-index:5}
+.action-bar #convertBtn{min-height:48px;font-size:1rem}
+@media(max-width:600px){.action-bar{position:static}}
+button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px solid var(--accent-color);outline-offset:2px}
 </style>
 </head>
 <body class="light-theme">
@@ -124,17 +137,31 @@
 
   <div class="app-container">
     <div class="tool-header">
-      <h1>Image to PDF Converter</h1>
+      <h1>Free Image to PDF Converter</h1>
       
     </div>
 
-    <p class="description">Turn photos and scans into one tidy PDF. Private, free and with no watermark.</p>
+    <p class="description">Turn assignments, receipts, ID copies and scans into one tidy PDF.</p>
+    <div class="chips"><span>No signup</span><span>No watermark</span><span>Files stay on your device</span><span>Up to 100 images</span></div>
 
     <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload images to convert to PDF">
       <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
       <div><strong>Click, drop or paste images here</strong></div>
       <p>JPG, PNG, WebP • You can select many photos at once</p>
       <input type="file" id="imageInput" accept="image/*" multiple hidden>
+    </div>
+
+    <div class="quick">
+      <button type="button" class="btn" id="camBtn">📷 Take a photo</button>
+      <button type="button" class="btn" id="coverBtn">📘 Add cover page</button>
+      <button type="button" class="btn" id="bmBtn">⭐ Bookmark this tool</button>
+      <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+    </div>
+    <div class="quick" aria-label="Quick presets">
+      <button type="button" class="btn" data-preset="a4,portrait,1,14,high,contain,0,color">🎓 Assignment</button>
+      <button type="button" class="btn" data-preset="a4,auto,1,8,medium,contain,0,scan">📝 Scanned notes</button>
+      <button type="button" class="btn" data-preset="a4,portrait,2,14,high,contain,0,color">🪪 ID card, 2 per page</button>
+      <button type="button" class="btn" data-preset="a4,auto,1,8,medium,contain,500,color">📤 Upload under 500 KB</button>
     </div>
 
     <div class="controls-bar">
@@ -632,6 +659,41 @@
     items = [];
     renderGrid();
     say('Reset complete.');
+  });
+
+  $('camBtn').addEventListener('click', () => $('camInput').click());
+  $('camInput').addEventListener('change', e => { if (e.target.files.length) addFiles(e.target.files); e.target.value = ''; });
+  document.querySelectorAll('[data-preset]').forEach(b => b.addEventListener('click', () => {
+    b.dataset.preset.split(',').forEach((v, i) => { $(SETTINGS[i]).value = v; });
+    $(SETTINGS[0]).dispatchEvent(new Event('change'));
+    say(b.textContent + ' settings applied.');
+  }));
+  $('bmBtn').addEventListener('click', () => {
+    const ua = navigator.userAgent;
+    say(/Android|iPhone|iPad/i.test(ua) ? 'Open your browser menu and choose Bookmark or Add to Home screen.'
+      : 'Press ' + (/Mac/i.test(ua) ? 'Cmd' : 'Ctrl') + ' + D to bookmark this tool.');
+  });
+  $('coverBtn').addEventListener('click', () => {
+    if (items.length >= MAX_IMAGES) return say('You can add up to ' + MAX_IMAGES + ' images.');
+    const title = prompt('Title (for example: Physics Assignment 2)');
+    if (!title) return;
+    const who = prompt('Your name, ID or department (optional)') || '';
+    const c = document.createElement('canvas'); c.width = 1240; c.height = 1754;
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    x.strokeStyle = '#1e293b'; x.lineWidth = 6; x.strokeRect(60, 60, 1120, 1634);
+    x.fillStyle = '#0f172a'; x.textAlign = 'center';
+    x.font = 'bold 72px sans-serif'; x.fillText(title, 620, 700, 1000);
+    x.font = '42px sans-serif'; x.fillText(who, 620, 830, 1000);
+    x.fillText(new Date().toLocaleDateString('en', { dateStyle: 'long' }), 620, 920, 1000);
+    c.toBlob(async blob => {
+      await addFiles([new File([blob], 'Cover page.png', { type: 'image/png' })]);
+      items.unshift(items.pop()); renderGrid();
+      say('Cover page added as the first page. Use 1 image per page to keep it on its own page.');
+    });
+  });
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !convertBtn.disabled) { e.preventDefault(); convertBtn.click(); }
   });
 
   showUsage(); initVote(); renderGrid();
