@@ -86,6 +86,7 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
 .steps b{flex:1 1 200px;padding:14px;border-radius:14px;background:var(--bg-surface);border:1px solid var(--card-border);text-align:center;font-size:.9rem}
 .panel button:focus-visible,.drop:focus-visible{outline:3px solid var(--accent-color);outline-offset:2px}
 </style>
+<style>#printArea{display:none}@media print{body>*:not(#printArea){display:none!important}body{background:#fff!important}#printArea{display:block!important}#printArea .docx-wrapper{background:none!important;padding:0!important;display:block!important}#printArea section.docx{box-shadow:none!important;margin:0!important;padding:0!important;width:auto!important;min-height:0!important;break-after:page}#printArea section.docx:last-child{break-after:auto}#printArea img{max-width:100%}@page{margin:15mm}}</style>
 </head>
 <body class="light-theme">
 
@@ -108,15 +109,15 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
       <button class="mode" id="m1" type="button" aria-pressed="true">PDF → Word / Text</button>
       <button class="mode" id="m2" type="button" aria-pressed="false">Word / Text → PDF</button>
     </div>
-    <p class="note" id="note">This tool <strong>extracts the text</strong> of a PDF. Images, tables, columns and exact fonts are not rebuilt in the Word file.</p>
+    <p class="note" id="note">Text and images are extracted; Bangla and scanned pages are read with OCR. For an exact copy of the layout use <strong>Word with original look</strong>.</p>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files">
       <strong id="dt">Upload PDF file(s)</strong><span>Click to choose or drag and drop. Multiple files supported.</span>
       <input type="file" id="fi" accept=".pdf" multiple hidden>
     </div>
     <div class="opts" id="o1">
       <label>Pages <input type="text" id="rng" placeholder="e.g. 1-3, 5 (blank = all)" size="20"></label>
-      <label><input type="checkbox" id="ocr"> Scanned PDF? Use OCR</label>
-      <select id="ol" aria-label="OCR language"><option value="eng">English</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="por">Portuguese</option><option value="ita">Italian</option><option value="ara">Arabic</option><option value="hin">Hindi</option><option value="ben">Bengali</option><option value="chi_sim">Chinese (Simplified)</option><option value="jpn">Japanese</option><option value="rus">Russian</option></select>
+      <label><input type="checkbox" id="ocr"> Force OCR (scanned or Bijoy/SutonnyMJ PDF)</label>
+      <select id="ol" aria-label="OCR language"><option value="ben+eng" selected>বাংলা + English</option><option value="eng">English</option><option value="spa">Spanish</option><option value="fra">French</option><option value="deu">German</option><option value="por">Portuguese</option><option value="ita">Italian</option><option value="ara">Arabic</option><option value="hin">Hindi</option><option value="ben">Bengali</option><option value="chi_sim">Chinese (Simplified)</option><option value="jpn">Japanese</option><option value="rus">Russian</option></select>
       <label><input type="checkbox" id="mk" checked> Page markers</label>
       <small>The first OCR run downloads language data.</small>
     </div>
@@ -174,7 +175,7 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
 <script>
 (function(){
   var busy=false,stop=false,history=[],$=function(i){return document.getElementById(i)},ed=$('ed'),mode='p2w',files=[],C='https://cdnjs.cloudflare.com/ajax/libs/';
-  var L={pdfjs:C+'pdf.js/2.16.105/pdf.min.js',pdflib:C+'pdf-lib/1.17.1/pdf-lib.min.js',jszip:C+'jszip/3.10.1/jszip.min.js',mammoth:C+'mammoth/1.4.2/mammoth.browser.min.js',tess:C+'tesseract.js/4.1.1/tesseract.min.js'},P={};
+  var L={pdfjs:C+'pdf.js/2.16.105/pdf.min.js',pdflib:C+'pdf-lib/1.17.1/pdf-lib.min.js',jszip:C+'jszip/3.10.1/jszip.min.js',mammoth:C+'mammoth/1.4.2/mammoth.browser.min.js',tess:C+'tesseract.js/4.1.1/tesseract.min.js',dp:'https://cdn.jsdelivr.net/npm/docx-preview@0.3.2/dist/docx-preview.min.js'},IM=[],docxFile=null,docxText='',P={};
   function lib(k){return P[k]||(P[k]=new Promise(function(res,rej){var s=document.createElement('script');s.src=L[k];
     s.onload=function(){if(k==='pdfjs')pdfjsLib.GlobalWorkerOptions.workerSrc=C+'pdf.js/2.16.105/pdf.worker.min.js';res()};
     s.onerror=function(){delete P[k];rej(new Error('Could not load a required library. Check your connection and try again.'))};document.head.appendChild(s)}))}
@@ -205,7 +206,7 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
     $('fi').accept=m==='p2w'?'.pdf':'.txt,.docx';
     ed.placeholder=m==='p2w'?'Extracted text appears here…':'Type or paste text, or upload a .docx / .txt file…';
     $('dl').textContent=m==='p2w'?'Download Word (.docx)':'Download PDF';
-    $('note').innerHTML=m==='p2w'?'This tool <strong>extracts the text</strong> of a PDF. Images, tables, columns and exact fonts are not rebuilt in the Word file.':'Text only: images, tables and styles inside a .docx are not carried into the PDF.';
+    $('note').innerHTML=m==='p2w'?'Text and images are extracted; Bangla and scanned pages are read with OCR. For an exact copy of the layout use <strong>Word with original look</strong>.':'An uploaded .docx keeps its images, tables and styles. In the print window choose <strong>Save as PDF</strong>. If you edit the text, only plain text is exported.';
   }
   $('m1').onclick=function(){setMode('p2w')};$('m2').onclick=function(){setMode('w2p')};
 
@@ -221,13 +222,17 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
     var pdf=await openPdf(f);
     var list=Array.from(pages($('rng').value,pdf.numPages)).sort(function(a,b){return a-b});
     if(!list.length)throw new Error('No valid pages in that range. This PDF has '+pdf.numPages+' page(s).');
-    var ocr=$('ocr').checked,out='';if(ocr)await lib('tess');
+    var force=$('ocr').checked,out='';
     for(var k=0;k<list.length;k++){
       if(stop)throw new Error('Reading cancelled.');
       var n=list[k];prog((k+.25)/list.length*100);say((ocr?'OCR':'Reading')+' page '+n+' of '+pdf.numPages+'…');
       var pg=await pdf.getPage(n),t='';
-      if(ocr){
-        var vp=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+      var probe=(await pg.getTextContent()).items.map(function(i){return i.str}).join('');
+      /* Bangla text layers in PDFs are usually broken, and scans have none: read those pages with OCR */
+      var ocr=force||!probe.trim()||/[\u0980-\u09FF\uE000-\uF8FF\uFFFD]/.test(probe);
+      var pics=await pageImages(pg,!probe.trim());
+      if(ocr){await lib('tess');
+        var vp=pg.getViewport({scale:3}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
         await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
         var r=await Tesseract.recognize(c,$('ol').value,{
           logger:function(m){
@@ -252,9 +257,30 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
             ly=y;lh=h;end=x+i.width}
           t+=i.str;if(i.hasEOL)t+='\n'});
         t=t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}
+      if(pics.length)t+='\n'+pics.join('\n');
       out+=($('mk').checked?'--- Page '+n+' ---\n':'')+t+'\n\n';
     }
     prog(100);return out.trim()}
+  async function pageImages(pg,scan){
+    var O=pdfjsLib.OPS,ops=await pg.getOperatorList(),vp=pg.getViewport({scale:2}),m=[1,0,0,1,0,0],st=[],boxes=[];
+    var mul=pdfjsLib.Util.transform;
+    ops.fnArray.forEach(function(fn,i){var a=ops.argsArray[i];
+      if(fn===O.save)st.push(m);else if(fn===O.restore)m=st.pop()||m;
+      else if(fn===O.transform)m=mul(m,a);
+      else if(fn===O.paintFormXObjectBegin){st.push(m);if(a[0])m=mul(m,a[0])}
+      else if(fn===O.paintFormXObjectEnd)m=st.pop()||m;
+      else if(fn===O.paintImageXObject||fn===O.paintInlineImageXObject||fn===O.paintJpegXObject){
+        var full=mul(vp.transform,m),p=[[0,0],[1,0],[0,1],[1,1]].map(function(q){return [full[0]*q[0]+full[2]*q[1]+full[4],full[1]*q[0]+full[3]*q[1]+full[5]]});
+        var xs=p.map(function(q){return q[0]}),ys=p.map(function(q){return q[1]});
+        var x=Math.max(0,Math.min.apply(0,xs)),y=Math.max(0,Math.min.apply(0,ys)),w=Math.min(vp.width,Math.max.apply(0,xs))-x,h=Math.min(vp.height,Math.max.apply(0,ys))-y;
+        if(w>24&&h>24&&!(scan&&w*h>vp.width*vp.height*.85))boxes.push([x,y,w,h])}});
+    if(!boxes.length)return [];
+    var c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+    await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    return boxes.sort(function(a,b){return a[1]-b[1]}).map(function(b){
+      var d=document.createElement('canvas');d.width=Math.round(b[2]);d.height=Math.round(b[3]);
+      d.getContext('2d').drawImage(c,b[0],b[1],b[2],b[3],0,0,d.width,d.height);
+      IM.push({data:d.toDataURL('image/png').split(',')[1],w:d.width/2,h:d.height/2});return '[[IMG'+IM.length+']]'})}
   async function readDoc(f){
     prog(40);
     if(/\.docx$/i.test(f.name)){await lib('mammoth');var r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});prog(100);return r.value||''}
@@ -267,8 +293,9 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
     try{
       for(var i=0;i<fl.length;i++){var f=fl[i];
         if(mode==='p2w'&&!/\.pdf$/i.test(f.name))throw new Error(f.name+' is not a PDF file.');
-        var t=mode==='p2w'?await readPdf(f):await readDoc(f);parts.push(fl.length>1?'===== '+f.name+' =====\n'+t:t)}
-      ed.value=parts.join('\n\n');save_draft();
+        var t=mode==='p2w'?await readPdf(f):await readDoc(f);
+        if(mode==='w2p')docxFile=(fl.length===1&&/\.docx$/i.test(f.name))?f:null;parts.push(fl.length>1?'===== '+f.name+' =====\n'+t:t)}
+      ed.value=parts.join('\n\n');docxText=ed.value;save_draft();
       var bare=ed.value.replace(/--- Page \d+ ---|===== .* =====/g,'').trim();
       if(!bare&&mode==='p2w'){
         say('No selectable text found. This may be a scanned PDF — click "Run OCR Now" or tick "Scanned PDF? Use OCR".',1,true);
@@ -307,18 +334,37 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
   async function dlDoc(){if(!needText())return;
     try{
       await lib('jszip');var first=true;
+      var used=[],font='<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Nirmala UI"/>';
       var body=ed.value.replace(/\r/g,'').split('\n').map(function(line){
         if(/^--- Page \d+ ---$/.test(line)){var br=first?'':'<w:p><w:r><w:br w:type="page"/></w:r></w:p>';first=false;return br}
+        var g=line.match(/^\[\[IMG(\d+)\]\]$/);
+        if(g){var im=IM[g[1]-1];if(!im)return '';var id=used.push(im),k=Math.min(1,460/im.w,650/im.h),cx=Math.round(im.w*k*12700),cy=Math.round(im.h*k*12700);
+          return '<w:p><w:r><w:drawing><wp:inline><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+id+'" name="Image '+id+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="i'+id+'.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'}
         var rtl=/[\u0590-\u08FF]/.test(line);
-        return '<w:p>'+(rtl?'<w:pPr><w:bidi/></w:pPr>':'')+'<w:r>'+(rtl?'<w:rPr><w:rtl/></w:rPr>':'')+'<w:t xml:space="preserve">'+xml(line)+'</w:t></w:r></w:p>'}).join('');
+        return '<w:p>'+(rtl?'<w:pPr><w:bidi/></w:pPr>':'')+'<w:r><w:rPr>'+font+(rtl?'<w:rtl/>':'')+'<w:lang w:bidi="bn-BD"/></w:rPr><w:t xml:space="preserve">'+xml(line)+'</w:t></w:r></w:p>'}).join('');
       var z=new JSZip(),head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-      z.file('[Content_Types].xml',head+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
-      z.file('_rels/.rels',head+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-      z.file('word/document.xml',head+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'</w:body></w:document>');
+      var O='http://schemas.openxmlformats.org/';
+      z.file('[Content_Types].xml',head+'<Types xmlns="'+O+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+      z.file('_rels/.rels',head+'<Relationships xmlns="'+O+'package/2006/relationships"><Relationship Id="rId1" Type="'+O+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+      used.forEach(function(im,i){z.file('word/media/i'+(i+1)+'.png',im.data,{base64:true})});
+      z.file('word/_rels/document.xml.rels',head+'<Relationships xmlns="'+O+'package/2006/relationships">'+used.map(function(im,i){return '<Relationship Id="rId'+(i+1)+'" Type="'+O+'officeDocument/2006/relationships/image" Target="media/i'+(i+1)+'.png"/>'}).join('')+'</Relationships>');
+      z.file('word/document.xml',head+'<w:document xmlns:w="'+O+'wordprocessingml/2006/main" xmlns:r="'+O+'officeDocument/2006/relationships" xmlns:wp="'+O+'drawingml/2006/wordprocessingDrawing" xmlns:a="'+O+'drawingml/2006/main" xmlns:pic="'+O+'drawingml/2006/picture"><w:body>'+body+'</w:body></w:document>');
       save(await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),base()+'.docx');say('✓ Word (.docx) downloaded')
     }catch(e){say(e.message||'The Word file could not be created.',1)}}
-  function dlTxt(){if(!needText())return;save(new Blob([ed.value],{type:'text/plain;charset=utf-8'}),base()+'.txt');say('✓ TXT downloaded')}
+  function dlTxt(){if(!needText())return;save(new Blob([ed.value.replace(/^\[\[IMG\d+\]\]\n?/gm,'')],{type:'text/plain;charset=utf-8'}),base()+'.txt');say('✓ TXT downloaded')}
+  async function docxPdf(){
+    try{
+      say('Preparing pages…');await lib('jszip');await lib('dp');
+      var old=$('printArea');if(old)old.remove();
+      var box=document.createElement('div');box.id='printArea';document.body.appendChild(box);
+      var css=document.createElement('style');box.appendChild(css);var inner=document.createElement('div');box.appendChild(inner);
+      await docx.renderAsync(await docxFile.arrayBuffer(),inner,css,{breakPages:true,useBase64URL:true});
+      await Promise.all(Array.from(box.querySelectorAll('img')).map(function(i){return i.decode().catch(function(){})}));
+      await document.fonts.ready;
+      say('In the print window, choose "Save as PDF".');window.print();
+    }catch(e){say(e.message||'PDF could not be created.',1)}}
   async function dlPdf(){
+    if(docxFile&&ed.value===docxText)return docxPdf();
     var text=ed.value;if(!text.trim()){say('Enter or upload text first.',1);return}
     var sz=$('ps').value.split(',').map(Number),w=sz[0],h=sz[1],m=+$('mg').value,fs=+$('fs').value;
     if(/[^\u0009\u000A\u000D\u0020-\u007E\u00A0-\u00FF\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u2026\u20AC]/.test(text)){
@@ -400,7 +446,7 @@ main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
     if(speechSynthesis.speaking){speechSynthesis.cancel();return}
     var t=ed.value.slice(ed.selectionStart,ed.selectionEnd)||ed.value;if(!t.trim()){needText();return}
     speechSynthesis.speak(new SpeechSynthesisUtterance(t.slice(0,3000)));say('Reading the selection or first part. Press Read aloud again to stop.')};
-  $('md').onclick=function(){if(!needText())return;save(new Blob([ed.value.replace(/^--- (Page \d+) ---$/gm,'## $1')],{type:'text/markdown;charset=utf-8'}),base()+'.md');say('✓ Markdown downloaded')};
+  $('md').onclick=function(){if(!needText())return;save(new Blob([ed.value.replace(/^\[\[IMG\d+\]\]\n?/gm,'').replace(/^--- (Page \d+) ---$/gm,'## $1')],{type:'text/markdown;charset=utf-8'}),base()+'.md');say('✓ Markdown downloaded')};
   ed.addEventListener('input',save_draft);
   var prefs=['ps','fs','mg','bf','ol','mk'];
   prefs.forEach(function(id){var el=$(id),key='omnikit_pdfword_'+id;
