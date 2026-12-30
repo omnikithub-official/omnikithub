@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Image Upscaler 2x-4x: No Signup, No Watermark</title>
+<title>Free Image Upscaler — Enlarge Photos 2x to 4x</title>
 <meta name="description" content="Upscale images 2x, 3x or 4x in your browser. Sharpen, batch process and compare before and after. Private, free, no signup and no watermark.">
 <meta name="keywords" content="image upscaler, free image upscaler no signup, upscale image 4x, increase image resolution, image enlarger, batch image upscaler">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>try{if(localStorage.getItem("omnikithub_theme")==="dark"){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/pica@9.0.1/dist/pica.min.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OmniKitHub Image Upscaler", "url": "https://www.omnikithub.com/tools/image-upscaler.html", "description": "Upscale images 2x, 3x or 4x in your browser. Sharpen, batch process and compare before and after. Private, free, no signup and no watermark.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this image upscaler use AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. It enlarges in smooth steps and sharpens edges. It does not invent new detail."}}, {"@type": "Question", "name": "Are my photos uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Images are processed inside your browser."}}, {"@type": "Question", "name": "Is there a watermark?", "acceptedAnswer": {"@type": "Answer", "text": "No watermark is added."}}, {"@type": "Question", "name": "What is the maximum output size?", "acceptedAnswer": {"@type": "Answer", "text": "About 16 million pixels per image, for example 4000 by 4000."}}, {"@type": "Question", "name": "Can I upscale several images at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add multiple files and download them together as a ZIP."}}, {"@type": "Question", "name": "Can it fix a blurry photo?", "acceptedAnswer": {"@type": "Answer", "text": "Only slightly. Lost detail cannot be recovered by sharpening."}}, {"@type": "Question", "name": "Which format is best?", "acceptedAnswer": {"@type": "Answer", "text": "PNG for graphics and transparency, JPG or WebP for smaller photo files."}}]}]}</script>
 <style>
 .up{max-width:1120px;margin:auto;padding:0 16px}
@@ -53,6 +54,15 @@
 .rel-card:hover{border-color:var(--accent-color);transform:translateY(-3px)}
 .rel-card:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
 .rel-card span{font-size:1.5rem}.rel-card b{font-size:1rem;color:var(--text-primary)}.rel-card small{font-size:.82rem;color:var(--text-secondary)}
+
+/* premium layer */
+.hero{padding:40px 0 8px}.hero h1{font-size:clamp(2.1rem,6vw,3.4rem)}.hero p{font-size:1.08rem}
+.chips,.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chips span{padding:6px 14px;border-radius:999px;border:1px solid var(--card-border);background:var(--bg-surface);font-size:.82rem;font-weight:700}
+.steps b{flex:1 1 200px;padding:12px;border:1px solid var(--card-border);border-radius:14px;background:var(--bg-surface);text-align:center;font-size:.9rem}
+.box{border-radius:24px}.drop{padding:42px 18px;border-radius:18px;font-size:1.1rem;transition:transform .15s}.drop:hover{transform:translateY(-2px)}
+.stage{min-height:340px;background-image:conic-gradient(rgba(127,127,127,.12) 25%,transparent 0 50%,rgba(127,127,127,.12) 0 75%,transparent 0);background-size:22px 22px}
+.side{align-self:start}button:focus-visible,select:focus-visible{outline:3px solid var(--accent-color);outline-offset:2px}
 </style>
 </head>
 <body class="light-theme">
@@ -61,11 +71,13 @@
   <div class="nav-actions"><button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button></div>
 </div></header>
 <main class="up">
-<section class="hero"><h1>Free Image Upscaler</h1><p>Enlarge, sharpen and compare. Your photos stay on your device.</p></section>
+<section class="hero"><h1>Free Image Upscaler</h1><p>Enlarge photos up to 4x, sharpen them and compare before and after.</p><div class="chips"><span>No signup</span><span>No watermark</span><span>Photos stay on your device</span><span>Batch ZIP download</span></div></section>
+<div class="steps"><b>1. Add your image</b><b>2. Pick a size and preset</b><b>3. Download</b></div>
 <div class="app">
 <section class="box">
 <button type="button" class="drop" id="drop">Drop images, click to choose, or paste with Ctrl+V</button>
 <input type="file" id="fi" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<div class="row"><button class="btn" type="button" id="demo">Try a sample image</button></div>
 <div class="row" id="list"></div>
 <div class="stage"><span id="ph">Your before and after preview appears here.</span><canvas id="cv" hidden></canvas></div>
 <div class="row"><label>Compare <input type="range" id="sp" min="0" max="100" value="50"></label>
@@ -74,7 +86,7 @@
 <div id="info"></div><div id="st" role="status"></div>
 </section>
 <aside class="box side">
-<div class="row"><button class="btn" type="button" data-pre="45,10,108,100,105">Photo</button><button class="btn" type="button" data-pre="60,0,105,100,100">Graphic</button><button class="btn" type="button" data-pre="55,20,130,108,0">Scan</button><button class="btn" type="button" data-pre="30,0,100,100,100">Reset</button></div>
+<div class="row"><button class="btn" type="button" data-pre="45,10,108,100,105">Photo</button><button class="btn" type="button" data-pre="60,0,105,100,100">Graphic</button><button class="btn" type="button" data-pre="55,20,130,108,0">Scan</button><button class="btn" type="button" data-pre="70,15,108,100,120">Artwork</button><button class="btn" type="button" data-pre="50,30,118,104,110">Old photo</button><button class="btn" type="button" data-pre="30,0,100,100,100">Reset</button></div>
 <label>Scale<select id="sc"><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="w">Custom width</option></select></label>
 <label id="cwL" hidden>Width in pixels<input type="number" id="cw" min="1" max="12000" value="2000"></label>
 <label>Sharpening <b id="shv">30</b><input type="range" id="sh" min="0" max="100" value="30"></label><label>Noise smoothing <b id="dnv">0</b><input type="range" id="dn" min="0" max="100" value="0"></label><label>Contrast <b id="ctv">100</b><input type="range" id="ct" min="60" max="150" value="100"></label><label>Brightness <b id="brv">100</b><input type="range" id="br" min="70" max="130" value="100"></label><label>Colour <b id="sav">100</b><input type="range" id="sa" min="0" max="180" value="100"></label>
@@ -165,11 +177,17 @@ async function upscale(src) {
   const limit = Math.sqrt(MAX / (src.width * src.height)), capped = s > limit;
   s = Math.min(s, limit);
   const W = Math.max(1, Math.floor(src.width * s)), H = Math.max(1, Math.floor(src.height * s));
-  let c = src;
-  do {
-    const w = Math.min(W, c.width * 2), h = Math.min(H, c.height * 2), n = canvas(w, h), x = n.getContext('2d');
-    x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, w, h); c = n;
-  } while (c.width !== W || c.height !== H);
+  let c;
+  try {
+    c = canvas(W, H);
+    await window.pica().resize(src, c, { filter: 'lanczos3' });
+  } catch {
+    c = src;
+    do {
+      const w = Math.min(W, c.width * 2), h = Math.min(H, c.height * 2), n = canvas(w, h), x = n.getContext('2d');
+      x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, w, h); c = n;
+    } while (c.width !== W || c.height !== H);
+  }
   const x = c.getContext('2d'), d = x.getImageData(0, 0, W, H);
   const res = await runFx(d.data, W, H, { sh: $('sh').value / 100, dn: $('dn').value / 100, ct: $('ct').value / 100, br: $('br').value / 100, sa: $('sa').value / 100 });
   x.putImageData(new ImageData(res, W, H), 0, 0);
@@ -266,6 +284,16 @@ $('all').onclick = async () => {
   busy = false; enable();
 };
 $('drop').onclick = () => $('fi').click();
+$('demo').onclick = () => {
+  const c = canvas(400, 260), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 400, 260);
+  g.addColorStop(0, '#4f46e5'); g.addColorStop(1, '#f97316'); x.fillStyle = g; x.fillRect(0, 0, 400, 260);
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(300, 80, 45, 0, 7); x.fill();
+  x.font = 'bold 40px sans-serif'; x.fillText('Sample', 30, 170); x.font = '14px sans-serif'; x.fillText('Compare the small text after upscaling', 30, 210);
+  c.toBlob(b => add([new File([b], 'sample.png', { type: 'image/png' })]));
+};
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !$('dl').disabled) { e.preventDefault(); $('dl').click(); }
+});
 $('fi').onchange = e => { add(e.target.files); e.target.value = ''; };
 ['dragover','drop'].forEach(t => window.addEventListener(t, e => {
   e.preventDefault(); $('drop').classList.toggle('over', t === 'dragover');
