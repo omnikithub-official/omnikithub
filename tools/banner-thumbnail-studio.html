@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Social Media Banner &amp; Thumbnail Maker | OmniKitHub</title>
-    <meta name="description" content="Design YouTube thumbnails, Open Graph cards, and social banners online for free. 24 presets, 22 fonts, live canvas preview, and instant PNG/JPG/WebP export.">
+    <title>Free Banner Maker — 140+ Editable Templates | OmniKitHub</title>
+    <meta name="description" content="Design YouTube thumbnails, Open Graph cards, and social banners online for free. 140+ templates, 22 fonts, live canvas preview, and instant PNG/JPG/WebP export.">
     <meta name="keywords" content="social media banner maker, thumbnail maker, youtube thumbnail creator, open graph image generator, blog cover banner, free design studio, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:url" content="https://www.omnikithub.com/tools/banner-thumbnail-studio.html">
     <meta property="og:title" content="Free Social Media Banner &amp; Thumbnail Maker | OmniKitHub">
-    <meta property="og:description" content="Create crisp thumbnails and social banners in your browser with 24 presets, 22 fonts, drag-and-drop photos, and zero-watermark exports.">
+    <meta property="og:description" content="Create crisp thumbnails and social banners in your browser with 140+ templates, 22 fonts, drag-and-drop photos, and zero-watermark exports.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free Social Media Banner &amp; Thumbnail Maker | OmniKitHub">
     <meta name="twitter:description" content="Free YouTube thumbnail and social media banner studio with live preview, custom gradients, and instant PNG/JPG/WebP download.">
@@ -33,7 +33,7 @@
           "inLanguage": "en",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "featureList": [
-            "24 starter banner and thumbnail presets",
+            "140+ banner and thumbnail templates",
             "22 curated Google Fonts",
             "24 gradient palettes and 22 canvas presets",
             "Drag-and-drop background image upload",
@@ -159,7 +159,15 @@
             body>*:not(main),header,footer,nav.crumbs,.panel,.article-card,.action-row,.status-msg,.canvas-panel h2{display:none!important}
             .canvas-stage{border:none;box-shadow:none;padding:0;background:none}
         }
-    </style>
+    
+#bannerCard>:not(#cv){display:none!important}#bannerCard{padding:0;background:none!important}#cv{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain}
+.gallery{margin:14px 0 20px;padding:18px;border:1px solid var(--card-border);border-radius:22px;background:var(--bg-surface)}
+.gallery h2{margin:0 0 4px;font-size:clamp(1.4rem,4vw,2rem)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0}.cats button{flex-shrink:0}
+#presetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-height:430px;overflow-y:auto;padding:2px}
+#presetGrid button{padding:0;border:2px solid transparent;border-radius:12px;background:var(--bg-primary);cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+#presetGrid button:hover,#presetGrid button:focus-visible{border-color:var(--accent-color)}#presetGrid canvas{display:block;width:100%;height:100%;object-fit:contain}
+</style>
 </head>
 <body class="light-theme">
     <header class="navbar">
@@ -177,15 +185,33 @@
     <main class="main-wrapper">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#omni-studio-suite">Studios</a> / Social Media Banner &amp; Thumbnail Studio</nav>
 
-        <div class="studio-workspace">
+        <section class="gallery" aria-label="Templates">
+            <h2>Free Banner Templates</h2>
+            <p>Pick a design, then change the text, colors, font and logo.</p>
+            <div class="cats" id="cats"></div>
+            <div id="presetGrid"></div>
+        </section>
+
+        <div class="studio-workspace" id="editor">
             <section class="panel" aria-label="Banner controls">
                 <div class="panel-top">
                     <h1><i class="fa-solid fa-panorama"></i> Banner &amp; Thumbnail Studio</h1>
-                    <span class="pill-badge">24 Presets &bull; Zero Watermark</span>
+                    <span class="pill-badge">140+ Templates, No Watermark</span>
                 </div>
 
-                <div class="sec-label"><span>1. Starter Presets (24)</span><span id="presetCount">24</span></div>
-                <div class="tpl-grid" id="presetGrid"></div>
+                <div class="sec-label"><span>1. Your logo and text colors</span></div>
+                <div class="grid-2">
+                    <div class="field"><label for="logoIn">Upload logo</label><input type="file" id="logoIn" accept="image/*"></div>
+                    <div class="field"><label for="logoPos">Logo position</label><select id="logoPos"><option value="tr">Top right</option><option value="tl">Top left</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top center</option></select></div>
+                    <div class="field"><label for="logoSize">Logo size</label><input type="range" id="logoSize" min="6" max="45" value="18"></div>
+                    <div class="field"><label>&nbsp;</label><button type="button" class="btn" id="logoDel">Remove logo</button></div>
+                </div>
+                <div class="grid-3">
+                    <div class="field"><label for="tColor">Headline</label><input type="color" id="tColor" value="#ffffff"></div>
+                    <div class="field"><label for="sColor">Other text</label><input type="color" id="sColor" value="#e2e8f0"></div>
+                    <div class="field"><label for="aColor">Accent</label><input type="color" id="aColor" value="#facc15"></div>
+                </div>
+                <div class="field"><label for="bLayout">Layout style</label><select id="bLayout"><option value="classic">Classic</option><option value="circles">Circles</option><option value="frame">Frame</option><option value="stripe">Diagonal</option></select></div>
 
                 <div class="sec-label"><span>2. Copy &amp; CTA</span></div>
                 <div class="grid-2">
@@ -336,7 +362,7 @@
                     <tr><td>Cost</td><td>Free, no account required</td><td>Monthly/annual subscriptions</td></tr>
                     <tr><td>Watermarks</td><td>Never</td><td>Common on free tiers</td></tr>
                     <tr><td>Image Privacy</td><td>Local browser rendering</td><td>Cloud uploads &amp; sync limits</td></tr>
-                    <tr><td>Presets &amp; Fonts</td><td>24 presets, 22 fonts, 24 gradients</td><td>Larger stock catalogs &amp; team kits</td></tr>
+                    <tr><td>Presets &amp; Fonts</td><td>140+ templates, 22 fonts, 24 gradients</td><td>Larger stock catalogs &amp; team kits</td></tr>
                     <tr><td>Export Formats</td><td>PNG, WebP, JPG, Print</td><td>PNG, JPG, PDF, SVG/vector</td></tr>
                 </tbody>
             </table>
@@ -409,7 +435,19 @@
             { id:'docs', name:'API Docs', badge:'V5 REFERENCE', title:'REST to GraphQL Migration', sub:'Typed schemas and caching patterns', cta:'Docs', channel:'SDK Hub', ratio:'og', c1:'#090d16', c2:'#334155', c3:'#60a5fa' },
             { id:'mobile', name:'App Store', badge:'IOS & ANDROID', title:'Offline-First Sync Engine', sub:'Conflict resolution made simple', cta:'Download', channel:'PocketOS', ratio:'yt', c1:'#18181b', c2:'#2563eb', c3:'#22d3ee' },
             { id:'retro', name:'Retro', badge:'ARCHIVE', title:'Why Plain HTML Still Wins', sub:'Speed, longevity, and zero build tax', cta:'Reflect', channel:'Monospace', ratio:'cover', c1:'#1c1917', c2:'#78350f', c3:'#d97706' },
-            { id:'minimal', name:'Minimal', badge:'EDITION 01', title:'Less Noise. Better Output.', sub:'Calm software for focused teams', cta:'Learn More', channel:'OmniKitHub', ratio:'yt', c1:'#0f172a', c2:'#1e293b', c3:'#475569' }
+            { id:'minimal', name:'Minimal', badge:'EDITION 01', title:'Less Noise. Better Output.', sub:'Calm software for focused teams', cta:'Learn More', channel:'OmniKitHub', ratio:'yt', c1:'#0f172a', c2:'#1e293b', c3:'#475569' },
+            { id:'sale', cat:'Sale', name:'Up to 70% Off', badge:'MEGA SALE', title:'Up to 70% Off', sub:'This weekend only', cta:'Shop Now', channel:'Your Brand', ratio:'yt', c1:'#7f1d1d', c2:'#dc2626', c3:'#f97316' },
+            { id:'bfriday', cat:'Sale', name:'Biggest Deals of the Year', badge:'BLACK FRIDAY', title:'Biggest Deals of the Year', sub:'Limited stock', cta:'Grab Deal', channel:'Your Brand', ratio:'yt', c1:'#09090b', c2:'#18181b', c3:'#713f12' },
+            { id:'newyear', cat:'Holiday', name:'Cheers to a Bright Year', badge:'HAPPY NEW YEAR', title:'Cheers to a Bright Year', sub:'Wishing you joy and success', cta:'Celebrate', channel:'Your Brand', ratio:'yt', c1:'#0b1020', c2:'#1e1b4b', c3:'#a16207' },
+            { id:'xmas', cat:'Holiday', name:'Merry Christmas', badge:'SEASON GREETINGS', title:'Merry Christmas', sub:'Warm wishes from our family', cta:'Open Gift', channel:'Your Brand', ratio:'yt', c1:'#052e16', c2:'#166534', c3:'#991b1b' },
+            { id:'birthday', cat:'Birthday', name:'Happy Birthday!', badge:'PARTY TIME', title:'Happy Birthday!', sub:'Join us for cake and fun', cta:'RSVP', channel:'Your Brand', ratio:'yt', c1:'#831843', c2:'#db2777', c3:'#f59e0b' },
+            { id:'wedding', cat:'Wedding', name:'Our Wedding Day', badge:'SAVE THE DATE', title:'Our Wedding Day', sub:'Saturday at six in the evening', cta:'Details', channel:'Your Brand', ratio:'yt', c1:'#44403c', c2:'#a8a29e', c3:'#78716c' },
+            { id:'medical', cat:'Business', name:'Your Health Comes First', badge:'HEALTH CARE', title:'Your Health Comes First', sub:'Book an appointment today', cta:'Book Now', channel:'Your Brand', ratio:'yt', c1:'#0c4a6e', c2:'#0284c7', c3:'#14b8a6' },
+            { id:'school', cat:'Education', name:'Join Our New Session', badge:'ADMISSION OPEN', title:'Join Our New Session', sub:'Limited seats for students', cta:'Apply Now', channel:'Your Brand', ratio:'yt', c1:'#1e3a8a', c2:'#2563eb', c3:'#7c3aed' },
+            { id:'gym', cat:'Business', name:'Train Hard Every Day', badge:'FITNESS', title:'Train Hard Every Day', sub:'First week is free', cta:'Join Now', channel:'Your Brand', ratio:'yt', c1:'#09090b', c2:'#3f3f46', c3:'#65a30d' },
+            { id:'realty', cat:'Business', name:'Find Your Dream Home', badge:'FOR SALE', title:'Find Your Dream Home', sub:'Trusted local agents', cta:'View Homes', channel:'Your Brand', ratio:'yt', c1:'#134e4a', c2:'#0f766e', c3:'#334155' },
+            { id:'travel2', cat:'Holiday', name:'Explore the World', badge:'SUMMER TRIP', title:'Explore the World', sub:'Flights and hotels in one plan', cta:'Plan Now', channel:'Your Brand', ratio:'yt', c1:'#075985', c2:'#06b6d4', c3:'#f59e0b' },
+            { id:'gamer', cat:'Gaming', name:'Epic Game Night', badge:'LIVE NOW', title:'Epic Game Night', sub:'Follow for more streams', cta:'Watch', channel:'Your Brand', ratio:'yt', c1:'#1e0533', c2:'#7e22ce', c3:'#0891b2' }
         ];
 
         const RATIOS = [
@@ -461,7 +499,7 @@
             cta:'Try Free', align:'left', showBadge:true, showSub:true, showCta:true, showFooter:true, showGuides:false,
             ratio:'yt', font:'Montserrat', size:38, radius:18, angle:135,
             c1:'#090d16', c2:'#1d4ed8', c3:'#7c3aed', photoOp:28, blur:0, dim:25,
-            fmt:'image/png', qual:92, bgSrc:''
+            fmt:'image/png', qual:92, bgSrc:'', layout:'classic', tColor:'#ffffff', sColor:'#e2e8f0', aColor:'#facc15', logoPos:'tr', logoSize:18
         };
 
         const history = [], redoStack = [];
@@ -480,7 +518,7 @@
         function populateSelects() {
             $('bRatio').innerHTML = RATIOS.map(r => `<option value="${r.id}">${r.label}</option>`).join('');
             $('bFont').innerHTML = FONTS.map(f => `<option value="${f}" style="font-family:'${f}',sans-serif">${f}</option>`).join('');
-            $('presetGrid').innerHTML = PRESETS.map(p => `<button type="button" class="tpl-btn${p.id===state.preset?' active':''}" data-preset="${p.id}" title="${p.name}">${p.name}</button>`).join('');
+            showTemplates('All');;
             $('swatchRow').innerHTML = GRADIENTS.map((g, i) => `<button type="button" class="swatch" data-grad="${i}" style="background:linear-gradient(135deg,${g[0]},${g[1]},${g[2]})" aria-label="Gradient ${i+1}"></button>`).join('');
         }
 
@@ -501,53 +539,120 @@
             document.querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === state.preset));
         }
 
+        let logoImg = null, bgImg = null;
         function render() {
             const r = getRatio();
-            $('bSizeVal').textContent = state.size;
-            $('bRadiusVal').textContent = state.radius;
-            $('bAngleVal').textContent = state.angle;
-            $('bPhotoOpVal').textContent = state.photoOp;
-            $('bBlurVal').textContent = state.blur;
-            $('bDimVal').textContent = state.dim;
-            $('bQualVal').textContent = state.qual;
+            ['Size','Radius','Angle','PhotoOp','Blur','Dim','Qual'].forEach(k => { $('b'+k+'Val').textContent = state[k[0].toLowerCase()+k.slice(1)]; });
             $('dimBadge').textContent = `${r.w} x ${r.h} px`;
             $('outDim').textContent = `${r.w} x ${r.h}`;
-
+            ['tColor','sColor','aColor','logoPos','logoSize'].forEach(k => { $(k).value = state[k]; });
+            $('bLayout').value = state.layout;
             const card = $('bannerCard');
             card.style.aspectRatio = `${r.w} / ${r.h}`;
             card.style.borderRadius = `${state.radius}px`;
-            card.style.background = `linear-gradient(${state.angle}deg, ${state.c1} 0%, ${state.c2} 55%, ${state.c3} 100%)`;
-            card.style.fontFamily = `'${state.font}', Inter, sans-serif`;
-            card.classList.toggle('guides', state.showGuides);
+            let cv = $('cv');
+            if (!cv) { cv = document.createElement('canvas'); cv.id = 'cv'; card.appendChild(cv); }
+            if (state.bgSrc && (!bgImg || bgImg.src !== state.bgSrc)) { bgImg = new Image(); bgImg.onload = render; bgImg.src = state.bgSrc; }
+            draw(cv, state, r.w, r.h, true);
+            if (state.showGuides) { const c = cv.getContext('2d'); c.strokeStyle = '#ffffff'; c.setLineDash([12, 8]); c.lineWidth = 3; c.strokeRect(r.w * .05, r.h * .05, r.w * .9, r.h * .9); c.setLineDash([]); }
+        }
 
-            const inner = $('bannerInner');
-            inner.style.padding = `${Math.max(16, Math.round(state.radius * 1.1 + 10))}px`;
-            inner.style.textAlign = state.align;
-            inner.style.alignItems = state.align === 'center' ? 'center' : (state.align === 'right' ? 'flex-end' : 'stretch');
-
-            $('outBadge').hidden = !state.showBadge;
-            $('outSub').hidden = !state.showSub;
-            $('outCta').hidden = !state.showCta;
-            $('outFooter').hidden = !state.showFooter;
-
-            $('outBadge').textContent = state.badge || 'BANNER';
-            $('outTitle').textContent = state.title || 'Headline';
-            $('outTitle').style.fontSize = `${state.size}px`;
-            $('outSub').textContent = state.sub || '';
-            $('outCta').firstChild.textContent = (state.cta || 'Learn More') + ' ';
-            $('outChannel').textContent = state.channel || 'OmniKitHub';
-
-            const bg = $('bannerBg');
-            if (state.bgSrc) {
-                bg.src = state.bgSrc;
-                bg.hidden = false;
-                bg.style.opacity = String(state.photoOp / 100);
-                bg.style.filter = state.blur ? `blur(${state.blur}px)` : 'none';
-            } else {
-                bg.hidden = true;
-                bg.removeAttribute('src');
+        function draw(canvas, s, w, h, full) {
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            const a = (s.angle - 90) * Math.PI / 180, dx = Math.cos(a)*w/2, dy = Math.sin(a)*h/2;
+            const g = ctx.createLinearGradient(w/2-dx, h/2-dy, w/2+dx, h/2+dy);
+            g.addColorStop(0, s.c1); g.addColorStop(.55, s.c2); g.addColorStop(1, s.c3);
+            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+            if (full && s.bgSrc && bgImg && bgImg.complete && bgImg.naturalWidth) {
+                ctx.save(); ctx.globalAlpha = s.photoOp/100;
+                if (s.blur) ctx.filter = `blur(${s.blur*w/720}px)`;
+                drawCover(ctx, bgImg, w, h); ctx.restore();
             }
-            $('bannerOverlay').style.background = `rgba(2, 6, 23, ${state.dim / 100})`;
+            if (s.dim > 0) { ctx.fillStyle = `rgba(2,6,23,${s.dim/100})`; ctx.fillRect(0, 0, w, h); }
+            const m = Math.min(w, h);
+            ctx.save();
+            if (s.layout === 'circles') {
+                ctx.globalAlpha = .18; ctx.fillStyle = s.aColor;
+                [[w*.92, h*.12, m*.4], [w*.78, h*.95, m*.28], [w*.99, h*.6, m*.15]].forEach(([x,y,r]) => { ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); });
+            } else if (s.layout === 'frame') {
+                ctx.strokeStyle = s.aColor; ctx.lineWidth = m*.012; ctx.strokeRect(m*.035, m*.035, w-m*.07, h-m*.07);
+            } else if (s.layout === 'stripe') {
+                ctx.globalAlpha = .22; ctx.fillStyle = s.aColor;
+                [0, .14].forEach(o => { ctx.beginPath(); ctx.moveTo(w*(.68+o),0); ctx.lineTo(w*(.76+o),0); ctx.lineTo(w*(.6+o),h); ctx.lineTo(w*(.52+o),h); ctx.fill(); });
+            }
+            ctx.restore();
+
+            const pad = m*.085, maxW = w - pad*2, fam = `"${s.font}", Inter, Arial, sans-serif`;
+            const x = s.align === 'center' ? w/2 : s.align === 'right' ? w-pad : pad;
+            let k = Math.min(w, h*1.78)/720, blocks, total;
+            do {
+                blocks = [];
+                const add = (text, size, weight, color, gap) => {
+                    ctx.font = `${weight} ${size}px ${fam}`;
+                    wrapLines(ctx, text, maxW).forEach((l,i) => blocks.push({ l, size, weight, color, gap: i ? 0 : gap }));
+                };
+                if (s.showBadge && s.badge) add(s.badge.toUpperCase(), 17*k, 800, s.aColor, 0);
+                add(s.title, s.size*k, 900, s.tColor, 10*k);
+                if (s.showSub && s.sub) add(s.sub, s.size*k*.45, 600, s.sColor, 8*k);
+                total = blocks.reduce((t,b) => t + b.size*1.18 + b.gap, 0) + (s.showCta && s.cta ? 62*k : 0);
+                k *= .93;
+            } while (total > h - pad*2.2 && k > .05);
+            k /= .93;
+            let y = Math.max(pad*.6, (h - total)/2);
+            ctx.textAlign = s.align; ctx.textBaseline = 'top';
+            blocks.forEach(b => { y += b.gap; ctx.font = `${b.weight} ${b.size}px ${fam}`; ctx.fillStyle = b.color; ctx.fillText(b.l, x, y, maxW); y += b.size*1.18; });
+            if (s.showCta && s.cta) {
+                ctx.font = `800 ${18*k}px ${fam}`;
+                const bw = Math.min(maxW, ctx.measureText(s.cta).width + 44*k), bh = 42*k;
+                const bx = s.align === 'center' ? x-bw/2 : s.align === 'right' ? x-bw : x;
+                ctx.fillStyle = s.aColor; ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(bx, y+16*k, bw, bh, bh/2); else ctx.rect(bx, y+16*k, bw, bh);
+                ctx.fill();
+                const c = s.aColor, light = (parseInt(c.slice(1,3),16)*.299 + parseInt(c.slice(3,5),16)*.587 + parseInt(c.slice(5,7),16)*.114) > 150;
+                ctx.fillStyle = light ? '#0f172a' : '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(s.cta, bx+bw/2, y+16*k+bh/2, bw-16*k);
+            }
+            if (s.showFooter && s.channel) {
+                ctx.font = `700 ${m*.032}px ${fam}`; ctx.fillStyle = s.sColor; ctx.textAlign = s.align; ctx.textBaseline = 'bottom';
+                ctx.fillText(s.channel, x, h - pad*.55, maxW);
+            }
+            if (full && logoImg && logoImg.naturalWidth) {
+                let lw = m*s.logoSize/100, lh = lw*logoImg.naturalHeight/logoImg.naturalWidth;
+                if (lh > lw) { lw = lw*lw/lh; lh = m*s.logoSize/100; }
+                const pos = s.logoPos, p = m*.05;
+                ctx.drawImage(logoImg, pos === 'tc' ? (w-lw)/2 : pos[1] === 'r' ? w-p-lw : p, pos[0] === 'b' ? h-p-lh : p, lw, lh);
+            }
+        }
+
+        const LAYOUTS = ['classic','circles','frame','stripe'];
+        const ACCENTS = ['#facc15','#38bdf8','#f472b6','#4ade80'];
+        function templateState(p, i) {
+            return Object.assign({}, state, { preset:p.id, badge:p.badge, title:p.title, sub:p.sub, cta:p.cta, channel:p.channel, ratio:p.ratio,
+                c1:p.c1, c2:p.c2, c3:p.c3, layout:LAYOUTS[i], aColor:ACCENTS[i], tColor:'#ffffff', sColor:'#e2e8f0',
+                align: i === 2 ? 'center' : 'left', font:['Montserrat','Poppins','Playfair Display','Anton'][i],
+                size:44, dim:10, angle:135, bgSrc:'', showBadge:true, showSub:true, showCta:true, showFooter:true });
+        }
+        function showTemplates(cat) {
+            const cats = ['All', ...new Set(PRESETS.map(p => p.cat || 'Tech'))];
+            $('cats').replaceChildren(...cats.map(c => {
+                const b = document.createElement('button'); b.type = 'button'; b.className = 'chip-btn' + (c === cat ? ' on' : ''); b.textContent = c;
+                b.onclick = () => showTemplates(c); return b;
+            }));
+            const list = PRESETS.filter(p => cat === 'All' || (p.cat || 'Tech') === cat);
+            const cards = [];
+            [0,1,2,3].forEach(i => list.forEach(p => {
+                const b = document.createElement('button'); b.type = 'button'; b.title = `${p.name}, ${LAYOUTS[i]} style`; b.setAttribute('aria-label', b.title);
+                const c = document.createElement('canvas'); b.appendChild(c);
+                const t = templateState(p, i), r = RATIOS.find(x => x.id === t.ratio) || RATIOS[0];
+                const paint = () => draw(c, t, 320, Math.round(320*r.h/r.w), false);
+                b.paint = paint;
+                b.onclick = () => { pushUndo(); Object.assign(state, templateState(p, i), { bgSrc: state.bgSrc }); syncControls(); render(); setStatus('Template applied. Edit the text and colors.'); $('editor').scrollIntoView({ behavior:'smooth' }); };
+                cards.push(b);
+            }));
+            $('presetGrid').replaceChildren(...cards);
+            const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.paint(); io.unobserve(e.target); } }), { root: $('presetGrid'), rootMargin:'200px' });
+            cards.forEach(b => io.observe(b));
         }
 
         function wrapLines(ctx, text, maxW) {
@@ -572,73 +677,17 @@
         }
 
         function exportCanvas() {
-            const r = getRatio();
-            const canvas = document.createElement('canvas');
-            canvas.width = r.w; canvas.height = r.h;
-            const ctx = canvas.getContext('2d');
-
-            const rad = (state.angle - 90) * Math.PI / 180;
-            const grad = ctx.createLinearGradient(r.w/2 - Math.cos(rad)*r.w/2, r.h/2 - Math.sin(rad)*r.h/2, r.w/2 + Math.cos(rad)*r.w/2, r.h/2 + Math.sin(rad)*r.h/2);
-            grad.addColorStop(0, state.c1); grad.addColorStop(0.55, state.c2); grad.addColorStop(1, state.c3);
-            ctx.fillStyle = grad; ctx.fillRect(0, 0, r.w, r.h);
-
-            const finish = () => {
-                if (state.dim > 0) { ctx.fillStyle = `rgba(2,6,23,${state.dim/100})`; ctx.fillRect(0, 0, r.w, r.h); }
-                const pad = Math.max(24, Math.round(Math.min(r.w, r.h) * 0.065));
-                const maxW = r.w - pad * 2;
-                const fam = `"${state.font}", Inter, Arial, sans-serif`;
-                ctx.textAlign = state.align; ctx.textBaseline = 'top';
-                const x = state.align === 'center' ? r.w / 2 : (state.align === 'right' ? r.w - pad : pad);
-                let y = pad;
-
-                if (state.showBadge && state.badge) {
-                    const bSize = Math.max(14, Math.round(r.h * 0.028));
-                    ctx.font = `800 ${bSize}px ${fam}`;
-                    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-                    ctx.fillText(state.badge.toUpperCase(), x, y);
-                    y += bSize * 1.65;
-                }
-                const tSize = Math.max(20, Math.round(state.size * (r.w / 720)));
-                ctx.font = `900 ${tSize}px ${fam}`;
-                ctx.fillStyle = '#ffffff';
-                wrapLines(ctx, state.title, maxW).forEach(line => { ctx.fillText(line, x, y); y += tSize * 1.16; });
-
-                if (state.showSub && state.sub) {
-                    const sSize = Math.max(14, Math.round(tSize * 0.44));
-                    ctx.font = `600 ${sSize}px ${fam}`;
-                    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-                    y += sSize * 0.4;
-                    wrapLines(ctx, state.sub, maxW * 0.92).forEach(line => { ctx.fillText(line, x, y); y += sSize * 1.35; });
-                }
-                if (state.showFooter) {
-                    const fSize = Math.max(13, Math.round(r.h * 0.028));
-                    ctx.font = `700 ${fSize}px ${fam}`;
-                    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-                    ctx.textBaseline = 'bottom';
-                    ctx.fillText(state.channel, state.align === 'right' ? r.w - pad : pad, r.h - pad);
-                }
-
-                const ext = state.fmt === 'image/jpeg' ? 'jpg' : (state.fmt === 'image/webp' ? 'webp' : 'png');
+            const r = getRatio(), canvas = document.createElement('canvas');
+            draw(canvas, state, r.w, r.h, true);
+            const ext = state.fmt === 'image/jpeg' ? 'jpg' : state.fmt === 'image/webp' ? 'webp' : 'png';
+            canvas.toBlob(blob => {
+                if (!blob) return setStatus('Download failed. Try a smaller size.');
                 const a = document.createElement('a');
-                a.download = `omnikithub-${state.ratio}-${r.w}x${r.h}.${ext}`;
-                a.href = canvas.toDataURL(state.fmt, state.qual / 100);
-                a.click();
-                setStatus(`Exported ${r.w}x${r.h} ${ext.toUpperCase()}.`);
-            };
-
-            if (state.bgSrc) {
-                const img = new Image();
-                img.onload = () => {
-                    ctx.save();
-                    ctx.globalAlpha = state.photoOp / 100;
-                    if (state.blur) ctx.filter = `blur(${state.blur}px)`;
-                    drawCover(ctx, img, r.w, r.h);
-                    ctx.restore();
-                    finish();
-                };
-                img.onerror = finish;
-                img.src = state.bgSrc;
-            } else finish();
+                a.download = `omnikithub-banner-${r.w}x${r.h}.${blob.type.split('/')[1].replace('jpeg','jpg')}`;
+                a.href = URL.createObjectURL(blob); a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+                setStatus(`Downloaded ${r.w}x${r.h} ${ext.toUpperCase()}.`);
+            }, state.fmt, state.qual/100);
         }
 
         function loadFile(file) {
@@ -661,14 +710,6 @@
         syncControls();
         render();
         renderDrafts();
-
-        $('presetGrid').addEventListener('click', e => {
-            const b = e.target.closest('[data-preset]'); if (!b) return;
-            const p = PRESETS.find(x => x.id === b.dataset.preset); if (!p) return;
-            pushUndo();
-            Object.assign(state, { preset:p.id, badge:p.badge, title:p.title, sub:p.sub, cta:p.cta, channel:p.channel, ratio:p.ratio, c1:p.c1, c2:p.c2, c3:p.c3 });
-            syncControls(); render(); setStatus(`Applied "${p.name}" preset.`);
-        });
 
         $('swatchRow').addEventListener('click', e => {
             const s = e.target.closest('[data-grad]'); if (!s) return;
@@ -702,6 +743,20 @@
         $('redoBtn').addEventListener('click', () => { if (!redoStack.length) return; history.push(JSON.stringify(state)); Object.assign(state, JSON.parse(redoStack.pop())); syncControls(); render(); setStatus('Redid change.'); });
 
         $('dlBtn').addEventListener('click', exportCanvas);
+        [['tColor','tColor'],['sColor','sColor'],['aColor','aColor'],['logoPos','logoPos'],['bLayout','layout'],['logoSize','logoSize']].forEach(([id, key]) => {
+            $(id).addEventListener('input', () => { state[key] = $(id).value; render(); });
+        });
+        function setLogo(src) { if (!src) { logoImg = null; return render(); } logoImg = new Image(); logoImg.onload = render; logoImg.src = src; }
+        $('logoIn').addEventListener('change', e => {
+            const f = e.target.files[0]; if (!f || !f.type.startsWith('image/')) return;
+            const rd = new FileReader();
+            rd.onload = () => { setLogo(rd.result); try { localStorage.setItem('omnikit_banner_logo', rd.result); } catch (_) {} setStatus('Logo added.'); };
+            rd.readAsDataURL(f);
+        });
+        $('logoDel').addEventListener('click', () => { setLogo(''); $('logoIn').value = ''; try { localStorage.removeItem('omnikit_banner_logo'); } catch (_) {} });
+        try { const saved = localStorage.getItem('omnikit_banner_logo'); if (saved) setLogo(saved); } catch (_) {}
+        $('bFont').addEventListener('change', () => document.fonts && document.fonts.load(`900 40px "${state.font}"`).then(render));
+        if (document.fonts) document.fonts.ready.then(() => { render(); showTemplates('All'); });
         $('printBtn').addEventListener('click', () => window.print());
         $('copySummaryBtn').addEventListener('click', async () => {
             const r = getRatio();
