@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Banner Maker — 140+ Editable Templates | OmniKitHub</title>
-    <meta name="description" content="Design YouTube thumbnails, Open Graph cards, and social banners online for free. 140+ templates, 22 fonts, live canvas preview, and instant PNG/JPG/WebP export.">
+    <title>Free Banner Maker — Editable Templates | OmniKitHub</title>
+    <meta name="description" content="Design YouTube thumbnails, Open Graph cards, and social banners online for free. editable templates, 22 fonts, live canvas preview, and instant PNG/JPG/WebP export.">
     <meta name="keywords" content="social media banner maker, thumbnail maker, youtube thumbnail creator, open graph image generator, blog cover banner, free design studio, omnikithub">
     <meta name="author" content="OmniKitHub">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="OmniKitHub">
     <meta property="og:url" content="https://www.omnikithub.com/tools/banner-thumbnail-studio.html">
     <meta property="og:title" content="Free Social Media Banner &amp; Thumbnail Maker | OmniKitHub">
-    <meta property="og:description" content="Create crisp thumbnails and social banners in your browser with 140+ templates, 22 fonts, drag-and-drop photos, and zero-watermark exports.">
+    <meta property="og:description" content="Create crisp thumbnails and social banners in your browser with editable templates, 22 fonts, drag-and-drop photos, and zero-watermark exports.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Free Social Media Banner &amp; Thumbnail Maker | OmniKitHub">
     <meta name="twitter:description" content="Free YouTube thumbnail and social media banner studio with live preview, custom gradients, and instant PNG/JPG/WebP download.">
@@ -33,7 +33,7 @@
           "inLanguage": "en",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
           "featureList": [
-            "140+ banner and thumbnail templates",
+            "Editable banner and thumbnail templates",
             "22 curated Google Fonts",
             "24 gradient palettes and 22 canvas presets",
             "Drag-and-drop background image upload",
@@ -167,7 +167,16 @@
 #presetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-height:430px;overflow-y:auto;padding:2px}
 #presetGrid button{padding:0;border:2px solid transparent;border-radius:12px;background:var(--bg-primary);cursor:pointer;aspect-ratio:16/9;overflow:hidden}
 #presetGrid button:hover,#presetGrid button:focus-visible{border-color:var(--accent-color)}#presetGrid canvas{display:block;width:100%;height:100%;object-fit:contain}
+
+.cats{gap:10px}.cats button{padding:10px 20px;border-radius:999px;border:1px solid var(--card-border);background:var(--bg-primary);color:var(--text-primary);font-weight:700;cursor:pointer}
+.cats button.on{background:linear-gradient(135deg,#4f46e5,#db2777);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.35)}
+#presetGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px;max-height:600px;padding:6px}
+#presetGrid button{border:0;border-radius:14px;box-shadow:0 6px 20px rgba(15,23,42,.18);transition:transform .15s}
+#presetGrid button:hover{transform:translateY(-4px)}
+.ed-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ed-row button{min-height:40px;padding:6px 12px;border:1px solid var(--card-border);border-radius:10px;background:var(--bg-primary);color:var(--text-primary);cursor:pointer;font-weight:700}
+.ed-row button.on{background:var(--accent-color);color:#fff}.ed-row input[type=text]{flex:1;min-width:140px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Noto+Serif+Bengali:wght@700&family=Baloo+Da+2:wght@700&family=Galada&family=Pacifico&display=swap" rel="stylesheet">
 </head>
 <body class="light-theme">
     <header class="navbar">
@@ -196,7 +205,26 @@
             <section class="panel" aria-label="Banner controls">
                 <div class="panel-top">
                     <h1><i class="fa-solid fa-panorama"></i> Banner &amp; Thumbnail Studio</h1>
-                    <span class="pill-badge">140+ Templates, No Watermark</span>
+                    <span class="pill-badge">Free Templates, No Watermark</span>
+                </div>
+
+                <div class="sec-label"><span>Add and edit anything</span></div>
+                <div class="ed-row" aria-label="Template language"><button type="button" data-lang="en" class="on">English</button><button type="button" data-lang="bn">বাংলা</button></div>
+                <div class="ed-row"><button type="button" id="addText">+ Text</button><button type="button" id="addImg">+ Photo or logo</button><input type="file" id="imgIn" accept="image/*" multiple hidden></div>
+                <div class="ed-row" id="stickers"></div>
+                <p>Drag anything on the banner to move it: your items, the headline block and the logo.</p>
+                <div class="field"><label for="hEffect">Headline style</label><select id="hEffect"><option value="none">Plain</option><option value="shadow">Soft shadow</option><option value="outline">Outline</option><option value="glow">Neon glow</option><option value="3d">3D</option><option value="gradient">Gradient</option><option value="mark">Highlight</option></select></div>
+                <div id="elPanel" hidden>
+                    <div class="ed-row"><input type="text" id="elText" aria-label="Text of selected item"></div>
+                    <div class="grid-3">
+                        <div class="field"><label for="elFont">Font</label><select id="elFont"><option>Poppins</option><option>Anton</option><option>Pacifico</option><option>Playfair Display</option><option>Hind Siliguri</option><option>Noto Serif Bengali</option><option>Baloo Da 2</option><option>Galada</option></select></div>
+                        <div class="field"><label for="elEffect">Style</label><select id="elEffect"><option value="none">Plain</option><option value="shadow">Soft shadow</option><option value="outline">Outline</option><option value="glow">Neon glow</option><option value="3d">3D</option><option value="gradient">Gradient</option><option value="mark">Highlight</option></select></div>
+                        <div class="field"><label for="elColor">Color</label><input type="color" id="elColor"></div>
+                        <div class="field"><label for="elSize">Size</label><input type="range" id="elSize" min="3" max="120"></div>
+                        <div class="field"><label for="elRot">Rotate</label><input type="range" id="elRot" min="-180" max="180"></div>
+                        <div class="field"><label for="elAlpha">Opacity</label><input type="range" id="elAlpha" min="10" max="100"></div>
+                    </div>
+                    <div class="ed-row"><button type="button" id="elUp">Bring forward</button><button type="button" id="elDown">Send back</button><button type="button" id="elDup">Duplicate</button><button type="button" id="elDel">Delete</button></div>
                 </div>
 
                 <div class="sec-label"><span>1. Your logo and text colors</span></div>
@@ -211,7 +239,7 @@
                     <div class="field"><label for="sColor">Other text</label><input type="color" id="sColor" value="#e2e8f0"></div>
                     <div class="field"><label for="aColor">Accent</label><input type="color" id="aColor" value="#facc15"></div>
                 </div>
-                <div class="field"><label for="bLayout">Layout style</label><select id="bLayout"><option value="classic">Classic</option><option value="circles">Circles</option><option value="frame">Frame</option><option value="stripe">Diagonal</option></select></div>
+                <div class="field"><label for="bLayout">Layout style</label><select id="bLayout"><option value="split">Split circle</option><option value="burst">Sale burst</option><option value="elegant">Elegant frame</option><option value="neon">Neon grid</option><option value="party">Confetti card</option><option value="slant">Slanted blocks</option><option value="blob">Soft shapes</option><option value="band">Bold band</option></select></div>
 
                 <div class="sec-label"><span>2. Copy &amp; CTA</span></div>
                 <div class="grid-2">
@@ -362,7 +390,7 @@
                     <tr><td>Cost</td><td>Free, no account required</td><td>Monthly/annual subscriptions</td></tr>
                     <tr><td>Watermarks</td><td>Never</td><td>Common on free tiers</td></tr>
                     <tr><td>Image Privacy</td><td>Local browser rendering</td><td>Cloud uploads &amp; sync limits</td></tr>
-                    <tr><td>Presets &amp; Fonts</td><td>140+ templates, 22 fonts, 24 gradients</td><td>Larger stock catalogs &amp; team kits</td></tr>
+                    <tr><td>Presets &amp; Fonts</td><td>editable templates, 22 fonts, 24 gradients</td><td>Larger stock catalogs &amp; team kits</td></tr>
                     <tr><td>Export Formats</td><td>PNG, WebP, JPG, Print</td><td>PNG, JPG, PDF, SVG/vector</td></tr>
                 </tbody>
             </table>
@@ -499,7 +527,7 @@
             cta:'Try Free', align:'left', showBadge:true, showSub:true, showCta:true, showFooter:true, showGuides:false,
             ratio:'yt', font:'Montserrat', size:38, radius:18, angle:135,
             c1:'#090d16', c2:'#1d4ed8', c3:'#7c3aed', photoOp:28, blur:0, dim:25,
-            fmt:'image/png', qual:92, bgSrc:'', layout:'classic', tColor:'#ffffff', sColor:'#e2e8f0', aColor:'#facc15', logoPos:'tr', logoSize:18, art:'', seed:1, tier:0
+            fmt:'image/png', qual:92, bgSrc:'', layout:'classic', tColor:'#ffffff', sColor:'#e2e8f0', aColor:'#facc15', logoPos:'tr', logoSize:18, els:[], tx:0, ty:0, lx:0, ly:0, effect:'none', lang:'en', di:0
         };
 
         const history = [], redoStack = [];
@@ -554,136 +582,234 @@
             if (!cv) { cv = document.createElement('canvas'); cv.id = 'cv'; card.appendChild(cv); }
             if (state.bgSrc && (!bgImg || bgImg.src !== state.bgSrc)) { bgImg = new Image(); bgImg.onload = render; bgImg.src = state.bgSrc; }
             draw(cv, state, r.w, r.h, true);
+            drawEls(cv, state);
+            const cur = state.els[sel];
+            $('elPanel').hidden = !cur;
+            if (cur) {
+                const c = cv.getContext('2d'), [bw, bh] = elBox(c, cur, r.w, r.h);
+                c.save(); c.translate(cur.x*r.w, cur.y*r.h); c.rotate(cur.rot*Math.PI/180); c.strokeStyle = '#3b82f6'; c.lineWidth = r.w/300; c.strokeRect(-bw/2-8, -bh/2-8, bw+16, bh+16); c.restore();
+                [['elText','text'],['elColor','color'],['elSize','size'],['elRot','rot'],['elAlpha','alpha'],['elFont','font'],['elEffect','effect']].forEach(([id,k]) => { if (document.activeElement !== $(id)) $(id).value = cur[k]; });
+            }
+            $('hEffect').value = state.effect;
             if (state.showGuides) { const c = cv.getContext('2d'); c.strokeStyle = '#ffffff'; c.setLineDash([12, 8]); c.lineWidth = 3; c.strokeRect(r.w * .05, r.h * .05, r.w * .9, r.h * .9); c.setLineDash([]); }
         }
 
         function draw(canvas, s, w, h, full) {
             canvas.width = w; canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            const a = (s.angle - 90) * Math.PI / 180, dx = Math.cos(a)*w/2, dy = Math.sin(a)*h/2;
-            const g = ctx.createLinearGradient(w/2-dx, h/2-dy, w/2+dx, h/2+dy);
-            g.addColorStop(0, s.c1); g.addColorStop(.55, s.c2); g.addColorStop(1, s.c3);
-            ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+            const ctx = canvas.getContext('2d'), m = Math.min(w, h), L = s.layout;
+            const poly = (color, pts) => { ctx.fillStyle = color; ctx.beginPath(); pts.forEach(([x,y],i) => ctx[i ? 'lineTo' : 'moveTo'](x,y)); ctx.fill(); };
+            const dot = (color, x, y, r) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); };
+            const rr = (color, x, y, bw, bh, r) => { ctx.fillStyle = color; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x,y,bw,bh,r); else ctx.rect(x,y,bw,bh); ctx.fill(); };
+            ctx.fillStyle = s.c1; ctx.fillRect(0, 0, w, h);
             if (full && s.bgSrc && bgImg && bgImg.complete && bgImg.naturalWidth) {
-                ctx.save(); ctx.globalAlpha = s.photoOp/100;
-                if (s.blur) ctx.filter = `blur(${s.blur*w/720}px)`;
+                ctx.save(); ctx.globalAlpha = s.photoOp/100; if (s.blur) ctx.filter = `blur(${s.blur*w/720}px)`;
                 drawCover(ctx, bgImg, w, h); ctx.restore();
             }
-            if (s.dim > 0) { ctx.fillStyle = `rgba(2,6,23,${s.dim/100})`; ctx.fillRect(0, 0, w, h); }
-            const m = Math.min(w, h);
-            if (s.art && !(full && s.bgSrc)) drawArt(ctx, w, h, s);
-            ctx.save();
-            if (s.layout === 'circles') {
-                ctx.globalAlpha = .18; ctx.fillStyle = s.aColor;
-                [[w*.92, h*.12, m*.4], [w*.78, h*.95, m*.28], [w*.99, h*.6, m*.15]].forEach(([x,y,r]) => { ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); });
-            } else if (s.layout === 'frame') {
-                ctx.strokeStyle = s.aColor; ctx.lineWidth = m*.012; ctx.strokeRect(m*.035, m*.035, w-m*.07, h-m*.07);
-            } else if (s.layout === 'stripe') {
-                ctx.globalAlpha = .22; ctx.fillStyle = s.aColor;
-                [0, .14].forEach(o => { ctx.beginPath(); ctx.moveTo(w*(.68+o),0); ctx.lineTo(w*(.76+o),0); ctx.lineTo(w*(.6+o),h); ctx.lineTo(w*(.52+o),h); ctx.fill(); });
+            let box = [w*.07, h*.1, w*.86, h*.8];
+            if (L === 'split') {
+                box = [w*.06, h*.1, w*.54, h*.8];
+                dot(s.c2, w*.86, h*.5, h*.56); dot(s.c3, w*.86, h*.5, h*.34); dot(s.c1, w*.86, h*.5, h*.15);
+                dot(s.c3, w*.62, h*.14, m*.035); dot(s.c2, w*.6, h*.86, m*.055);
+            } else if (L === 'burst') {
+                box = [w*.06, h*.1, w*.51, h*.8];
+                const star = (color, r) => poly(color, Array.from({length:40}, (_,i) => { const q = i*Math.PI/20, k = i%2 ? r*.84 : r; return [w*.82+Math.cos(q)*k, h*.5+Math.sin(q)*k]; }));
+                star(s.c3, h*.4); star(s.c2, h*.34);
+                ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.font = `900 ${h*.17}px Impact, sans-serif`; ctx.fillText(s.cat === 'Sale' ? '%' : '★', w*.82, h*.5);
+                poly(s.c3, [[0,h*.95],[w,h*.9],[w,h],[0,h]]);
+                box[3] = h*.74;
+            } else if (L === 'elegant') {
+                box = [w*.17, h*.14, w*.66, h*.72];
+                ctx.strokeStyle = s.c2; ctx.lineWidth = m*.006; ctx.strokeRect(m*.05, m*.05, w-m*.1, h-m*.1);
+                ctx.lineWidth = m*.002; ctx.strokeRect(m*.072, m*.072, w-m*.144, h-m*.144);
+                [[0,0,1,1],[w,h,-1,-1]].forEach(([x,y,i,j]) => {
+                    for (let n = 0; n < 7; n++) { ctx.save(); ctx.translate(x + i*m*(.1+n*.045), y + j*m*(.34-n*.043)); ctx.rotate(n*.5); ctx.globalAlpha = .85; ctx.fillStyle = n%2 ? s.c2 : s.c3; ctx.beginPath(); ctx.ellipse(0,0,m*.075,m*.026,0,0,7); ctx.fill(); ctx.restore(); }
+                });
+            } else if (L === 'neon') {
+                box = [w*.07, h*.08, w*.63, h*.7];
+                ctx.save(); ctx.strokeStyle = s.c2; ctx.globalAlpha = .35; ctx.lineWidth = m*.003;
+                for (let i = -8; i <= 8; i++) { ctx.beginPath(); ctx.moveTo(w/2+i*w*.03, h*.72); ctx.lineTo(w/2+i*w*.16, h); ctx.stroke(); }
+                [.72,.76,.82,.9,1].forEach(q => { ctx.beginPath(); ctx.moveTo(0,h*q); ctx.lineTo(w,h*q); ctx.stroke(); });
+                ctx.restore();
+                ctx.save(); ctx.shadowBlur = m*.07; ctx.lineWidth = m*.018;
+                [[s.c2,h*.25],[s.c3,h*.15]].forEach(([c,r]) => { ctx.strokeStyle = ctx.shadowColor = c; ctx.beginPath(); ctx.arc(w*.86, h*.36, r, 0, 7); ctx.stroke(); });
+                ctx.restore();
+            } else if (L === 'party') {
+                for (let i = 0; i < 90; i++) {
+                    const x = (i*137.5) % 100 / 100 * w, y = (i*61.8) % 100 / 100 * h;
+                    ctx.save(); ctx.translate(x,y); ctx.rotate(i); ctx.fillStyle = [s.c2, s.c3, '#ffffff'][i%3]; ctx.fillRect(-m*.018,-m*.007,m*.036,m*.014); ctx.restore();
+                }
+                ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = m*.06; rr('#ffffff', w*.13, h*.09, w*.74, h*.82, m*.06); ctx.restore();
+                box = [w*.18, h*.13, w*.64, h*.74];
+            } else if (L === 'slant') {
+                box = [w*.06, h*.1, w*.55, h*.8];
+                poly(s.c2, [[w*.7,0],[w,0],[w,h],[w*.56,h]]); poly(s.c3, [[w*.66,0],[w*.69,0],[w*.55,h],[w*.52,h]]);
+                ctx.save(); ctx.globalAlpha = .25;
+                for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) dot('#ffffff', w*.82+i*m*.045, h*.58+j*m*.045, m*.008);
+                ctx.restore();
+                ctx.strokeStyle = '#ffffff'; ctx.lineWidth = m*.012; ctx.beginPath(); ctx.arc(w*.83, h*.3, h*.15, 0, 7); ctx.stroke();
+            } else if (L === 'blob') {
+                box = [w*.09, h*.1, w*.6, h*.8];
+                const blob = (c, x, y, r, t) => { ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i <= 60; i++) { const q = i/60*Math.PI*2, k = r*(1+.14*Math.sin(q*3+t)); ctx.lineTo(x+Math.cos(q)*k, y+Math.sin(q)*k); } ctx.fill(); };
+                blob(s.c2, w*.9, h*.18, h*.38, 1); blob(s.c3, w*.82, h*.88, h*.33, 3); blob(s.c3, 0, h, h*.17, 2);
+                dot(s.aColor, w*.77, h*.48, m*.07); dot(s.c2, w*.7, h*.15, m*.025);
+            } else {
+                box = [w*.07, h*.05, w*.8, h*.62];
+                poly(s.c3, [[w*.62,0],[w,0],[w,h*.7]]);
+                poly(s.c2, [[0,h*.74],[w,h*.66],[w,h],[0,h]]);
             }
-            ctx.restore();
+            if (s.dim > 0) { ctx.fillStyle = `rgba(2,6,23,${s.dim/100})`; ctx.fillRect(0, 0, w, h); }
 
-            const pad = m*.085, maxW = w - pad*2, fam = `"${s.font}", Inter, Arial, sans-serif`;
-            const x = s.align === 'center' ? w/2 : s.align === 'right' ? w-pad : pad;
+            const [bx0, by0, bwid, bhei] = box, fam = `"${s.font}", Inter, Arial, sans-serif`;
+            const thin = /Anton|Bebas|Archivo/.test(s.font) ? 400 : 800;
+            const x = s.align === 'center' ? bx0+bwid/2 : s.align === 'right' ? bx0+bwid : bx0;
             let k = Math.min(w, h*1.78)/720, blocks, total;
-            do {
+            for (let n = 0; n < 40; n++, k *= .93) {
                 blocks = [];
-                const add = (text, size, weight, color, gap) => {
-                    ctx.font = `${weight} ${size}px ${fam}`;
-                    wrapLines(ctx, text, maxW).forEach((l,i) => blocks.push({ l, size, weight, color, gap: i ? 0 : gap }));
+                const add = (text, size, weight, color, gap, face) => {
+                    ctx.font = `${weight} ${size}px ${face}`;
+                    wrapLines(ctx, text, bwid).forEach((l,i) => blocks.push({ l, size, weight, color, face, gap: i ? 0 : gap }));
                 };
-                if (s.showBadge && s.badge) add(s.badge.toUpperCase(), 17*k, 800, s.aColor, 0);
-                add(s.title, s.size*k, 900, s.tColor, 10*k);
-                if (s.showSub && s.sub) add(s.sub, s.size*k*.45, 600, s.sColor, 8*k);
-                total = blocks.reduce((t,b) => t + b.size*1.18 + b.gap, 0) + (s.showCta && s.cta ? 62*k : 0);
-                k *= .93;
-            } while (total > h - pad*2.2 && k > .05);
-            k /= .93;
-            let y = Math.max(pad*.6, (h - total)/2);
+                if (s.showBadge && s.badge) add(s.badge.toUpperCase(), 17*k, 800, s.aColor, 0, 'Montserrat, "Hind Siliguri", sans-serif');
+                add(s.title, s.size*k, thin, s.tColor, 10*k, fam);
+                if (s.showSub && s.sub) add(s.sub, 21*k, 500, s.sColor, 10*k, 'Poppins, "Hind Siliguri", sans-serif');
+                total = blocks.reduce((t,b) => t + b.size*1.15 + b.gap, 0) + (s.showCta && s.cta ? 62*k : 0);
+                if (total <= bhei) break;
+            }
+            let y = by0 + Math.max(0, (bhei - total)/2);
+            if (full) textBox = [bx0 + s.tx*w, y + s.ty*h, bwid, total];
+            ctx.save(); ctx.translate(s.tx*w, s.ty*h);
             ctx.textAlign = s.align; ctx.textBaseline = 'top';
-            blocks.forEach(b => { y += b.gap; ctx.font = `${b.weight} ${b.size}px ${fam}`; ctx.fillStyle = b.color; ctx.fillText(b.l, x, y, maxW); y += b.size*1.18; });
+            blocks.forEach(b => { y += b.gap; ctx.font = `${b.weight} ${b.size}px ${b.face}`; if (b.face === fam) fx(ctx, b.l, x, y, b.size, b.color, s.effect, s.aColor, bwid); else { ctx.fillStyle = b.color; ctx.fillText(b.l, x, y, bwid); } y += b.size*1.15; });
             if (s.showCta && s.cta) {
-                ctx.font = `800 ${18*k}px ${fam}`;
-                const bw = Math.min(maxW, ctx.measureText(s.cta).width + 44*k), bh = 42*k;
+                ctx.font = `800 ${17*k}px Montserrat, "Hind Siliguri", sans-serif`;
+                const bw = Math.min(bwid, ctx.measureText(s.cta).width + 48*k), bh = 42*k;
                 const bx = s.align === 'center' ? x-bw/2 : s.align === 'right' ? x-bw : x;
-                ctx.fillStyle = s.aColor; ctx.beginPath();
-                if (ctx.roundRect) ctx.roundRect(bx, y+16*k, bw, bh, bh/2); else ctx.rect(bx, y+16*k, bw, bh);
-                ctx.fill();
+                rr(s.aColor, bx, y+18*k, bw, bh, bh/2);
                 const c = s.aColor, light = (parseInt(c.slice(1,3),16)*.299 + parseInt(c.slice(3,5),16)*.587 + parseInt(c.slice(5,7),16)*.114) > 150;
                 ctx.fillStyle = light ? '#0f172a' : '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                ctx.fillText(s.cta, bx+bw/2, y+16*k+bh/2, bw-16*k);
+                ctx.fillText(s.cta, bx+bw/2, y+18*k+bh/2, bw-16*k);
             }
+            ctx.restore();
             if (s.showFooter && s.channel) {
-                ctx.font = `700 ${m*.032}px ${fam}`; ctx.fillStyle = s.sColor; ctx.textAlign = s.align; ctx.textBaseline = 'bottom';
-                ctx.fillText(s.channel, x, h - pad*.55, maxW);
+                ctx.font = `700 ${m*.032}px Montserrat, "Hind Siliguri", sans-serif`; ctx.textBaseline = 'bottom';
+                const inside = L === 'elegant' || L === 'party';
+                ctx.fillStyle = L === 'band' ? '#111827' : s.sColor; ctx.textAlign = inside ? 'center' : 'left';
+                ctx.fillText(s.channel, inside ? w/2 : bx0, h - (L === 'burst' ? h*.11 : inside ? m*.11 : m*.04), bwid);
             }
+            if (full) logoBox = null;
             if (full && logoImg && logoImg.naturalWidth) {
                 let lw = m*s.logoSize/100, lh = lw*logoImg.naturalHeight/logoImg.naturalWidth;
                 if (lh > lw) { lw = lw*lw/lh; lh = m*s.logoSize/100; }
                 const pos = s.logoPos, p = m*.05;
-                ctx.drawImage(logoImg, pos === 'tc' ? (w-lw)/2 : pos[1] === 'r' ? w-p-lw : p, pos[0] === 'b' ? h-p-lh : p, lw, lh);
+                const gx = (pos === 'tc' ? (w-lw)/2 : pos[1] === 'r' ? w-p-lw : p) + s.lx*w, gy = (pos[0] === 'b' ? h-p-lh : p) + s.ly*h;
+                logoBox = [gx, gy, lw, lh]; ctx.drawImage(logoImg, gx, gy, lw, lh);
             }
         }
 
-        function drawArt(ctx,w,h,s){
-            const m=Math.min(w,h), t=s.tier||0, pal=[s.aColor,s.c3,'#ffffff'];
-            let n=s.seed||1; const R=()=>(n=(n*16807)%2147483647)/2147483647;
-            const dot=(x,y,r,c,a)=>{ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();};
-            const side=()=>s.align==='center'?(R()<.5?R()*.2:.8+R()*.2)*w:(.66+R()*.34)*w;
-            const poly=(pts,c,a)=>{ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.fill();};
-            const flower=(x,y,r,c)=>{ctx.save();ctx.translate(x,y);ctx.rotate(R()*7);ctx.fillStyle=c;
-                for(let ring=0;ring<2;ring++){ctx.globalAlpha=.55+ring*.3;for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.ellipse(r*(ring?.34:.56),0,r*(ring?.34:.55),r*(ring?.18:.3),0,0,7);ctx.fill();}ctx.rotate(.5);}
-                dot(0,0,r*.17,'#fde68a',1);ctx.restore();};
-            ctx.save();
-            const a=s.art;
-            if(a==='flowers'){for(let i=0;i<18+t*5;i++){const x=side(),y=R()<.5?R()*h*.3:h*(.65+R()*.35);poly([[x,y],[x+m*.09,y+m*.02],[x+m*.04,y+m*.06]],'#4ade80',.45);flower(x,y,m*(.04+R()*.08),pal[i%3]);}}
-            else if(a==='bokeh'){for(let i=0;i<35+t*12;i++){const x=R()*w,y=R()*h,r=m*(.015+R()*.11),g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,pal[i%3]);g.addColorStop(1,'transparent');dot(x,y,r,g,.15+R()*.35);}}
-            else if(a==='mountains'||a==='sunset'){const sx=s.align==='center'?w/2:w*.78,sy=h*(a==='sunset'?.62:.28);dot(sx,sy,m*.3,s.aColor,.18);dot(sx,sy,m*.19,s.aColor,.9);
-                for(let l=0;l<3;l++){const pts=[[0,h]];for(let i=0;i<=8;i++)pts.push([w*i/8,h*(.6+l*.11)+(R()-.5)*h*(.22-l*.05)]);pts.push([w,h]);poly(pts,'#020617',.3+l*.25);}}
-            else if(a==='city'){for(let x=0;x<w;){const bw=m*(.08+R()*.1),bh=h*(.12+R()*.3);poly([[x,h],[x,h-bh],[x+bw,h-bh],[x+bw,h]],'#020617',.75);ctx.fillStyle=s.aColor;for(let y=h-bh+m*.025;y<h-m*.02;y+=m*.04)for(let k=x+m*.015;k<x+bw-m*.02;k+=m*.03)if(R()<.25){ctx.globalAlpha=.75;ctx.fillRect(k,y,m*.012,m*.018);}x+=bw+m*.01;}}
-            else if(a==='stars'){for(let i=0;i<120+t*40;i++)dot(R()*w,R()*h,m*(.0012+R()*.004),'#fff',.3+R()*.7);const x=w*.84,y=h*.24;dot(x,y,m*.2,s.aColor,.75);ctx.strokeStyle=s.aColor;ctx.lineWidth=m*.012;ctx.globalAlpha=.6;ctx.beginPath();ctx.ellipse(x,y,m*.34,m*.08,-.4,0,7);ctx.stroke();}
-            else if(a==='waves'){for(let l=0;l<5;l++){const pts=[[0,h]],ph=R()*7;for(let i=0;i<=40;i++)pts.push([w*i/40,h*(.66+l*.07)+Math.sin(i/6+ph)*h*.06]);pts.push([w,h]);poly(pts,pal[l%3],.18);}}
-            else if(a==='confetti'){for(let i=0;i<90+t*30;i++){ctx.save();ctx.translate(R()*w,(R()<.5?R()*.25:.72+R()*.28)*h);ctx.rotate(R()*7);ctx.globalAlpha=.85;ctx.fillStyle=pal[i%3];ctx.fillRect(0,0,m*.028,m*.01);ctx.restore();}}
-            else if(a==='filmstrip'){[0,h-m*.11].forEach(y=>{ctx.globalAlpha=.92;ctx.fillStyle='#000';ctx.fillRect(0,y,w,m*.11);ctx.fillStyle='#e5e7eb';for(let x=m*.02;x<w;x+=m*.075)ctx.fillRect(x,y+m*.03,m*.04,m*.05);});for(let i=0;i<20;i++)dot(R()*w,R()*h,m*(.02+R()*.07),s.aColor,.1);}
-            else if(a==='spotlight'){[.08,.92,.5].slice(0,2+(t>2)).forEach(p=>{const g=ctx.createLinearGradient(w*p,0,w/2,h);g.addColorStop(0,s.aColor);g.addColorStop(1,'transparent');poly([[w*p,0],[w*(p<.5?.45:p>.5?.55:.3),h],[w*(p<.5?.75:p>.5?.25:.7),h]],g,.35);});for(let i=0;i<80;i++)dot(R()*w,R()*h,m*.004,'#fff',R()*.6);}
-            if(t>=2){const g=ctx.createRadialGradient(w/2,h/2,m*.3,w/2,h/2,Math.max(w,h)*.7);g.addColorStop(0,'transparent');g.addColorStop(1,'#000');ctx.globalAlpha=.45;ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
-            if(t>=3){ctx.globalAlpha=.9;ctx.strokeStyle=t===4?'#f6d365':s.aColor;const inset=a==='filmstrip'?m*.14:m*.035;ctx.lineWidth=m*.006;ctx.strokeRect(m*.035,inset,w-m*.07,h-inset*2);
-                if(t===4){ctx.lineWidth=m*.002;ctx.strokeRect(m*.055,inset+m*.02,w-m*.11,h-inset*2-m*.04);}}
-            ctx.restore();
+        // cat|style|font|background|shape|extra|headline colour|text colour|accent|label|headline|subtitle|button
+        const DESIGNS = `Sale|burst|Anton|#ffdd00|#ff3d2e|#111111|#111111|#222222|#e11d48|WEEKEND ONLY|MEGA SALE|Up to 70% off everything|SHOP NOW
+Sale|slant|Archivo Black|#0b0b0f|#ff2d55|#ffcc00|#ffffff|#e5e5e5|#ffcc00|BLACK FRIDAY|BIG DEALS|Limited stock, do not wait|GRAB YOURS
+Sale|split|Poppins|#fff4ec|#ff6b35|#ffd166|#2b1a12|#6b4f43|#e8501c|NEW ARRIVAL|Summer Collection|Fresh styles from $19|Explore
+Sale|blob|Syne|#f3e8ff|#c4b5fd|#f9a8d4|#2e1065|#5b4b7a|#7c3aed|FLASH OFFER|Buy 1 Get 1|Today until midnight|Order now
+Business|split|Montserrat|#f4f7fb|#1d4ed8|#38bdf8|#0f172a|#475569|#1d4ed8|DIGITAL AGENCY|Grow Your Business|Strategy, design and marketing|Get started
+Business|slant|Outfit|#062e2a|#0f766e|#5eead4|#ffffff|#ccfbf1|#5eead4|REAL ESTATE|Find Your Dream Home|Trusted local agents|View homes
+Business|band|Oswald|#111827|#f97316|#374151|#ffffff|#e5e7eb|#f97316|FITNESS CLUB|TRAIN STRONGER|First week is free|Join today
+Business|blob|Poppins|#ecfeff|#a5f3fc|#bae6fd|#083344|#3b6473|#0891b2|HEALTH CARE|Your Health Comes First|Book a visit online|Book now
+Holiday|elegant|Playfair Display|#0b1a33|#d4af37|#14284b|#f8e7b0|#d9d2bd|#d4af37|HAPPY NEW YEAR|Cheers to 2027|Wishing you joy and success|Celebrate
+Holiday|party|Poppins|#b91c1c|#166534|#facc15|#14532d|#4b5563|#b91c1c|SEASON GREETINGS|Merry Christmas|Warm wishes to your family|Open gift
+Holiday|split|Montserrat|#e0f7ff|#0891b2|#fbbf24|#0c4a6e|#356078|#ea580c|SUMMER TRIP|Explore the World|Flights and hotels in one plan|Plan now
+Birthday|party|Poppins|#ff5da2|#7c3aed|#fde047|#6d28d9|#6b5b7b|#db2777|PARTY TIME|Happy Birthday!|Join us for cake and fun|RSVP
+Birthday|blob|Syne|#fff7d6|#fdba74|#f9a8d4|#7c2d12|#8a5a44|#ea580c|YOU ARE INVITED|Let's Celebrate|Saturday, 6 PM at our home|Join us
+Birthday|burst|Anton|#60a5fa|#f472b6|#1e1b4b|#1e1b4b|#1e1b4b|#be185d|SURPRISE|ONE YEAR OLDER|Come and celebrate with us|COUNT ME IN
+Wedding|elegant|Cormorant Garamond|#fbf7f0|#b08d57|#e8dcc8|#4a3b2a|#7a6a58|#a0793d|SAVE THE DATE|Emma & Daniel|Saturday, 12 June|Details
+Wedding|elegant|Playfair Display|#fdf0f3|#c9677f|#f5d5dd|#5c1f33|#8a5362|#b4486a|TOGETHER FOREVER|Our Wedding Day|With love, we invite you|RSVP
+Education|band|Montserrat|#1e3a8a|#facc15|#2563eb|#ffffff|#e2e8f0|#facc15|ADMISSION OPEN|Join Our New Session|Limited seats available|Apply now
+Education|split|Outfit|#f5f3ff|#6d28d9|#fbbf24|#22104a|#5b4b7a|#6d28d9|ONLINE COURSE|Learn Web Design|Build real projects in 8 weeks|Enroll
+Tech|neon|Space Grotesk|#070b1a|#22d3ee|#8b5cf6|#ffffff|#b6c2e2|#22d3ee|STEP BY STEP|Build Web Apps Faster|A practical guide for beginners|Read guide
+Tech|slant|Syne|#0f0a1f|#6d28d9|#22d3ee|#ffffff|#ddd6fe|#22d3ee|NEW LAUNCH|The Smarter Workspace|Plan, write and ship together|Try free
+Gaming|neon|Anton|#10021f|#f0abfc|#06b6d4|#ffffff|#e9d5ff|#f0abfc|LIVE NOW|EPIC GAME NIGHT|Follow for more streams|WATCH
+Gaming|burst|Archivo Black|#22c55e|#111827|#ffffff|#052e16|#052e16|#111827|NEW VIDEO|BOSS FIGHT|No damage challenge|PLAY`.split('\n').map(l => { const [cat,layout,font,c1,c2,c3,tColor,sColor,aColor,badge,title,sub,cta] = l.split('|'); return { cat,layout,font,c1,c2,c3,tColor,sColor,aColor,badge,title,sub,cta }; });
+
+        const BN = `সীমিত সময়|মেগা সেল|সব পণ্যে ৭০% পর্যন্ত ছাড়|এখনই কিনুন
+ব্ল্যাক ফ্রাইডে|বিশাল অফার|স্টক সীমিত|লুফে নিন
+নতুন কালেকশন|গ্রীষ্মের সাজ|নতুন স্টাইল, সাশ্রয়ী দাম|দেখুন
+ধামাকা অফার|১টি কিনলে ১টি ফ্রি|আজ রাত পর্যন্ত|অর্ডার করুন
+ডিজিটাল এজেন্সি|ব্যবসা বাড়ান|পরিকল্পনা, ডিজাইন ও মার্কেটিং|শুরু করুন
+রিয়েল এস্টেট|স্বপ্নের বাড়ি খুঁজুন|বিশ্বস্ত স্থানীয় এজেন্ট|বাড়ি দেখুন
+ফিটনেস ক্লাব|নিজেকে গড়ুন|প্রথম সপ্তাহ ফ্রি|যোগ দিন
+স্বাস্থ্যসেবা|আপনার স্বাস্থ্য সবার আগে|অনলাইনে সিরিয়াল দিন|বুক করুন
+শুভ নববর্ষ|স্বাগতম ২০২৭|আনন্দ ও সাফল্যের শুভকামনা|উদযাপন
+শুভেচ্ছা|শুভ বড়দিন|আপনার পরিবারকে শুভেচ্ছা|উপহার খুলুন
+গ্রীষ্মের ভ্রমণ|ঘুরে দেখুন বিশ্ব|ফ্লাইট ও হোটেল একসাথে|পরিকল্পনা করুন
+পার্টি টাইম|শুভ জন্মদিন!|কেক আর আনন্দে যোগ দিন|আসছি
+আপনি আমন্ত্রিত|চলো উদযাপন করি|শনিবার সন্ধ্যা ৬টা|যোগ দিন
+সারপ্রাইজ|আরও এক বছর|আমাদের সাথে উদযাপন করুন|আমি আসছি
+তারিখটি মনে রাখুন|রিয়া ও আরিফ|শুক্রবার, ১২ জুন|বিস্তারিত
+চিরদিনের বন্ধন|শুভ বিবাহ|আপনাকে সাদর আমন্ত্রণ|আসবেন
+ভর্তি চলছে|নতুন সেশনে যোগ দিন|আসন সীমিত|আবেদন করুন
+অনলাইন কোর্স|ওয়েব ডিজাইন শিখুন|৮ সপ্তাহে প্রজেক্ট তৈরি|ভর্তি হোন
+ধাপে ধাপে|দ্রুত ওয়েব অ্যাপ বানান|নতুনদের জন্য গাইড|গাইড পড়ুন
+নতুন উদ্বোধন|স্মার্ট ওয়ার্কস্পেস|একসাথে পরিকল্পনা ও কাজ|ফ্রি ট্রাই
+এখন লাইভ|গেম নাইট|আরও স্ট্রিমের জন্য ফলো করুন|দেখুন
+নতুন ভিডিও|বস ফাইট|নো ড্যামেজ চ্যালেঞ্জ|খেলুন`.split('\n');
+
+        function templateState(d) {
+            const centred = d.layout === 'elegant' || d.layout === 'party';
+            const t = state.lang === 'bn' ? BN[DESIGNS.indexOf(d)].split('|') : null;
+            return Object.assign({}, state, d, t ? { badge:t[0], title:t[1], sub:t[2], cta:t[3], font:'Hind Siliguri' } : {}, { di:DESIGNS.indexOf(d), tx:0, ty:0, channel:'yourbrand.com', ratio:'yt', align: centred ? 'center' : 'left',
+                size: d.font === 'Anton' ? 78 : 58, dim:0, radius:16, angle:135, photoOp:35, blur:0, bgSrc:'',
+                showBadge:true, showSub:true, showCta:true, showFooter:true });
+        }
+        function showTemplates(cat) {
+            $('cats').replaceChildren(...['All', ...new Set(DESIGNS.map(d => d.cat))].map(c => {
+                const b = document.createElement('button'); b.type = 'button'; b.className = c === cat ? 'on' : ''; b.textContent = c;
+                b.onclick = () => showTemplates(c); return b;
+            }));
+            $('presetGrid').replaceChildren(...DESIGNS.filter(d => cat === 'All' || d.cat === cat).map(d => {
+                const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `${d.cat}: ${d.title}`);
+                const c = document.createElement('canvas'); b.appendChild(c);
+                draw(c, templateState(d), 480, 270, false);
+                b.onclick = () => { pushUndo(); Object.assign(state, templateState(d), { bgSrc: state.bgSrc }); syncControls(); render(); setStatus('Template applied. Edit the text and colors.'); $('editor').scrollIntoView({ behavior:'smooth' }); };
+                return b;
+            }));
         }
 
-        const PALS=[['#12002f','#6d28d9','#db2777','#fde047'],['#02132b','#0369a1','#0f766e','#67e8f9'],['#2b0505','#b91c1c','#ea580c','#fcd34d'],['#03170f','#047857','#4d7c0f','#f9a8d4'],['#050505','#1f2937','#78350f','#f6d365']];
-        const SCENES={Tech:'city stars waves bokeh mountains spotlight flowers',Gaming:'city spotlight stars confetti bokeh sunset waves',Business:'city waves mountains bokeh spotlight sunset flowers',Birthday:'confetti flowers bokeh stars waves spotlight sunset',Education:'waves flowers stars mountains bokeh confetti city',Holiday:'stars flowers mountains sunset bokeh confetti waves',Sale:'confetti spotlight bokeh waves city stars flowers',Wedding:'flowers bokeh sunset stars waves mountains spotlight',Cinema:'filmstrip spotlight sunset city stars mountains bokeh',Social:'flowers bokeh sunset confetti waves mountains stars'};
-        const tx=(name,badge,title,sub,cta)=>({name,badge,title,sub,cta,channel:'Your Brand'});
-        const EXTRA={Cinema:[tx('Movie premiere','NOW SHOWING','The Last Horizon','Only in cinemas','Book Tickets'),tx('Trailer','OFFICIAL TRAILER','Midnight City','A thriller coming soon','Watch Trailer'),tx('Review','MOVIE REVIEW','Is It Worth Watching?','Our honest verdict','Watch Review'),tx('Movie night','FRIDAY NIGHT','Open Air Cinema','Bring your friends','Reserve Seat'),tx('Short film','SHORT FILM','Letters Never Sent','A story about home','Watch Now')],
-            Social:[tx('New post','NEW POST','Moments That Matter','Swipe to see more','Follow'),tx('Reel','NEW REEL','A Day In My Life','Watch till the end','Play'),tx('Quote','DAILY QUOTE','Start Before You Are Ready','Save this for later','Share'),tx('Giveaway','GIVEAWAY','Win A Surprise Gift','Follow and comment to enter','Join Now'),tx('Live','GOING LIVE','Ask Me Anything','Tonight at 9 PM','Set Reminder')]};
-        const catNames=()=>Object.keys(SCENES);
-        function templateState(cat,i){
-            const own=EXTRA[cat]||PRESETS.filter(p=>(p.cat||'Tech')===cat), p=own[i%own.length];
-            const tier=Math.floor(i/7), scene=SCENES[cat].split(' ')[i%7], c=PALS[(i%7+tier+catNames().indexOf(cat))%5];
-            const cine=cat==='Cinema', social=cat==='Social';
-            return Object.assign({},state,{preset:p.id||cat,badge:p.badge,title:p.title,sub:p.sub,cta:p.cta,channel:p.channel,
-                ratio:social?['sq','ig','story','fbcov','yt'][i%5]:cine?['yt','ig','yt','cover','story'][i%5]:(p.ratio||'yt'),
-                c1:c[0],c2:c[1],c3:c[2],aColor:c[3],tColor:'#ffffff',sColor:'#f1f5f9',art:scene,seed:i*97+catNames().indexOf(cat)*1013+7,tier,
-                layout:'classic',align:cine||social||i%3===2?'center':'left',
-                font:(cine?['Bebas Neue','Playfair Display','Anton','Cormorant Garamond']:['Montserrat','Poppins','Playfair Display','Anton','Archivo Black','Bricolage Grotesque'])[i%(cine?4:6)],
-                size:48,dim:8,angle:100+(i*23)%90,bgSrc:'',showBadge:true,showSub:true,showCta:true,showFooter:true});
+        let textBox = null, logoBox = null, sel = -1;
+        const IMGS = {};
+        function fx(ctx, text, x, y, size, color, effect, accent, maxW) {
+            ctx.save(); ctx.fillStyle = color;
+            const put = (dx = 0, dy = 0) => ctx.fillText(text, x+dx, y+dy, maxW);
+            if (effect === 'shadow') { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = size*.2; ctx.shadowOffsetY = size*.08; }
+            if (effect === 'glow') { ctx.shadowColor = accent; ctx.shadowBlur = size*.45; put(); }
+            if (effect === '3d') { ctx.fillStyle = accent; for (let i = 8; i > 0; i--) put(i*size*.009, i*size*.009); ctx.fillStyle = color; }
+            if (effect === 'outline') { ctx.lineJoin = 'round'; ctx.lineWidth = size*.14; ctx.strokeStyle = accent; ctx.strokeText(text, x, y, maxW); }
+            if (effect === 'gradient') { const g = ctx.createLinearGradient(0, y, 0, y+size); g.addColorStop(0, color); g.addColorStop(1, accent); ctx.fillStyle = g; }
+            if (effect === 'mark') {
+                const tw = Math.min(maxW, ctx.measureText(text).width), lx = ctx.textAlign === 'center' ? x-tw/2 : ctx.textAlign === 'right' ? x-tw : x;
+                ctx.fillStyle = accent; ctx.fillRect(lx-size*.15, y-size*.05, tw+size*.3, size*1.2); ctx.fillStyle = color;
+            }
+            put(); ctx.restore();
         }
-        function showTemplates(cat){
-            $('cats').replaceChildren(...['All',...catNames()].map(c=>{const b=document.createElement('button');b.type='button';b.className='chip-btn'+(c===cat?' on':'');b.textContent=c==='All'?'All':c+' (35)';b.onclick=()=>showTemplates(c);return b;}));
-            const cards=[];
-            (cat==='All'?catNames():[cat]).forEach(name=>{for(let i=0;i<35;i++){
-                const t=templateState(name,i), r=RATIOS.find(x=>x.id===t.ratio)||RATIOS[0];
-                const b=document.createElement('button');b.type='button';b.title=`${name} ${i+1}: ${t.art}${i>=28?' (Pro)':''}`;b.setAttribute('aria-label',b.title);
-                const c=document.createElement('canvas');b.appendChild(c);
-                b.paint=()=>draw(c,t,320,Math.round(320*r.h/r.w),false);
-                b.onclick=()=>{pushUndo();Object.assign(state,templateState(name,i),{bgSrc:state.bgSrc});syncControls();render();setStatus('Template applied. Edit the text and colors.');$('editor').scrollIntoView({behavior:'smooth'});};
-                cards.push(b);
-            }});
-            $('presetGrid').replaceChildren(...cards);
-            const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.paint();io.unobserve(e.target);}}),{root:$('presetGrid'),rootMargin:'200px'});
-            cards.forEach(b=>io.observe(b));
+        function elBox(ctx, e, w, h) {
+            const m = Math.min(w, h), z = m*e.size/100;
+            if (e.type === 'text') { ctx.font = `700 ${z}px "${e.font}", "Hind Siliguri", sans-serif`; return [ctx.measureText(e.text).width, z*1.3]; }
+            if (e.type === 'image') { const i = IMGS[e.img], r = i && i.naturalWidth ? i.naturalHeight/i.naturalWidth : 1; return [z*2, z*2*r]; }
+            return [z, z];
+        }
+        function drawEls(canvas, s) {
+            const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+            s.els.forEach(e => {
+                const [bw, bh] = elBox(ctx, e, w, h);
+                ctx.save(); ctx.translate(e.x*w, e.y*h); ctx.rotate(e.rot*Math.PI/180); ctx.globalAlpha = e.alpha/100; ctx.fillStyle = e.color;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                if (e.type === 'text') fx(ctx, e.text, 0, 0, bh/1.3, e.color, e.effect, s.aColor, w*2);
+                else if (e.type === 'image') { if (IMGS[e.img] && IMGS[e.img].naturalWidth) ctx.drawImage(IMGS[e.img], -bw/2, -bh/2, bw, bh); }
+                else if (e.text === 'box') ctx.fillRect(-bw/2, -bh/2, bw, bh);
+                else if (e.text === 'circle') { ctx.beginPath(); ctx.arc(0, 0, bw/2, 0, 7); ctx.fill(); }
+                else { ctx.font = `${bw*.9}px sans-serif`; ctx.fillText(e.text, 0, 0); }
+                ctx.restore();
+            });
         }
 
         function wrapLines(ctx, text, maxW) {
@@ -710,6 +836,7 @@
         function exportCanvas() {
             const r = getRatio(), canvas = document.createElement('canvas');
             draw(canvas, state, r.w, r.h, true);
+            drawEls(canvas, state);
             const ext = state.fmt === 'image/jpeg' ? 'jpg' : state.fmt === 'image/webp' ? 'webp' : 'png';
             canvas.toBlob(blob => {
                 if (!blob) return setStatus('Download failed. Try a smaller size.');
@@ -738,6 +865,7 @@
         }
 
         populateSelects();
+        Object.assign(state, templateState(DESIGNS[0]));
         syncControls();
         render();
         renderDrafts();
@@ -774,6 +902,58 @@
         $('redoBtn').addEventListener('click', () => { if (!redoStack.length) return; history.push(JSON.stringify(state)); Object.assign(state, JSON.parse(redoStack.pop())); syncControls(); render(); setStatus('Redid change.'); });
 
         $('dlBtn').addEventListener('click', exportCanvas);
+        const add = o => { pushUndo(); state.els.push(Object.assign({ x:.5, y:.5, size:12, rot:0, alpha:100, color:'#ffffff', text:'', font:'Poppins', effect:'none' }, o)); sel = state.els.length-1; render(); };
+        $('addText').onclick = () => add({ type:'text', text: state.lang === 'bn' ? 'আপনার লেখা' : 'Your text', font: state.lang === 'bn' ? 'Hind Siliguri' : 'Poppins', effect:'shadow' });
+        $('addImg').onclick = () => $('imgIn').click();
+        $('imgIn').onchange = e => { [...e.target.files].forEach(f => {
+            const rd = new FileReader();
+            rd.onload = () => { const key = 'i' + Date.now() + Math.random(), i = new Image(); i.onload = () => add({ type:'image', img:key, size:18 }); i.src = rd.result; IMGS[key] = i; };
+            rd.readAsDataURL(f);
+        }); e.target.value = ''; };
+        ['box','circle','★','❤️','✨','🔥','🎉','🎁','🌸','🎓','🛒','📞','📍','✅','👉','⚽'].forEach(v => {
+            const b = document.createElement('button'); b.type = 'button'; b.textContent = v === 'box' ? '■' : v === 'circle' ? '●' : v;
+            b.setAttribute('aria-label', `Add ${v}`);
+            b.onclick = () => add({ type:'sticker', text:v, color:state.aColor, size:16 });
+            $('stickers').appendChild(b);
+        });
+        [['elText','text'],['elColor','color'],['elSize','size'],['elRot','rot'],['elAlpha','alpha'],['elFont','font'],['elEffect','effect']].forEach(([id,k]) => {
+            $(id).addEventListener('input', () => { const e = state.els[sel]; if (!e) return; e[k] = ['size','rot','alpha'].includes(k) ? +$(id).value : $(id).value; render(); });
+        });
+        $('elDel').onclick = () => { pushUndo(); state.els.splice(sel, 1); sel = -1; render(); };
+        $('elDup').onclick = () => { const e = state.els[sel]; if (e) add({ ...e, x:e.x+.04, y:e.y+.04 }); };
+        const move = d => { const j = sel+d; if (j < 0 || j >= state.els.length) return; pushUndo(); [state.els[sel], state.els[j]] = [state.els[j], state.els[sel]]; sel = j; render(); };
+        $('elUp').onclick = () => move(1); $('elDown').onclick = () => move(-1);
+        $('hEffect').onchange = () => { state.effect = $('hEffect').value; render(); };
+        document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+            pushUndo(); state.lang = b.dataset.lang;
+            document.querySelectorAll('[data-lang]').forEach(x => x.classList.toggle('on', x === b));
+            const t = templateState(DESIGNS[state.di]);
+            Object.assign(state, { badge:t.badge, title:t.title, sub:t.sub, cta:t.cta, font:t.font });
+            syncControls(); render(); showTemplates('All');
+        });
+        let drag = null;
+        const point = e => {
+            const c = $('cv'), r = c.getBoundingClientRect(), k = Math.min(r.width/c.width, r.height/c.height);
+            return [(e.clientX - r.left - (r.width - c.width*k)/2)/k, (e.clientY - r.top - (r.height - c.height*k)/2)/k];
+        };
+        const inside = (b, x, y) => b && x >= b[0] && x <= b[0]+b[2] && y >= b[1] && y <= b[1]+b[3];
+        $('bannerCard').style.touchAction = 'none';
+        $('bannerCard').addEventListener('pointerdown', ev => {
+            const c = $('cv'), [x, y] = point(ev), ctx = c.getContext('2d');
+            let i = state.els.length-1;
+            for (; i >= 0; i--) { const e = state.els[i], [bw, bh] = elBox(ctx, e, c.width, c.height); if (inside([e.x*c.width-bw/2, e.y*c.height-bh/2, bw, bh], x, y)) break; }
+            sel = i; pushUndo();
+            drag = i >= 0 ? { o:state.els[i], a:'x', b:'y' } : inside(logoBox, x, y) ? { o:state, a:'lx', b:'ly' } : inside(textBox, x, y) ? { o:state, a:'tx', b:'ty' } : null;
+            if (drag) { drag.x = x; drag.y = y; drag.u = drag.o[drag.a]; drag.v = drag.o[drag.b]; $('bannerCard').setPointerCapture(ev.pointerId); }
+            render();
+        });
+        $('bannerCard').addEventListener('pointermove', ev => {
+            if (!drag) return;
+            const c = $('cv'), [x, y] = point(ev);
+            drag.o[drag.a] = drag.u + (x - drag.x)/c.width; drag.o[drag.b] = drag.v + (y - drag.y)/c.height; render();
+        });
+        ['pointerup','pointercancel'].forEach(n => $('bannerCard').addEventListener(n, () => { drag = null; }));
+        if (document.fonts) ['Hind Siliguri','Noto Serif Bengali','Baloo Da 2','Galada','Pacifico'].forEach(f => document.fonts.load(`700 40px "${f}"`, 'বাংলা Aa').then(render));
         [['tColor','tColor'],['sColor','sColor'],['aColor','aColor'],['logoPos','logoPos'],['bLayout','layout'],['logoSize','logoSize']].forEach(([id, key]) => {
             $(id).addEventListener('input', () => { state[key] = $(id).value; render(); });
         });
@@ -810,7 +990,7 @@
         $('resetBtn').addEventListener('click', () => {
             pushUndo();
             const p = PRESETS[0];
-            Object.assign(state, { preset:p.id, badge:p.badge, channel:p.channel, title:p.title, sub:p.sub, cta:p.cta, align:'left', showBadge:true, showSub:true, showCta:true, showFooter:true, showGuides:false, ratio:p.ratio, font:'Montserrat', size:38, radius:18, angle:135, c1:p.c1, c2:p.c2, c3:p.c3, photoOp:28, blur:0, dim:25, fmt:'image/png', qual:92, bgSrc:'', art:'', tier:0, layout:'classic' });
+            Object.assign(state, { preset:p.id, badge:p.badge, channel:p.channel, title:p.title, sub:p.sub, cta:p.cta, align:'left', showBadge:true, showSub:true, showCta:true, showFooter:true, showGuides:false, ratio:p.ratio, font:'Montserrat', size:38, radius:18, angle:135, c1:p.c1, c2:p.c2, c3:p.c3, photoOp:28, blur:0, dim:25, fmt:'image/png', qual:92, bgSrc:'' });
             $('bBgInput').value = ''; syncControls(); render(); setStatus('Studio reset.');
         });
     })();
