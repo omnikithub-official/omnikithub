@@ -154,8 +154,18 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
     <div class="quick">
       <button type="button" class="btn" id="camBtn">📷 Take a photo</button>
       <button type="button" class="btn" id="coverBtn">📘 Add cover page</button>
-      <button type="button" class="btn" id="bmBtn">⭐ Bookmark this tool</button>
-      <input type="file" id="camInput" accept="image/*" capture="environment" hidden>
+      <button type="button" class="btn" id="idxBtn" aria-pressed="false">📑 Add index page</button>
+<button type="button" class="btn" id="bmBtn">⭐ Bookmark this tool</button>
+      <div id="coverForm" hidden style="border:1px solid #94a3b8;border-radius:12px;padding:12px;margin:10px 0;text-align:left">
+<input id="cvTitle" placeholder="Title / শিরোনাম (required)" style="width:100%;box-sizing:border-box;padding:9px;margin:4px 0;border:1px solid #94a3b8;border-radius:8px;background:transparent;color:inherit">
+<input id="cvSub" placeholder="Subject or course / বিষয়" style="width:100%;box-sizing:border-box;padding:9px;margin:4px 0;border:1px solid #94a3b8;border-radius:8px;background:transparent;color:inherit">
+<input id="cvName" placeholder="Name, ID, department / নাম, আইডি" style="width:100%;box-sizing:border-box;padding:9px;margin:4px 0;border:1px solid #94a3b8;border-radius:8px;background:transparent;color:inherit">
+<input id="cvOrg" placeholder="Institution / প্রতিষ্ঠান" style="width:100%;box-sizing:border-box;padding:9px;margin:4px 0;border:1px solid #94a3b8;border-radius:8px;background:transparent;color:inherit">
+<label style="display:block;margin:6px 0">Cover image (optional) <input type="file" id="cvImg" accept="image/*"></label>
+<label>Style <select id="cvStyle"><option value="#1e3a8a">Blue</option><option value="#065f46">Green</option><option value="#7f1d1d">Maroon</option><option value="#111827">Black</option></select></label>
+<button type="button" class="btn btn-primary" id="cvSave">Save cover page</button>
+</div>
+<input type="file" id="camInput" accept="image/*" capture="environment" hidden>
     </div>
     <div class="quick" aria-label="Quick presets">
       <button type="button" class="btn" data-preset="a4,portrait,1,14,high,contain,0,color">🎓 Assignment</button>
@@ -319,6 +329,45 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
     paint();
   }
 
+  // ---- Cover and index pages ----
+  let cover = null, withIndex = false;
+  const IDX_ROWS = 24;
+  const pageCanvas = () => { const c = document.createElement('canvas'); c.width = 1240; c.height = 1754; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1240, 1754); return [c, x]; };
+  function drawCover(o){
+    const [c, x] = pageCanvas();
+    x.fillStyle = o.color; x.fillRect(0, 0, 1240, 36); x.fillRect(0, 1718, 1240, 36);
+    x.strokeStyle = o.color; x.lineWidth = 4; x.strokeRect(70, 90, 1100, 1574);
+    x.textAlign = 'center';
+    const line = (t, y, font, col) => { if (!t) return; x.font = font + ' "Hind Siliguri", "Noto Sans Bengali", sans-serif'; x.fillStyle = col; x.fillText(t, 620, y, 1000); };
+    line(o.org, 210, 'bold 44px', '#334155');
+    line(o.title, 340, 'bold 76px', o.color);
+    line(o.sub, 430, '44px', '#334155');
+    if (o.img){ const k = Math.min(940 / o.img.naturalWidth, 800 / o.img.naturalHeight), w = o.img.naturalWidth * k, h = o.img.naturalHeight * k; x.drawImage(o.img, 620 - w / 2, 920 - h / 2, w, h); }
+    line(o.name, o.img ? 1430 : 1000, 'bold 46px', '#0f172a');
+    line(new Date().toLocaleDateString('en', { dateStyle: 'long' }), o.img ? 1520 : 1100, '38px', '#64748b');
+    return c;
+  }
+  function drawIndex(entries, part){
+    const [c, x] = pageCanvas(), col = cover ? cover.color : '#1e3a8a';
+    x.fillStyle = col; x.fillRect(0, 0, 1240, 36);
+    x.font = 'bold 64px sans-serif'; x.textAlign = 'center'; x.fillText('Index / সূচিপত্র', 620, 170);
+    const row = (a, b, p, y) => { x.textAlign = 'left'; x.fillText(a, 110, y, 90); x.fillText(b, 220, y, 780); x.textAlign = 'right'; x.fillText(p, 1130, y); x.fillRect(100, y + 18, 1040, 2); };
+    x.font = 'bold 34px sans-serif'; row('No.', 'Title', 'Page', 270);
+    x.font = '32px "Hind Siliguri", "Noto Sans Bengali", sans-serif'; x.fillStyle = '#0f172a';
+    entries.forEach((e, i) => row(String(part * IDX_ROWS + i + 1), e[0], String(e[1]), 340 + i * 56));
+    return c;
+  }
+  // full pages that go before the images: cover first, then the index
+  function frontPages(per){
+    const out = cover ? [drawCover(cover)] : [];
+    if (withIndex){
+      const n = Math.ceil(items.length / IDX_ROWS), start = out.length + n;
+      for (let p = 0; p < n; p++) out.push(drawIndex(items.slice(p * IDX_ROWS, (p + 1) * IDX_ROWS).map((it, i) =>
+        [it.name.replace(/\.[^.]+$/, ''), start + Math.floor((p * IDX_ROWS + i) / per) + 1]), p));
+    }
+    return out;
+  }
+
   // ---- Items ----
   let items = [];
   let busy = false;
@@ -414,9 +463,19 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
       e.className = 'empty-state';
       e.textContent = 'No images yet. Upload photos above to reorder, rotate and convert them to PDF.';
       previewGrid.appendChild(e);
+      if (cover){ e.textContent = 'Cover page saved. Now add your images.'; }
       convertBtn.disabled = true; printBtn.disabled = true;
       return;
     }
+    const extra = (label, src, remove) => {
+      const card = document.createElement('div'); card.className = 'preview-thumb';
+      const wrap = document.createElement('div'); wrap.className = 'thumb-img-wrap';
+      const im = document.createElement('img'); im.src = src; im.alt = label; wrap.appendChild(im);
+      const t = document.createElement('div'); t.className = 'thumb-title'; t.textContent = label;
+      card.append(wrap, t, mkBtn('✕', 'thumb-btn del', 'Remove ' + label, remove)); previewGrid.appendChild(card);
+    };
+    if (cover) extra('Cover page', drawCover(cover).toDataURL('image/jpeg', 0.6), () => { cover = null; renderGrid(); });
+    if (withIndex) frontPages(perPageSelect.value === 'fit' || pageSizeSelect.value === 'fit' ? 1 : Number(perPageSelect.value)).slice(cover ? 1 : 0).forEach(c => extra('Index page', c.toDataURL('image/jpeg', 0.6), () => setIndex(false)));
     items.forEach((it, idx) => {
       const card = document.createElement('div'); card.className = 'preview-thumb';
       const wrap = document.createElement('div'); wrap.className = 'thumb-img-wrap';
@@ -429,6 +488,7 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
         mkBtn('←', 'thumb-btn', 'Move left', () => moveItem(idx, -1), idx === 0),
         mkBtn('↻', 'thumb-btn', 'Rotate 90°', () => rotateItem(idx)),
         mkBtn('→', 'thumb-btn', 'Move right', () => moveItem(idx, 1), idx === items.length - 1),
+        mkBtn('✎', 'thumb-btn', 'Rename (shown in the index)', () => { const n = prompt('Name for the index', it.name); if (n && n.trim()){ it.name = n.trim(); renderGrid(); } }),
         mkBtn('✕', 'thumb-btn del', 'Remove', () => removeItem(idx))
       );
       card.draggable = true;
@@ -476,7 +536,7 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
         const yB = pageH - s.yTop - s.hPt;
         cmds += 'q ' + s.wPt.toFixed(2) + ' 0 0 ' + s.hPt.toFixed(2) + ' ' + s.xPt.toFixed(2) + ' ' + yB.toFixed(2) + ' cm /Im' + s.idx + ' Do Q\n';
       });
-      if (pageNumChk.checked){
+      if (pageNumChk.checked && !(cover && p === 0)){
         const label = 'Page ' + (p + 1) + ' of ' + recs.length;
         const x = pageW / 2 - label.length * 2.25;
         cmds += 'BT /F1 9 Tf ' + x.toFixed(2) + ' 14 Td (' + label + ') Tj ET\n';
@@ -532,6 +592,11 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
     const per = fit ? 1 : Number(perPageSelect.value);
     const m = Number(marginSelect.value) * 2.83465, foot = pageNumChk.checked ? 18 : 0, gap = 10;
     const pages = [], sizes = [];
+    for (const c of frontPages(per)){
+      const jpg = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', q.q))).arrayBuffer());
+      const [W, H] = PAPER[pageSizeSelect.value] || PAPER.a4, k = Math.min(W / c.width, H / c.height), w = c.width * k, h = c.height * k;
+      pages.push([{ idx: 0, pxW: c.width, pxH: c.height, jpg, wPt: w, hPt: h, xPt: (W - w) / 2, yTop: (H - h) / 2 }]); sizes.push([W, H]);
+    }
     for (let i = 0; i < items.length; i += per){
       say('Processing image ' + (i + 1) + ' of ' + items.length + '...');
       await tick();
@@ -635,8 +700,9 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
     if (!items.length) return;
     const bw = $('print-color-mode').value === 'bw';
     const margin = parseFloat(marginSelect.value) || 0;
-    const html = items.map((it, i) => {
-      const src = getRotatedCanvas(it, 1200).toDataURL('image/jpeg', 0.88);
+    const front = frontPages(1).map(c => '<div class="pb"><img src="' + c.toDataURL('image/jpeg', 0.9) + '" alt=""></div>').join('');
+    const html = front + items.map((it, i) => {
+      const src = prepare(it, 1200, 0).toDataURL('image/jpeg', 0.88);
       const cap = document.createElement('div'); cap.textContent = (i + 1) + '. ' + it.name;
       return '<div class="pb"><div class="cap">' + cap.innerHTML + '</div><img src="' + src + '" alt=""></div>';
     }).join('');
@@ -657,7 +723,9 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
   clearBtn.addEventListener('click', () => {
     items.forEach(it => URL.revokeObjectURL(it.url));
     items = [];
-    renderGrid();
+    cover = null;
+    ['cvTitle','cvSub','cvName','cvOrg','cvImg'].forEach(id => $(id).value = '');
+    setIndex(false);
     say('Reset complete.');
   });
 
@@ -673,25 +741,21 @@ button:focus-visible,select:focus-visible,.dropzone:focus-visible{outline:3px so
     say(/Android|iPhone|iPad/i.test(ua) ? 'Open your browser menu and choose Bookmark or Add to Home screen.'
       : 'Press ' + (/Mac/i.test(ua) ? 'Cmd' : 'Ctrl') + ' + D to bookmark this tool.');
   });
-  $('coverBtn').addEventListener('click', () => {
-    if (items.length >= MAX_IMAGES) return say('You can add up to ' + MAX_IMAGES + ' images.');
-    const title = prompt('Title (for example: Physics Assignment 2)');
-    if (!title) return;
-    const who = prompt('Your name, ID or department (optional)') || '';
-    const c = document.createElement('canvas'); c.width = 1240; c.height = 1754;
-    const x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
-    x.strokeStyle = '#1e293b'; x.lineWidth = 6; x.strokeRect(60, 60, 1120, 1634);
-    x.fillStyle = '#0f172a'; x.textAlign = 'center';
-    x.font = 'bold 72px sans-serif'; x.fillText(title, 620, 700, 1000);
-    x.font = '42px sans-serif'; x.fillText(who, 620, 830, 1000);
-    x.fillText(new Date().toLocaleDateString('en', { dateStyle: 'long' }), 620, 920, 1000);
-    c.toBlob(async blob => {
-      await addFiles([new File([blob], 'Cover page.png', { type: 'image/png' })]);
-      items.unshift(items.pop()); renderGrid();
-      say('Cover page added as the first page. Use 1 image per page to keep it on its own page.');
-    });
+  $('coverBtn').addEventListener('click', () => { $('coverForm').hidden = !$('coverForm').hidden; });
+  $('cvSave').addEventListener('click', async () => {
+    const title = $('cvTitle').value.trim();
+    if (!title) return say('Please write a title for the cover page.');
+    let img = cover ? cover.img : null;
+    const f = $('cvImg').files[0];
+    if (f){ try{ img = (await loadImageElement(f)).img; }catch(_){ return say('The cover image could not be read. Please use JPG or PNG.'); } }
+    try{ await document.fonts.ready; }catch(_){}
+    cover = { title, img, sub: $('cvSub').value.trim(), name: $('cvName').value.trim(), org: $('cvOrg').value.trim(), color: $('cvStyle').value };
+    $('coverForm').hidden = true; renderGrid();
+    say(items.length ? 'Cover page saved. It will be the first page.' : 'Cover page saved. Now add your images.');
   });
+  function setIndex(on){ withIndex = on; $('idxBtn').setAttribute('aria-pressed', String(on)); $('idxBtn').textContent = on ? '📑 Index page: ON' : '📑 Add index page'; renderGrid(); }
+  $('idxBtn').addEventListener('click', () => { setIndex(!withIndex); say(withIndex ? 'Index page added after the cover.' : 'Index page removed.'); });
+  ['perPageSelect', 'pageSizeSelect'].forEach(id => $(id).addEventListener('change', renderGrid));
   window.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !convertBtn.disabled) { e.preventDefault(); convertBtn.click(); }
   });
