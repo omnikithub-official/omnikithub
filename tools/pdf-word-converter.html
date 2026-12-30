@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF to Word Converter with OCR: Free, No Signup</title>
+<title>Free PDF to Word Converter — OCR, No Signup</title>
 <meta name="description" content="Extract PDF text to an editable DOCX, OCR scanned pages or turn Word and text into PDF. Free, private browser processing with no watermark.">
 <meta name="keywords" content="pdf to word converter, free pdf to docx, ocr pdf to text, scanned pdf to word, word to pdf, text to pdf, private pdf converter">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -74,6 +74,17 @@
 #ed{height:360px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .article{margin:30px auto}.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--card-border);padding:8px;text-align:left}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* premium layer */
+main.container{max-width:980px}.t-hero{text-align:center;padding:34px 0 10px}
+.t-hero h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-1.2px}.t-hero p{margin:10px auto 0;font-size:1.05rem}
+.chips,.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.chips span{padding:6px 14px;border-radius:999px;border:1px solid var(--card-border);background:var(--bg-surface);font-size:.82rem;font-weight:700}
+.panel{border-radius:24px;padding:clamp(16px,4vw,32px)}
+.drop{padding:52px 18px;border-radius:20px;transition:transform .15s}.drop:hover,.drop.over{transform:translateY(-2px)}
+.drop strong{font-size:1.3rem}.drop strong:before{content:"⬆";display:block;width:56px;height:56px;line-height:56px;margin:0 auto 12px;border-radius:16px;background:var(--accent-color);color:#fff}
+.steps b{flex:1 1 200px;padding:14px;border-radius:14px;background:var(--bg-surface);border:1px solid var(--card-border);text-align:center;font-size:.9rem}
+.panel button:focus-visible,.drop:focus-visible{outline:3px solid var(--accent-color);outline-offset:2px}
 </style>
 </head>
 <body class="light-theme">
@@ -86,9 +97,11 @@
 <main class="container">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / PDF &amp; Word Converter</nav>
   <section class="t-hero">
-    <h1>PDF to Word Converter</h1>
-    <p>Turn PDF text into editable documents, read scanned pages with OCR, or create a PDF from Word and text.</p>
+    <h1>Free PDF to Word Converter</h1>
+    <p>Turn PDF into editable Word, or Word and text into PDF, right in your browser.</p>
+    <div class="chips"><span>No signup</span><span>No watermark</span><span>Files stay on your device</span><span>OCR for scans</span></div>
   </section>
+  <div class="steps"><b>1. Upload your file</b><b>2. Check and edit the text</b><b>3. Download</b></div>
 
   <section class="panel" aria-label="Converter">
     <div class="modes" role="group" aria-label="Mode">
@@ -133,6 +146,7 @@
       <button class="btn" id="clr" type="button">Clear</button>
       <button class="btn" id="txt" type="button">Download TXT</button>
       <button class="btn" id="md" type="button">Download Markdown</button>
+      <button class="btn" id="img" type="button">Word with original look</button>
       <button class="btn p" id="dl" type="button">Download Word (.docx)</button>
     </div>
     <div class="fb">Was this tool helpful? <button class="btn" id="up" type="button" aria-label="Helpful">👍</button><button class="btn" id="dn" type="button" aria-label="Not helpful">👎</button><span id="fbm"></span></div>
@@ -140,6 +154,8 @@
   </section>
 
   <article class="article"><h2>Free PDF to Word converter with OCR</h2><p>Retyping a report or scanned notice takes time and invites mistakes. This free PDF to Word converter extracts the words into an editor where you can check and tidy them before saving a DOCX file. It can also turn a DOCX, a text file or your own writing into a PDF.</p><p>There is no account and no watermark. Documents are processed in your browser. It is important to know the scope: this is a text converter. It suits letters, articles, notes and reports made mostly of paragraphs. It does not recreate a designed page with pictures, complex tables or columns.</p><h2>How to convert PDF to Word</h2><p><strong>Step 1:</strong> Select PDF to Word and add one or more files. To read only part of a document, enter a range such as 1-3, 5 before uploading.</p><p><strong>Step 2:</strong> For a normal PDF, wait for the text to appear. If it is a scan, turn on OCR and choose the matching language.</p><p><strong>Step 3:</strong> Compare the text with the source. Use find and replace or the cleanup buttons to remove unwanted breaks and page numbers.</p><p><strong>Step 4:</strong> Name the file and download DOCX, TXT or Markdown. With page markers enabled, the DOCX starts a new page at each source page marker.</p><h2>How to create a PDF from Word or text</h2><p>Switch to Word to PDF, then upload DOCX or TXT, or type in the box. Choose paper size, font size and margins. Latin text downloads directly. Text with scripts such as Arabic, Bengali, Chinese or Hindi opens a print window so the browser can draw the letters properly. Select Save as PDF there.</p><p>The older binary DOC format is not supported. Open it in a word processor and save it as DOCX first. Formatting and pictures inside an uploaded Word document are not preserved.</p><h2>Key features</h2><h3>Editable results</h3><p>Fix recognition errors before downloading. Join wrapped lines, normalise spacing, remove standalone page numbers and undo a cleanup if it removed something useful.</p><h3>OCR in twelve languages</h3><p>Choose among widely used languages including English, Spanish, French, Arabic, Hindi, Chinese and Japanese. Clear, straight pages give better recognition than blurred phone pictures.</p><h3>Comfortable repeat work</h3><p>Your text draft stays in this browser, so an accidental refresh does not have to erase it. Read aloud can help you spot strange words while proofreading, when your device provides a suitable voice.</p><h2>Our tool compared with paid alternatives</h2><p>Capabilities vary, so check any provider before buying.</p><div class="tw"><table><tr><th>Feature</th><th>OmniKitHub</th><th>Typical paid converter</th></tr><tr><td>Price</td><td>Free</td><td>Subscription or licence</td></tr><tr><td>Signup</td><td>Not required</td><td>Often required</td></tr><tr><td>Processing</td><td>Your browser</td><td>Desktop or remote server</td></tr><tr><td>Editable text</td><td>Yes</td><td>Yes</td></tr><tr><td>OCR</td><td>Included</td><td>Often included</td></tr><tr><td>Layout reconstruction</td><td>No</td><td>Often available</td></tr><tr><td>Best for</td><td>Simple text reuse</td><td>Complex business documents</td></tr></table></div><h2>Real-world use cases</h2><p><strong>Students</strong> can pull passages from study material for personal notes. <strong>Office staff</strong> can update a letter when the original document is missing. <strong>Researchers</strong> can make scanned reference pages searchable as text.</p><p><strong>Writers</strong> can turn plain drafts into shareable PDF files. <strong>Small businesses</strong> can reuse wording from an old policy or notice. Respect copyright and permission rules when copying material that belongs to someone else.</p><h2>Improve OCR accuracy</h2><p>Scan at about 300 DPI in even light. Keep the page flat and upright, crop dark borders and choose the correct language. OCR may confuse similar letters and digits, such as O and zero or l and one. Check names, dates, prices, account numbers and quotations carefully.</p><p>Handwriting, decorative type and faded stamps can be difficult. Tables may be read in an unexpected order. Process a few pages at a time when using a phone.</p><h2>Privacy and security</h2><p>The converter code does not upload your selected document to our server. It downloads libraries, language data and, for some printed scripts, fonts from third-party networks. Those services receive normal connection information. The site also uses Google Analytics.</p><p>Draft text is saved locally. Press Clear on a shared computer and remove downloaded copies. Only open files from people you trust, and keep your browser updated. A converter does not replace malware scanning or secure document storage.</p><h2>Fix common conversion problems</h2><p>If no text appears, the pages are probably images, so use OCR. If letters are garbled even though the PDF looks correct, the file may contain an unusual font map; OCR can read the visible page instead. If line breaks interrupt sentences, use Join broken lines and review headings afterwards. For a slow conversion, cancel and select a smaller page range. If a required library does not load, check your connection and reload. When the recipient needs identical formatting, ask for the original Word file or use software designed to rebuild layouts.</p><h2>Which output format should you choose?</h2><p>Choose DOCX when you plan to continue writing, add headings or share a draft for comments. It opens in common word processors. Choose TXT for the smallest and simplest file, especially when you will paste the words into another system. Markdown is convenient for documentation and websites that already use that format. Choose PDF when the text is finished and you want a consistent file to send or print. Before sharing any result, open the downloaded copy once, scroll through every page and compare important details with the source. Keep the original file, because it remains the authoritative version if a question about wording or layout comes up later.</p><h2>Frequently asked questions</h2><details><summary>Does the converter keep my PDF layout?</summary><p>No. It extracts text. Images, tables, columns and exact fonts are not rebuilt.</p></details><details><summary>Are my files uploaded?</summary><p>No. Files are processed in your browser. Libraries and OCR language data are downloaded from third-party networks.</p></details><details><summary>Can it read scanned PDFs?</summary><p>Yes. Turn on OCR and select the language. Always proofread the result.</p></details><details><summary>Which files can become PDF?</summary><p>Upload DOCX or TXT files, or type in the editor. Only text is kept.</p></details><details><summary>Why does non-Latin text open a print window?</summary><p>Your browser can shape those scripts correctly. Choose Save as PDF in the print window.</p></details><details><summary>Can I open a password protected PDF?</summary><p>No. Remove the protection first, only if you have permission.</p></details><details><summary>Is there a page limit?</summary><p>The tool sets none, but large files and OCR depend on your device memory.</p></details></article>
+<section class="panel"><h2>Two ways to get a Word file</h2><p><b>Download Word</b> gives you editable text with paragraphs kept as closely as possible. <b>Word with original look</b> places each PDF page in the document as a picture, so fonts, tables and images look like the original, but the text cannot be edited. Password-protected PDFs open after you enter the password.</p></section>
+
 <section class="container related" aria-label="Related tools"><h2>Related tools</h2><div class="rel-grid"><a class="rel-card" href="image-to-pdf.html"><span>🖼️</span><b>Image to PDF</b><small>Turn photos into one PDF</small></a><a class="rel-card" href="pdf-merger.html"><span>📎</span><b>PDF Merger</b><small>Combine PDFs into one file</small></a><a class="rel-card" href="document-formatter.html"><span>📝</span><b>Assignment Formatter</b><small>Cover page, headings and PDF export</small></a><a class="rel-card" href="word-counter.html"><span>🔢</span><b>Word Counter</b><small>Words, characters and reading time</small></a></div></section>
 </main>
 
@@ -184,7 +200,7 @@
   function setMode(m){
     if(busy)return;mode=m;files=[];say('');prog(null);count();
     $('m1').setAttribute('aria-pressed',m==='p2w');$('m2').setAttribute('aria-pressed',m==='w2p');
-    $('o1').hidden=m!=='p2w';$('o2').hidden=m!=='w2p';$('txt').hidden=$('md').hidden=m!=='p2w';
+    $('o1').hidden=m!=='p2w';$('o2').hidden=m!=='w2p';$('txt').hidden=$('md').hidden=$('img').hidden=m!=='p2w';
     $('dt').textContent=m==='p2w'?'Upload PDF file(s)':'Upload Word (.docx) or text (.txt)';
     $('fi').accept=m==='p2w'?'.pdf':'.txt,.docx';
     ed.placeholder=m==='p2w'?'Extracted text appears here…':'Type or paste text, or upload a .docx / .txt file…';
@@ -195,9 +211,14 @@
 
   function pages(str,n){var s=new Set(),c=(str||'').trim();if(!c){for(var i=1;i<=n;i++)s.add(i);return s}
     c.split(',').forEach(function(p){var m=p.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);if(!m)return;var a=+m[1],b=m[2]?+m[2]:a;if(a>b){var t=a;a=b;b=t}for(var i=Math.max(a,1);i<=Math.min(b,n);i++)s.add(i)});return s}
+  async function openPdf(f){
+    await lib('pdfjs');
+    var task=pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false});
+    task.onPassword=function(update,reason){var p=window.prompt(reason===2?'Wrong password. Try again:':'This PDF is password protected. Enter the password:');if(p===null)task.destroy();else update(p)};
+    return task.promise}
   async function readPdf(f){
     await lib('pdfjs');
-    var pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
+    var pdf=await openPdf(f);
     var list=Array.from(pages($('rng').value,pdf.numPages)).sort(function(a,b){return a-b});
     if(!list.length)throw new Error('No valid pages in that range. This PDF has '+pdf.numPages+' page(s).');
     var ocr=$('ocr').checked,out='';if(ocr)await lib('tess');
@@ -219,7 +240,18 @@
         });
         t=(r&&r.data&&r.data.text||'').trim();
       }
-      else{var tc=await pg.getTextContent();t=tc.items.map(function(i){return i.str+(i.hasEOL?'\n':' ')}).join('').replace(/ +\n/g,'\n').trim()}
+      else{
+        var tc=await pg.getTextContent(),ly=null,lh=0,end=0;
+        tc.items.forEach(function(i){
+          if(!i.str){if(i.hasEOL&&!/\n$/.test(t))t+='\n';return}
+          var x=i.transform[4],y=i.transform[5],h=i.height||lh;
+          if(i.str.trim()){
+            var big=Math.max(h,lh);
+            if(ly!==null&&Math.abs(y-ly)>big*.5)t=t.replace(/\s+$/,'')+(Math.abs(ly-y)>big*1.9?'\n\n':'\n');
+            else if(ly!==null&&x-end>h*.25&&!/\s$/.test(t))t+=' ';
+            ly=y;lh=h;end=x+i.width}
+          t+=i.str;if(i.hasEOL)t+='\n'});
+        t=t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()}
       out+=($('mk').checked?'--- Page '+n+' ---\n':'')+t+'\n\n';
     }
     prog(100);return out.trim()}
@@ -311,6 +343,38 @@
         if(line)put(line)});
       save(new Blob([await doc.save()],{type:'application/pdf'}),base()+'.pdf');say('✓ PDF downloaded');
     }catch(e){say(e.message||'PDF could not be created.',1)}}
+  async function dlLook(){
+    var list=files.filter(function(f){return /\.pdf$/i.test(f.name)});
+    if(!list.length){say('Upload a PDF first.',1);return}
+    if(busy)return;busy=true;stop=false;$('cancel').hidden=false;
+    try{
+      await lib('jszip');
+      var z=new JSZip(),body='',rels='',n=0,W=0,H=0;
+      for(var i=0;i<list.length;i++){
+        var pdf=await openPdf(list[i]),sel=Array.from(pages($('rng').value,pdf.numPages)).sort(function(a,b){return a-b});
+        for(var k=0;k<sel.length;k++){
+          if(stop)throw new Error('Cancelled.');
+          say('Rendering page '+sel[k]+' of '+pdf.numPages+'…');prog((k+1)/sel.length*100);
+          var pg=await pdf.getPage(sel[k]),one=pg.getViewport({scale:1}),vp=pg.getViewport({scale:2}),c=document.createElement('canvas');
+          c.width=vp.width;c.height=vp.height;
+          await pg.render({canvasContext:c.getContext('2d'),viewport:vp,background:'#fff'}).promise;
+          n++;if(n===1){W=one.width;H=one.height}
+          var r=Math.min(W/one.width,H/one.height)*.98,cx=Math.round(one.width*r*12700),cy=Math.round(one.height*r*12700);
+          z.file('word/media/p'+n+'.jpg',c.toDataURL('image/jpeg',.92).split(',')[1],{base64:true});
+          rels+='<Relationship Id="rId'+n+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/p'+n+'.jpg"/>';
+          body+='<w:p><w:pPr>'+(n>1?'<w:pageBreakBefore/>':'')+'<w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+n+'" name="Page '+n+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+n+'" name="p'+n+'.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+n+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+        }
+      }
+      if(!n)throw new Error('No valid pages in that range.');
+      var head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',O='http://schemas.openxmlformats.org/';
+      z.file('[Content_Types].xml',head+'<Types xmlns="'+O+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+      z.file('_rels/.rels',head+'<Relationships xmlns="'+O+'package/2006/relationships"><Relationship Id="rId1" Type="'+O+'officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+      z.file('word/_rels/document.xml.rels',head+'<Relationships xmlns="'+O+'package/2006/relationships">'+rels+'</Relationships>');
+      z.file('word/document.xml',head+'<w:document xmlns:w="'+O+'wordprocessingml/2006/main" xmlns:r="'+O+'officeDocument/2006/relationships" xmlns:wp="'+O+'drawingml/2006/wordprocessingDrawing" xmlns:a="'+O+'drawingml/2006/main" xmlns:pic="'+O+'drawingml/2006/picture"><w:body>'+body+'<w:sectPr><w:pgSz w:w="'+Math.round(W*20)+'" w:h="'+Math.round(H*20)+'"'+(W>H?' w:orient="landscape"':'')+'/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>');
+      save(await z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}),base()+'-original-look.docx');say('✓ Word file with original look downloaded');
+    }catch(e){say(e.message||'The Word file could not be created.',1)}
+    busy=false;$('cancel').hidden=true;prog(null)}
+  $('img').onclick=dlLook;
   $('dl').onclick=function(){mode==='p2w'?dlDoc():dlPdf()};$('txt').onclick=dlTxt;
   $('copy').onclick=function(){if(!needText())return;(navigator.clipboard?navigator.clipboard.writeText(ed.value):Promise.reject()).then(function(){say('✓ Copied')},function(){ed.select();say('Press Ctrl+C to copy')})};
   $('prn').onclick=function(){if(!needText())return;var f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);
