@@ -587,14 +587,22 @@
           </nav>
 
           <div class="ctrl-body">
-            <!-- TAB 1: TEMPLATES (75 Total) -->
+            <!-- TAB 1: TEMPLATES (400 Total) -->
             <section class="tab-pane active" id="tab-templates">
-              <div class="cat-pills">
-                <button class="cat-pill active" data-cat="vote">Vote (25)</button>
-                <button class="cat-pill" data-cat="hand">Calligraphy (25)</button>
-                <button class="cat-pill" data-cat="waz">Islamic / Waz (25)</button>
+              <div class="cat-pills" style="flex-wrap:wrap">
+                <button class="cat-pill active" data-cat="cinema">Cinema (40)</button>
+                <button class="cat-pill" data-cat="wedding">Wedding (40)</button>
+                <button class="cat-pill" data-cat="birthday">Birthday (40)</button>
+                <button class="cat-pill" data-cat="eid">Eid & Festival (40)</button>
+                <button class="cat-pill" data-cat="mahfil">Islamic Mahfil (40)</button>
+                <button class="cat-pill" data-cat="vote">Election (40)</button>
+                <button class="cat-pill" data-cat="sale">Sale (40)</button>
+                <button class="cat-pill" data-cat="food">Food & Cafe (40)</button>
+                <button class="cat-pill" data-cat="study">Education (40)</button>
+                <button class="cat-pill" data-cat="travel">Travel (40)</button>
+                <input type="hidden" id="fArt">
               </div>
-              <input type="text" class="search-box" id="tplSearch" placeholder="Search 75 templates...">
+              <input type="text" class="search-box" id="tplSearch" placeholder="Search 400 templates...">
               <div class="tpl-grid" id="tplGrid"></div>
             </section>
 
@@ -908,121 +916,59 @@
       const canvas = $('posterCanvas');
       const ctx = canvas.getContext('2d');
 
-      const votePresets = [
-        ['Civic Blue Rally', '#0f172a', '#1d4ed8', '#0284c7', '#f59e0b', 'VOTE FOR PROGRESS', 'Build a Stronger Community Together', 'Honest leadership, modern infrastructure, and equal opportunities for all.', 'VOTE NOW', 'grid'],
-        ['Green Welfare Campaign', '#052e16', '#15803d', '#0d9488', '#fbbf24', 'ELECTORAL CAMPAIGN', 'Green Growth & Clean City', 'Dedicated to healthcare, education, and youth employment.', 'SUPPORT US', 'dots'],
-        ['Crimson Leadership', '#450a0a', '#b91c1c', '#9a3412', '#fde047', 'OFFICIAL CANDIDATE', 'Strong Voice for Ward 05', 'Accountability, safety, and transparent governance from day one.', 'VOTE DEC 29', 'rays'],
-        ['Royal Gold Manifesto', '#1e1b4b', '#312e81', '#0f172a', '#facc15', 'CANDIDATE PROFILE', 'Experience You Can Trust', '15 years of community service, now ready to lead forward.', 'LEADERSHIP', 'none'],
-        ['Sunrise Unity Poster', '#431407', '#ea580c', '#dc2626', '#fef08a', 'UNITY 2026', 'Together We Rise Higher', 'Bridging neighborhoods with action, fairness, and respect.', 'JOIN RALLY', 'rays'],
-        ['নির্বাচনী পোস্টার (বাংলা ১)', '#064e3b', '#047857', '#0f172a', '#fbbf24', 'আসন্ন নির্বাচন ২০২৬', 'উন্নয়ন ও সততার প্রতীক', 'এলাকার সার্বিক উন্নয়ন, শিক্ষা ও নিরাপত্তার লক্ষ্যে আপনার মূল্যবান ভোট দিন।', 'ভোট দিন', 'grid'],
-        ['প্রার্থী পরিচিতি (বাংলা ২)', '#0f172a', '#1e40af', '#312e81', '#38bdf8', 'প্রার্থী পরিচিতি', 'জনগণের পাশে, জনগণের জন্য', 'শিক্ষিত, সৎ ও যোগ্য নেতৃত্ব গড়তে সবাইকে ঐক্যবদ্ধ হওয়ার আহ্বান।', 'সমর্থন দিন', 'dots'],
-        ['ভোটের প্রচারণা (বাংলা ৩)', '#450a0a', '#dc2626', '#7f1d1d', '#fde047', 'ভোট প্রচারণা', 'সমৃদ্ধ সমাজ গড়ার অঙ্গীকার', 'দুর্নীতিমুক্ত প্রশাসন ও আধুনিক নাগরিক সেবা নিশ্চিত করাই আমাদের লক্ষ্য।', 'দোয়া ও ভোট চাই', 'rays'],
-        ['Student Council Slate', '#172554', '#2563eb', '#4f46e5', '#34d399', 'CAMPUS ELECTION', 'Your Voice. Your Campus.', 'Better Wi-Fi, 24/7 library hours, and transparent club funding.', 'VOTE SLATE A', 'grid'],
-        ['Youth Movement Flyer', '#3b0764', '#7e22ce', '#2563eb', '#f472b6', 'YOUTH FIRST', 'Next-Gen Leadership Now', 'Empowering creators, students, and local small businesses.', 'PLEDGE VOTE', 'dots'],
-        ['Women in Leadership', '#4c0519', '#be123c', '#881337', '#fda4af', 'LEADERSHIP 2026', 'Equality. Dignity. Action.', 'Championing safe streets, maternal care, and equal opportunity.', 'STAND WITH US', 'none'],
-        ['Mayor Campaign Banner', '#0f172a', '#334155', '#0284c7', '#fbbf24', 'FOR MAYOR', 'A City That Works For You', 'Lower commute times, cleaner parks, and smart digital services.', 'VOTE MAYOR', 'grid'],
-        ['Town Hall Invite', '#164e63', '#0e7490', '#1e3a8a', '#fde68a', 'PUBLIC MEET', 'Candidate Town Hall Night', 'Ask questions directly and shape our 5-year local action plan.', 'FREE ENTRY', 'dots'],
-        ['Victory Rally Notice', '#022c22', '#059669', '#0f766e', '#fde047', 'GRAND RALLY', 'March for Our Future', 'Join thousands of neighbors this Friday for our final rally.', 'BE THERE', 'rays'],
-        ['Volunteer Drive', '#1e293b', '#475569', '#0f172a', '#38bdf8', 'JOIN THE TEAM', 'Become a Polling Volunteer', 'Help ensure a smooth, fair, and high-turnout election day.', 'SIGN UP', 'grid'],
-        ['Minimalist Slate Ballot', '#18181b', '#27272a', '#09090b', '#e4e4e7', 'INDEPENDENT', 'No Politics. Just Results.', 'Practical solutions for water, roads, and local schools.', 'CAST VOTE', 'none'],
-        ['Healthcare Promise', '#083344', '#0284c7', '#0d9488', '#a7f3d0', 'KEY PLEDGE', 'Accessible Clinics For All', '24-hour emergency support and affordable medicine programs.', 'VOTE HEALTH', 'dots'],
-        ['Digital Future Slate', '#0f172a', '#4f46e5', '#06b6d4', '#facc15', 'SMART WARD', 'Modern Services, Zero Delay', 'Online permits, transparent budgets, and open citizen feedback.', 'UPGRADE NOW', 'grid'],
-        ['Farmer & Worker Support', '#1a2e05', '#4d7c0f', '#15803d', '#fef08a', 'PEOPLE FIRST', 'Fair Wages & Strong Farms', 'Backing local agriculture, markets, and small-business credit.', 'VOTE JUSTICE', 'none'],
-        ['Education Reform', '#172554', '#1d4ed8', '#3730a3', '#fde047', 'EDUCATION PLEDGE', 'Every Child Deserves Better', 'Upgraded classrooms, teacher support, and merit scholarships.', 'SUPPORT', 'dots'],
-        ['Neighborhood Safety', '#0f172a', '#1e293b', '#b91c1c', '#fbbf24', 'SAFE COMMUNITY', 'Brighter Streets, Safer Homes', 'Solar streetlights, rapid response desks, and youth sports.', 'VOTE SAFE', 'grid'],
-        ['Anti-Corruption Pledge', '#111827', '#0f172a', '#065f46', '#34d399', 'CLEAN GOVERNANCE', 'Zero Tolerance. Full Clarity.', 'Every public budget published openly every single month.', 'VOTE CLEAN', 'none'],
-        ['Election Day Reminder', '#451a03', '#b45309', '#d97706', '#ffffff', 'TODAY IS THE DAY', 'Go Out & Cast Your Vote', 'Polls are open from 8:00 AM to 5:00 PM. Bring your ID card.', 'VOTE EARLY', 'rays'],
-        ['Thank You Voters', '#0c4a6e', '#0369a1', '#0f172a', '#fde047', 'THANK YOU', 'Grateful For Your Trust', 'Together we begin a new chapter of service and progress.', 'ONWARD', 'dots'],
-        ['High-Contrast Classic', '#000000', '#18181b', '#000000', '#ef4444', 'ELECTION 2026', 'Integrity. Courage. Service.', 'Standing firm for the values that keep our community strong.', 'VOTE #1', 'grid']
-      ];
+      const CATS = {
+ cinema:['Cinema','film spot sunset city stars hills bokeh flowers',['Director Name','A Film By','Coming Friday','Cinema Hall','Your Studio'],['পরিচালকের নাম','পরিচালনা','শুভমুক্তি শুক্রবার','সিনেমা হল','আপনার স্টুডিও'],[['NOW SHOWING','The Last Horizon','Only in cinemas','BOOK TICKETS'],['শুভমুক্তি','স্বপ্নের শহর','একটি পারিবারিক গল্প','টিকিট কাটুন'],['OFFICIAL TRAILER','Midnight City','A thriller coming soon','WATCH NOW'],['নতুন নাটক','শেষ চিঠি','ভালোবাসার এক অন্যরকম গল্প','দেখুন']]],
+ wedding:['Wedding','flowers bokeh sunset stars arch waves lantern hills',['Bride & Groom','Together with families','Date & Time','Venue Name','With love'],['বর ও কনে','উভয় পরিবার','তারিখ ও সময়','অনুষ্ঠানের স্থান','শুভেচ্ছান্তে'],[['SAVE THE DATE','Ayesha & Rahim','Join us as we begin forever','RSVP'],['শুভ বিবাহ','আয়েশা ও রাহিম','আপনার উপস্থিতি কাম্য','আমন্ত্রণ'],['RECEPTION','A Night To Remember','Dinner and celebration','RSVP'],['গায়ে হলুদ','হলুদ সন্ধ্যা','আনন্দে মেতে উঠি','আমন্ত্রণ']]],
+ birthday:['Birthday','confetti flowers bokeh stars waves spot sunset city',['Your Name','Turning One','Date & Time','Your Home','With love'],['নাম','জন্মদিন','তারিখ ও সময়','বাসার ঠিকানা','আমন্ত্রণে পরিবার'],[['BIRTHDAY PARTY','Happy Birthday','Come celebrate with us','JOIN US'],['জন্মদিন','শুভ জন্মদিন','আনন্দের দিনে সাথে থাকুন','আসবেন'],['YOU ARE INVITED','Sweet Sixteen','Cake, music and friends','RSVP'],['প্রথম জন্মদিন','ছোট্ট সোনার উৎসব','দোয়া ও ভালোবাসা চাই','আমন্ত্রণ']]],
+ eid:['Eid & Festival','lantern stars arch flowers bokeh sunset confetti hills',['Your Name','With warm wishes','Festival Day','Your Area','Your Family'],['আপনার নাম','শুভেচ্ছান্তে','উৎসবের দিন','আপনার এলাকা','আপনার পরিবার'],[['EID GREETINGS','Eid Mubarak','May your home be full of joy','SHARE'],['ঈদ শুভেচ্ছা','ঈদ মোবারক','সবার ঘরে আসুক আনন্দ','শেয়ার করুন'],['NEW YEAR','Happy New Year','Fresh hopes and new dreams','CELEBRATE'],['বাংলা নববর্ষ','শুভ নববর্ষ','নতুন বছর হোক রঙিন','উৎসবে আসুন']]],
+ mahfil:['Islamic Mahfil','arch lantern stars hills flowers waves sunset bokeh',['Speaker Name','Chief Speaker','Friday, After Asr','Central Mosque Ground','Local Committee'],['বক্তার নাম','প্রধান বক্তা','শুক্রবার, বাদ আসর','কেন্দ্রীয় মসজিদ মাঠ','আয়োজনে: এলাকাবাসী'],[['বার্ষিক আয়োজন','ওয়াজ মাহফিল','দ্বীনি আলোচনা ও দোয়া','সবার দাওয়াত'],['ANNUAL GATHERING','Islamic Conference','An evening of knowledge','ALL WELCOME'],['পবিত্র রমজান','ইফতার মাহফিল','আপনার উপস্থিতি কাম্য','সবার দাওয়াত'],['QURAN','Recitation Evening','Listen and reflect','JOIN US']]],
+ vote:['Election','waves spot city hills confetti bokeh stars sunset',['Your Name','Candidate, Ward 05','Election Day','Your Area','Campaign Committee'],['আপনার নাম','প্রার্থী, ওয়ার্ড ০৫','নির্বাচনের তারিখ','আপনার এলাকা','প্রচারে: নির্বাচন কমিটি'],[['VOTE FOR CHANGE','A Stronger Community','Honest and accessible leadership','VOTE'],['ভোট দিন','উন্নয়নের পক্ষে','সৎ ও যোগ্য নেতৃত্ব','ভোট দিন'],['MEET THE CANDIDATE','Your Voice Matters','Clean roads and better schools','SUPPORT'],['দোয়া ও ভোট চাই','সবার জন্য সেবা','জনগণের পাশে সবসময়','সমর্থন করুন']]],
+ sale:['Sale','confetti spot bokeh waves city stars flowers sunset',['Your Shop','Special Offer','Limited Time','Shop Address','Terms apply'],['দোকানের নাম','বিশেষ অফার','সীমিত সময়','দোকানের ঠিকানা','শর্ত প্রযোজ্য'],[['MEGA SALE','Up To 50% Off','Everything you love for less','SHOP NOW'],['মহা ছাড়','ঈদ ধামাকা অফার','সব পণ্যে বিশেষ মূল্যছাড়','কিনুন'],['NEW ARRIVAL','Fresh Collection','Styles for the new season','EXPLORE'],['গ্র্যান্ড ওপেনিং','নতুন শোরুম','উদ্বোধনী দিনে বিশেষ উপহার','ঘুরে যান']]],
+ food:['Food & Cafe','bokeh flowers sunset waves confetti spot stars hills',['Your Restaurant','Fresh every day','Open Daily','Shop Address','Order today'],['রেস্টুরেন্টের নাম','প্রতিদিন টাটকা','প্রতিদিন খোলা','দোকানের ঠিকানা','অর্ডার করুন'],[['TODAY SPECIAL','Taste The Difference','Cooked fresh for you','ORDER NOW'],['আজকের স্পেশাল','কাচ্চি বিরিয়ানি','আসল স্বাদের নিশ্চয়তা','অর্ডার করুন'],['COFFEE HOUSE','Slow Morning Brew','Good coffee and good talk','VISIT US'],['পিঠা উৎসব','শীতের পিঠা','ঘরোয়া স্বাদে গরম গরম','চলে আসুন']]],
+ study:['Education','waves stars hills bokeh city confetti flowers arch',['Coaching Name','Admission Office','Classes start soon','Campus Address','Limited seats'],['প্রতিষ্ঠানের নাম','ভর্তি অফিস','শীঘ্রই ক্লাস শুরু','প্রতিষ্ঠানের ঠিকানা','আসন সীমিত'],[['ADMISSION OPEN','Learn With Confidence','Expert teachers and small batches','APPLY NOW'],['ভর্তি চলছে','সাফল্যের পথে','অভিজ্ঞ শিক্ষক ও ছোট ব্যাচ','ভর্তি হোন'],['FREE SEMINAR','Plan Your Career','One day guidance session','REGISTER'],['ফ্রি ক্লাস','ইংরেজি শিখুন','সহজ নিয়মে কথা বলা','যোগ দিন']]],
+ travel:['Travel','hills sunset waves stars city flowers bokeh spot',['Tour Guide','Group Tour','Trip Date','Meeting Point','Book early'],['আয়োজকের নাম','গ্রুপ ট্যুর','যাত্রার তারিখ','যাত্রা শুরুর স্থান','আগে বুক করুন'],[['WEEKEND TRIP','Find Your Mountain','Three days of fresh air','BOOK NOW'],['আনন্দ ভ্রমণ','চলো যাই সাজেক','মেঘের রাজ্যে তিন দিন','বুক করুন'],['SEA ESCAPE','Waves Are Calling','Sun, sand and sunsets','RESERVE'],['শিক্ষা সফর','সিলেট ভ্রমণ','চা বাগান আর পাহাড়','নাম লেখান']]]
+};
+      const PALS=[['#14022e','#5b21b6','#be185d','#fde047'],['#021526','#075985','#0f766e','#67e8f9'],['#2a0606','#9f1239','#c2410c','#fcd34d'],['#02160f','#065f46','#3f6212','#f9a8d4'],['#050505','#1f2937','#713f12','#f6d365']];
+      const ALL_TEMPLATES = Object.entries(CATS).flatMap(([cat,d],ci)=>Array.from({length:40},(_,i)=>{
+        const tier=Math.floor(i/8), scene=d[1].split(' ')[i%8], c=PALS[(i%8+tier+ci)%5], x=d[4][(i+tier)%4], bn=/[\u0980-\u09FF]/.test(x[1]);
+        const formal=['wedding','mahfil','eid','cinema'].includes(cat);
+        return {id:`${cat}-${i}`,cat,name:`${d[0]} ${i+1}${tier===4?' Premium':''}`,c1:c[0],c2:c[1],c3:c[2],accent:c[3],badge:x[0],title:x[1],sub:x[2],cta:x[3],textColor:'#ffffff',pattern:'none',
+          layout:formal?['arch','royal','glow','clean'][(i+tier)%4]:['ribbon','glow','royal','clean'][(i+tier)%4],
+          effect:tier>=3?'gold':'shadow',
+          font:bn?(i%2?"'Galada', cursive":"'Hind Siliguri', sans-serif"):(formal?(i%2?"'Cinzel', serif":"'Playfair Display', serif"):(i%2?"'Playfair Display', serif":"'Montserrat', sans-serif")),
+          art:`${scene},${tier},${ci*1013+i*97+7}`};
+      }));
 
-      const handPresets = [
-        ['Bengali Calligraphy Dark', '#0f172a', '#1e1b4b', '#09090b', '#fbbf24', 'ক্যালিগ্রাফি', 'ভালোবাসা ও শান্তির বাণী', 'হৃদয়ের গভীর থেকে লেখা সুন্দর বাংলা টাইপোগ্রাফি ও আর্ট পোস্টার।', 'বাংলা আর্ট', 'islamic'],
-        ['হাতে লেখা কবিতা', '#271a14', '#451a03', '#1c1917', '#fde68a', 'বাংলা সাহিত্য', 'মেঘলা বিকেলের চিঠি', 'কিছু কথা না বলাই থাকে, শুধু অনুভবে লেখা হয়।', 'কবিতা', 'none'],
-        ['Emerald Bangla Script', '#022c22', '#065f46', '#0f172a', '#fcd34d', 'টাইপোগ্রাফি', 'স্বপ্ন দেখো, এগিয়ে চলো', 'পরিশ্রম আর বিশ্বাস থাকলে অসম্ভবও সম্ভব হয়ে ওঠে।', 'অনুপ্রেরণা', 'dots'],
-        ['Royal Rose Quote', '#4c0519', '#881337', '#1f2937', '#fda4af', 'HAND LETTERED', 'Silence Speaks Loudest', 'Where words fall short, art and rhythm carry the soul.', 'QUOTE ART', 'rays'],
-        ['Minimalist Ink Paper', '#f8fafc', '#e2e8f0', '#cbd5e1', '#0f172a', 'CALLIGRAPHY', 'Create With Purpose', 'Simple lines, timeless elegance, and thoughtful spacing.', 'ART PRINT', 'none'],
-        ['Golden Hour Script', '#431407', '#9a3412', '#c2410c', '#fef08a', 'SUNSET VERSE', 'Chase Light, Not Shadows', 'Every quiet morning holds a brand new beginning.', 'INSPIRATION', 'rays'],
-        ['Midnight Serif Quote', '#09090b', '#18181b', '#27272a', '#e4e4e7', 'MONOCHROME', 'Less Noise. More Meaning.', 'Crafted typography for creators, writers, and thinkers.', 'DESIGN', 'grid'],
-        ['Ocean Breeze Verse', '#083344', '#0e7490', '#164e63', '#bae6fd', 'HAND TEXT', 'Stay Calm & Keep Building', 'Consistency outlasts sudden bursts of motivation.', 'DAILY NOTE', 'dots'],
-        ['একুশের চেতনা', '#18181b', '#450a0a', '#0f172a', '#ef4444', 'মাতৃভাষা বাংলা', 'আমার ভাইয়ের রক্তে রাঙানো', 'ভাষার মর্যাদা ও বাংলা অক্ষরের সৌন্দর্য চিরন্তন।', 'একুশে', 'none'],
-        ['নববর্ষের শুভেচ্ছা', '#450a0a', '#b91c1c', '#d97706', '#fef08a', 'পহেলা বৈশাখ', 'এসো হে বৈশাখ', 'নতুন বছর বয়ে আনুক আনন্দ, সমৃদ্ধি ও অফুরন্ত শান্তি।', 'শুভ নববর্ষ', 'rays'],
-        ['বসন্তের গান', '#14532d', '#15803d', '#ca8a04', '#fef9c3', 'বসন্ত উৎসব', 'ফাগুনের রঙে রাঙা মন', 'প্রকৃতির নতুন সাজে ভরে উঠুক প্রতিটি দিন।', 'বসন্ত', 'dots'],
-        ['Chalkboard Aesthetic', '#111827', '#1f2937', '#111827', '#a7f3d0', 'CHALK ART', 'Good Coffee & Big Ideas', 'Hand-crafted posters for cafes, studios, and creatives.', 'STUDIO', 'dots'],
-        ['Plum Editorial Serif', '#3b0764', '#581c87', '#1e1b4b', '#f5d0fe', 'EDITORIAL', 'Elegance In Simplicity', 'Fine typography designed for modern digital prints.', 'COLLECTION', 'none'],
-        ['Sage Botanical Quote', '#064e3b', '#047857', '#3f6212', '#fef3c7', 'BOTANICAL', 'Grow At Your Own Pace', 'Patience turns small daily habits into lasting art.', 'WELLNESS', 'dots'],
-        ['Copper Foil Verse', '#1c1917', '#44403c', '#292524', '#fb923c', 'LUXURY INK', 'Art Is What You Feel', 'Timeless lettering rendered directly on your canvas.', 'EDITION', 'rays'],
-        ['Deep Navy Motto', '#020617', '#0f172a', '#1e3a8a', '#38bdf8', 'FOCUS', 'Build Things That Last', 'Precision, clarity, and craft in every detail.', 'MAKER', 'grid'],
-        ['Warm Terracotta Note', '#431407', '#7c2d12', '#9a3412', '#ffedd5', 'HANDWRITTEN', 'Be Kind To Your Mind', 'Slow down, breathe deeply, and enjoy the process.', 'REMINDER', 'none'],
-        ['ছোট গল্পের প্রচ্ছদ', '#1e293b', '#334155', '#0f172a', '#fbbf24', 'বই ও সাহিত্য', 'গোধূলির ওপারে', 'মন ছুঁয়ে যাওয়া কিছু স্মৃতি ও অলিখিত কথার সংকলন।', 'সাহিত্য', 'dots'],
-        ['প্রার্থনার সুর', '#0c4a6e', '#075985', '#0f172a', '#fde68a', 'শান্তির বাণী', 'ধৈর্যই সবচেয়ে বড় শক্তি', 'কঠিন সময়ের পরেই অপেক্ষা করে সুন্দর সকাল।', 'আশা', 'rays'],
-        ['Electric Neon Script', '#09090b', '#312e81', '#701a75', '#22d3ee', 'NIGHT ART', 'Dream In Full Color', 'Bold contrast and modern lettering for social feeds.', 'VIBES', 'grid'],
-        ['Parchment Vintage', '#451a03', '#78350f', '#92400e', '#fef3c7', 'VINTAGE SCRIPT', 'Words Are Timeless', 'Inspired by classic ink pens and archival manuscripts.', 'CLASSIC', 'none'],
-        ['Charcoal Gold Print', '#171717', '#262626', '#0a0a0a', '#eab308', 'SIGNATURE', 'Stay True To Your Craft', 'Minimalist dark canvas with warm metallic accents.', 'STUDIO', 'rays'],
-        ['Teal Gradient Quote', '#042f2e', '#0f766e', '#0284c7', '#99f6e4', 'MOTIVATION', 'Start Before You Are Ready', 'Momentum is built one deliberate step at a time.', 'ACTION', 'dots'],
-        ['Slate Blue Poetry', '#0f172a', '#334155', '#475569', '#e2e8f0', 'POETRY', 'Stars Need The Dark', 'A calm visual canvas for your favorite short lines.', 'VERSE', 'none'],
-        ['বন্ধুত্বের বার্তা', '#1e1b4b', '#4338ca', '#0f172a', '#f472b6', 'বন্ধুত্ব', 'সুন্দর মুহূর্তের স্মৃতি', 'সত্যিকারের বন্ধুত্ব সময়ের সাথে আরও উজ্জ্বল হয়।', 'শুভেচ্ছা', 'dots']
-      ];
+      function drawArt(g,w,h,spec,accent,c3){
+        const [a,t0,seed]=spec.split(','), t=+t0, m=Math.min(w,h), pal=[accent,c3,'#ffffff'];
+        let n=+seed||1; const R=()=>(n=(n*16807)%2147483647)/2147483647;
+        const dot=(x,y,r,c,o)=>{g.globalAlpha=o;g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();};
+        const poly=(p,c,o)=>{g.globalAlpha=o;g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill();};
+        const edge=()=>(R()<.5?R()*.2:.8+R()*.2)*w;
+        const flower=(x,y,r,c)=>{g.save();g.translate(x,y);g.rotate(R()*7);g.fillStyle=c;for(let k=0;k<2;k++){g.globalAlpha=.5+k*.3;for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.ellipse(r*(k?.34:.56),0,r*(k?.34:.55),r*(k?.18:.3),0,0,7);g.fill();}g.rotate(.5);}dot(0,0,r*.17,'#fde68a',1);g.restore();};
+        g.save();
+        if(a==='flowers'){for(let i=0;i<24+t*6;i++){const x=edge(),y=R()*h;poly([[x,y],[x+m*.1,y+m*.02],[x+m*.04,y+m*.07]],'#4ade80',.4);flower(x,y,m*(.035+R()*.08),pal[i%3]);}}
+        else if(a==='bokeh'){for(let i=0;i<40+t*12;i++){const x=R()*w,y=R()*h,r=m*(.02+R()*.11),q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,pal[i%3]);q.addColorStop(1,'transparent');dot(x,y,r,q,.12+R()*.3);}}
+        else if(a==='hills'||a==='sunset'){const sy=h*(a==='sunset'?.64:.2);dot(w/2,sy,m*.32,accent,.14);dot(w/2,sy,m*.18,accent,.5);for(let l=0;l<3;l++){const p=[[0,h]];for(let i=0;i<=8;i++)p.push([w*i/8,h*(.72+l*.08)+(R()-.5)*h*.14]);p.push([w,h]);poly(p,'#020617',.3+l*.22);}}
+        else if(a==='city'){for(let x=0;x<w;){const bw=m*(.08+R()*.1),bh=h*(.08+R()*.2);poly([[x,h],[x,h-bh],[x+bw,h-bh],[x+bw,h]],'#020617',.75);g.fillStyle=accent;for(let y=h-bh+m*.025;y<h-m*.02;y+=m*.04)for(let k=x+m*.015;k<x+bw-m*.02;k+=m*.03)if(R()<.25){g.globalAlpha=.7;g.fillRect(k,y,m*.012,m*.018);}x+=bw+m*.01;}}
+        else if(a==='stars'){for(let i=0;i<140+t*40;i++)dot(R()*w,R()*h,m*(.0012+R()*.004),'#fff',.3+R()*.7);const x=w*.82,y=h*.13,r=m*.09;dot(x,y,r*1.8,accent,.12);g.globalAlpha=.9;g.fillStyle=accent;g.beginPath();g.arc(x,y,r,.5,4.4);g.quadraticCurveTo(x+r*.2,y+r*.1,x+r*Math.cos(.5),y+r*Math.sin(.5));g.fill();}
+        else if(a==='waves'){for(let l=0;l<5;l++){const p=[[0,h]],f=R()*7;for(let i=0;i<=40;i++)p.push([w*i/40,h*(.7+l*.06)+Math.sin(i/6+f)*h*.04]);p.push([w,h]);poly(p,pal[l%3],.17);}}
+        else if(a==='confetti'){for(let i=0;i<130+t*30;i++){g.save();g.translate(i%3?edge():R()*w,i%3?R()*h:R()*h*.18);g.rotate(R()*7);g.globalAlpha=.85;g.fillStyle=pal[i%3];g.fillRect(0,0,m*.026,m*.01);g.restore();}}
+        else if(a==='film'){[0,w-m*.09].forEach(x=>{g.globalAlpha=.9;g.fillStyle='#000';g.fillRect(x,0,m*.09,h);g.fillStyle='#e5e7eb';for(let y=m*.02;y<h;y+=m*.065)g.fillRect(x+m*.025,y,m*.04,m*.033);});for(let i=0;i<25;i++)dot(R()*w,R()*h,m*(.02+R()*.07),accent,.1);}
+        else if(a==='spot'){[.08,.92,.5].forEach(p=>{const q=g.createLinearGradient(w*p,0,w/2,h);q.addColorStop(0,accent);q.addColorStop(1,'transparent');poly([[w*p,0],[w*(.5-(.5-p)*.2-.22),h],[w*(.5-(.5-p)*.2+.22),h]],q,.22);});for(let i=0;i<90;i++)dot(R()*w,R()*h,m*.004,'#fff',R()*.6);}
+        else if(a==='arch'){g.strokeStyle=accent;[0,1,2].forEach(k=>{const l=w*(.07+k*.025),top=h*(.05+k*.018);g.globalAlpha=.55-k*.14;g.lineWidth=m*(.01-k*.002);g.beginPath();g.moveTo(l,h);g.lineTo(l,h*.3);g.quadraticCurveTo(l,h*.14,w/2,top);g.quadraticCurveTo(w-l,h*.14,w-l,h*.3);g.lineTo(w-l,h);g.stroke();});for(let i=0;i<50;i++)dot(R()*w,R()*h,m*.004,accent,R()*.7);}
+        else if(a==='lantern'){[.09,.2,.8,.91].forEach((p,i)=>{const x=w*p,y=h*(i%3?.1:.17),r=m*.04;g.globalAlpha=.7;g.strokeStyle=accent;g.lineWidth=m*.003;g.beginPath();g.moveTo(x,0);g.lineTo(x,y);g.stroke();dot(x,y+r*1.4,r*2.6,accent,.12);poly([[x,y],[x+r,y+r*.8],[x+r*.7,y+r*2.4],[x-r*.7,y+r*2.4],[x-r,y+r*.8]],accent,.9);dot(x,y+r*1.4,r*.4,'#fff7ed',.9);});for(let i=0;i<60;i++)dot(R()*w,R()*h,m*.003,'#fff',R()*.8);}
+        if(t>=2){const q=g.createRadialGradient(w/2,h/2,m*.35,w/2,h/2,Math.max(w,h)*.7);q.addColorStop(0,'transparent');q.addColorStop(1,'#000');g.globalAlpha=.4;g.fillStyle=q;g.fillRect(0,0,w,h);}
+        if(t>=3){g.globalAlpha=.85;g.strokeStyle=t===4?'#f6d365':accent;g.lineWidth=m*.005;g.strokeRect(m*.02,m*.02,w-m*.04,h-m*.04);if(t===4){g.lineWidth=m*.002;g.strokeRect(m*.033,m*.033,w-m*.066,h-m*.066);}}
+        g.restore();
+      }
 
-      const wazPresets = [
-        ['Royal Emerald Waz', '#022c22', '#065f46', '#0f172a', '#facc15', 'WAZ MAHFIL', 'Annual Islamic Conference 2026', 'Spiritual reminders, Tafsir-ul-Quran, and collective Dua for peace and guidance.', 'FREE ENTRY', 'islamic'],
-        ['ওয়াজ মাহফিল (সবুজ ও সোনালী)', '#064e3b', '#047857', '#022c22', '#fbbf24', 'বার্ষিক ওয়াজ মাহফিল', 'তাফসিরুল কুরআন ও দোয়া মাহফিল', 'প্রধান অতিথি ও বিশিষ্ট ওলামায়ে কেরামগণের মূল্যবান বয়ান শুনতে সবাই আমন্ত্রিত।', 'সবাই আমন্ত্রিত', 'islamic'],
-        ['Midnight Gold Tafsir', '#09090b', '#1e1b4b', '#022c22', '#eab308', 'ISLAMIC EVENT', 'Night of Quran & Reflection', 'Join us for heartfelt recitation, scholarly lectures, and community dinner.', 'ALL WELCOME', 'islamic'],
-        ['ইসলামিক জলসা পোস্টার', '#0f172a', '#1e3a8a', '#064e3b', '#fde047', 'দ্বীনি মাহফিল', 'বিশাল ওয়াজ ও দোয়ার মাহফিল', 'পরিবার ও বন্ধুদের নিয়ে অংশগ্রহণ করুন এবং দ্বীনের আলোয় জীবন গড়ুন।', 'যোগ দিন', 'islamic'],
-        ['Jumuah Mubarak Card', '#042f2e', '#0f766e', '#064e3b', '#fde68a', 'JUMUAH MUBARAK', 'May Peace Fill Your Friday', 'Send blessings upon the Prophet (peace be upon him) and recite Surah Al-Kahf.', 'FRIDAY', 'islamic'],
-        ['Ramadan Kareem Banner', '#1e1b4b', '#312e81', '#0f172a', '#facc15', 'RAMADAN KAREEM', 'Month of Mercy & Blessing', 'Community Iftar gathering, Taraweeh reminders, and nightly Tafsir.', 'IFTAR 6:00 PM', 'islamic'],
-        ['Eid Mubarak Greeting', '#064e3b', '#059669', '#0f766e', '#fef08a', 'EID MUBARAK', 'Taqabbalallahu Minna Wa Minkum', 'Wishing you and your family joy, harmony, and abundant blessings.', 'EID 2026', 'rays'],
-        ['সীরাতুন নবী (সা.) মাহফিল', '#1c1917', '#451a03', '#022c22', '#fcd34d', 'সীরাত সম্মেলন', 'আদর্শ জীবন ও সীরাতুন্নবী (সা.)', 'মহানবী (সা.)-এর জীবনাদর্শ নিয়ে বিশেষ আলোচনা ও প্রশ্নোত্তর পর্ব।', 'উপস্থিত থাকুন', 'islamic'],
-        ['Quran Recitation Night', '#083344', '#0e7490', '#0f172a', '#fbbf24', 'QIRAAT NIGHT', 'Melodies of The Holy Quran', 'Featuring renowned Qaris and inspiring short reminders after Maghrib.', 'OPEN TO ALL', 'islamic'],
-        ['ইফতার মাহফিল আমন্ত্রণ', '#431407', '#7c2d12', '#064e3b', '#fde047', 'রমজান ২০২৬', 'বিশাল ইফতার ও দোয়া মাহফিল', 'সম্মানিত মুসল্লিবৃন্দ ও এলাকাবাসীর জন্য উন্মুক্ত ইফতারের আয়োজন।', 'ইফতার আয়োজন', 'dots'],
-        ['Charity Appeal Poster', '#064e3b', '#15803d', '#0f172a', '#fef08a', 'SADAQAH JARIYAH', 'Support Clean Water & Food', 'Every small contribution brings lasting relief to families in need.', 'DONATE NOW', 'dots'],
-        ['Madrasa Annual Jalsa', '#172554', '#1e40af', '#064e3b', '#facc15', 'ANNUAL JALSA', 'Convocation & Dastarbandi', 'Celebrating young Huffaz and honoring their dedication to the Quran.', 'JOIN US', 'islamic'],
-        ['শবে বরাত / শবে কদর', '#09090b', '#1e293b', '#0f172a', '#fde68a', 'বিশেষ রজনী', 'দোয়া, জিকির ও ইবাদতের রাত', 'ক্ষমা ও কল্যাণ কামনায় বিশেষ নফল ইবাদত ও আলোচনা অনুষ্ঠান।', 'দোয়ার রাত', 'islamic'],
-        ['Teal Mosque Elegance', '#042f2e', '#115e59', '#0f172a', '#5eead4', 'MOSQUE NOTICE', 'Daily Salah & Lecture Times', 'Stay connected to the masjid with weekly Islamic classes for youth.', 'COMMUNITY', 'islamic'],
-        ['Youth Islamic Seminar', '#0f172a', '#1d4ed8', '#047857', '#34d399', 'YOUTH SEMINAR', 'Faith in a Modern World', 'Practical guidance for students on character, career, and spirituality.', 'REGISTER FREE', 'grid'],
-        ['Women Halaqa Invite', '#4c0519', '#831843', '#1e1b4b', '#fbcfe8', 'SISTERS ONLY', 'Weekly Quran Halaqa', 'A welcoming space for reflection, sisterhood, and spiritual growth.', 'SISTERS MEET', 'dots'],
-        ['Burgundy Royal Waz', '#450a0a', '#7f1d1d', '#1c1917', '#fbbf24', 'GRAND MAHFIL', 'Special Scholars Conference', 'Live Q&A, spiritual reminders, and congregational prayer.', 'FREE ENTRY', 'islamic'],
-        ['দোয়া ও মিলাদ মাহফিল', '#052e16', '#166534', '#022c22', '#fde047', 'বিশেষ আয়োজন', 'মিলাদ ও দোয়ার মাহফিল', 'মরহুমদের রুহের মাগফিরাত কামনায় ও বিশ্বশান্তির জন্য বিশেষ মোনাজাত।', 'আমন্ত্রিত', 'islamic'],
-        ['Hajj & Umrah Seminar', '#1c1917', '#292524', '#451a03', '#facc15', 'HAJJ GUIDANCE', 'Umrah Preparation Workshop', 'Step-by-step rituals, practical travel tips, and essential Duas.', 'SEAT FREE', 'islamic'],
-        ['Deep Indigo Reminder', '#1e1b4b', '#312e81', '#09090b', '#c7d2fe', 'DAILY HADITH', 'Kindness Never Goes Wasted', 'Gentle reminders to brighten your day and strengthen your heart.', 'SHARE', 'none'],
-        ['Olive Heritage Flyer', '#1a2e05', '#3f6212', '#14532d', '#fef08a', 'HERITAGE', 'History of Islamic Scholars', 'An educational evening exploring timeless wisdom and science.', 'OPEN LECTURE', 'islamic'],
-        ['Copper Dome Aesthetic', '#271a14', '#78350f', '#451a03', '#fde68a', 'SEMINAR', 'Building Strong Families', 'Insights on mercy, patience, and raising confident children.', 'FAMILY EVENT', 'islamic'],
-        ['Minimalist Arabic-Gold', '#09090b', '#18181b', '#000000', '#d4af37', 'BISMILLAH', 'Seeking Knowledge Is A Duty', 'Clean, modern Islamic poster layout for conferences and talks.', 'LEARN MORE', 'islamic'],
-        ['মসজিদ নির্মাণ ফান্ড', '#064e3b', '#065f46', '#14532d', '#fef08a', 'সদকায়ে জারিয়া', 'মসজিদ উন্নয়ন ও নির্মাণ কাজ', 'আল্লাহর ঘর নির্মাণে আপনার সামর্থ্য অনুযায়ী সহযোগিতা করুন।', 'সহযোগিতা করুন', 'dots'],
-        ['Peace & Harmony Forum', '#0c4a6e', '#0369a1', '#065f46', '#fde047', 'INTERFAITH', 'Dialogue for Community Peace', 'Sharing hospitality, understanding, and charitable initiatives.', 'ALL WELCOME', 'rays']
-      ];
-
-      const mapPreset = (arr, cat, idx) => ({
-        id: `${cat}-${idx}`,
-        cat,
-        name: arr[0],
-        c1: arr[1], c2: arr[2], c3: arr[3],
-        accent: arr[4],
-        badge: arr[5],
-        title: arr[6],
-        sub: arr[7],
-        cta: arr[8],
-        pattern: arr[9],
-        layout: arr[0].includes('Ink Paper') ? 'clean' : cat === 'waz' ? (idx % 3 === 2 ? 'royal' : 'arch') : cat === 'hand' ? ['royal','glow','clean'][idx % 3] : ['ribbon','glow','royal'][idx % 3],
-        effect: arr[0].includes('Ink Paper') ? 'flat' : cat === 'waz' || (cat === 'hand' && idx % 3 === 0) ? 'gold' : 'shadow',
-        textColor: arr[0].includes('Ink Paper') ? '#0f172a' : '#ffffff',
-        font: /[\u0980-\u09FF]/.test(arr[6])
-          ? (cat === 'hand' ? "'Galada', cursive" : "'Hind Siliguri', sans-serif")
-          : (cat === 'hand' ? "'Playfair Display', serif" : (cat === 'waz' ? "'Cinzel', serif" : "'Montserrat', sans-serif"))
-      });
-
-      const ALL_TEMPLATES = [
-        ...votePresets.map((p, i) => mapPreset(p, 'vote', i)),
-        ...handPresets.map((p, i) => mapPreset(p, 'hand', i)),
-        ...wazPresets.map((p, i) => mapPreset(p, 'waz', i))
-      ];
-
-      let activeCat = 'vote';
-      let activeTplId = 'vote-0';
+      let activeCat = 'cinema';
+      let activeTplId = 'cinema-0';
       let bgImg = null, portraitImg = null, logoImg = null;
       const HISTORY_KEY = 'pds_history_v2';
 
-      const BN = {
+const BN = {
         'Premium Design':'প্রিমিয়াম ডিজাইন','Design Style':'ডিজাইন স্টাইল','Soft Light':'নরম আলো','Royal Frame':'রাজকীয় ফ্রেম','Mosque Arch':'মসজিদ মেহরাব','Ribbon':'রিবন','Clean':'সাধারণ',
         'Headline Effect':'শিরোনাম ইফেক্ট','Soft Shadow':'হালকা ছায়া','Gold Foil':'সোনালী','Neon Glow':'নিয়ন আলো','Outline':'আউটলাইন','Flat':'সমতল',
         'Border':'বর্ডার','Single Line':'এক লাইন','Double Line':'দুই লাইন','Corners':'কোণা','No Border':'বর্ডার নেই','Bottom Card':'নিচের কার্ড','Glass':'স্বচ্ছ','Solid':'গাঢ়','No Card':'কার্ড নেই',
@@ -1030,7 +976,7 @@
         'Poster Design Studio':'পোস্টার ডিজাইন স্টুডিও','75+ Templates':'৭৫+ টেমপ্লেট','Save Draft':'খসড়া সেভ','Copy PNG':'PNG কপি','Download PNG':'PNG ডাউনলোড',
         'Templates':'টেমপ্লেট','Content':'লেখা','Style & Media':'স্টাইল ও ছবি','History':'ইতিহাস',
         'Vote (25)':'ভোট (২৫)','Calligraphy (25)':'ক্যালিগ্রাফি (২৫)','Islamic / Waz (25)':'ইসলামিক / ওয়াজ (২৫)','Election':'নির্বাচন','Calligraphy':'ক্যালিগ্রাফি','Islamic / Waz':'ইসলামিক / ওয়াজ',
-        'Search 75 templates...':'৭৫টি টেমপ্লেটে খুঁজুন...','Text Content (Supports English & বাংলা)':'লেখা (বাংলা ও English)',
+        'Search 400 templates...':'৭৫টি টেমপ্লেটে খুঁজুন...','Text Content (Supports English & বাংলা)':'লেখা (বাংলা ও English)',
         'Top Badge / Label':'উপরের ব্যাজ','Action Pill / Symbol':'বাটনের লেখা','Main Headline':'প্রধান শিরোনাম','Subtitle / Manifesto / Verse':'উপশিরোনাম / বিবরণ',
         'Candidate / Speaker / Author':'প্রার্থী / বক্তা / লেখক','Title / Designation':'পদবি','Date & Time':'তারিখ ও সময়','Location / Venue':'স্থান','Footer Note / Organizer':'নিচের লেখা / আয়োজক',
         'Canvas Size (Tiny Sticker to Large Banner)':'পোস্টারের সাইজ','Output Resolution Preset':'রেজোলিউশন',
@@ -1071,7 +1017,7 @@
             if (BN[key]) n.nodeValue = lang === 'bn' ? src.replace(src.trim(), () => BN[key]) : src;
           }
         });
-        $('tplSearch').placeholder = t('Search 75 templates...');
+        $('tplSearch').placeholder = t('Search 400 templates...');
         $('langBtn').textContent = lang === 'bn' ? 'English' : 'বাংলা';
       }
 
@@ -1080,18 +1026,8 @@
       const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 
       const DETAIL_IDS = ['fPerson','fRole','fDate','fVenue','fFooter'];
-      const SAMPLES = {
-        en: {
-          vote: ['Your Name', 'Independent Candidate • Ward 05', 'Election Day • Date', 'Your Area', 'Published by the Campaign Committee'],
-          hand: ['Author Name', 'Writer', 'Date', 'Your City', ''],
-          waz:  ['Speaker Name', 'Chief Speaker', 'Friday • After Asr', 'Central Mosque Ground', 'Organized by the Local Committee']
-        },
-        bn: {
-          vote: ['আপনার নাম', 'স্বতন্ত্র প্রার্থী • ওয়ার্ড ০৫', 'নির্বাচনের তারিখ', 'আপনার এলাকা', 'প্রচারে: নির্বাচন পরিচালনা কমিটি'],
-          hand: ['লেখকের নাম', 'লেখক', 'তারিখ', 'আপনার শহর', ''],
-          waz:  ['বক্তার নাম', 'প্রধান বক্তা', 'শুক্রবার • বাদ আসর', 'কেন্দ্রীয় মসজিদ মাঠ', 'আয়োজনে: এলাকাবাসী']
-        }
-      };
+      const SAMPLES = { en:{}, bn:{} };
+      Object.entries(CATS).forEach(([k,d])=>{SAMPLES.en[k]=d[2];SAMPLES.bn[k]=d[3];});
       const edited = new Set();
       DETAIL_IDS.forEach(id => $(id).addEventListener('input', () => edited.add(id)));
 
@@ -1108,11 +1044,12 @@
             <div class="tpl-swatch ${t.layout}" style="--a:${t.accent};color:${t.textColor};background:linear-gradient(135deg, ${t.c1}, ${t.c2}, ${t.c3});"><i>${t.badge}</i><b>${t.title}</b></div>
             <div class="tpl-meta">
               <div class="tpl-name">${t.name}</div>
-              <div class="tpl-sub">${t.cat === 'vote' ? 'Election' : t.cat === 'hand' ? 'Calligraphy' : 'Islamic / Waz'}</div>
+              <div class="tpl-sub">${CATS[t.cat][0]}</div>
             </div>
           </button>
         `).join('');
         translateUI();
+        paintThumbs();
 
         $('tplGrid').querySelectorAll('.tpl-card').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1120,6 +1057,21 @@
             if (tpl) applyTemplate(tpl);
           });
         });
+      }
+
+      function paintThumbs() {
+        const io = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          const t = ALL_TEMPLATES.find(x => x.id === e.target.dataset.id), c = document.createElement('canvas');
+          c.width = 240; c.height = 180;
+          const g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 240, 180);
+          q.addColorStop(0, t.c1); q.addColorStop(.55, t.c2); q.addColorStop(1, t.c3);
+          g.fillStyle = q; g.fillRect(0, 0, 240, 180);
+          drawArt(g, 240, 180, t.art, t.accent, t.c3);
+          e.target.querySelector('.tpl-swatch').style.background = `url(${c.toDataURL()}) center/cover`;
+        }), { rootMargin: '200px' });
+        $('tplGrid').querySelectorAll('.tpl-card').forEach(el => io.observe(el));
       }
 
       function applyTemplate(tpl) {
@@ -1134,6 +1086,7 @@
         $('fAccentColor').value = tpl.accent;
         $('fTextColor').value = tpl.textColor;
         $('fPattern').value = tpl.pattern;
+        $('fArt').value = tpl.art;
         $('fFont').value = tpl.font;
         $('fLayout').value = tpl.layout;
         $('fEffect').value = tpl.effect;
@@ -1356,6 +1309,7 @@
         }
 
         drawPattern(w, h, $('fPattern').value);
+        if (!bgImg && $('fArt').value) drawArt(ctx, w, h, $('fArt').value, accent, $('fC3').value);
 
         drawLayout(w, h, minSide, accent, $('fLayout').value);
         drawBorder(w, h, minSide, pad, accent, $('fBorder').value);
@@ -1579,7 +1533,7 @@
         }));
       }
 
-      const fieldIds = ['fBadge','fCta','fTitle','fSub','fPerson','fRole','fDate','fVenue','fFooter','fSize','fFont','fAlign','fTitleScale','fPattern','fC1','fC2','fC3','fTextColor','fAccentColor','fBgOp','fPortraitShape','fLogoPos','fLayout','fEffect','fBorder','fFootStyle','fSubScale','fPortraitScale','fLogoScale'];
+      const fieldIds = ['fArt','fBadge','fCta','fTitle','fSub','fPerson','fRole','fDate','fVenue','fFooter','fSize','fFont','fAlign','fTitleScale','fPattern','fC1','fC2','fC3','fTextColor','fAccentColor','fBgOp','fPortraitShape','fLogoPos','fLayout','fEffect','fBorder','fFootStyle','fSubScale','fPortraitScale','fLogoScale'];
       $('saveDraftBtn').addEventListener('click', () => {
         const fields = {};
         fieldIds.forEach(id => fields[id] = $(id).value);
