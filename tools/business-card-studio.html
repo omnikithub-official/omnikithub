@@ -256,7 +256,12 @@ try {
   <section class="panel editor-panel">
    <h2 class="panel-heading"><i class="fa-solid fa-sliders"></i> Card Editor</h2>
 
-   <div class="section-title">1. Design Presets — 20 Styles</div>
+   <div class="section-title">Premium free designs (400)</div>
+<input type="hidden" id="fArt">
+<div id="galCats" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px"></div>
+<div id="gal" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:390px;overflow-y:auto"></div>
+<div class="field" style="margin:10px 0"><label for="bcSize">Card size</label><select id="bcSize"><option value="1.75">USA, Canada (3.5 x 2 in)</option><option value="1.545">Europe (85 x 55 mm)</option><option value="1.655">Japan (91 x 55 mm)</option><option value="1.667">China (90 x 54 mm)</option><option value="1">Square</option></select></div>
+<div class="section-title">1. Design Presets — 20 Styles</div>
    <div class="field"><select id="presetGrid" aria-label="Design preset"><option value="">Select a design</option></select></div>
 
    <div class="section-title">1A. Card Templates — 10 Layouts</div>
@@ -599,7 +604,7 @@ const $ = id => document.getElementById(id);
 const DRAFT_KEY = "omnikithub_business_card_v3";
 const HISTORY_KEY = "omnikithub_business_card_history_v3";
 
-const fieldIds = [
+const fieldIds = ["fArt","bcSize",
  "bcName","bcRole","bcTagline","bcPhone","bcEmail","bcWeb",
  "bcWhatsApp","bcAddress","bcCity","bcCountry","bcInstagram","bcFacebook",
  "bcLinkedin","bcX","bcYoutube","bcTiktok","bcPinterest","bcGithub",
@@ -942,6 +947,7 @@ function render(){
  back.style.fontFamily=font;
  back.style.borderRadius=$("bcShape").value;
  back.style.setProperty("--studio-accent",accent);
+ paintArt(front,back,accent,frontBg,backBg);
  $("outName").style.fontSize="clamp("+Math.max(13,Number($("bcNameSize").value)-5)+"px,3vw,"+Number($("bcNameSize").value)+"px)";
  $("outName").style.fontWeight=$("bcNameWeight").value;
  $("outName").style.textTransform=$("bcNameTransform").value;
@@ -1306,6 +1312,64 @@ function bindEvents(){
  });
  $("previewDark").addEventListener("click",setPreviewDark);
 }
+
+const CATS={Corporate:"arcs geo lines waves dots corner hills bokeh",Creative:"geo bokeh arcs waves flowers dots lines corner",Technology:"circuit dots geo lines arcs waves corner hills",Luxury:"marble corner lines arcs leaves marble bokeh flowers",Beauty:"flowers leaves bokeh arcs marble waves flowers corner",Medical:"waves arcs dots leaves lines bokeh hills corner",RealEstate:"hills geo lines corner arcs marble waves dots",FoodCafe:"leaves bokeh flowers waves dots arcs hills corner",Legal:"lines corner marble arcs dots geo leaves waves",Travel:"hills waves leaves bokeh arcs flowers lines dots"};
+const PALS=[["Midnight","#f6c453","#0b132b","#1c2541"],["Ivory","#9f7a2f","#fbf7ee","#efe6d2"],["Ocean","#22d3ee","#06283d","#0b4f6c"],["Emerald","#e9c46a","#052e24","#0f4c3a"],["Rose","#be185d","#fff1f5","#ffe4ec"],["Snow","#2563eb","#ffffff","#eef4ff"],["Plum","#f0abfc","#240b36","#3b1055"],["Noir","#d4af37","#09090b","#18181b"]];
+const artCache={};
+function artUrl(spec,acc,bg){
+ const key=spec+acc+bg; if(artCache[key]) return artCache[key];
+ const [a,tier,seed]=spec.split(","),t=+tier,c=document.createElement("canvas"),w=c.width=1050,h=c.height=600,g=c.getContext("2d");
+ let n=+seed||1; const R=()=>(n=(n*16807)%2147483647)/2147483647;
+ g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=g.strokeStyle=acc;
+ const dot=(x,y,r,o)=>{g.globalAlpha=o;g.beginPath();g.arc(x,y,r,0,7);g.fill();};
+ const line=(p,o,lw)=>{g.globalAlpha=o;g.lineWidth=lw;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();};
+ const shape=(p,o)=>{g.globalAlpha=o;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill();};
+ const petal=(x,y,r,ang,o)=>{g.globalAlpha=o;g.beginPath();g.ellipse(x,y,r,r*.42,ang,0,7);g.fill();};
+ const far=()=>[R()<.5?w*(.8+R()*.22):w*(.55+R()*.45),R()<.5?R()*h*.2:h*(.78+R()*.24)];
+ if(a==="flowers")for(let k=0;k<9+t*3;k++){const [x,y]=far(),r=25+R()*55,o=R()*3;for(let i=0;i<6;i++){const q=o+i*1.047;petal(x+Math.cos(q)*r*.55,y+Math.sin(q)*r*.55,r*.55,q,.45);}dot(x,y,r*.22,.95);}
+ if(a==="leaves")for(let k=0;k<3+t;k++){let x=k%2?w:w*.82,y=k%2?R()*h:h;for(let i=0;i<9;i++){x-=18;y-=30;petal(x-22,y,28,-.7,.4);petal(x+22,y,28,.7,.3);}}
+ if(a==="geo")for(let k=0;k<14+t*5;k++){const x=w*(.62+R()*.4),y=R()*h;shape([[x,y],[x+60+R()*140,y+R()*90],[x+R()*80,y+80+R()*120]],.08+R()*.22);}
+ if(a==="waves")for(let k=0;k<7+t*2;k++){const p=[];for(let i=0;i<=50;i++)p.push([w*i/50,h*.8+k*14+Math.sin(i/7+k*.5)*38]);line(p,.45,2);}
+ if(a==="circuit")for(let k=0;k<16+t*5;k++){let x=w,y=R()*h;const p=[[x,y]];x-=60+R()*200;p.push([x,y]);x-=40;y+=R()<.5?40:-40;p.push([x,y]);line(p,.35,2.5);dot(x,y,6,.8);}
+ if(a==="marble")for(let k=0;k<6+t*2;k++){let x=R()*w,y=0;const p=[[x,y]];while(y<h){x+=(R()-.5)*90;y+=20+R()*30;p.push([x,y]);}line(p,.14+R()*.3,.8+R()*2.5);}
+ if(a==="lines")for(let k=0;k<9+t*2;k++)line([[w*.7+k*30,0],[w*.55+k*30,h]],.3,k%3?1.5:7);
+ if(a==="bokeh")for(let k=0;k<24+t*8;k++){const [x,y]=far();dot(x,y,10+R()*70,.06+R()*.2);}
+ if(a==="hills")for(let k=0;k<3;k++){const p=[[0,h]];for(let i=0;i<=7;i++)p.push([w*i/7,h*(.74+k*.07)+(R()-.5)*80]);p.push([w,h]);shape(p,.16+k*.1);}
+ if(a==="dots")for(let x=w*.62;x<w;x+=28)for(let y=20;y<h;y+=28)dot(x,y,2+(x/w)*(2+t*.6),.45);
+ if(a==="arcs")for(let k=1;k<8+t;k++){g.globalAlpha=.4;g.lineWidth=k%3?2:12;g.beginPath();g.arc(w,0,k*65,0,7);g.stroke();}
+ if(a==="corner"){shape([[w,0],[w*.72,0],[w,h*.5]],.9);shape([[w,0],[w*.62,0],[w,h*.66]],.28);shape([[0,h],[w*.25,h],[0,h*.72]],.7);}
+ if(t>=3){g.globalAlpha=.8;g.lineWidth=3;g.strokeRect(22,22,w-44,h-44);if(t===4){g.lineWidth=1;g.strokeRect(34,34,w-68,h-68);}}
+ return artCache[key]=c.toDataURL("image/jpeg",.92);
+}
+function paintArt(front,back,acc,fb,bb){
+ front.style.aspectRatio=back.style.aspectRatio=$("bcSize").value||"1.75";
+ const spec=$("fArt").value; if(!spec) return;
+ front.style.background="url("+artUrl(spec,acc,fb)+") center/cover";
+ back.style.background="url("+artUrl(spec,acc,bb)+") center/cover";
+ front.style.color=isLight(fb)?"#172033":"#ffffff";back.style.color=isLight(bb)?"#172033":"#ffffff";
+}
+const DESIGNS=Object.entries(CATS).flatMap(([cat,sc],ci)=>Array.from({length:40},(_,i)=>{const tier=Math.floor(i/8),p=PALS[(i%8+tier*3+ci)%8];
+ return {id:cat+i,cat,name:cat+" "+p[0]+(tier===4?" Premium":""),acc:p[1],fb:p[2],bb:p[3],art:sc.split(" ")[i%8]+","+tier+","+(ci*1009+i*83+5)};}));
+let favs=[]; try{favs=JSON.parse(localStorage.getItem("bcs_favs")||"[]");}catch(e){}
+function showGallery(cat){
+ $("galCats").replaceChildren(...["Favourites",...Object.keys(CATS),"No background"].map(c=>{const b=document.createElement("button");b.type="button";b.className="studio-btn"+(c===cat?" primary":"");b.textContent=c;
+  b.onclick=()=>{if(c==="No background"){$("fArt").value="";render();safeSave();}else showGallery(c);};return b;}));
+ const list=DESIGNS.filter(d=>cat==="Favourites"?favs.includes(d.id):d.cat===cat);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const d=e.target.design;e.target.style.background="url("+artUrl(d.art,d.acc,d.fb)+") center/cover";io.unobserve(e.target);}}),{root:$("gal"),rootMargin:"150px"});
+ $("gal").replaceChildren(...list.map(d=>{const box=document.createElement("div"),b=document.createElement("button"),f=document.createElement("button");
+  box.style.position="relative";b.type=f.type="button";b.title=d.name;b.setAttribute("aria-label",d.name);b.design=d;
+  b.style.cssText="width:100%;aspect-ratio:1.75;border:1px solid var(--card-border);border-radius:8px;cursor:pointer";
+  b.onclick=()=>{$("fArt").value=d.art;$("bcAccent").value=d.acc;$("bcFrontBg").value=d.fb;$("bcBackBg").value=d.bb;render();safeSave();status("Applied "+d.name+".");};
+  f.textContent=favs.includes(d.id)?"♥":"♡";f.setAttribute("aria-label","Favourite "+d.name);
+  f.style.cssText="position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:28px;height:28px;background:#fff;color:#e11d48;cursor:pointer";
+  f.onclick=()=>{favs=favs.includes(d.id)?favs.filter(x=>x!==d.id):[...favs,d.id];try{localStorage.setItem("bcs_favs",JSON.stringify(favs));}catch(e){}showGallery(cat);};
+  box.append(b,f);io.observe(b);return box;}));
+ if(!list.length)$("gal").textContent="Tap the heart on a design to keep it here.";
+}
+defaults.bcSize="1.75";
+if(!$("bcSize").value)$("bcSize").value="1.75";
+$("bcSize").addEventListener("change",()=>{render();safeSave();});
+showGallery("Corporate");
 
 makePresetButtons();
 makeTemplateButtons();
